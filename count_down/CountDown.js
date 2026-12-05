@@ -5,7 +5,6 @@ const timer = setInterval(function () {
     if (distance < 0) {
         clearInterval(timer);
         document.querySelector(".countdown").innerHTML = "We are live now!";
-        document.getElementById("countdown").innerHTML = "Welcome to Bk LearnX 2.0!";
         return;
     }
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
