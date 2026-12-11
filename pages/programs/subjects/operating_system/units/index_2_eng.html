@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Operating System | Chapter 02 - Process Management | BK LearnX
+    </title>
+  </head>
+  <body>
+    <h1>PROCESS MANAGEMENT</h1>
+
+    <h2>Process Concept</h2>
+    <p>
+      A process is a program that is currently being executed. It is an active
+      entity that includes the program code, its current activity, and the
+      resources required for execution. These resources may include CPU time,
+      memory, files, and input/output devices.
+    </p>
+    <p>
+      A program stored on a disk is a passive set of instructions. When the
+      program is loaded into memory and starts executing, it becomes a process.
+      A process may also create other processes while it is running.
+    </p>
+
+    <h3>Program vs Process</h3>
+    <p>
+      A program and a process are related, but they are not the same. A program
+      is a passive file containing instructions, whereas a process is an active
+      instance of a program in execution.
+    </p>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Program</th>
+        <th>Process</th>
+      </tr>
+      <tr>
+        <td>A program is a set of instructions stored in a file.</td>
+        <td>A process is a program that is currently executing.</td>
+      </tr>
+      <tr>
+        <td>It is passive in nature.</td>
+        <td>It is active in nature.</td>
+      </tr>
+      <tr>
+        <td>It is stored on secondary storage, such as an SSD or hard disk.</td>
+        <td>It is managed in main memory while it executes.</td>
+      </tr>
+      <tr>
+        <td>It does not have a process state.</td>
+        <td>It moves through states such as Ready, Running, and Waiting.</td>
+      </tr>
+      <tr>
+        <td>One program can be used to create multiple processes.</td>
+        <td>
+          Each process has its own execution context and process information.
+        </td>
+      </tr>
+      <tr>
+        <td>It does not require CPU time until it is executed.</td>
+        <td>It requires CPU time and other resources during execution.</td>
+      </tr>
+    </table>
+
+    <h3>Components of a Process</h3>
+    <p>
+      A process contains several components that together describe its code,
+      data, current execution, and resources.
+    </p>
+    <ol>
+      <li>
+        <strong>Text Section:</strong> It contains the executable instructions
+        of the program. It is also known as the code section.
+      </li>
+      <li>
+        <strong>Data Section:</strong> It stores global and static variables
+        used by the program.
+      </li>
+      <li>
+        <strong>Heap:</strong> It is the memory area used for dynamic memory
+        allocation during program execution. Its size may grow or shrink as
+        memory is allocated or released.
+      </li>
+      <li>
+        <strong>Stack:</strong> It stores temporary data such as function
+        parameters, local variables, return addresses, and function call
+        information.
+      </li>
+      <li>
+        <strong>Program Counter:</strong> It stores the address of the next
+        instruction to be executed by the CPU.
+      </li>
+      <li>
+        <strong>CPU Registers:</strong> They hold temporary values and
+        information required by the processor while executing the process.
+      </li>
+      <li>
+        <strong>Process Control Block (PCB):</strong> It stores important
+        information used by the Operating System to manage the process.
+      </li>
+    </ol>
+
+    <h3>Process Memory Layout</h3>
+    <p>
+      The memory of a process is commonly organized into different sections. The
+      exact arrangement depends on the Operating System and processor
+      architecture, but a typical process memory layout contains the following
+      areas.
+    </p>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Memory Area</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>Stack</td>
+        <td>
+          Stores function calls, local variables, parameters, and return
+          addresses. It commonly grows toward lower memory addresses.
+        </td>
+      </tr>
+      <tr>
+        <td>Heap</td>
+        <td>
+          Stores dynamically allocated memory. It commonly grows toward higher
+          memory addresses.
+        </td>
+      </tr>
+      <tr>
+        <td>Data Section</td>
+        <td>
+          Stores initialized and uninitialized global and static variables.
+        </td>
+      </tr>
+      <tr>
+        <td>Text Section</td>
+        <td>Stores the executable machine instructions of the program.</td>
+      </tr>
+    </table>
+    <p><strong>Conceptual Process Memory Layout:</strong></p>
+    <table border="1" cellspacing="0" cellpadding="10">
+      <tr>
+        <th>Higher Memory Addresses</th>
+      </tr>
+      <tr>
+        <td>
+          <strong>Stack</strong><br />Function calls, local variables, return
+          addresses<br />↓ Usually grows downward
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Free Memory Area</strong><br />Space between stack and heap
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Heap</strong><br />Dynamic memory allocation<br />↑ Usually
+          grows upward
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Data Section</strong><br />Global and static variables</td>
+      </tr>
+      <tr>
+        <td><strong>Text Section</strong><br />Program instructions</td>
+      </tr>
+      <tr>
+        <td><strong>Lower Memory Addresses</strong></td>
+      </tr>
+    </table>
+
+    <h2>Process State</h2>
+    <h3>Introduction to Process State</h3>
+    <p>
+      A process changes its condition during its lifetime. This condition is
+      called the process state. The Operating System maintains the current state
+      of every process so that it can decide which process should execute, wait,
+      or receive resources.
+    </p>
+
+    <h3>Different Process States</h3>
+    <p>
+      In the basic five-state process model, a process moves through the
+      following states:
+    </p>
+    <ol>
+      <li>
+        <strong>New:</strong> The process is being created. The Operating System
+        prepares the required data structures and resources for it.
+      </li>
+      <li>
+        <strong>Ready:</strong> The process is present in main memory and is
+        ready to execute, but it is waiting for the CPU to be assigned.
+      </li>
+      <li>
+        <strong>Running:</strong> The CPU is currently executing the
+        instructions of the process. On a single-core CPU, only one process can
+        be running at a particular instant.
+      </li>
+      <li>
+        <strong>Waiting / Blocked:</strong> The process cannot continue until a
+        particular event occurs, such as completion of an input/output operation
+        or availability of a required resource.
+      </li>
+      <li>
+        <strong>Terminated:</strong> The process has completed its execution or
+        has been stopped. The Operating System releases the resources allocated
+        to it.
+      </li>
+    </ol>
+
+    <h3>Process State Transition</h3>
+    <p>
+      A process moves from one state to another as a result of events such as
+      admission, CPU scheduling, completion of input/output, interruption, or
+      process completion.
+    </p>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Transition</th>
+        <th>Reason</th>
+      </tr>
+      <tr>
+        <td>New → Ready</td>
+        <td>
+          The Operating System admits the newly created process into the ready
+          queue.
+        </td>
+      </tr>
+      <tr>
+        <td>Ready → Running</td>
+        <td>The CPU scheduler selects the process for execution.</td>
+      </tr>
+      <tr>
+        <td>Running → Ready</td>
+        <td>
+          The process is preempted, for example, when its time quantum expires
+          or a higher-priority process must run.
+        </td>
+      </tr>
+      <tr>
+        <td>Running → Waiting</td>
+        <td>
+          The process requests an I/O operation or waits for an event or
+          resource.
+        </td>
+      </tr>
+      <tr>
+        <td>Waiting → Ready</td>
+        <td>The required I/O operation or event is completed.</td>
+      </tr>
+      <tr>
+        <td>Running → Terminated</td>
+        <td>The process completes its execution or is terminated.</td>
+      </tr>
+    </table>
+
+    <h3>Process State Transition Diagram</h3>
+    <table border="1" cellspacing="0" cellpadding="10">
+      <tr>
+        <th colspan="3">Basic Five-State Process Model</th>
+      </tr>
+      <tr>
+        <td align="center"><strong>New</strong></td>
+        <td align="center">— Admission →</td>
+        <td align="center"><strong>Ready</strong></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td align="center">CPU Dispatch ↓</td>
+        <td align="center">↑ Preemption</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td align="center"><strong>Running</strong></td>
+        <td align="center"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td align="center">↙ I/O or Event Wait</td>
+        <td align="center">Completion ↗</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td align="center"><strong>Waiting / Blocked</strong></td>
+        <td align="center"></td>
+      </tr>
+      <tr>
+        <td colspan="3" align="center">
+          Running — Exit / Completion → <strong>Terminated</strong>
+        </td>
+      </tr>
+    </table>
+
+    <h2>Process Control Block (PCB)</h2>
+    <h3>Definition of PCB</h3>
+    <p>
+      A Process Control Block (PCB) is a data structure maintained by the
+      Operating System for every process. It contains all important information
+      required to manage and track a process during its execution.
+    </p>
+    <p>
+      Whenever a process is created, the Operating System creates a
+      corresponding PCB. When the process terminates, its PCB is removed after
+      the required cleanup is completed.
+    </p>
+
+    <h3>Information Stored in PCB</h3>
+    <ol>
+      <li>
+        <strong>Process ID (PID):</strong> A unique identification number
+        assigned to the process.
+      </li>
+      <li>
+        <strong>Process State:</strong> The current state of the process, such
+        as New, Ready, Running, Waiting, or Terminated.
+      </li>
+      <li>
+        <strong>Program Counter:</strong> The address of the next instruction
+        that the process should execute.
+      </li>
+      <li>
+        <strong>CPU Registers:</strong> The values of processor registers that
+        must be saved when the process is interrupted.
+      </li>
+      <li>
+        <strong>CPU Scheduling Information:</strong> Information such as process
+        priority and pointers to scheduling queues.
+      </li>
+      <li>
+        <strong>Memory Management Information:</strong> Details about the memory
+        allocated to the process, such as page tables or memory limits.
+      </li>
+      <li>
+        <strong>Accounting Information:</strong> Information such as CPU time
+        used, process limits, and user or account details.
+      </li>
+      <li>
+        <strong>I/O Status Information:</strong> Details of allocated devices,
+        open files, and pending input/output operations.
+      </li>
+    </ol>
+
+    <h3>Functions of PCB</h3>
+    <ul>
+      <li>It helps the Operating System identify and manage each process.</li>
+      <li>It stores the process state and execution information.</li>
+      <li>
+        It supports context switching by preserving the information of a process
+        when the CPU changes to another process.
+      </li>
+      <li>It provides scheduling and resource-allocation information.</li>
+      <li>
+        It helps the Operating System maintain information about memory, files,
+        and I/O resources used by a process.
+      </li>
+    </ul>
+
+    <h3>PCB Structure Diagram</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Process Control Block (PCB)</th>
+      </tr>
+      <tr>
+        <td>Process ID (PID)</td>
+      </tr>
+      <tr>
+        <td>Process State</td>
+      </tr>
+      <tr>
+        <td>Program Counter</td>
+      </tr>
+      <tr>
+        <td>CPU Registers</td>
+      </tr>
+      <tr>
+        <td>CPU Scheduling Information</td>
+      </tr>
+      <tr>
+        <td>Memory Management Information</td>
+      </tr>
+      <tr>
+        <td>Accounting Information</td>
+      </tr>
+      <tr>
+        <td>I/O Status Information</td>
+      </tr>
+    </table>
+
+    <h2>Scheduling Queues</h2>
+    <h3>Introduction to Scheduling Queues</h3>
+    <p>
+      The Operating System maintains different queues to organize processes
+      according to their current status and resource requirements. These queues
+      help the schedulers select processes and manage their movement through the
+      system.
+    </p>
+
+    <h3>Job Queue</h3>
+    <p>
+      The Job Queue contains all processes that have entered the system and are
+      waiting to be admitted into main memory for execution. The long-term
+      scheduler selects processes from this queue and moves them into memory,
+      subject to system capacity and scheduling policies.
+    </p>
+
+    <h3>Ready Queue</h3>
+    <p>
+      The Ready Queue contains processes that are loaded into main memory and
+      are ready to use the CPU. They wait until the short-term scheduler selects
+      one of them for execution.
+    </p>
+
+    <h3>Device Queue</h3>
+    <p>
+      A Device Queue contains processes that are waiting for a particular
+      input/output device or operation. A separate queue may be maintained for
+      each device. When the operation is completed, the waiting process can
+      return to the Ready Queue.
+    </p>
+
+    <h3>Scheduling Queue Diagram</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Queue / Component</th>
+        <th>Process Movement</th>
+      </tr>
+      <tr>
+        <td>Job Queue</td>
+        <td>New processes wait here before admission into main memory.</td>
+      </tr>
+      <tr>
+        <td>Long-Term Scheduler</td>
+        <td>Selects processes from the Job Queue.</td>
+      </tr>
+      <tr>
+        <td>Ready Queue</td>
+        <td>Admitted processes wait here for CPU allocation.</td>
+      </tr>
+      <tr>
+        <td>Short-Term Scheduler → CPU</td>
+        <td>Selects a ready process and dispatches it to the CPU.</td>
+      </tr>
+      <tr>
+        <td>Device Queue</td>
+        <td>A running process may move here when it requests I/O.</td>
+      </tr>
+      <tr>
+        <td>I/O Completion</td>
+        <td>After I/O completion, the process returns to the Ready Queue.</td>
+      </tr>
+    </table>
+
+    <h2>Scheduler</h2>
+    <h3>Introduction to Scheduler</h3>
+    <p>
+      The Operating System may have many processes waiting for different
+      resources. A scheduler is a system component that selects processes from
+      scheduling queues and decides when they should be admitted into memory or
+      assigned the CPU.
+    </p>
+
+    <h3>Definition of Scheduler</h3>
+    <p>
+      A scheduler is an Operating System component that selects processes for
+      execution or for movement between different scheduling queues. Its main
+      purpose is to manage process execution and use system resources
+      effectively.
+    </p>
+
+    <h3>Types of Schedulers</h3>
+    <h4>Job Scheduler (Long-Term Scheduler)</h4>
+    <p>
+      The Job Scheduler selects processes from the Job Queue and admits them
+      into main memory for execution. It controls the degree of
+      multiprogramming, which is the number of processes present in memory at
+      the same time.
+    </p>
+    <ul>
+      <li>It decides which jobs should be admitted into the system.</li>
+      <li>
+        It helps maintain a suitable balance between CPU-bound and I/O-bound
+        processes.
+      </li>
+      <li>
+        It is generally invoked less frequently than the short-term scheduler.
+      </li>
+    </ul>
+
+    <h4>Process Scheduler (Short-Term Scheduler)</h4>
+    <p>
+      The Process Scheduler, also called the Short-Term Scheduler or CPU
+      Scheduler, selects one process from the Ready Queue and allocates the CPU
+      to it.
+    </p>
+    <ul>
+      <li>It selects the next ready process for execution.</li>
+      <li>
+        It is invoked very frequently, for example, when a process blocks,
+        finishes, or is preempted.
+      </li>
+      <li>
+        It must make decisions quickly because its operation is part of normal
+        CPU scheduling.
+      </li>
+    </ul>
+
+    <h4>Medium-Term Scheduler</h4>
+    <p>
+      The Medium-Term Scheduler temporarily removes processes from main memory
+      and places them in secondary storage. This activity is known as swapping
+      out. Later, a process may be brought back into memory, which is known as
+      swapping in.
+    </p>
+    <ul>
+      <li>It helps control the degree of multiprogramming.</li>
+      <li>It can free memory when the system is under memory pressure.</li>
+      <li>
+        It manages the temporary suspension and reactivation of processes.
+      </li>
+    </ul>
+
+    <h3>Functions of Scheduler</h3>
+    <ul>
+      <li>Selects processes from the appropriate scheduling queues.</li>
+      <li>Controls the admission of jobs into main memory.</li>
+      <li>Chooses the next ready process for CPU execution.</li>
+      <li>
+        Supports swapping when temporary removal of processes is required.
+      </li>
+      <li>
+        Helps improve CPU utilization, throughput, and system responsiveness.
+      </li>
+    </ul>
+
+    <h3>Comparison of Schedulers</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Basis</th>
+        <th>Long-Term Scheduler</th>
+        <th>Short-Term Scheduler</th>
+        <th>Medium-Term Scheduler</th>
+      </tr>
+      <tr>
+        <td>Main Function</td>
+        <td>Admits jobs into main memory.</td>
+        <td>Selects a ready process for the CPU.</td>
+        <td>Swaps processes out of and into memory.</td>
+      </tr>
+      <tr>
+        <td>Selection From</td>
+        <td>Job Queue</td>
+        <td>Ready Queue</td>
+        <td>Processes selected for suspension or reactivation.</td>
+      </tr>
+      <tr>
+        <td>Frequency</td>
+        <td>Less frequent</td>
+        <td>Very frequent</td>
+        <td>Occasional, depending on system needs</td>
+      </tr>
+      <tr>
+        <td>Main Concern</td>
+        <td>Degree of multiprogramming</td>
+        <td>CPU allocation</td>
+        <td>Memory load and process suspension</td>
+      </tr>
+    </table>
+
+    <h2>Context Switch</h2>
+    <h3>Definition of Context Switch</h3>
+    <p>
+      A Context Switch is the process of saving the execution state of the
+      currently running process and loading the saved state of another process
+      so that the CPU can switch from one process to another.
+    </p>
+    <p>
+      The context of a process includes information such as the program counter,
+      CPU registers, process state, and other processor-related information. The
+      Operating System generally stores this information in the process's PCB.
+    </p>
+
+    <h3>Working of Context Switch</h3>
+    <p>
+      When a process is interrupted, blocks, or loses the CPU because of
+      scheduling, the Operating System saves its current context. It then
+      selects another ready process, restores that process's saved context, and
+      resumes its execution.
+    </p>
+
+    <h3>Steps Involved in Context Switching</h3>
+    <ol>
+      <li>
+        An event occurs that requires the CPU to stop executing the current
+        process. This may be an interrupt, a system call, blocking for I/O, or
+        preemption.
+      </li>
+      <li>
+        The Operating System saves the current process's CPU registers, program
+        counter, and other required information in its PCB.
+      </li>
+      <li>
+        The current process state is updated, and the process is moved to the
+        appropriate queue.
+      </li>
+      <li>The scheduler selects another process from the Ready Queue.</li>
+      <li>
+        The Operating System loads the selected process's saved context from its
+        PCB.
+      </li>
+      <li>
+        The selected process changes to the Running state, and CPU execution
+        continues from its saved position.
+      </li>
+    </ol>
+
+    <h3>Context Switch Diagram</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Stage</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td>Process P1 Running</td>
+        <td>The CPU is executing Process P1.</td>
+      </tr>
+      <tr>
+        <td>Save P1 Context</td>
+        <td>The current CPU state of P1 is saved in PCB 1.</td>
+      </tr>
+      <tr>
+        <td>Scheduler Selection</td>
+        <td>The scheduler selects Process P2 from the Ready Queue.</td>
+      </tr>
+      <tr>
+        <td>Load P2 Context</td>
+        <td>The saved CPU state of P2 is restored from PCB 2.</td>
+      </tr>
+      <tr>
+        <td>Process P2 Running</td>
+        <td>The CPU continues executing Process P2.</td>
+      </tr>
+    </table>
+
+    <h3>Context Switching Overhead</h3>
+    <p>
+      Context switching is necessary for multitasking, but it creates overhead.
+      During the switch, the CPU spends time saving and restoring process
+      information instead of performing useful work for user processes.
+    </p>
+    <ul>
+      <li>
+        The time required to save and restore process context adds to system
+        overhead.
+      </li>
+      <li>
+        Frequent context switches may reduce the amount of CPU time available
+        for actual process execution.
+      </li>
+      <li>
+        Cache and memory-related effects may reduce performance after a switch
+        because the newly running process may use different data and
+        instructions.
+      </li>
+      <li>
+        The amount of overhead depends on the processor, Operating System,
+        hardware support, and the work required during each switch.
+      </li>
+    </ul>
+
+    <h2>Operations on Processes</h2>
+    <h3>Introduction to Process Operations</h3>
+    <p>
+      During its lifetime, a process may be created, executed, suspended,
+      resumed, or terminated. The Operating System provides mechanisms to
+      perform these operations and maintain the relationships between processes.
+    </p>
+
+    <h3>Process Creation</h3>
+    <p>
+      Process Creation is the operation of starting a new process. A running
+      process may create another process, and the process that creates it is
+      called the parent process. The newly created process is called the child
+      process.
+    </p>
+    <p>
+      During process creation, the Operating System performs activities such as:
+    </p>
+    <ol>
+      <li>Assigning a unique Process ID (PID).</li>
+      <li>Creating and initializing a Process Control Block.</li>
+      <li>Allocating required memory and other resources.</li>
+      <li>Setting up the process's initial execution information.</li>
+      <li>
+        Placing the process in the appropriate scheduling queue when it is
+        ready.
+      </li>
+    </ol>
+
+    <h3>Process Termination</h3>
+    <p>
+      Process Termination occurs when a process finishes its task or is stopped
+      by the Operating System or another authorized process. After termination,
+      the Operating System releases the resources used by the process and
+      removes its process information when it is no longer needed.
+    </p>
+    <p>
+      A process may terminate because it has completed its normal execution,
+      encountered an unrecoverable error, or has been explicitly terminated.
+    </p>
+
+    <h3>Parent and Child Processes</h3>
+    <p>
+      A parent process is a process that creates another process. The newly
+      created process is called a child process. A parent may create one or more
+      child processes, forming a process hierarchy.
+    </p>
+    <ul>
+      <li>Each process is identified by its own Process ID.</li>
+      <li>
+        A child process may execute a different program or continue with a
+        related task, depending on the Operating System and creation method.
+      </li>
+      <li>A parent process may wait for a child process to complete.</li>
+      <li>
+        Depending on the Operating System, parent and child processes may share
+        some resources or use separate resources.
+      </li>
+    </ul>
+
+    <h3>Process Creation and Termination Diagram</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Process Relationship</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>Parent Process P1</td>
+        <td>The existing process that creates a new process.</td>
+      </tr>
+      <tr>
+        <td>Creation Operation ↓</td>
+        <td>The Operating System creates and initializes the child process.</td>
+      </tr>
+      <tr>
+        <td>Child Process P2</td>
+        <td>
+          The newly created process executes independently or as part of the
+          parent's work.
+        </td>
+      </tr>
+      <tr>
+        <td>Termination / Exit</td>
+        <td>
+          When P2 completes or is terminated, the Operating System performs
+          cleanup and releases its resources.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Interprocess Communication (IPC)</h2>
+    <h3>Definition of IPC</h3>
+    <p>
+      Interprocess Communication (IPC) is a set of mechanisms provided by an
+      Operating System that allows processes to exchange data and coordinate
+      their activities. IPC is useful when processes need to share information
+      or work together to complete a task.
+    </p>
+
+    <h3>Need for Interprocess Communication</h3>
+    <ul>
+      <li>
+        <strong>Information Sharing:</strong> Processes may need to exchange
+        data or access common information.
+      </li>
+      <li>
+        <strong>Computation Speedup:</strong> A large task can be divided into
+        smaller tasks that execute concurrently and exchange results.
+      </li>
+      <li>
+        <strong>Modularity:</strong> A system can be designed as separate
+        processes, each responsible for a particular function.
+      </li>
+      <li>
+        <strong>Convenience:</strong> Users may run multiple related
+        applications or processes that need to coordinate their work.
+      </li>
+      <li>
+        <strong>Coordination:</strong> Processes may need to synchronize their
+        actions to avoid conflicts and maintain correct results.
+      </li>
+    </ul>
+
+    <h3>IPC Models</h3>
+    <p>Two fundamental IPC models are Shared Memory and Message Passing.</p>
+    <h4>Shared Memory System</h4>
+    <p>
+      In the Shared Memory System, the Operating System establishes a memory
+      area that multiple cooperating processes can access. Processes communicate
+      by reading and writing data in this common area. Synchronization
+      mechanisms are needed when processes access shared data concurrently.
+    </p>
+    <h4>Message-Passing System</h4>
+    <p>
+      In the Message-Passing System, processes communicate by sending and
+      receiving messages through facilities provided by the Operating System.
+      Processes do not need to share the same memory area to exchange
+      information.
+    </p>
+
+    <h3>Difference Between Shared Memory and Message Passing</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Shared Memory</th>
+        <th>Message Passing</th>
+      </tr>
+      <tr>
+        <td>Processes communicate through a common memory area.</td>
+        <td>Processes communicate by sending and receiving messages.</td>
+      </tr>
+      <tr>
+        <td>Processes read and write data in shared memory.</td>
+        <td>Processes use send and receive operations.</td>
+      </tr>
+      <tr>
+        <td>
+          After the shared area is established, data exchange can be fast
+          because it may avoid repeated message copying through the kernel.
+        </td>
+        <td>
+          Message exchange generally involves Operating System communication
+          mechanisms and may require data copying.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Processes must coordinate access to shared data using synchronization
+          tools.
+        </td>
+        <td>
+          Communication operations may provide synchronization as part of their
+          behavior.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          It is commonly useful for large amounts of data on the same computer.
+        </td>
+        <td>
+          It is useful for communication between processes on the same or
+          different computers, depending on the mechanism.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Shared Memory Systems</h2>
+    <h3>Definition of Shared Memory</h3>
+    <p>
+      Shared Memory is an IPC mechanism in which two or more processes access
+      the same region of memory. The Operating System creates or maps the shared
+      memory region, and the processes use it to exchange information.
+    </p>
+
+    <h3>Working of Shared Memory</h3>
+    <ol>
+      <li>
+        A process requests the Operating System to create or access a shared
+        memory region.
+      </li>
+      <li>
+        The Operating System creates the region and allows the required
+        processes to attach or map it into their address spaces.
+      </li>
+      <li>One process writes data into the shared memory region.</li>
+      <li>Another process reads the data from the same region.</li>
+      <li>
+        Processes use synchronization mechanisms, such as mutex locks or
+        semaphores, to control access when necessary.
+      </li>
+      <li>
+        When communication is complete, processes detach the region, and it can
+        be released according to the Operating System's rules.
+      </li>
+    </ol>
+
+    <h3>Shared Memory Architecture</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Component</th>
+        <th>Role</th>
+      </tr>
+      <tr>
+        <td>Process A</td>
+        <td>Writes or reads data through its mapped shared memory area.</td>
+      </tr>
+      <tr>
+        <td>Shared Memory Region</td>
+        <td>A common memory area accessible to the cooperating processes.</td>
+      </tr>
+      <tr>
+        <td>Process B</td>
+        <td>Reads or writes data through its mapped shared memory area.</td>
+      </tr>
+      <tr>
+        <td>Synchronization Mechanism</td>
+        <td>
+          Coordinates access and prevents conflicting operations on shared data.
+        </td>
+      </tr>
+    </table>
+
+    <h3>Advantages and Disadvantages</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+      </tr>
+      <tr>
+        <td>
+          Data exchange can be very fast after the shared region is established.
+        </td>
+        <td>Processes must carefully synchronize access to shared data.</td>
+      </tr>
+      <tr>
+        <td>It is suitable for exchanging large amounts of data.</td>
+        <td>Programming and debugging can be more complex.</td>
+      </tr>
+      <tr>
+        <td>It can reduce repeated data copying between processes.</td>
+        <td>
+          An error in one process may affect shared data used by other
+          processes.
+        </td>
+      </tr>
+      <tr>
+        <td>Multiple processes can access common information.</td>
+        <td>
+          It is generally designed for processes that can access a common memory
+          system.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Message-Passing Systems</h2>
+    <h3>Definition of Message Passing</h3>
+    <p>
+      Message Passing is an IPC mechanism in which processes exchange
+      information by sending and receiving messages. The Operating System
+      provides communication operations and manages the transfer of messages
+      between processes.
+    </p>
+
+    <h3>Communication Operations</h3>
+    <h4>Send Operation</h4>
+    <p>
+      The Send operation is used by a process to transmit a message to another
+      process or to a communication mailbox. The message may contain data,
+      instructions, or status information required by the receiving process.
+    </p>
+    <h4>Receive Operation</h4>
+    <p>
+      The Receive operation is used by a process to obtain a message from
+      another process or from a mailbox. Depending on the communication method,
+      the receiving process may wait until a message becomes available or may
+      check for a message without waiting.
+    </p>
+
+    <h3>Types of Message Passing</h3>
+    <h4>Direct Communication</h4>
+    <p>
+      In Direct Communication, the sending and receiving processes name each
+      other explicitly. A message is sent directly to a specified process, and
+      the receiver identifies the process from which it expects to receive a
+      message.
+    </p>
+    <p>
+      <strong>Example:</strong> Process P1 sends a message directly to Process
+      P2.
+    </p>
+    <h4>Indirect Communication</h4>
+    <p>
+      In Indirect Communication, messages are exchanged through a mailbox or
+      port. A sender places a message in a mailbox, and one or more authorized
+      receivers obtain messages from that mailbox. The processes communicate
+      through the mailbox rather than naming each other directly.
+    </p>
+    <p>
+      <strong>Example:</strong> Process P1 sends a message to Mailbox M, and
+      Process P2 receives it from Mailbox M.
+    </p>
+
+    <h3>Synchronization in Message Passing</h3>
+    <p>Message-passing operations may be blocking or non-blocking.</p>
+    <ul>
+      <li>
+        <strong>Blocking Send:</strong> The sending process waits until the
+        message has been accepted or the required sending condition is
+        satisfied.
+      </li>
+      <li>
+        <strong>Non-Blocking Send:</strong> The sending process continues its
+        execution after issuing the send operation, without waiting for the
+        receiver to accept the message.
+      </li>
+      <li>
+        <strong>Blocking Receive:</strong> The receiving process waits until a
+        message becomes available.
+      </li>
+      <li>
+        <strong>Non-Blocking Receive:</strong> The receiving process checks for
+        a message and continues if no message is currently available.
+      </li>
+    </ul>
+    <p>
+      Blocking operations are also called synchronous operations in many
+      contexts, while non-blocking operations are commonly associated with
+      asynchronous communication.
+    </p>
+
+    <h3>Buffering in Message Passing</h3>
+    <p>
+      Messages may be stored temporarily in a queue called a buffer while they
+      are waiting to be received. Message buffering is commonly classified into
+      three types:
+    </p>
+    <ol>
+      <li>
+        <strong>Zero Capacity:</strong> The communication link has no waiting
+        queue. The sender must wait until the receiver is ready to receive the
+        message. This arrangement is also known as a rendezvous.
+      </li>
+      <li>
+        <strong>Bounded Capacity:</strong> The communication link has a queue
+        with a fixed, limited capacity. The sender may continue while space is
+        available, but it may have to wait when the buffer becomes full.
+      </li>
+      <li>
+        <strong>Unbounded Capacity:</strong> The communication link is treated
+        as having no practical limit on the number of messages that can wait in
+        the queue. The sender does not need to wait because of a full queue
+        under this model.
+      </li>
+    </ol>
+
+    <h3>Advantages and Disadvantages</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+      </tr>
+      <tr>
+        <td>Processes can communicate without sharing memory.</td>
+        <td>Message transfer may involve extra overhead.</td>
+      </tr>
+      <tr>
+        <td>
+          It supports communication between processes on different computers
+          through suitable communication systems.
+        </td>
+        <td>
+          Large messages may require additional time and resources to transfer.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          The Operating System can provide controlled communication facilities.
+        </td>
+        <td>Message size, buffering, and synchronization must be managed.</td>
+      </tr>
+      <tr>
+        <td>
+          It can provide a clear separation between communicating processes.
+        </td>
+        <td>
+          Communication may be slower than direct access to shared memory in
+          some situations.
+        </td>
+      </tr>
+    </table>
+
+    <h2>CPU Scheduler</h2>
+    <h3>Definition of CPU Scheduler</h3>
+    <p>
+      The CPU Scheduler is the Operating System component that selects one
+      process from the Ready Queue and allocates the CPU to it. It is also known
+      as the Short-Term Scheduler.
+    </p>
+
+    <h3>Role of CPU Scheduler</h3>
+    <ul>
+      <li>It selects the next process to execute from the Ready Queue.</li>
+      <li>It applies the selected CPU scheduling algorithm.</li>
+      <li>It helps share CPU time among multiple processes.</li>
+      <li>
+        It supports preemption when the scheduling policy allows a running
+        process to be interrupted.
+      </li>
+      <li>
+        It aims to improve CPU utilization, throughput, and response time.
+      </li>
+    </ul>
+
+    <h3>CPU Scheduling Working</h3>
+    <ol>
+      <li>
+        Processes that are ready to execute are placed in the Ready Queue.
+      </li>
+      <li>
+        The CPU Scheduler selects a process according to the scheduling
+        algorithm.
+      </li>
+      <li>The Dispatcher gives control of the CPU to the selected process.</li>
+      <li>
+        The process executes until it finishes, blocks for an event, or is
+        preempted.
+      </li>
+      <li>
+        If the process is still eligible to execute, it may return to the Ready
+        Queue; otherwise, it moves to the appropriate waiting or terminated
+        state.
+      </li>
+      <li>
+        The scheduler selects another ready process when the CPU becomes
+        available or a scheduling event occurs.
+      </li>
+    </ol>
+
+    <h3>CPU Scheduling Diagram</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Step</th>
+        <th>CPU Scheduling Flow</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Processes enter the Ready Queue.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>CPU Scheduler selects one ready process.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Dispatcher assigns the CPU to the selected process.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Process executes on the CPU.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Process completes, waits for I/O, or is preempted.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>The next scheduling decision is made.</td>
+      </tr>
+    </table>
+
+    <h2>Scheduling Criteria</h2>
+    <p>
+      Scheduling criteria are measurements used to evaluate the performance of a
+      CPU scheduling algorithm. A good scheduling algorithm tries to use the CPU
+      efficiently and provide acceptable service to processes.
+    </p>
+
+    <h3>CPU Utilization</h3>
+    <p>
+      CPU Utilization is the percentage of time during which the CPU is busy
+      performing useful work. A scheduling algorithm generally aims to maximize
+      CPU utilization.
+    </p>
+
+    <h3>Throughput</h3>
+    <p>
+      Throughput is the number of processes completed per unit of time. Higher
+      throughput means that the system completes more processes in a given
+      period.
+    </p>
+
+    <h3>Turnaround Time</h3>
+    <p>
+      Turnaround Time is the total time taken by a process from its arrival or
+      submission until its completion. It includes waiting time, CPU execution
+      time, and time spent performing I/O operations.
+    </p>
+    <p>
+      <strong>Formula:</strong> Turnaround Time = Completion Time − Arrival Time
+    </p>
+
+    <h3>Waiting Time</h3>
+    <p>
+      Waiting Time is the total amount of time a process spends waiting in the
+      Ready Queue for CPU allocation. It does not include the time spent
+      executing on the CPU or waiting for I/O operations.
+    </p>
+    <p>
+      <strong>Formula:</strong> Waiting Time = Turnaround Time − CPU Burst Time
+    </p>
+    <p>
+      This formula is used for the basic single-CPU scheduling examples in which
+      the process has one CPU burst.
+    </p>
+
+    <h3>Response Time</h3>
+    <p>
+      Response Time is the time between the arrival of a process and the first
+      time it receives the CPU or produces its first response, according to the
+      measurement used. In interactive systems, a shorter response time is
+      important because users receive feedback more quickly.
+    </p>
+    <p>
+      <strong>Formula:</strong> Response Time = First CPU Start Time − Arrival
+      Time
+    </p>
+
+    <h3>Scheduling Criteria Comparison</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Criteria</th>
+        <th>Meaning</th>
+        <th>General Goal</th>
+      </tr>
+      <tr>
+        <td>CPU Utilization</td>
+        <td>Percentage of time the CPU remains busy.</td>
+        <td>Maximize</td>
+      </tr>
+      <tr>
+        <td>Throughput</td>
+        <td>Number of processes completed per unit time.</td>
+        <td>Maximize</td>
+      </tr>
+      <tr>
+        <td>Turnaround Time</td>
+        <td>Total time from process arrival to completion.</td>
+        <td>Minimize</td>
+      </tr>
+      <tr>
+        <td>Waiting Time</td>
+        <td>Total time spent waiting in the Ready Queue.</td>
+        <td>Minimize</td>
+      </tr>
+      <tr>
+        <td>Response Time</td>
+        <td>
+          Time until the process first receives CPU service or a first response.
+        </td>
+        <td>Minimize</td>
+      </tr>
+    </table>
+
+    <h2>Scheduling Algorithms</h2>
+    <h3>Introduction to Scheduling Algorithms</h3>
+    <p>
+      A CPU Scheduling Algorithm is a method used by the Operating System to
+      decide which ready process should receive the CPU next. Different
+      algorithms use different rules, such as arrival order, CPU burst length,
+      priority, or time quantum.
+    </p>
+
+    <h3>Types of Scheduling Algorithms</h3>
+    <p>
+      CPU scheduling algorithms can be broadly classified into Preemptive and
+      Non-Preemptive Scheduling.
+    </p>
+
+    <h3>Preemptive Scheduling</h3>
+    <p>
+      In Preemptive Scheduling, the Operating System can interrupt a running
+      process and allocate the CPU to another process. This may happen when a
+      time quantum expires or when a process with a higher priority becomes
+      ready.
+    </p>
+
+    <h3>Non-Preemptive Scheduling</h3>
+    <p>
+      In Non-Preemptive Scheduling, once a process is allocated the CPU, it
+      continues running until it completes its CPU burst or enters a waiting
+      state. The Operating System does not forcibly take the CPU away from it
+      during normal scheduling.
+    </p>
+
+    <h3>Difference Between Preemptive and Non-Preemptive Scheduling</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Preemptive Scheduling</th>
+        <th>Non-Preemptive Scheduling</th>
+      </tr>
+      <tr>
+        <td>The CPU can be taken away from a running process.</td>
+        <td>
+          The process keeps the CPU until it finishes its CPU burst or blocks.
+        </td>
+      </tr>
+      <tr>
+        <td>It can provide better response for interactive processes.</td>
+        <td>
+          A process may have to wait longer if a long CPU burst is running.
+        </td>
+      </tr>
+      <tr>
+        <td>It may require more context switches.</td>
+        <td>It generally causes fewer scheduling-related context switches.</td>
+      </tr>
+      <tr>
+        <td>It is useful in time-sharing and interactive systems.</td>
+        <td>
+          It is suitable for systems where simple execution order is acceptable.
+        </td>
+      </tr>
+      <tr>
+        <td>Examples include Round Robin and Shortest Remaining Time First.</td>
+        <td>Examples include FCFS and Non-Preemptive SJF.</td>
+      </tr>
+    </table>
+
+    <h2>First Come First Serve (FCFS)</h2>
+    <h3>Introduction to FCFS</h3>
+    <p>
+      First Come First Serve (FCFS) is a simple CPU scheduling algorithm in
+      which the process that arrives first in the Ready Queue is allocated the
+      CPU first. It follows the First In, First Out (FIFO) principle.
+    </p>
+
+    <h3>Working Principle</h3>
+    <ul>
+      <li>
+        Processes are placed in the Ready Queue in their order of arrival.
+      </li>
+      <li>The process at the front of the queue is selected first.</li>
+      <li>
+        Once a process gets the CPU, it continues until its CPU burst is
+        completed or it blocks for an event.
+      </li>
+      <li>The next process in the queue is then selected.</li>
+    </ul>
+
+    <h3>FCFS Scheduling Example</h3>
+    <p>
+      Consider the following processes. Assume that all processes arrive at time
+      0 and are executed in the order shown.
+    </p>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Process</th>
+        <th>Arrival Time</th>
+        <th>Burst Time</th>
+      </tr>
+      <tr>
+        <td>P1</td>
+        <td>0</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>P2</td>
+        <td>0</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td>P3</td>
+        <td>0</td>
+        <td>2</td>
+      </tr>
+    </table>
+    <p><strong>Execution Order:</strong> P1 → P2 → P3</p>
+
+    <h3>Gantt Chart</h3>
+    <table border="1" cellspacing="0" cellpadding="10">
+      <tr>
+        <th colspan="3">FCFS Gantt Chart</th>
+      </tr>
+      <tr>
+        <td align="center">P1</td>
+        <td align="center">P2</td>
+        <td align="center">P3</td>
+      </tr>
+      <tr>
+        <td align="center">0 – 5</td>
+        <td align="center">5 – 8</td>
+        <td align="center">8 – 10</td>
+      </tr>
+    </table>
+    <p><strong>Waiting Time:</strong></p>
+    <ul>
+      <li>P1 = 0 − 0 = 0</li>
+      <li>P2 = 5 − 0 = 5</li>
+      <li>P3 = 8 − 0 = 8</li>
+    </ul>
+    <p>
+      <strong>Average Waiting Time:</strong> (0 + 5 + 8) / 3 = 4.33 time units.
+    </p>
+
+    <h3>Advantages and Disadvantages</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+      </tr>
+      <tr>
+        <td>It is simple and easy to implement.</td>
+        <td>A long process can make short processes wait for a long time.</td>
+      </tr>
+      <tr>
+        <td>It follows a fair arrival-order rule.</td>
+        <td>
+          It may cause the Convoy Effect, where several short processes wait
+          behind a long process.
+        </td>
+      </tr>
+      <tr>
+        <td>It has low scheduling overhead.</td>
+        <td>
+          It is not suitable for many interactive or time-sharing environments.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Shortest Job First (SJF)</h2>
+    <h3>Introduction to SJF</h3>
+    <p>
+      Shortest Job First (SJF) is a CPU scheduling algorithm that selects the
+      ready process with the smallest next CPU burst. When the required
+      burst-time information is known or estimated accurately, SJF can produce a
+      minimum average waiting time for a given set of processes under its
+      assumptions.
+    </p>
+
+    <h3>Working Principle</h3>
+    <ul>
+      <li>The scheduler examines the CPU burst times of ready processes.</li>
+      <li>The process with the shortest CPU burst is selected.</li>
+      <li>
+        In Non-Preemptive SJF, the selected process continues until its CPU
+        burst finishes or it blocks.
+      </li>
+      <li>
+        In Preemptive SJF, a newly arrived process with a shorter remaining time
+        can preempt the currently running process.
+      </li>
+    </ul>
+
+    <h3>Types of SJF</h3>
+    <h4>Non-Preemptive SJF</h4>
+    <p>
+      In Non-Preemptive SJF, the process with the shortest available CPU burst
+      is selected whenever the CPU becomes free. Once execution starts, the
+      process is not interrupted by another process with a shorter burst.
+    </p>
+    <h4>Preemptive SJF (Shortest Remaining Time First)</h4>
+    <p>
+      Preemptive SJF is also called Shortest Remaining Time First (SRTF). The
+      scheduler selects the process with the smallest remaining CPU burst. If a
+      new process arrives with a shorter remaining time than the currently
+      running process, the current process may be preempted.
+    </p>
+
+    <h3>SJF Scheduling Example</h3>
+    <p>
+      Consider the following processes. All processes arrive at time 0, so the
+      shortest CPU burst is selected first. This example uses Non-Preemptive
+      SJF.
+    </p>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Process</th>
+        <th>Arrival Time</th>
+        <th>Burst Time</th>
+      </tr>
+      <tr>
+        <td>P1</td>
+        <td>0</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td>P2</td>
+        <td>0</td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td>P3</td>
+        <td>0</td>
+        <td>8</td>
+      </tr>
+      <tr>
+        <td>P4</td>
+        <td>0</td>
+        <td>3</td>
+      </tr>
+    </table>
+    <p><strong>Execution Order:</strong> P2 → P4 → P1 → P3</p>
+
+    <h3>Gantt Chart</h3>
+    <table border="1" cellspacing="0" cellpadding="10">
+      <tr>
+        <th colspan="4">Non-Preemptive SJF Gantt Chart</th>
+      </tr>
+      <tr>
+        <td align="center">P2</td>
+        <td align="center">P4</td>
+        <td align="center">P1</td>
+        <td align="center">P3</td>
+      </tr>
+      <tr>
+        <td align="center">0 – 2</td>
+        <td align="center">2 – 5</td>
+        <td align="center">5 – 11</td>
+        <td align="center">11 – 19</td>
+      </tr>
+    </table>
+    <p><strong>Waiting Time:</strong></p>
+    <ul>
+      <li>P1 = 5 − 0 = 5</li>
+      <li>P2 = 0 − 0 = 0</li>
+      <li>P3 = 11 − 0 = 11</li>
+      <li>P4 = 2 − 0 = 2</li>
+    </ul>
+    <p>
+      <strong>Average Waiting Time:</strong> (5 + 0 + 11 + 2) / 4 = 4.5 time
+      units.
+    </p>
+
+    <h3>Advantages and Disadvantages</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+      </tr>
+      <tr>
+        <td>It can provide a low average waiting time.</td>
+        <td>
+          The exact next CPU burst time may be difficult to know in advance.
+        </td>
+      </tr>
+      <tr>
+        <td>Short processes receive CPU service quickly.</td>
+        <td>
+          Long processes may suffer from starvation if short processes keep
+          arriving.
+        </td>
+      </tr>
+      <tr>
+        <td>It is useful when CPU burst estimates are available.</td>
+        <td>Preemptive SJF may cause additional context switches.</td>
+      </tr>
+    </table>
+
+    <h2>Round Robin (RR)</h2>
+    <h3>Introduction to Round Robin</h3>
+    <p>
+      Round Robin (RR) is a preemptive CPU scheduling algorithm designed mainly
+      for time-sharing systems. Each ready process receives the CPU for a fixed
+      time interval called a Time Quantum. If the process does not complete
+      within that interval, it is preempted and placed at the end of the Ready
+      Queue.
+    </p>
+
+    <h3>Working Principle</h3>
+    <ol>
+      <li>Processes are maintained in a circular Ready Queue.</li>
+      <li>The scheduler selects the process at the front of the queue.</li>
+      <li>
+        The process receives the CPU for one Time Quantum or until it finishes
+        or blocks.
+      </li>
+      <li>
+        If the process is not complete when the quantum expires, it is moved to
+        the end of the queue.
+      </li>
+      <li>
+        The scheduler selects the next ready process and repeats the cycle.
+      </li>
+    </ol>
+
+    <h3>Time Quantum</h3>
+    <p>
+      Time Quantum is the fixed maximum time for which a process can use the CPU
+      in one turn under Round Robin scheduling.
+    </p>
+    <ul>
+      <li>
+        If the Time Quantum is very large, Round Robin behaves similarly to
+        FCFS.
+      </li>
+      <li>
+        If the Time Quantum is very small, processes receive CPU service more
+        frequently, but context-switching overhead may increase.
+      </li>
+      <li>
+        A suitable Time Quantum provides a balance between response time and
+        context-switching overhead.
+      </li>
+    </ul>
+
+    <h3>Round Robin Scheduling Example</h3>
+    <p>
+      Consider three processes that arrive at time 0. The Time Quantum is 2 time
+      units.
+    </p>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Process</th>
+        <th>Arrival Time</th>
+        <th>Burst Time</th>
+      </tr>
+      <tr>
+        <td>P1</td>
+        <td>0</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td>P2</td>
+        <td>0</td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <td>P3</td>
+        <td>0</td>
+        <td>2</td>
+      </tr>
+    </table>
+    <p><strong>Time Quantum:</strong> 2 time units.</p>
+    <p><strong>Execution Sequence:</strong> P1 → P2 → P3 → P1 → P2 → P1</p>
+
+    <h3>Gantt Chart</h3>
+    <table border="1" cellspacing="0" cellpadding="10">
+      <tr>
+        <th colspan="6">Round Robin Gantt Chart</th>
+      </tr>
+      <tr>
+        <td align="center">P1</td>
+        <td align="center">P2</td>
+        <td align="center">P3</td>
+        <td align="center">P1</td>
+        <td align="center">P2</td>
+        <td align="center">P1</td>
+      </tr>
+      <tr>
+        <td align="center">0 – 2</td>
+        <td align="center">2 – 4</td>
+        <td align="center">4 – 6</td>
+        <td align="center">6 – 8</td>
+        <td align="center">8 – 10</td>
+        <td align="center">10 – 11</td>
+      </tr>
+    </table>
+    <p><strong>Completion Time:</strong> P1 = 11, P2 = 10, P3 = 6.</p>
+    <p>
+      <strong>Turnaround Time:</strong> P1 = 11, P2 = 10, P3 = 6, because all
+      processes arrive at time 0.
+    </p>
+    <p>
+      <strong>Waiting Time:</strong> P1 = 11 − 5 = 6; P2 = 10 − 4 = 6; P3 = 6 −
+      2 = 4.
+    </p>
+    <p>
+      <strong>Average Waiting Time:</strong> (6 + 6 + 4) / 3 = 5.33 time units.
+    </p>
+
+    <h3>Advantages and Disadvantages</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+      </tr>
+      <tr>
+        <td>It provides regular CPU opportunities to ready processes.</td>
+        <td>A very small Time Quantum can cause many context switches.</td>
+      </tr>
+      <tr>
+        <td>It is suitable for interactive and time-sharing systems.</td>
+        <td>A very large Time Quantum reduces its time-sharing benefit.</td>
+      </tr>
+      <tr>
+        <td>
+          It generally avoids indefinite waiting caused by a single long process
+          occupying the CPU continuously.
+        </td>
+        <td>
+          Its average waiting and turnaround times may be higher than those of
+          other algorithms for some workloads.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Multiprocessor Scheduling</h2>
+    <h3>Definition of Multiprocessor Scheduling</h3>
+    <p>
+      Multiprocessor Scheduling is the process of assigning tasks or processes
+      to two or more processors in a computer system. Its purpose is to
+      distribute work effectively, improve performance, and make efficient use
+      of available processing units.
+    </p>
+
+    <h3>Types of Multiprocessor Systems</h3>
+    <h4>Asymmetric Multiprocessing</h4>
+    <p>
+      In Asymmetric Multiprocessing (AMP), processors have different
+      responsibilities. One processor, often called the master processor,
+      controls scheduling and system activities, while other processors perform
+      assigned tasks. This approach provides a clear division of responsibility
+      but may place additional workload on the master processor.
+    </p>
+    <h4>Symmetric Multiprocessing</h4>
+    <p>
+      In Symmetric Multiprocessing (SMP), all processors are treated as peers
+      and can perform Operating System and user tasks. Processors may share
+      memory and other system resources, and scheduling decisions may be made by
+      a common or distributed scheduling mechanism.
+    </p>
+
+    <h3>Load Balancing</h3>
+    <p>
+      Load Balancing is the process of distributing work among available
+      processors so that no processor remains unnecessarily overloaded while
+      others are idle. It helps improve overall processor utilization and system
+      performance.
+    </p>
+    <p>
+      In systems that use load balancing, processes or threads may be moved
+      between processor queues to distribute the workload more evenly.
+    </p>
+
+    <h3>Processor Affinity</h3>
+    <p>
+      Processor Affinity is the tendency or policy of keeping a process on the
+      same processor on which it previously executed. This can improve
+      performance because data and instructions used by the process may remain
+      in that processor's cache.
+    </p>
+    <ul>
+      <li>
+        <strong>Soft Affinity:</strong> The Operating System tries to keep a
+        process on the same processor, but it may move the process when
+        required.
+      </li>
+      <li>
+        <strong>Hard Affinity:</strong> A process is restricted to run only on a
+        specified set of processors.
+      </li>
+    </ul>
+
+    <h3>Advantages and Challenges</h3>
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Advantages</th>
+        <th>Challenges</th>
+      </tr>
+      <tr>
+        <td>It can increase system throughput by using multiple processors.</td>
+        <td>Scheduling work across processors is more complex.</td>
+      </tr>
+      <tr>
+        <td>It can reduce execution time when tasks can run in parallel.</td>
+        <td>Some tasks cannot be divided efficiently into parallel work.</td>
+      </tr>
+      <tr>
+        <td>It can improve processor utilization through load balancing.</td>
+        <td>
+          Moving processes between processors may affect cache performance.
+        </td>
+      </tr>
+      <tr>
+        <td>It can support greater system capacity.</td>
+        <td>
+          Processors must coordinate access to shared memory and other
+          resources.
+        </td>
+      </tr>
+    </table>
+
+    <h2>Process Synchronization</h2>
+    <h3>Definition of Process Synchronization</h3>
+    <p>
+      Process Synchronization is the coordination of multiple processes or
+      threads that share data or resources. It ensures that their operations
+      take place in a controlled manner so that shared information remains
+      consistent and program results are correct.
+    </p>
+
+    <h3>Need for Synchronization</h3>
+    <ul>
+      <li>
+        It prevents processes from interfering with one another while accessing
+        shared data.
+      </li>
+      <li>
+        It helps maintain data consistency when multiple processes update the
+        same resource.
+      </li>
+      <li>It controls the order in which related operations are performed.</li>
+      <li>It helps avoid errors caused by unpredictable execution timing.</li>
+      <li>It supports safe cooperation between concurrent processes.</li>
+    </ul>
+
+    <h3>Race Condition</h3>
+    <p>
+      A Race Condition occurs when multiple processes or threads access shared
+      data concurrently and the final result depends on the order or timing of
+      their execution. If access is not properly controlled, the shared data may
+      become incorrect or inconsistent.
+    </p>
+    <p>
+      <strong>Example:</strong> Suppose two processes read the same bank balance
+      and both calculate an update before either writes its result. One update
+      may overwrite the other, causing the final balance to be incorrect.
+      Synchronization is required to control access to the shared balance.
+    </p>
+
+    <h3>Critical Section Problem</h3>
+    <p>
+      A Critical Section is the part of a program in which a process accesses or
+      updates shared data or resources. The Critical Section Problem is to
+      design a protocol that allows processes to enter their critical sections
+      safely and prevents incorrect simultaneous access.
+    </p>
+    <p>A process generally follows four sections while handling shared data:</p>
+    <ol>
+      <li>
+        <strong>Entry Section:</strong> The process requests permission to enter
+        its critical section.
+      </li>
+      <li>
+        <strong>Critical Section:</strong> The process accesses or modifies the
+        shared resource.
+      </li>
+      <li>
+        <strong>Exit Section:</strong> The process releases permission so that
+        another process may enter.
+      </li>
+      <li>
+        <strong>Remainder Section:</strong> The process performs the remaining
+        work that does not require access to the shared resource.
+      </li>
+    </ol>
+
+    <h3>Requirements of Critical Section Solution</h3>
+    <h4>Mutual Exclusion</h4>
+    <p>
+      Mutual Exclusion means that only one process at a time can execute its
+      critical section for a particular shared resource. If one process is
+      inside its critical section, other processes must not enter the same
+      protected section.
+    </p>
+    <h4>Progress</h4>
+    <p>
+      Progress means that if no process is currently executing in the critical
+      section and some processes want to enter, the selection of the next
+      process must not be postponed indefinitely. Only processes that want to
+      enter the critical section should participate in this decision.
+    </p>
+    <h4>Bounded Waiting</h4>
+    <p>
+      Bounded Waiting means that after a process requests entry into its
+      critical section, there must be a limit on the number of times other
+      processes can enter their critical sections before that request is
+      granted. This requirement helps prevent starvation.
+    </p>
+
+    <h3>Synchronization Tools</h3>
+    <h4>Mutex Locks</h4>
+    <p>
+      A Mutex Lock is a synchronization tool used to provide mutual exclusion. A
+      process or thread must acquire the lock before entering a protected
+      critical section and release it after leaving the section. While the lock
+      is held, other processes or threads cannot acquire the same lock.
+    </p>
+    <ul>
+      <li>
+        <strong>Acquire:</strong> Requests and obtains the lock if it is
+        available.
+      </li>
+      <li>
+        <strong>Release:</strong> Unlocks the resource so another process or
+        thread can acquire it.
+      </li>
+    </ul>
+
+    <h4>Semaphores</h4>
+    <p>
+      A Semaphore is a synchronization variable used to control access to shared
+      resources and coordinate processes. It is operated through atomic
+      operations commonly called wait and signal.
+    </p>
+    <ul>
+      <li>
+        <strong>Wait (P):</strong> Decreases the semaphore value or blocks the
+        process when the required resource is not available.
+      </li>
+      <li>
+        <strong>Signal (V):</strong> Increases the semaphore value or wakes a
+        waiting process, depending on the semaphore type and implementation.
+      </li>
+    </ul>
+    <p>Two common types of semaphores are:</p>
+    <ul>
+      <li>
+        <strong>Binary Semaphore:</strong> It has two logical states and is
+        commonly used to control access to a single shared resource.
+      </li>
+      <li>
+        <strong>Counting Semaphore:</strong> It can represent multiple available
+        instances of a resource.
+      </li>
+    </ul>
+
+    <h4>Monitors</h4>
+    <p>
+      A Monitor is a high-level synchronization construct that combines shared
+      data, operations on that data, and synchronization rules in one module.
+      Only one process or thread can execute inside a monitor at a time.
+      Condition variables may be used to make a process wait until a required
+      condition becomes true.
+    </p>
+
+    <h3>Process Synchronization Examples</h3>
+    <p><strong>Example 1: Shared Counter</strong></p>
+    <p>
+      Suppose two processes update the same shared counter. If both processes
+      read the counter at the same time and then write their updated values, one
+      update may be lost. A mutex lock can ensure that only one process updates
+      the counter at a time.
+    </p>
+    <p><strong>Example 2: Printer Access</strong></p>
+    <p>
+      If several processes need to use a single printer, a synchronization
+      mechanism can control access so that print jobs are handled without
+      conflicting operations.
+    </p>
+    <p><strong>Example 3: Producer-Consumer Coordination</strong></p>
+    <p>
+      A producer process places items into a shared buffer, while a consumer
+      process removes items from it. Semaphores or other synchronization
+      mechanisms can coordinate the processes so that the producer does not add
+      items to a full buffer and the consumer does not remove items from an
+      empty buffer.
+    </p>
+  </body>
+</html>

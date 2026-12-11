@@ -1,0 +1,772 @@
+<!doctype html>
+
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>I/O Management | Bk LearnX</title>
+  </head>
+  <body>
+    <h1>I/O MANAGEMENT</h1>
+    <h2>I/O Management</h2>
+
+    <p>
+      I/O Management, Operating System का एक महत्वपूर्ण function है, जो computer
+      system और external devices के बीच Input और Output operations को control
+      तथा coordinate करता है। यह एक standard interface प्रदान करता है जिसके
+      माध्यम से application programs, keyboard, monitor, printer, disk और
+      network interface जैसे hardware से communicate करते हैं। OS इन operations
+      को manage करने के लिए device drivers, controllers, interrupts, buffering,
+      caching और spooling का उपयोग करता है।
+    </p>
+    <h3>Need for I/O Management</h3>
+    <p>
+      अलग-अलग hardware devices अलग speed पर कार्य करते हैं और communication के
+      अलग-अलग methods का उपयोग करते हैं। I/O Management इन differences को
+      coordinate करता है, controlled device access प्रदान करता है, performance
+      improve करता है और errors को handle करता है। यह multiple processes को
+      suitable devices safely share करने की सुविधा भी देता है।
+    </p>
+    <h3>Functions of I/O Management</h3>
+    <ol>
+      <li>
+        <strong>Device Allocation and Deallocation:</strong>Devices को processes
+        के लिए assign करता है और उपयोग के बाद release कर देता है।
+      </li>
+      <li>
+        <strong>Device Scheduling:</strong>यह निर्धारित करता है कि pending I/O
+        requests किस order में process होंगी।
+      </li>
+      <li>
+        <strong>Device Control:</strong>Device drivers के माध्यम से commands
+        भेजता है।
+      </li>
+      <li>
+        <strong>Interrupt Handling:</strong>Hardware से आने वाले signals पर
+        response देता है।
+      </li>
+      <li>
+        <strong>Buffering:</strong>Data transfer के दौरान उसे temporarily store
+        करता है।
+      </li>
+      <li>
+        <strong>Spooling:</strong>Printer जैसे devices के लिए jobs को queue में
+        रखता है।
+      </li>
+      <li>
+        <strong>Error Handling:</strong>I/O errors को detect करके report करता
+        है।
+      </li>
+      <li>
+        <strong>Status Monitoring:</strong>Device की availability और condition
+        का record रखता है।
+      </li>
+    </ol>
+    <h3>Role of Operating System in I/O Management</h3>
+    <p>
+      Operating System, applications और I/O hardware के बीच interface का कार्य
+      करता है। यह I/O request को check करता है, required device की पहचान करता
+      है, उसके driver को invoke करता है, queues और buffers manage करता है तथा
+      operation complete होने पर process को inform करता है। उदाहरण के लिए,
+      document print करते समय OS print job को queue में रखता है और driver के
+      माध्यम से printer तक भेजता है।
+    </p>
+    <h3>I/O System Architecture</h3>
+    <p>
+      I/O System Architecture में कई layers होती हैं, जो applications से
+      physical devices तक requests transfer करने के लिए मिलकर कार्य करती हैं।
+      प्रत्येक layer एक specific task perform करती है।
+    </p>
+    <h2>2. I/O Devices</h2>
+    <h3>Definition of I/O Devices</h3>
+    <p>
+      I/O Devices ऐसे hardware components हैं जिनकी सहायता से computer data
+      receive करता है, information produce करता है या दूसरे systems के साथ data
+      exchange करता है।
+    </p>
+    <h3>Types of I/O Devices</h3>
+    <h4>1. Input Devices</h4>
+    <p>
+      Input devices computer में data और instructions enter करते हैं। इनके
+      examples keyboard, mouse, scanner, microphone, webcam और barcode reader
+      हैं।
+    </p>
+    <h4>2. Output Devices</h4>
+    <p>
+      Output devices processed information को users के सामने present करते हैं।
+      इनके examples monitor, printer, speakers, projector और plotter हैं।
+    </p>
+    <h4>3. Input/Output Devices</h4>
+    <p>
+      ये devices computer को data send भी करते हैं और computer से data receive
+      भी करते हैं। इनके examples touchscreen, network interface card, modem और
+      read/write storage drives हैं।
+    </p>
+    <h3>Characteristics of I/O Devices</h3>
+    <ul>
+      <li>
+        <strong>Data Rate:</strong>एक unit of time में transfer होने वाले data
+        की मात्रा।
+      </li>
+      <li>
+        <strong>Data Representation:</strong>Data को characters, blocks, signals
+        या streams के रूप में transfer किया जा सकता है।
+      </li>
+      <li><strong>Transfer Direction:</strong>Input, output या दोनों।</li>
+      <li>
+        <strong>Control Complexity:</strong>किसी device को operate करने के लिए
+        आवश्यक commands की complexity।
+      </li>
+      <li>
+        <strong>Sharing:</strong>कुछ devices multiple processes को support करते
+        हैं, जबकि कुछ को exclusive access की आवश्यकता होती है।
+      </li>
+      <li>
+        <strong>Error Conditions:</strong>Devices में connection, mechanical या
+        read/write errors हो सकती हैं।
+      </li>
+    </ul>
+    <h3>Device Controllers</h3>
+    <p>
+      Device Controller एक hardware component है जो किसी particular I/O device
+      या devices के group को manage करता है। यह system bus और device के बीच
+      interface की तरह कार्य करता है। इसमें control, status और data registers हो
+      सकते हैं। CPU या driver इन registers का उपयोग commands issue करने, status
+      check करने और data transfer करने के लिए करता है। कुछ controllers Direct
+      Memory Access (DMA) को support करते हैं।
+    </p>
+    <h3>Device Drivers</h3>
+    <p>
+      Device Driver एक system software है जो Operating System को hardware device
+      के साथ communicate करने में सक्षम बनाता है। यह general I/O requests को
+      device-specific commands में translate करता है, device को initialize करता
+      है, interrupts handle करता है और status या errors report करता है। उदाहरण
+      के लिए, printer driver OS को किसी particular printer model के साथ
+      communicate करने देता है।
+    </p>
+    <h3>Examples of I/O Devices</h3>
+    <table border="1">
+      <tr>
+        <th>Device</th>
+        <th>Category</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td>Keyboard</td>
+        <td>Input</td>
+        <td>Text और commands enter करता है।</td>
+      </tr>
+      <tr>
+        <td>Mouse</td>
+        <td>Input</td>
+        <td>Pointer को move करने और selection करने के लिए।</td>
+      </tr>
+      <tr>
+        <td>Monitor</td>
+        <td>Output</td>
+        <td>Text, images और video display करता है।</td>
+      </tr>
+      <tr>
+        <td>Printer</td>
+        <td>Output</td>
+        <td>Hard-copy output प्रदान करता है।</td>
+      </tr>
+      <tr>
+        <td>Touchscreen</td>
+        <td>Input/Output</td>
+        <td>Information display करता है और touch input accept करता है।</td>
+      </tr>
+      <tr>
+        <td>Network Interface Card</td>
+        <td>Input/Output</td>
+        <td>Network data send और receive करता है।</td>
+      </tr>
+      <tr>
+        <td>HDD / SSD</td>
+        <td>Input/Output</td>
+        <td>Stored data को read और write करता है।</td>
+      </tr>
+    </table>
+    <h2>3. Dedicated Devices</h2>
+    <h3>Definition of Dedicated Devices</h3>
+    <p>
+      Dedicated Devices वे I/O devices हैं जिन्हें एक निश्चित समय के लिए केवल एक
+      process या user को assign किया जाता है। Allocation के दौरान किसी अन्य
+      process द्वारा उस device का उपयोग नहीं किया जा सकता। Process का कार्य पूरा
+      होने या आवश्यकता समाप्त होने पर device release कर दिया जाता है।
+    </p>
+    <h3>Working Principle of Dedicated Devices</h3>
+    <ol>
+      <li>Process device के लिए request भेजता है।</li>
+      <li>OS check करता है कि device available है या नहीं।</li>
+      <li>
+        यदि device available है, तो OS उसे process को allocate कर देता है।
+      </li>
+      <li>Process अपना I/O operation perform करता है।</li>
+      <li>उपयोग के बाद process device को release कर देता है।</li>
+      <li>OS उस device को किसी अन्य process के लिए available कर देता है।</li>
+    </ol>
+    <h3>Characteristics of Dedicated Devices</h3>
+    <ul>
+      <li>एक समय में केवल एक process device का उपयोग करता है।</li>
+      <li>Exclusive access से conflicts कम होते हैं।</li>
+      <li>अन्य processes को wait करना पड़ सकता है।</li>
+      <li>Reserved रहने के दौरान device idle रह सकता है।</li>
+      <li>Allocation और release को OS manage करता है।</li>
+    </ul>
+    <h3>Examples of Dedicated Devices</h3>
+    <p>
+      Examples में exclusive use के लिए configure किया गया tape drive, किसी बड़े
+      job के लिए reserved plotter और ऐसे special-purpose scientific या
+      industrial equipment शामिल हैं जो एक साथ multiple processes को safely
+      serve नहीं कर सकते।
+    </p>
+    <h3>Advantages and Disadvantages</h3>
+    <table border="1">
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+      </tr>
+      <tr>
+        <td>Exclusive और controlled access प्रदान करता है।</td>
+        <td>अन्य processes को wait करना पड़ता है।</td>
+      </tr>
+      <tr>
+        <td>Processes के बीच interference कम करता है।</td>
+        <td>Device utilization कम हो सकता है।</td>
+      </tr>
+      <tr>
+        <td>जब simultaneous access सुरक्षित न हो, तब उपयोगी होता है।</td>
+        <td>कोई process idle device को भी reserve कर सकता है।</td>
+      </tr>
+    </table>
+    <h2>4. Shared Devices</h2>
+    <h3>Definition of Shared Devices</h3>
+    <p>
+      Shared Devices वे I/O devices हैं जिनका उपयोग multiple processes या users
+      कर सकते हैं। Operating System इनके access को coordinate करता है ताकि
+      requests एक-दूसरे के कार्य में बाधा न डालें। Access को scheduling, queues
+      या controlled time-sharing के माध्यम से manage किया जा सकता है।
+    </p>
+    <h3>Working Principle of Shared Devices</h3>
+    <ol>
+      <li>Multiple processes requests submit करते हैं।</li>
+      <li>OS इन requests को receive और manage करता है।</li>
+      <li>Requests को queue में रखा जा सकता है।</li>
+      <li>Device scheduler एक request select करता है।</li>
+      <li>Device requests को व्यवस्थित तरीके से process करता है।</li>
+      <li>OS request करने वाली process को completion की जानकारी देता है।</li>
+    </ol>
+    <h3>Characteristics of Shared Devices</h3>
+    <ul>
+      <li>Multiple processes या users द्वारा उपयोग को support करते हैं।</li>
+      <li>Access को OS coordinate करता है।</li>
+      <li>Requests को queue में रखकर schedule किया जा सकता है।</li>
+      <li>Resource utilization improve करते हैं।</li>
+      <li>Conflicts रोकने के लिए access control आवश्यक होता है।</li>
+    </ul>
+    <h3>Examples of Shared Devices</h3>
+    <p>
+      एक printer, print queue के माध्यम से कई users से jobs receive कर सकता है।
+      Hard disk या SSD, कई processes की file requests को serve कर सकती है।
+      Network interface multiple applications के लिए data carry कर सकता है।
+    </p>
+    <h3>Advantages and Disadvantages</h3>
+    <table border="1">
+      <tr>
+        <th>Advantages</th>
+        <th>Disadvantages</th>
+      </tr>
+      <tr>
+        <td>Multiple processes को एक common resource उपयोग करने देता है।</td>
+        <td>Processes को waiting time का सामना करना पड़ सकता है।</td>
+      </tr>
+      <tr>
+        <td>Hardware का utilization improve करता है।</td>
+        <td>Scheduling और access control की आवश्यकता होती है।</td>
+      </tr>
+      <tr>
+        <td>अलग-अलग devices की आवश्यकता कम करता है।</td>
+        <td>खराब coordination से conflicts हो सकते हैं।</td>
+      </tr>
+    </table>
+    <h3>Difference Between Dedicated and Shared Devices</h3>
+    <table border="1">
+      <tr>
+        <th>Basis</th>
+        <th>Dedicated Devices</th>
+        <th>Shared Devices</th>
+      </tr>
+      <tr>
+        <td>Meaning</td>
+        <td>एक समय में एक process को exclusive allocation।</td>
+        <td>Multiple processes के बीच coordinated उपयोग।</td>
+      </tr>
+      <tr>
+        <td>Access</td>
+        <td>Exclusive access।</td>
+        <td>Scheduled या queued access।</td>
+      </tr>
+      <tr>
+        <td>Waiting</td>
+        <td>Release होने तक अन्य processes wait करती हैं।</td>
+        <td>Requests अपनी बारी का wait करती हैं।</td>
+      </tr>
+      <tr>
+        <td>Utilization</td>
+        <td>Idle periods के दौरान utilization कम हो सकता है।</td>
+        <td>आमतौर पर resource utilization बेहतर होता है।</td>
+      </tr>
+      <tr>
+        <td>Example</td>
+        <td>Exclusive-use tape drive।</td>
+        <td>Printer, disk और network interface।</td>
+      </tr>
+    </table>
+    <h2>5. Storage Devices</h2>
+    <h3>Definition of Storage Devices</h3>
+    <p>
+      Storage Devices ऐसे hardware components हैं जिनका उपयोग data, instructions
+      और information को temporarily या permanently store करने के लिए किया जाता
+      है, ताकि आवश्यकता पड़ने पर उन्हें access किया जा सके।
+    </p>
+    <h3>Types of Storage Devices</h3>
+    <h4>1. Primary Storage Devices</h4>
+    <p>
+      Primary Storage को CPU सीधे access कर सकता है या यह CPU operations से
+      closely connected होती है। इसमें वर्तमान में आवश्यक data और instructions
+      store होते हैं। यह सामान्यतः secondary storage की तुलना में faster,
+      smaller और प्रति unit अधिक expensive होती है।
+    </p>
+    <ul>
+      <li>
+        <strong>RAM:</strong>यह volatile memory है जिसमें active programs और
+        data store होते हैं।
+      </li>
+      <li>
+        <strong>ROM:</strong>यह non-volatile memory है जिसमें firmware और आवश्यक
+        instructions store होते हैं।
+      </li>
+      <li>
+        <strong>Cache:</strong>यह छोटी और high-speed memory है जिसमें frequently
+        used data और instructions रखे जाते हैं।
+      </li>
+    </ul>
+    <h4>2. Secondary Storage Devices</h4>
+    <p>
+      Secondary Storage data को long-term use के लिए सुरक्षित रखती है। यह
+      सामान्यतः non-volatile होती है, इसकी capacity अधिक होती है और इसे I/O
+      operations के माध्यम से access किया जाता है। Examples में HDD, SSD, USB
+      flash drive, memory card, CD, DVD और Blu-ray disc शामिल हैं।
+    </p>
+    <h3>Magnetic Storage Devices</h3>
+    <p>
+      Magnetic Storage Devices, magnetic material के क्षेत्रों को magnetize करके
+      data store करते हैं। Examples में Hard Disk Drives (HDDs), magnetic tapes
+      और floppy disks शामिल हैं। Magnetic tape backup और archival storage के लिए
+      उपयोगी होती है। Mechanical magnetic disks में moving parts होते हैं।
+    </p>
+    <h3>Optical Storage Devices</h3>
+    <p>
+      Optical Storage Devices discs पर data read या write करने के लिए laser
+      light का उपयोग करते हैं। Examples में CD, DVD और Blu-ray Disc शामिल हैं।
+      कुछ read-only होते हैं, जबकि अन्य writing या rewriting support करते हैं।
+      इनके लिए optical drive आवश्यक होती है।
+    </p>
+    <h3>Solid-State Storage Devices</h3>
+    <p>
+      Solid-State Storage Devices semiconductor memory chips, सामान्यतः flash
+      memory, का उपयोग करते हैं और इनमें moving mechanical parts नहीं होते।
+      Examples में SSDs, USB flash drives और SD memory cards शामिल हैं। ये fast
+      access प्रदान करते हैं, आकार में compact होते हैं और कई प्रकार के
+      mechanical shock को सहन कर सकते हैं। Flash cells के write/erase cycles
+      सीमित होते हैं, जिन्हें controller manage करता है।
+    </p>
+    <h3>Characteristics of Storage Devices</h3>
+    <ul>
+      <li><strong>Capacity:</strong>Store किए गए data की कुल मात्रा।</li>
+      <li>
+        <strong>Access Time:</strong>Data को locate और access करने में लगने वाला
+        समय।
+      </li>
+      <li><strong>Transfer Rate:</strong>Data transfer की speed।</li>
+      <li>
+        <strong>Volatility:</strong>Power न होने पर भी data बना रहता है या नहीं।
+      </li>
+      <li>
+        <strong>Reliability:</strong>Data को सही तरीके से store और retrieve करने
+        की क्षमता।
+      </li>
+      <li><strong>Cost:</strong>Capacity और performance के अनुसार कीमत।</li>
+      <li>
+        <strong>Portability:</strong>Device को आसानी से ले जाने और connect करने
+        की सुविधा।
+      </li>
+    </ul>
+    <h3>Difference Between Primary and Secondary Storage</h3>
+    <table border="1">
+      <tr>
+        <th>Basis</th>
+        <th>Primary Storage</th>
+        <th>Secondary Storage</th>
+      </tr>
+      <tr>
+        <td>Purpose</td>
+        <td>System को वर्तमान में आवश्यक data store करती है।</td>
+        <td>Data को long-term use के लिए store करती है।</td>
+      </tr>
+      <tr>
+        <td>CPU Access</td>
+        <td>CPU memory system द्वारा directly accessible।</td>
+        <td>I/O operations के माध्यम से access की जाती है।</td>
+      </tr>
+      <tr>
+        <td>Speed</td>
+        <td>सामान्यतः अधिक fast।</td>
+        <td>सामान्यतः comparatively slow।</td>
+      </tr>
+      <tr>
+        <td>Capacity</td>
+        <td>आमतौर पर कम capacity।</td>
+        <td>आमतौर पर अधिक capacity।</td>
+      </tr>
+      <tr>
+        <td>Cost per Unit</td>
+        <td>सामान्यतः अधिक।</td>
+        <td>सामान्यतः कम।</td>
+      </tr>
+      <tr>
+        <td>Volatility</td>
+        <td>RAM volatile होती है; ROM non-volatile होती है।</td>
+        <td>आमतौर पर non-volatile।</td>
+      </tr>
+      <tr>
+        <td>Examples</td>
+        <td>RAM, ROM और cache।</td>
+        <td>HDD, SSD, USB drive और optical disc।</td>
+      </tr>
+    </table>
+    <h2>6. Buffering</h2>
+    <h3>Definition of Buffering</h3>
+    <p>
+      Buffering एक I/O management technique है जिसमें devices के बीच या किसी
+      device और process के बीच data transfer होते समय उसे temporarily memory के
+      एक area में store किया जाता है, जिसे buffer कहते हैं। यह transfer speeds
+      के differences को manage करने में मदद करता है।
+    </p>
+    <h3>Need for Buffering</h3>
+    <ul>
+      <li>
+        <strong>Speed Difference:</strong>CPU, memory और devices के बीच speed
+        differences को handle करता है।
+      </li>
+      <li>
+        <strong>Continuous Transfer:</strong>Data flow को लगातार बनाए रखता है।
+      </li>
+      <li>
+        <strong>Reduced Waiting:</strong>Data buffer में रहने के दौरान process
+        अपना अन्य कार्य कर सकती है।
+      </li>
+      <li>
+        <strong>Rate Matching:</strong>Data को सुविधाजनक blocks या intervals में
+        transfer करता है।
+      </li>
+      <li><strong>Efficiency:</strong>अनावश्यक idle time को कम करता है।</li>
+    </ul>
+    <h3>Working Principle of Buffering</h3>
+    <p>
+      Producer data को buffer में रखता है। Receiving process या device ready
+      होने पर data को read करता है। Buffer, data भेजने और receive करने के
+      operations के timing को अलग रखता है।
+    </p>
+    <h3>Types of Buffering</h3>
+    <h4>1. Single Buffering</h4>
+    <p>
+      एक buffer, I/O operation के दौरान data को temporarily hold करता है।
+      Consumer इसी buffer से data read करता है। अगला data portion रखने से पहले
+      buffer का खाली होना आवश्यक हो सकता है।
+    </p>
+    <pre>Input Device ---&gt; [ Single Buffer ] ---&gt; Process</pre>
+    <p>
+      <strong>Example:</strong>Processing से पहले device के data को एक memory
+      buffer में read करना।
+    </p>
+    <h4>2. Double Buffering</h4>
+    <p>
+      इसमें दो buffers उपयोग किए जाते हैं। जब एक buffer में नया data भरा जा रहा
+      होता है, तब दूसरे buffer के data को process या empty किया जा सकता है। इस
+      overlap से waiting time कम हो सकता है।
+    </p>
+    <pre>
+Input ---&gt; [ Buffer 1 ] ---&gt; Process
+Input ---&gt; [ Buffer 2 ] ---&gt; Process
+One buffer may be filled while the other is processed.</pre
+    >
+    <p>
+      <strong>Example:</strong>Media playback में एक block play होता है, जबकि
+      अगला block load किया जाता है।
+    </p>
+    <h4>3. Circular Buffering</h4>
+    <p>
+      इसमें multiple buffer positions को logically एक circle में arrange किया
+      जाता है। Last position के बाद, यदि space available हो तो operation फिर
+      first position से continue हो सकता है। यह continuous data streams के लिए
+      उपयोगी है।
+    </p>
+    <pre>
++----------+     +----------+
+| Buffer 1 | --&gt; | Buffer 2 |
++----------+     +----------+
+     ^                |
+     |                v
++----------+ &lt;-- +----------+
+| Buffer 4 |     | Buffer 3 |
++----------+     +----------+</pre
+    >
+    <p><strong>Example:</strong>Audio streaming और network data handling।</p>
+    <h3>Advantages of Buffering</h3>
+    <ul>
+      <li>Speed differences को handle करता है।</li>
+      <li>Data transfer के दौरान waiting कम करता है।</li>
+      <li>I/O efficiency improve करता है।</li>
+      <li>Continuous data streams को support करता है।</li>
+      <li>
+        उपयुक्त परिस्थितियों में input, processing और output को overlap करने
+        देता है।
+      </li>
+    </ul>
+    <h3>Disadvantages of Buffering</h3>
+    <ul>
+      <li>Additional memory की आवश्यकता होती है।</li>
+      <li>Buffer management की complexity बढ़ाता है।</li>
+      <li>गलत handling से overflow या data loss हो सकता है।</li>
+      <li>यह physical device की actual speed को नहीं बढ़ाता।</li>
+    </ul>
+    <h3>Buffering Diagram</h3>
+    <pre>
++------------------+   +------------------+   +------------------+
+|   Input Device   |--&gt;|  Memory Buffer   |--&gt;|   CPU / Process  |
++------------------+   +------------------+   +------------------+
+                            |
+                    Temporary Data Storage</pre
+    >
+    <h2>7. Spooling</h2>
+    <h3>Definition of Spooling</h3>
+    <p>
+      Spooling का full form Simultaneous Peripheral Operations On-Line है। यह एक
+      I/O management technique है जिसमें data या jobs को device पर भेजने से पहले
+      temporarily disk-based queue में store किया जाता है। Device available होने
+      पर queue में रखे jobs को process करता है।
+    </p>
+    <h3>Need for Spooling</h3>
+    <ul>
+      <li>
+        <strong>Device Sharing:</strong>Multiple users एक ही device पर jobs
+        submit कर सकते हैं।
+      </li>
+      <li>
+        <strong>Reduced Waiting:</strong>Job submit करने के बाद applications
+        अपना कार्य continue कर सकती हैं।
+      </li>
+      <li>
+        <strong>Queue Management:</strong>Jobs और उनके processing order को
+        व्यवस्थित करता है।
+      </li>
+      <li>
+        <strong>CPU and Device Overlap:</strong>Device द्वारा jobs process किए
+        जाने के दौरान CPU अन्य कार्य करता रहता है।
+      </li>
+      <li>
+        <strong>Utilization:</strong>Device के लिए pending work उपलब्ध बनाए रखता
+        है।
+      </li>
+    </ul>
+    <h3>Working Principle of Spooling</h3>
+    <ol>
+      <li>एक process I/O job create करती है।</li>
+      <li>
+        OS या spooling software इस job को spool area में store करता है, जो
+        सामान्यतः secondary storage पर होता है।
+      </li>
+      <li>Job को queue में रखा जाता है।</li>
+      <li>Device available होने पर एक job select की जाती है।</li>
+      <li>Job को device तक भेजा जाता है और device उसे process करता है।</li>
+      <li>
+        Complete हो चुकी job को remove कर दिया जाता है या complete mark कर दिया
+        जाता है।
+      </li>
+    </ol>
+    <h3>Spooling in Printing</h3>
+    <p>
+      Printing, Spooling का एक common example है। जब कई users एक printer पर
+      documents भेजते हैं, तो OS प्रत्येक print job को print queue में store
+      करता है। Printer एक समय में एक job process करता है। Printing पूरी होने तक
+      users को अपनी applications open रखने की आवश्यकता नहीं होती। उदाहरण के लिए,
+      तीन submitted documents queue में wait कर सकते हैं और printer available
+      होने पर क्रम से print हो सकते हैं।
+    </p>
+    <h3>Spooling Queue</h3>
+    <p>
+      Spooling Queue उन jobs की list होती है जो किसी device के लिए wait कर रही
+      होती हैं। यह pending jobs का record रखती है और उनके order को manage करने
+      में मदद करती है। System के अनुसार jobs का order बदला जा सकता है, उन्हें
+      pause या cancel किया जा सकता है अथवा priorities दी जा सकती हैं।
+    </p>
+    <h3>Advantages of Spooling</h3>
+    <ul>
+      <li>Multiple processes को shared device पर jobs submit करने देता है।</li>
+      <li>Application का waiting time कम करता है।</li>
+      <li>Requests को queue में व्यवस्थित करता है।</li>
+      <li>CPU के कार्य और device operations को overlap करने देता है।</li>
+      <li>Printer जैसे devices का utilization improve करता है।</li>
+    </ul>
+    <h3>Disadvantages of Spooling</h3>
+    <ul>
+      <li>Queued jobs के लिए disk space की आवश्यकता होती है।</li>
+      <li>Software और queue-management का अतिरिक्त overhead बढ़ाता है।</li>
+      <li>Spool area full होने पर नई jobs delay या reject हो सकती हैं।</li>
+      <li>
+        Spool files में sensitive information हो सकती है, इसलिए उन्हें access
+        protection की आवश्यकता होती है।
+      </li>
+      <li>
+        Spooling service fail होने पर queued operations interrupt हो सकते हैं।
+      </li>
+    </ul>
+    <h3>Spooling Diagram</h3>
+    <pre>
++-----------+   +-----------+   +-----------+
+| Process A |   | Process B |   | Process C |
++-----------+   +-----------+   +-----------+
+       \             |             /
+        +------------+------------+
+                     |
+                     v
+             +------------------+
+             |   Spool Queue    |
+             |   Jobs A, B, C   |
+             +------------------+
+                     |
+                     v
+             +------------------+
+             |   Device Driver  |
+             +------------------+
+                     |
+                     v
+             +------------------+
+             |     Printer      |
+             +------------------+</pre
+    >
+    <h2>8. Comparison of I/O Management Concepts</h2>
+    <h3>Dedicated Devices vs Shared Devices</h3>
+    <table border="1">
+      <tr>
+        <th>Basis</th>
+        <th>Dedicated Devices</th>
+        <th>Shared Devices</th>
+      </tr>
+      <tr>
+        <td>Allocation</td>
+        <td>एक समय में एक process के लिए reserved।</td>
+        <td>Multiple processes के बीच coordinated।</td>
+      </tr>
+      <tr>
+        <td>Access</td>
+        <td>Exclusive access।</td>
+        <td>Scheduled या queued access।</td>
+      </tr>
+      <tr>
+        <td>Waiting</td>
+        <td>Release होने तक अन्य processes wait करती हैं।</td>
+        <td>Requests अपनी बारी का wait करती हैं।</td>
+      </tr>
+      <tr>
+        <td>Utilization</td>
+        <td>Idle periods में inefficient हो सकता है।</td>
+        <td>Utilization improve कर सकता है।</td>
+      </tr>
+      <tr>
+        <td>Example</td>
+        <td>Exclusive-use special device।</td>
+        <td>Shared printer या disk।</td>
+      </tr>
+    </table>
+    <h3>Buffering vs Spooling</h3>
+    <table border="1">
+      <tr>
+        <th>Basis</th>
+        <th>Buffering</th>
+        <th>Spooling</th>
+      </tr>
+      <tr>
+        <td>Meaning</td>
+        <td>Data को memory buffer में temporarily store करता है।</td>
+        <td>Jobs को सामान्यतः disk पर queue में store करता है।</td>
+      </tr>
+      <tr>
+        <td>Location</td>
+        <td>सामान्यतः main memory।</td>
+        <td>सामान्यतः secondary storage।</td>
+      </tr>
+      <tr>
+        <td>Purpose</td>
+        <td>
+          Speed differences को handle करके data transfer को smooth करता है।
+        </td>
+        <td>Jobs को queue में रखता है और device sharing support करता है।</td>
+      </tr>
+      <tr>
+        <td>Data Unit</td>
+        <td>अक्सर blocks या streams।</td>
+        <td>अक्सर complete jobs या requests।</td>
+      </tr>
+      <tr>
+        <td>Use</td>
+        <td>Audio, video और data transfer।</td>
+        <td>Print jobs और queue में रखे device operations।</td>
+      </tr>
+      <tr>
+        <td>Example</td>
+        <td>Media playback में double buffering।</td>
+        <td>Print spooler।</td>
+      </tr>
+    </table>
+    <h3>I/O Devices vs Storage Devices</h3>
+    <table border="1">
+      <tr>
+        <th>Basis</th>
+        <th>I/O Devices</th>
+        <th>Storage Devices</th>
+      </tr>
+      <tr>
+        <td>Meaning</td>
+        <td>
+          Data input, output या exchange करने के लिए उपयोग होने वाला hardware।
+        </td>
+        <td>
+          Data और programs को सुरक्षित रखने के लिए उपयोग होने वाला hardware।
+        </td>
+      </tr>
+      <tr>
+        <td>Purpose</td>
+        <td>Users और external systems के साथ communication।</td>
+        <td>Temporary या long-term data storage।</td>
+      </tr>
+      <tr>
+        <td>Operations</td>
+        <td>Input, output या दोनों।</td>
+        <td>मुख्य रूप से stored data को read और write करना।</td>
+      </tr>
+      <tr>
+        <td>Examples</td>
+        <td>Keyboard, mouse, monitor, printer और network interface।</td>
+        <td>HDD, SSD, USB drive और optical disc।</td>
+      </tr>
+      <tr>
+        <td>Relationship</td>
+        <td>इनमें से कई long-term storage के लिए नहीं बनाए जाते।</td>
+        <td>I/O operations के माध्यम से access की जाती है।</td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,799 @@
+<!doctype html>
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Deadlock | Bk LearnX</title>
+  </head>
+  <body>
+    <main>
+      <h1>Deadlock</h1>
+      <h1>Deadlock</h1>
+      <p>
+        <strong>Deadlock</strong> is a situation in an operating system in which
+        a set of processes becomes permanently blocked because each process is
+        waiting for a resource that is held by another process in the same set.
+        As a result, none of the processes can continue execution.
+      </p>
+      <p>
+        deadlock occurs when two or more processes wait for one
+        another to release resources, but none of them can proceed. The system
+        may continue running other processes, while the processes involved in
+        the deadlock remain blocked.
+      </p>
+      <h3>Concept of Deadlock</h3>
+      <p>
+        A process needs resources such as memory, files, printers, and I/O
+        devices to complete its execution. A process may request a resource, use
+        it, and release it after completing the task. A deadlock can occur when
+        processes hold some resources while waiting for additional resources
+        that are held by other processes.
+      </p>
+      <div>
+        <div>Basic Concept of Deadlock</div>
+        <div>
+          <div>Process P1<br /><span>Holds R1</span></div>
+          <div>→ waits for →</div>
+          <div>Resource R2</div>
+        </div>
+        <div>
+          <div>Process P2<br /><span>Holds R2</span></div>
+          <div>→ waits for →</div>
+          <div>Resource R1</div>
+        </div>
+        <p>
+          P1 is waiting for R2, while P2 is waiting for R1. Neither process can
+          proceed.
+        </p>
+      </div>
+      <h3>1.3 Real-Life Examples of Deadlock</h3>
+      <ul>
+        <li>
+          <strong>Road Traffic:</strong> Vehicles approaching a narrow crossing
+          from four directions may block one another. Each vehicle waits for
+          another to move, and no vehicle can proceed.
+        </li>
+        <li>
+          <strong>Two People and Two Tools:</strong> One person holds a pen and
+          waits for a notebook, while another holds the notebook and waits for
+          the pen.
+        </li>
+        <li>
+          <strong>Shared Office Equipment:</strong> Two employees may each hold
+          one required device and wait for the other device held by the other
+          employee.
+        </li>
+      </ul>
+      <h3>1.4 Deadlock in Operating System</h3>
+      <p>
+        In an operating system, multiple processes compete for a limited number
+        of resources. A deadlock may occur when processes acquire resources in
+        different orders and each process waits for a resource that cannot
+        become available until another blocked process releases it.
+      </p>
+      <h3>1.5 Resource Allocation and Deadlock</h3>
+      <p>
+        Resource allocation describes how resources are assigned to processes. A
+        process generally follows this sequence:
+      </p>
+      <ol>
+        <li><strong>Request:</strong> The process requests a resource.</li>
+        <li>
+          <strong>Use:</strong> After allocation, the process uses the resource.
+        </li>
+        <li>
+          <strong>Release:</strong> The process releases the resource after use.
+        </li>
+      </ol>
+      <p>
+        If a requested resource is unavailable, the process must wait. If a
+        group of waiting processes forms a circular dependency over allocated
+        resources, deadlock may occur.
+      </p>
+      <h2>2. Conditions for Deadlock</h2>
+      <h3>2.1 Introduction to Deadlock Conditions</h3>
+      <p>
+        According to the Coffman conditions, deadlock can occur only when all
+        four necessary conditions are present simultaneously. If at least one
+        condition is eliminated, deadlock can be prevented.
+      </p>
+      <h3>2.2 Mutual Exclusion</h3>
+      <p>
+        At least one resource must be non-shareable. Only one process can use
+        that resource at a time. If another process requests the same resource,
+        it must wait until the resource is released.
+      </p>
+      <div>
+        <strong>Example:</strong> A printer is generally used by one process at
+        a time. If one process is using it, another process must wait.
+      </div>
+      <h3>2.3 Hold and Wait</h3>
+      <p>
+        A process is holding at least one resource and is waiting to acquire
+        additional resources that are currently held by other processes.
+      </p>
+      <div>
+        <strong>Example:</strong> Process P1 holds a printer and waits for a
+        scanner that is being used by P2.
+      </div>
+      <h3>2.4 No Preemption</h3>
+      <p>
+        A resource cannot be forcibly taken away from a process. It can be
+        released only voluntarily by the process after it has completed its
+        task.
+      </p>
+      <div>
+        <strong>Example:</strong> A process using a non-preemptable device
+        cannot normally be forced to release it before completing its operation.
+      </div>
+      <h3>2.5 Circular Wait</h3>
+      <p>
+        A circular chain of processes exists in which each process is waiting
+        for a resource held by the next process in the chain. The last process
+        waits for a resource held by the first process.
+      </p>
+      <div>
+        <div>Circular Wait</div>
+        <div>
+          <div>P1</div>
+          <div>→</div>
+          <div>P2</div>
+          <div>→</div>
+          <div>P3</div>
+          <div>→</div>
+          <div>P1</div>
+        </div>
+        <p>Each process waits for a resource held by the next process.</p>
+      </div>
+      <h3>2.6 Necessary Conditions for Deadlock</h3>
+      <table>
+        <tr>
+          <th>Condition</th>
+          <th>Meaning</th>
+        </tr>
+        <tr>
+          <td>Mutual Exclusion</td>
+          <td>At least one resource is non-shareable.</td>
+        </tr>
+        <tr>
+          <td>Hold and Wait</td>
+          <td>A process holds resources while waiting for more.</td>
+        </tr>
+        <tr>
+          <td>No Preemption</td>
+          <td>Resources cannot be forcibly taken from a process.</td>
+        </tr>
+        <tr>
+          <td>Circular Wait</td>
+          <td>Processes form a circular chain of resource waiting.</td>
+        </tr>
+      </table>
+      <div>
+        <strong>Important:</strong> All four conditions must hold simultaneously
+        for a deadlock to occur. These conditions are necessary, not a guarantee
+        that deadlock will always occur.
+      </div>
+      <h3>2.7 Resource Allocation Graph (RAG)</h3>
+      <p>
+        A <strong>Resource Allocation Graph (RAG)</strong> is a directed graph
+        used to represent the relationship between processes and resources. It
+        helps visualize resource requests and allocations.
+      </p>
+      <ul>
+        <li><strong>Process:</strong> Represented by a circle.</li>
+        <li>
+          <strong>Resource:</strong> Represented by a rectangle. Dots inside a
+          resource box may represent its instances.
+        </li>
+        <li>
+          <strong>Request Edge:</strong> Process → Resource, meaning the process
+          is requesting that resource.
+        </li>
+        <li>
+          <strong>Assignment Edge:</strong> Resource → Process, meaning an
+          instance of the resource has been allocated to the process.
+        </li>
+      </ul>
+      <div>
+        <div>Resource Allocation Graph – Basic Symbols</div>
+        <div>
+          <div>P1<br /><span>Process</span></div>
+          <div>→</div>
+          <div>R1<br /><span>Resource</span></div>
+          <div>→</div>
+          <div>P2<br /><span>Process</span></div>
+        </div>
+        <p>P1 → R1 is a request edge; R1 → P2 is an assignment edge.</p>
+      </div>
+      <p>
+        For a system with one instance of each resource type, a cycle in the RAG
+        indicates deadlock. With multiple instances, a cycle indicates the
+        possibility of deadlock, but does not always prove it.
+      </p>
+      <h2>3. Methods for Handling Deadlocks</h2>
+      <h3>3.1 Introduction to Deadlock Handling</h3>
+      <p>
+        An operating system uses different strategies to deal with deadlocks.
+        The choice depends on system requirements, resource types, performance,
+        and the cost of handling a deadlock.
+      </p>
+      <h3>3.2 Deadlock Handling Strategies</h3>
+      <h4>1. Deadlock Prevention</h4>
+      <p>
+        Prevention ensures that at least one of the four necessary conditions
+        for deadlock can never occur. It places restrictions on resource
+        requests or allocation.
+      </p>
+      <h4>2. Deadlock Avoidance</h4>
+      <p>
+        Avoidance examines each resource request and grants it only if the
+        resulting system state remains safe. It requires information about the
+        maximum resource needs of processes.
+      </p>
+      <h4>3. Deadlock Detection</h4>
+      <p>
+        Detection allows deadlocks to occur but checks the system periodically
+        or when required to determine whether a deadlock exists.
+      </p>
+      <h4>4. Recovery from Deadlock</h4>
+      <p>
+        After detecting a deadlock, the operating system takes action to break
+        it. Common methods include terminating processes or preempting
+        resources.
+      </p>
+      <h3>3.3 Comparison of Deadlock Handling Methods</h3>
+      <table>
+        <tr>
+          <th>Method</th>
+          <th>Basic Approach</th>
+          <th>Deadlock Allowed?</th>
+          <th>Main Requirement</th>
+        </tr>
+        <tr>
+          <td>Prevention</td>
+          <td>Eliminate at least one necessary condition.</td>
+          <td>No, under the enforced policy.</td>
+          <td>Restrictions on resource allocation.</td>
+        </tr>
+        <tr>
+          <td>Avoidance</td>
+          <td>Grant requests only if the state remains safe.</td>
+          <td>Unsafe allocations are avoided.</td>
+          <td>Maximum resource requirement information.</td>
+        </tr>
+        <tr>
+          <td>Detection</td>
+          <td>Check whether deadlock has occurred.</td>
+          <td>Yes</td>
+          <td>Detection algorithm and system data.</td>
+        </tr>
+        <tr>
+          <td>Recovery</td>
+          <td>Break an existing deadlock.</td>
+          <td>It acts after deadlock.</td>
+          <td>Process termination or resource preemption.</td>
+        </tr>
+      </table>
+      <h2>4. Deadlock Prevention</h2>
+      <h3>4.1 Definition of Deadlock Prevention</h3>
+      <div>
+        <strong>Deadlock Prevention</strong> is a technique in which the
+        operating system ensures that at least one of the four necessary
+        conditions for deadlock is not satisfied.
+      </div>
+      <h3>4.2 Methods of Deadlock Prevention</h3>
+      <h4>1. Eliminating Mutual Exclusion</h4>
+      <p>
+        Make resources shareable wherever possible. For example, read-only files
+        can be shared by multiple processes. However, some resources, such as
+        printers and certain devices, cannot be safely shared, so this condition
+        cannot always be eliminated.
+      </p>
+      <h4>2. Eliminating Hold and Wait</h4>
+      <p>
+        Require a process to request all the resources it needs before it begins
+        execution, or require it to release all currently held resources before
+        requesting new ones. This can reduce resource utilization and may cause
+        a process to wait longer.
+      </p>
+      <h4>3. Eliminating No Preemption</h4>
+      <p>
+        If a process holding resources requests another unavailable resource,
+        the operating system may require it to release its currently held
+        resources. Those resources can be allocated again when the process can
+        obtain the complete set it needs. This approach is suitable only for
+        resources whose state can be saved and restored safely.
+      </p>
+      <h4>4. Eliminating Circular Wait</h4>
+      <p>
+        Assign a fixed ordering to resource types and require processes to
+        request resources only in increasing order. This prevents circular
+        chains of resource requests.
+      </p>
+      <div>
+        <strong>Example:</strong> If resource types are ordered as R1, R2, and
+        R3, a process may request R1 before R2 and R2 before R3, but it cannot
+        request R1 after already acquiring R3.
+      </div>
+      <h3>4.3 Advantages of Deadlock Prevention</h3>
+      <ul>
+        <li>
+          Prevents deadlock by design when the rules are correctly enforced.
+        </li>
+        <li>Reduces the need for deadlock detection and recovery.</li>
+        <li>Provides a predictable resource-allocation policy.</li>
+      </ul>
+      <h3>4.4 Disadvantages of Deadlock Prevention</h3>
+      <ul>
+        <li>Can reduce resource utilization.</li>
+        <li>May lower system throughput.</li>
+        <li>Can cause processes to wait longer.</li>
+        <li>Some resources cannot be shared or preempted.</li>
+        <li>Strict allocation rules may be inconvenient for applications.</li>
+      </ul>
+      <h2>5. Deadlock Avoidance</h2>
+      <h3>5.1 Definition of Deadlock Avoidance</h3>
+      <div>
+        <strong>Deadlock Avoidance</strong> is a dynamic resource-allocation
+        technique in which the operating system checks every resource request
+        and grants it only if the allocation keeps the system in a safe state.
+      </div>
+      <p>
+        Unlike prevention, avoidance does not permanently prohibit a particular
+        deadlock condition. Instead, it carefully examines the effect of each
+        allocation before granting a request.
+      </p>
+      <h3>5.2 Safe State and Unsafe State</h3>
+      <p>
+        <strong>Safe State:</strong> A system is in a safe state if there is at
+        least one sequence of process execution in which every process can
+        obtain its remaining required resources, finish, and release its
+        resources.
+      </p>
+      <p>
+        <strong>Unsafe State:</strong> A system is in an unsafe state if no safe
+        sequence can be identified using the current allocation and declared
+        maximum requirements. An unsafe state is not necessarily a deadlocked
+        state, but it may lead to deadlock.
+      </p>
+      <table>
+        <tr>
+          <th>Safe State</th>
+          <th>Unsafe State</th>
+        </tr>
+        <tr>
+          <td>At least one safe sequence exists.</td>
+          <td>No safe sequence can be found.</td>
+        </tr>
+        <tr>
+          <td>
+            The system can guarantee completion in a safe order, based on the
+            stated maximum needs.
+          </td>
+          <td>The system cannot guarantee completion in such an order.</td>
+        </tr>
+        <tr>
+          <td>
+            It is considered safe to grant a request if the new state remains
+            safe.
+          </td>
+          <td>Further allocation may increase the risk of deadlock.</td>
+        </tr>
+      </table>
+      <h3>5.3 Safe Sequence</h3>
+      <p>
+        A <strong>safe sequence</strong> is an order of processes in which each
+        process can obtain its remaining resources from the resources currently
+        available plus the resources released by previously completed processes.
+      </p>
+      <div>
+        <strong>Example:</strong> If processes P1, P2, and P3 can safely finish
+        in the order P2 → P1 → P3, then this order is a safe sequence.
+      </div>
+      <h3>5.4 Resource Allocation Graph Algorithm</h3>
+      <p>
+        The Resource Allocation Graph algorithm is used for deadlock avoidance
+        when each resource type has a single instance. In addition to request
+        and assignment edges, it uses a <strong>claim edge</strong> to show that
+        a process may request a resource in the future.
+      </p>
+      <ul>
+        <li>
+          A claim edge is shown as a dashed arrow from a process to a resource.
+        </li>
+        <li>
+          When the process requests the resource, the claim edge becomes a
+          request edge.
+        </li>
+        <li>
+          When the resource is allocated, the request edge becomes an assignment
+          edge.
+        </li>
+        <li>
+          A request is granted only if converting the relevant edges does not
+          create a cycle in the graph.
+        </li>
+      </ul>
+      <div>
+        This algorithm is designed for the single-instance case. The Banker's
+        Algorithm is used for systems with multiple instances of resource types.
+      </div>
+      <h3>5.5 Banker's Algorithm</h3>
+      <p>
+        The <strong>Banker's Algorithm</strong> is a deadlock-avoidance
+        algorithm used when resource types may have multiple instances. It
+        checks whether granting a request will leave the system in a safe state.
+      </p>
+      <h4>Data Structures Used</h4>
+      <table>
+        <tr>
+          <th>Structure</th>
+          <th>Meaning</th>
+        </tr>
+        <tr>
+          <td>Available</td>
+          <td>
+            Vector showing the number of available instances of each resource
+            type.
+          </td>
+        </tr>
+        <tr>
+          <td>Max</td>
+          <td>
+            Matrix showing the maximum number of instances of each resource type
+            that each process may need.
+          </td>
+        </tr>
+        <tr>
+          <td>Allocation</td>
+          <td>
+            Matrix showing the number of resource instances currently allocated
+            to each process.
+          </td>
+        </tr>
+        <tr>
+          <td>Need</td>
+          <td>
+            Matrix showing the remaining resources each process may still
+            request.
+          </td>
+        </tr>
+      </table>
+      <h4>Need Matrix</h4>
+      <p>
+        The Need matrix is calculated by subtracting the Allocation matrix from
+        the Max matrix.
+      </p>
+      <div><strong>Need = Max − Allocation</strong></div>
+      <p>It represents the remaining resource requirement of each process.</p>
+      <h4>Available Resources</h4>
+      <p>
+        Available is a vector that stores the number of currently free instances
+        of each resource type. It is calculated as:
+      </p>
+      <div>
+        <strong>Available = Total Resources − Total Allocated Resources</strong>
+      </div>
+      <h4>Allocation Matrix</h4>
+      <p>
+        The Allocation matrix indicates how many instances of each resource type
+        are currently assigned to each process.
+      </p>
+      <h4>Maximum Matrix</h4>
+      <p>
+        The Max matrix indicates the maximum number of instances of each
+        resource type that a process may require during its execution.
+      </p>
+      <h4>Safety Algorithm</h4>
+      <ol>
+        <li>
+          Initialize <strong>Work = Available</strong> and set
+          <strong>Finish[i] = false</strong> for every process.
+        </li>
+        <li>
+          Find a process i for which Finish[i] is false and Need[i] is less than
+          or equal to Work for every resource type.
+        </li>
+        <li>
+          If such a process is found, set Work = Work + Allocation[i] and
+          Finish[i] = true. Record the process in the safe sequence.
+        </li>
+        <li>Repeat the search until no further process can be selected.</li>
+        <li>
+          If Finish[i] is true for every process, the system is in a safe state.
+          Otherwise, it is unsafe.
+        </li>
+      </ol>
+      <h4>Resource Request Algorithm</h4>
+      <p>
+        When process Pi requests resources, the operating system follows these
+        checks:
+      </p>
+      <ol>
+        <li>
+          If Request[i] is greater than Need[i], the process has requested more
+          than its declared maximum; report an error.
+        </li>
+        <li>
+          If Request[i] is greater than Available, the process must wait because
+          the resources are not currently available.
+        </li>
+        <li>
+          Temporarily allocate the requested resources by updating Available,
+          Allocation, and Need.
+        </li>
+        <li>Run the Safety Algorithm.</li>
+        <li>
+          If the resulting state is safe, grant the request permanently.
+          Otherwise, restore the previous state and make the process wait.
+        </li>
+      </ol>
+      <h3>5.6 Advantages and Disadvantages of Deadlock Avoidance</h3>
+      <table>
+        <tr>
+          <th>Advantages</th>
+          <th>Disadvantages</th>
+        </tr>
+        <tr>
+          <td>Prevents the system from entering an unsafe state.</td>
+          <td>Requires advance information about maximum resource needs.</td>
+        </tr>
+        <tr>
+          <td>
+            Can provide better resource utilization than strict prevention in
+            some situations.
+          </td>
+          <td>Safety checks add processing overhead.</td>
+        </tr>
+        <tr>
+          <td>Useful where resource requirements can be estimated.</td>
+          <td>May delay requests even when some resources are available.</td>
+        </tr>
+        <tr>
+          <td>
+            Banker's Algorithm supports multiple instances of resource types.
+          </td>
+          <td>Can be difficult to apply to highly dynamic systems.</td>
+        </tr>
+      </table>
+      <h2>6. Deadlock Detection</h2>
+      <h3>6.1 Definition of Deadlock Detection</h3>
+      <div>
+        <strong>Deadlock Detection</strong> is a method in which the operating
+        system allows resource allocation to proceed and checks the system to
+        determine whether a deadlock has occurred.
+      </div>
+      <p>
+        After a deadlock is detected, the operating system can use a recovery
+        method to restore normal execution.
+      </p>
+      <h3>6.2 Detection with Single Instance of Each Resource Type</h3>
+      <p>
+        When each resource type has only one instance, a cycle in the Resource
+        Allocation Graph indicates a deadlock. A simplified graph can also be
+        represented as a <strong>Wait-for Graph</strong>.
+      </p>
+      <h3>6.3 Detection with Multiple Instances of Each Resource Type</h3>
+      <p>
+        When resource types have multiple instances, the operating system uses
+        data structures similar to those used by the Banker's Algorithm:
+      </p>
+      <ul>
+        <li>
+          <strong>Available:</strong> Number of available instances of each
+          resource type.
+        </li>
+        <li>
+          <strong>Allocation:</strong> Resources currently allocated to each
+          process.
+        </li>
+        <li>
+          <strong>Request:</strong> Current outstanding resource requests of
+          each process.
+        </li>
+      </ul>
+      <p>
+        The detection algorithm attempts to find a process whose current request
+        can be satisfied. It then assumes that the process completes and
+        releases its allocated resources. If some processes can never be marked
+        as finished, those processes are considered deadlocked under the
+        algorithm's assumptions.
+      </p>
+      <h3>6.4 Resource Allocation Graph for Detection</h3>
+      <p>
+        The RAG represents processes, resource types, requests, and allocations.
+        For a single instance of each resource type, the presence of a directed
+        cycle is both necessary and sufficient for deadlock. With multiple
+        instances, a cycle alone is not sufficient to prove deadlock.
+      </p>
+      <h3>6.5 Wait-for Graph</h3>
+      <p>
+        A <strong>Wait-for Graph</strong> is derived from a Resource Allocation
+        Graph in a system where each resource type has a single instance. It
+        contains only process nodes.
+      </p>
+      <ul>
+        <li>
+          An edge Pi → Pj means Pi is waiting for a resource currently held by
+          Pj.
+        </li>
+        <li>
+          If the Wait-for Graph contains a cycle, the system is deadlocked.
+        </li>
+      </ul>
+      <div>
+        <div>Wait-for Graph</div>
+        <div>
+          <div>P1</div>
+          <div>→</div>
+          <div>P2</div>
+          <div>→</div>
+          <div>P3</div>
+          <div>→</div>
+          <div>P1</div>
+        </div>
+        <p>
+          The cycle P1 → P2 → P3 → P1 indicates deadlock in the single-instance
+          model.
+        </p>
+      </div>
+      <h3>6.6 Deadlock Detection Algorithm</h3>
+      <p>
+        For multiple instances of resource types, a common detection procedure
+        is:
+      </p>
+      <ol>
+        <li>Set <strong>Work = Available</strong>.</li>
+        <li>
+          For each process, if its Allocation row is zero, set Finish[i] = true;
+          otherwise set Finish[i] = false.
+        </li>
+        <li>
+          Find a process i for which Finish[i] is false and Request[i] is less
+          than or equal to Work.
+        </li>
+        <li>
+          If found, set Work = Work + Allocation[i] and Finish[i] = true. Repeat
+          the search.
+        </li>
+        <li>If no such process can be found, stop.</li>
+        <li>
+          Any process with Finish[i] = false is part of the set of processes
+          that cannot complete and is considered deadlocked by the detection
+          procedure.
+        </li>
+      </ol>
+      <div>
+        The detection algorithm uses current outstanding requests, whereas the
+        Banker's safety algorithm uses remaining maximum needs. These are
+        related but different checks.
+      </div>
+      <h3>6.7 Advantages and Disadvantages</h3>
+      <table>
+        <tr>
+          <th>Advantages</th>
+          <th>Disadvantages</th>
+        </tr>
+        <tr>
+          <td>
+            Does not require strict restrictions on every resource request.
+          </td>
+          <td>Deadlock may interrupt processes before it is detected.</td>
+        </tr>
+        <tr>
+          <td>Resources can be allocated more flexibly.</td>
+          <td>Detection requires processing time and system information.</td>
+        </tr>
+        <tr>
+          <td>Useful when deadlocks are uncommon.</td>
+          <td>Frequent detection checks may create overhead.</td>
+        </tr>
+        <tr>
+          <td>Can identify processes involved in deadlock.</td>
+          <td>Recovery may cause loss of work or reduced performance.</td>
+        </tr>
+      </table>
+      <h2>7. Recovery from Deadlock</h2>
+      <h3>7.1 Definition of Deadlock Recovery</h3>
+      <div>
+        <strong>Deadlock Recovery</strong> is the process of removing a detected
+        deadlock so that blocked processes can continue or the system can return
+        to a normal operating state.
+      </div>
+      <p>
+        Recovery is performed after the operating system has detected a
+        deadlock. Two commonly used approaches are process termination and
+        resource preemption.
+      </p>
+      <h3>7.2 Process Termination</h3>
+      <p>
+        Process termination breaks a deadlock by ending one or more processes
+        involved in the deadlock. Terminating a process releases the resources
+        held by that process.
+      </p>
+      <h4>1. Abort All Deadlocked Processes</h4>
+      <p>
+        The operating system terminates every process involved in the deadlock.
+        This method is simple and breaks the deadlock quickly, but all work
+        performed by those processes may be lost.
+      </p>
+      <h4>2. Abort One Process at a Time</h4>
+      <p>
+        The operating system terminates one process at a time and runs the
+        detection procedure again. This continues until the deadlock cycle is
+        broken.
+      </p>
+      <p>
+        The operating system may consider the following factors when selecting a
+        process to terminate:
+      </p>
+      <ul>
+        <li>Priority of the process.</li>
+        <li>Amount of work already completed and amount remaining.</li>
+        <li>Resources currently held by the process.</li>
+        <li>Additional resources required to complete the process.</li>
+        <li>Number of other processes that would be affected.</li>
+        <li>Whether the process is interactive or batch-oriented.</li>
+      </ul>
+      <h3>7.3 Resource Preemption</h3>
+      <p>
+        Resource preemption means taking a resource away from one process and
+        assigning it to another process to break the deadlock. It must be used
+        carefully because removing a resource may leave a process in an
+        inconsistent state.
+      </p>
+      <h4>1. Selecting a Victim</h4>
+      <p>
+        The operating system selects a process from which resources can be
+        taken. The selection should minimize the total cost of recovery. Factors
+        may include process priority, resources held, work completed, and the
+        cost of restarting the process.
+      </p>
+      <h4>2. Rollback</h4>
+      <p>
+        After preemption, the affected process may need to be rolled back to a
+        previously saved safe state. It can then be restarted later when the
+        required resources become available. Checkpoints can help reduce the
+        amount of work that must be repeated.
+      </p>
+      <h4>3. Starvation</h4>
+      <p>
+        <strong>Starvation</strong> may occur if the same process is repeatedly
+        selected as the victim and never gets a fair chance to complete. The
+        operating system can reduce this problem by including the number of
+        previous rollbacks in the victim-selection cost.
+      </p>
+      <h3>7.4 Advantages and Disadvantages of Recovery Methods</h3>
+      <table>
+        <tr>
+          <th>Recovery Method</th>
+          <th>Advantages</th>
+          <th>Disadvantages</th>
+        </tr>
+        <tr>
+          <td>Abort All Processes</td>
+          <td>Simple and breaks the deadlock quickly.</td>
+          <td>May cause significant loss of completed work.</td>
+        </tr>
+        <tr>
+          <td>Abort One at a Time</td>
+          <td>
+            May preserve work of processes that do not need to be terminated.
+          </td>
+          <td>Requires repeated detection and can take more time.</td>
+        </tr>
+        <tr>
+          <td>Resource Preemption</td>
+          <td>
+            May resolve deadlock without terminating every affected process.
+          </td>
+          <td>
+            Requires victim selection, rollback support, and starvation control.
+          </td>
+        </tr>
+      </table>     
+    </main>
+  </body>
+</html>

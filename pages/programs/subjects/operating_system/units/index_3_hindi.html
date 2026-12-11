@@ -1,0 +1,855 @@
+<!doctype html>
+<!doctype html>
+
+<!doctype html>
+
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Deadlock | Bk LearnX</title>
+  </head>
+  <body>
+    <main>
+      <h1>Deadlock</h1>
+      <hr>
+     
+      <h2>Deadlock</h2>
+      
+      <div>
+        <strong>Deadlock</strong> Operating System में ऐसी स्थिति है जिसमें
+        processes का एक group permanently blocked हो जाता है, क्योंकि प्रत्येक
+        process ऐसे resource का इंतजार कर रहा होता है जो उसी group के किसी दूसरे
+        process के पास है। इसके परिणामस्वरूप कोई भी process अपना execution आगे
+        नहीं बढ़ा पाता।
+      </div>
+      <p>
+        सरल शब्दों में, Deadlock तब होता है जब दो या दो से अधिक processes
+        एक-दूसरे द्वारा resources release करने का इंतजार करती हैं, लेकिन उनमें
+        से कोई भी आगे नहीं बढ़ पाती। System के दूसरे processes चलते रह सकते हैं,
+        जबकि deadlock में शामिल processes blocked रहते हैं।
+      </p>
+      <h3>1.2 Concept of Deadlock</h3>
+      <p>
+        किसी process को अपना execution पूरा करने के लिए memory, files, printers
+        और I/O devices जैसे resources की आवश्यकता होती है। Process किसी resource
+        को request करता है, उसका उपयोग करता है और task पूरा होने के बाद उसे
+        release कर देता है। Deadlock तब हो सकता है जब processes कुछ resources को
+        hold करके ऐसे additional resources का इंतजार करती हैं जो दूसरे processes
+        के पास हैं।
+      </p>
+      <div>
+        <div>Basic Concept of Deadlock</div>
+        <div>
+          <div>Process P1<br /><span>R1 को Hold करता है</span></div>
+          <div>→ waits for →</div>
+          <div>Resource R2</div>
+        </div>
+        <div>
+          <div>Process P2<br /><span>R2 को Hold करता है</span></div>
+          <div>→ waits for →</div>
+          <div>Resource R1</div>
+        </div>
+        <p>
+          P1, R2 का इंतजार कर रहा है, जबकि P2, R1 का इंतजार कर रहा है। कोई भी
+          process आगे नहीं बढ़ सकता।
+        </p>
+      </div>
+      <h3>1.3 Real-Life Examples of Deadlock</h3>
+      <ul>
+        <li>
+          <strong>Road Traffic:</strong> चार दिशाओं से किसी संकरे crossing पर
+          आने वाले vehicles एक-दूसरे का रास्ता रोक सकते हैं। प्रत्येक vehicle
+          दूसरे के आगे बढ़ने का इंतजार करता है और कोई भी vehicle आगे नहीं जा
+          पाता।
+        </li>
+        <li>
+          <strong>Two People and Two Tools:</strong> एक व्यक्ति के पास pen है और
+          वह notebook का इंतजार कर रहा है, जबकि दूसरे व्यक्ति के पास notebook है
+          और वह pen का इंतजार कर रहा है।
+        </li>
+        <li>
+          <strong>Shared Office Equipment:</strong> दो employees में से प्रत्येक
+          के पास एक आवश्यक device हो सकता है और दोनों दूसरे employee के पास
+          मौजूद device का इंतजार कर सकते हैं।
+        </li>
+      </ul>
+      <h3>1.4 Deadlock in Operating System</h3>
+      <p>
+        Operating System में कई processes सीमित resources को प्राप्त करने के लिए
+        compete करती हैं। Deadlock तब हो सकता है जब processes अलग-अलग order में
+        resources acquire करती हैं और प्रत्येक process ऐसे resource का इंतजार
+        करती है जो किसी दूसरे blocked process द्वारा release किए जाने तक
+        available नहीं हो सकता।
+      </p>
+      <h3>1.5 Resource Allocation and Deadlock</h3>
+      <p>
+        Resource Allocation यह बताता है कि resources को processes को किस प्रकार
+        assign किया जाता है। सामान्यतः एक process निम्न sequence follow करता है:
+      </p>
+      <ol>
+        <li>
+          <strong>Request:</strong> Process किसी resource की request करता है।
+        </li>
+        <li>
+          <strong>Use:</strong> Allocation के बाद process उस resource का उपयोग
+          करता है।
+        </li>
+        <li>
+          <strong>Release:</strong> उपयोग पूरा होने के बाद process resource को
+          release कर देता है।
+        </li>
+      </ol>
+      <p>
+        यदि requested resource available नहीं है, तो process को wait करना पड़ता
+        है। यदि waiting processes का group allocated resources के संबंध में
+        circular dependency बना लेता है, तो Deadlock हो सकता है।
+      </p>
+      <h2>2. Conditions for Deadlock</h2>
+      <h3>2.1 Introduction to Deadlock Conditions</h3>
+      <p>
+        Coffman Conditions के अनुसार Deadlock तभी हो सकता है जब सभी चार
+        necessary conditions एक ही समय पर मौजूद हों। यदि इनमें से कम-से-कम एक
+        condition को eliminate कर दिया जाए, तो Deadlock को prevent किया जा सकता
+        है।
+      </p>
+      <h3>2.2 Mutual Exclusion</h3>
+      <p>
+        कम-से-कम एक resource non-shareable होना चाहिए। एक समय में केवल एक
+        process ही उस resource का उपयोग कर सकता है। यदि कोई दूसरा process उसी
+        resource की request करता है, तो उसे resource release होने तक wait करना
+        पड़ता है।
+      </p>
+      <div>
+        <strong>Example:</strong> Printer का उपयोग सामान्यतः एक समय में एक ही
+        process करता है। यदि एक process इसका उपयोग कर रहा है, तो दूसरे process
+        को wait करना पड़ता है।
+      </div>
+      <h3>2.3 Hold and Wait</h3>
+      <p>
+        एक process कम-से-कम एक resource को hold किए रहता है और ऐसे additional
+        resources acquire करने का इंतजार करता है जो वर्तमान में दूसरे processes
+        के पास हैं।
+      </p>
+      <div>
+        <strong>Example:</strong> Process P1 एक printer को hold करता है और उस
+        scanner का इंतजार करता है जिसका उपयोग P2 कर रहा है।
+      </div>
+      <h3>2.4 No Preemption</h3>
+      <p>
+        किसी resource को process से जबरदस्ती वापस नहीं लिया जा सकता। Process
+        अपना task पूरा करने के बाद ही अपनी इच्छा से उस resource को release कर
+        सकता है।
+      </p>
+      <div>
+        <strong>Example:</strong> Non-preemptable device का उपयोग कर रहे process
+        को सामान्यतः operation पूरा होने से पहले device release करने के लिए
+        force नहीं किया जा सकता।
+      </div>
+      <h3>2.5 Circular Wait</h3>
+      <p>
+        Processes की एक circular chain बन जाती है जिसमें प्रत्येक process chain
+        के अगले process के पास मौजूद resource का इंतजार करता है। अंतिम process
+        पहले process के पास मौजूद resource का इंतजार करता है।
+      </p>
+      <div>
+        <div>Circular Wait</div>
+        <div>
+          <div>P1</div>
+          <div>→</div>
+          <div>P2</div>
+          <div>→</div>
+          <div>P3</div>
+          <div>→</div>
+          <div>P1</div>
+        </div>
+        <p>
+          प्रत्येक process अगले process के पास मौजूद resource का इंतजार करता है।
+        </p>
+      </div>
+      <h3>2.6 Necessary Conditions for Deadlock</h3>
+      <table>
+        <tr>
+          <th>Condition</th>
+          <th>Meaning</th>
+        </tr>
+        <tr>
+          <td>Mutual Exclusion</td>
+          <td>कम-से-कम एक resource non-shareable होता है।</td>
+        </tr>
+        <tr>
+          <td>Hold and Wait</td>
+          <td>
+            Process कुछ resources hold करके अन्य resources का इंतजार करता है।
+          </td>
+        </tr>
+        <tr>
+          <td>No Preemption</td>
+          <td>Resources को process से जबरदस्ती वापस नहीं लिया जा सकता।</td>
+        </tr>
+        <tr>
+          <td>Circular Wait</td>
+          <td>Processes resources के लिए circular waiting chain बनाते हैं।</td>
+        </tr>
+      </table>
+      <div>
+        <strong>Important:</strong> Deadlock होने के लिए सभी चार conditions का
+        एक साथ मौजूद होना आवश्यक है। ये conditions necessary हैं, लेकिन इनकी
+        मौजूदगी यह guarantee नहीं करती कि Deadlock हमेशा होगा।
+      </div>
+      <h3>2.7 Resource Allocation Graph (RAG)</h3>
+      <p>
+        A <strong>Resource Allocation Graph (RAG)</strong> is a directed graph
+        used to represent the relationship between processes and resources. It
+        helps visualize resource requests and allocations.
+      </p>
+      <ul>
+        <li>
+          <strong>Process:</strong> इसे circle द्वारा represent किया जाता है।
+        </li>
+        <li>
+          <strong>Resource:</strong> इसे rectangle द्वारा represent किया जाता
+          है। Resource box के अंदर बने dots उसके instances को represent कर सकते
+          हैं।
+        </li>
+        <li>
+          <strong>Request Edge:</strong> Process → Resource, इसका अर्थ है कि
+          process उस resource की request कर रहा है।
+        </li>
+        <li>
+          <strong>Assignment Edge:</strong> Resource → Process, इसका अर्थ है कि
+          resource का एक instance process को allocate किया गया है।
+        </li>
+      </ul>
+      <div>
+        <div>Resource Allocation Graph – Basic Symbols</div>
+        <div>
+          <div>P1<br /><span>Process</span></div>
+          <div>→</div>
+          <div>R1<br /><span>Resource</span></div>
+          <div>→</div>
+          <div>P2<br /><span>Process</span></div>
+        </div>
+        <p>P1 → R1 एक request edge है; R1 → P2 एक assignment edge है।</p>
+      </div>
+      <p>
+        जिस system में प्रत्येक resource type का केवल एक instance होता है, उसमें
+        RAG का cycle Deadlock को indicate करता है। Multiple instances होने पर
+        cycle Deadlock की possibility दिखाता है, लेकिन हमेशा Deadlock को prove
+        नहीं करता।
+      </p>
+      <h2>3. Methods for Handling Deadlocks</h2>
+      <h3>3.1 Introduction to Deadlock Handling</h3>
+      <p>
+        Operating System Deadlock से निपटने के लिए अलग-अलग strategies का उपयोग
+        करता है। Strategy का चुनाव system requirements, resource types,
+        performance और Deadlock handling की cost पर निर्भर करता है।
+      </p>
+      <h3>3.2 Deadlock Handling Strategies</h3>
+      <h4>1. Deadlock Prevention</h4>
+      <p>
+        Prevention यह सुनिश्चित करता है कि Deadlock की चार necessary conditions
+        में से कम-से-कम एक condition कभी occur न हो। इसके लिए resource requests
+        या allocation पर restrictions लगाई जाती हैं।
+      </p>
+      <h4>2. Deadlock Avoidance</h4>
+      <p>
+        Avoidance प्रत्येक resource request को check करता है और उसे तभी grant
+        करता है जब allocation के बाद system की state safe बनी रहे। इसके लिए
+        processes की maximum resource requirements की जानकारी आवश्यक होती है।
+      </p>
+      <h4>3. Deadlock Detection</h4>
+      <p>
+        Detection में Deadlock होने की अनुमति होती है, लेकिन system को समय-समय
+        पर या आवश्यकता पड़ने पर check किया जाता है ताकि पता लगाया जा सके कि
+        Deadlock मौजूद है या नहीं।
+      </p>
+      <h4>4. Recovery from Deadlock</h4>
+      <p>
+        Deadlock detect होने के बाद Operating System उसे समाप्त करने के लिए
+        action लेता है। सामान्य methods में processes को terminate करना या
+        resources को preempt करना शामिल है।
+      </p>
+      <h3>3.3 Comparison of Deadlock Handling Methods</h3>
+      <table>
+        <tr>
+          <th>Method</th>
+          <th>Basic Approach</th>
+          <th>Deadlock Allowed?</th>
+          <th>Main Requirement</th>
+        </tr>
+        <tr>
+          <td>Prevention</td>
+          <td>कम-से-कम एक necessary condition को eliminate करना।</td>
+          <td>नहीं, लागू की गई policy के अंतर्गत।</td>
+          <td>Resource allocation पर restrictions।</td>
+        </tr>
+        <tr>
+          <td>Avoidance</td>
+          <td>Request तभी grant करना जब state safe रहे।</td>
+          <td>Unsafe allocation से बचा जाता है।</td>
+          <td>Maximum resource requirement की जानकारी।</td>
+        </tr>
+        <tr>
+          <td>Detection</td>
+          <td>Check करना कि Deadlock हुआ है या नहीं।</td>
+          <td>हाँ</td>
+          <td>Detection algorithm और system data।</td>
+        </tr>
+        <tr>
+          <td>Recovery</td>
+          <td>पहले से मौजूद Deadlock को समाप्त करना।</td>
+          <td>यह Deadlock होने के बाद कार्य करता है।</td>
+          <td>Process termination या resource preemption।</td>
+        </tr>
+      </table>
+      <h2>4. Deadlock Prevention</h2>
+      <h3>4.1 Definition of Deadlock Prevention</h3>
+      <div>
+        <strong>Deadlock Prevention</strong> एक ऐसी technique है जिसमें
+        Operating System यह सुनिश्चित करता है कि Deadlock की चार necessary
+        conditions में से कम-से-कम एक condition satisfy न हो।
+      </div>
+      <h3>4.2 Methods of Deadlock Prevention</h3>
+      <h4>1. Eliminating Mutual Exclusion</h4>
+      <p>
+        जहाँ संभव हो resources को shareable बनाया जाता है। उदाहरण के लिए,
+        read-only files को multiple processes के साथ share किया जा सकता है।
+        लेकिन printers और कुछ devices जैसे resources को safely share नहीं किया
+        जा सकता, इसलिए इस condition को हमेशा eliminate करना संभव नहीं है।
+      </p>
+      <h4>2. Eliminating Hold and Wait</h4>
+      <p>
+        Process को execution शुरू करने से पहले अपने सभी required resources
+        request करने के लिए कहा जा सकता है, या नए resources request करने से पहले
+        सभी currently held resources release करने के लिए कहा जा सकता है। इससे
+        resource utilization कम हो सकता है और process को अधिक समय तक wait करना
+        पड़ सकता है।
+      </p>
+      <h4>3. Eliminating No Preemption</h4>
+      <p>
+        यदि resources hold कर रहा कोई process ऐसा resource request करता है जो
+        available नहीं है, तो Operating System उससे currently held resources
+        release करवा सकता है। जब process को आवश्यक resources का पूरा set मिल
+        सकता है, तब वे resources दोबारा allocate किए जा सकते हैं। यह approach
+        केवल उन resources के लिए suitable है जिनकी state को safely save और
+        restore किया जा सकता है।
+      </p>
+      <h4>4. Eliminating Circular Wait</h4>
+      <p>
+        Resource types को एक fixed order दिया जाता है और processes को resources
+        केवल increasing order में request करने के लिए कहा जाता है। इससे resource
+        requests की circular chain बनने से रोका जा सकता है।
+      </p>
+      <div>
+        <strong>Example:</strong> यदि resource types का order R1, R2 और R3 है,
+        तो process पहले R1, फिर R2 और उसके बाद R3 request कर सकता है। लेकिन R3
+        acquire करने के बाद वह R1 request नहीं कर सकता।
+      </div>
+      <h3>4.3 Advantages of Deadlock Prevention</h3>
+      <ul>
+        <li>
+          Rules सही तरीके से लागू होने पर design के स्तर पर Deadlock को prevent
+          करता है।
+        </li>
+        <li>Deadlock detection और recovery की आवश्यकता कम करता है।</li>
+        <li>एक predictable resource-allocation policy प्रदान करता है।</li>
+      </ul>
+      <h3>4.4 Disadvantages of Deadlock Prevention</h3>
+      <ul>
+        <li>Resource utilization को कम कर सकता है।</li>
+        <li>System throughput को कम कर सकता है।</li>
+        <li>Processes को अधिक समय तक wait करवाया जा सकता है।</li>
+        <li>कुछ resources को share या preempt नहीं किया जा सकता।</li>
+        <li>
+          Strict allocation rules applications के लिए inconvenient हो सकते हैं।
+        </li>
+      </ul>
+      <h2>5. Deadlock Avoidance</h2>
+      <h3>5.1 Definition of Deadlock Avoidance</h3>
+      <div>
+        <strong>Deadlock Avoidance</strong> एक dynamic resource-allocation
+        technique है जिसमें Operating System प्रत्येक resource request को check
+        करता है और उसे तभी grant करता है जब allocation के बाद system safe state
+        में रहे।
+      </div>
+      <p>
+        Prevention के विपरीत, Avoidance किसी particular deadlock condition को
+        permanently prohibit नहीं करता। इसके बजाय, request grant करने से पहले
+        प्रत्येक allocation के effect को ध्यान से check करता है।
+      </p>
+      <h3>5.2 Safe State and Unsafe State</h3>
+      <p>
+        <strong>Safe State:</strong> System Safe State में तब होता है जब
+        processes के execution का कम-से-कम एक ऐसा sequence मौजूद हो जिसमें
+        प्रत्येक process अपने remaining required resources प्राप्त कर सके,
+        execution complete करे और अपने resources release कर दे।
+      </p>
+      <p>
+        <strong>Unsafe State:</strong> System Unsafe State में तब होता है जब
+        current allocation और declared maximum requirements के आधार पर कोई safe
+        sequence identify नहीं किया जा सकता। Unsafe State का अर्थ यह नहीं है कि
+        system में Deadlock पहले से मौजूद है, लेकिन इससे Deadlock हो सकता है।
+      </p>
+      <table>
+        <tr>
+          <th>Safe State</th>
+          <th>Unsafe State</th>
+        </tr>
+        <tr>
+          <td>कम-से-कम एक safe sequence मौजूद होता है।</td>
+          <td>कोई safe sequence नहीं मिलता।</td>
+        </tr>
+        <tr>
+          <td>
+            बताई गई maximum needs के आधार पर system safe order में processes का
+            completion सुनिश्चित कर सकता है।
+          </td>
+          <td>System ऐसे order में completion की guarantee नहीं दे सकता।</td>
+        </tr>
+        <tr>
+          <td>
+            यदि नई state safe रहती है, तो request grant करना सुरक्षित माना जाता
+            है।
+          </td>
+          <td>आगे resource allocation करने से Deadlock का risk बढ़ सकता है।</td>
+        </tr>
+      </table>
+      <h3>5.3 Safe Sequence</h3>
+      <p>
+        A <strong>safe sequence</strong> is an order of processes in which each
+        process can obtain its remaining resources from the resources currently
+        available plus the resources released by previously completed processes.
+      </p>
+      <div>
+        <strong>Example:</strong> यदि processes P1, P2 और P3 सुरक्षित रूप से P2
+        → P1 → P3 के order में complete हो सकते हैं, तो यह order एक Safe
+        Sequence कहलाएगा।
+      </div>
+      <h3>5.4 Resource Allocation Graph Algorithm</h3>
+      <p>
+        The Resource Allocation Graph algorithm is used for deadlock avoidance
+        when each resource type has a single instance. In addition to request
+        and assignment edges, it uses a <strong>claim edge</strong> to show that
+        a process may request a resource in the future.
+      </p>
+      <ul>
+        <li>
+          Claim edge को process से resource की ओर dashed arrow के रूप में दिखाया
+          जाता है।
+        </li>
+        <li>
+          जब process resource request करता है, तो claim edge request edge में
+          बदल जाता है।
+        </li>
+        <li>
+          जब resource allocate हो जाता है, तो request edge assignment edge में
+          बदल जाता है।
+        </li>
+        <li>
+          Request तभी grant की जाती है जब संबंधित edges को convert करने पर graph
+          में cycle न बने।
+        </li>
+      </ul>
+      <div>
+        यह algorithm single-instance case के लिए बनाया गया है। Multiple resource
+        instances वाले systems में Banker's Algorithm का उपयोग किया जाता है।
+      </div>
+      <h3>5.5 Banker's Algorithm</h3>
+      <p>
+        The <strong>Banker's Algorithm</strong> is a deadlock-avoidance
+        algorithm used when resource types may have multiple instances. It
+        checks whether granting a request will leave the system in a safe state.
+      </p>
+      <h4>Data Structures Used</h4>
+      <table>
+        <tr>
+          <th>Structure</th>
+          <th>Meaning</th>
+        </tr>
+        <tr>
+          <td>Available</td>
+          <td>
+            यह vector प्रत्येक resource type के available instances की संख्या
+            दिखाता है।
+          </td>
+        </tr>
+        <tr>
+          <td>Max</td>
+          <td>
+            यह matrix प्रत्येक process के लिए हर resource type के maximum
+            required instances की संख्या दिखाता है।
+          </td>
+        </tr>
+        <tr>
+          <td>Allocation</td>
+          <td>
+            यह matrix प्रत्येक process को currently allocate किए गए resource
+            instances की संख्या दिखाता है।
+          </td>
+        </tr>
+        <tr>
+          <td>Need</td>
+          <td>
+            यह matrix उन remaining resources को दिखाता है जिनकी request प्रत्येक
+            process अभी कर सकता है।
+          </td>
+        </tr>
+      </table>
+      <h4>Need Matrix</h4>
+      <p>
+        The Need matrix is calculated by subtracting the Allocation matrix from
+        the Max matrix.
+      </p>
+      <div><strong>Need = Max − Allocation</strong></div>
+      <p>It represents the remaining resource requirement of each process.</p>
+      <h4>Available Resources</h4>
+      <p>
+        Available is a vector that stores the number of currently free instances
+        of each resource type. It is calculated as:
+      </p>
+      <div>
+        <strong>Available = Total Resources − Total Allocated Resources</strong>
+      </div>
+      <h4>Allocation Matrix</h4>
+      <p>
+        The Allocation matrix indicates how many instances of each resource type
+        are currently assigned to each process.
+      </p>
+      <h4>Maximum Matrix</h4>
+      <p>
+        The Max matrix indicates the maximum number of instances of each
+        resource type that a process may require during its execution.
+      </p>
+      <h4>Safety Algorithm</h4>
+      <ol>
+        <li>
+          Initialize <strong>Work = Available</strong> and set
+          <strong>Finish[i] = false</strong> for every process.
+        </li>
+        <li>
+          Find a process i for which Finish[i] is false and Need[i] is less than
+          or equal to Work for every resource type.
+        </li>
+        <li>
+          If such a process is found, set Work = Work + Allocation[i] and
+          Finish[i] = true. Record the process in the safe sequence.
+        </li>
+        <li>Repeat the search until no further process can be selected.</li>
+        <li>
+          If Finish[i] is true for every process, the system is in a safe state.
+          Otherwise, it is unsafe.
+        </li>
+      </ol>
+      <h4>Resource Request Algorithm</h4>
+      <p>
+        When process Pi requests resources, the operating system follows these
+        checks:
+      </p>
+      <ol>
+        <li>
+          If Request[i] is greater than Need[i], the process has requested more
+          than its declared maximum; report an error.
+        </li>
+        <li>
+          If Request[i] is greater than Available, the process must wait because
+          the resources are not currently available.
+        </li>
+        <li>
+          Temporarily allocate the requested resources by updating Available,
+          Allocation, and Need.
+        </li>
+        <li>Run the Safety Algorithm.</li>
+        <li>
+          If the resulting state is safe, grant the request permanently.
+          Otherwise, restore the previous state and make the process wait.
+        </li>
+      </ol>
+      <h3>5.6 Advantages and Disadvantages of Deadlock Avoidance</h3>
+      <table>
+        <tr>
+          <th>Advantages</th>
+          <th>Disadvantages</th>
+        </tr>
+        <tr>
+          <td>System को Unsafe State में जाने से रोकता है।</td>
+          <td>
+            Maximum resource requirements की जानकारी पहले से आवश्यक होती है।
+          </td>
+        </tr>
+        <tr>
+          <td>
+            कुछ situations में strict prevention की तुलना में बेहतर resource
+            utilization दे सकता है।
+          </td>
+          <td>Safety checks से processing overhead बढ़ता है।</td>
+        </tr>
+        <tr>
+          <td>
+            उन systems में उपयोगी है जहाँ resource requirements का अनुमान लगाया
+            जा सकता है।
+          </td>
+          <td>
+            कुछ resources available होने पर भी requests को delay कर सकता है।
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Banker's Algorithm resource types के multiple instances को support
+            करता है।
+          </td>
+          <td>Highly dynamic systems में इसे लागू करना कठिन हो सकता है।</td>
+        </tr>
+      </table>
+      <h2>6. Deadlock Detection</h2>
+      <h3>6.1 Definition of Deadlock Detection</h3>
+      <div>
+        <strong>Deadlock Detection</strong> एक ऐसी method है जिसमें Operating
+        System resource allocation को जारी रहने देता है और system को check करके
+        पता लगाता है कि Deadlock हुआ है या नहीं।
+      </div>
+      <p>
+        Deadlock detect होने के बाद Operating System normal execution restore
+        करने के लिए recovery method का उपयोग कर सकता है।
+      </p>
+      <h3>6.2 Detection with Single Instance of Each Resource Type</h3>
+      <p>
+        When each resource type has only one instance, a cycle in the Resource
+        Allocation Graph indicates a deadlock. A simplified graph can also be
+        represented as a <strong>Wait-for Graph</strong>.
+      </p>
+      <h3>6.3 Detection with Multiple Instances of Each Resource Type</h3>
+      <p>
+        जब resource types के multiple instances होते हैं, तो Operating System
+        Banker's Algorithm जैसी data structures का उपयोग करता है:
+      </p>
+      <ul>
+        <li>
+          <strong>Available:</strong> प्रत्येक resource type के available
+          instances की संख्या।
+        </li>
+        <li>
+          <strong>Allocation:</strong> प्रत्येक process को currently allocate
+          किए गए resources।
+        </li>
+        <li>
+          <strong>Request:</strong> प्रत्येक process की current outstanding
+          resource requests।
+        </li>
+      </ul>
+      <p>
+        Detection algorithm ऐसे process को खोजने का प्रयास करता है जिसकी current
+        request पूरी की जा सकती है। इसके बाद यह मान लिया जाता है कि process
+        complete हो गया है और अपने allocated resources release कर देता है। यदि
+        कुछ processes को कभी finished mark नहीं किया जा सकता, तो algorithm की
+        assumptions के अनुसार वे processes deadlocked माने जाते हैं।
+      </p>
+      <h3>6.4 Resource Allocation Graph for Detection</h3>
+      <p>
+        RAG processes, resource types, requests और allocations को represent करता
+        है। प्रत्येक resource type का single instance होने पर directed cycle का
+        होना Deadlock के लिए necessary और sufficient दोनों है। Multiple
+        instances होने पर केवल cycle की मौजूदगी Deadlock prove करने के लिए
+        पर्याप्त नहीं है।
+      </p>
+      <h3>6.5 Wait-for Graph</h3>
+      <p>
+        A <strong>Wait-for Graph</strong> is derived from a Resource Allocation
+        Graph in a system where each resource type has a single instance. It
+        contains only process nodes.
+      </p>
+      <ul>
+        <li>
+          Edge Pi → Pj का अर्थ है कि Pi ऐसे resource का इंतजार कर रहा है जो
+          currently Pj के पास है।
+        </li>
+        <li>यदि Wait-for Graph में cycle मौजूद है, तो system Deadlocked है।</li>
+      </ul>
+      <div>
+        <div>Wait-for Graph</div>
+        <div>
+          <div>P1</div>
+          <div>→</div>
+          <div>P2</div>
+          <div>→</div>
+          <div>P3</div>
+          <div>→</div>
+          <div>P1</div>
+        </div>
+        <p>
+          The cycle P1 → P2 → P3 → P1 indicates deadlock in the single-instance
+          model.
+        </p>
+      </div>
+      <h3>6.6 Deadlock Detection Algorithm</h3>
+      <p>
+        Resource types के multiple instances होने पर सामान्य detection procedure
+        निम्न है:
+      </p>
+      <ol>
+        <li>Set <strong>Work = Available</strong>.</li>
+        <li>
+          For each process, if its Allocation row is zero, set Finish[i] = true;
+          otherwise set Finish[i] = false.
+        </li>
+        <li>
+          Find a process i for which Finish[i] is false and Request[i] is less
+          than or equal to Work.
+        </li>
+        <li>
+          If found, set Work = Work + Allocation[i] and Finish[i] = true. Repeat
+          the search.
+        </li>
+        <li>If no such process can be found, stop.</li>
+        <li>
+          जिस process के लिए Finish[i] = false है, वह उन processes के group में
+          शामिल है जो complete नहीं हो सकते और detection procedure के अनुसार
+          deadlocked माने जाते हैं।
+        </li>
+      </ol>
+      <div>
+        Detection algorithm current outstanding requests का उपयोग करता है, जबकि
+        Banker's Safety Algorithm remaining maximum needs का उपयोग करता है।
+        दोनों checks संबंधित हैं, लेकिन अलग-अलग हैं।
+      </div>
+      <h3>6.7 Advantages and Disadvantages</h3>
+      <table>
+        <tr>
+          <th>Advantages</th>
+          <th>Disadvantages</th>
+        </tr>
+        <tr>
+          <td>
+            हर resource request पर strict restrictions लगाने की आवश्यकता नहीं
+            होती।
+          </td>
+          <td>
+            Detect होने से पहले Deadlock processes को interrupt कर सकता है।
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Resources को अधिक flexibility के साथ allocate किया जा सकता है।
+          </td>
+          <td>
+            Detection के लिए processing time और system information की आवश्यकता
+            होती है।
+          </td>
+        </tr>
+        <tr>
+          <td>उन systems में उपयोगी है जहाँ Deadlock कम होता है।</td>
+          <td>बार-बार detection checks करने से overhead बढ़ सकता है।</td>
+        </tr>
+        <tr>
+          <td>Deadlock में शामिल processes की पहचान कर सकता है।</td>
+          <td>
+            Recovery के कारण work का loss या performance में कमी हो सकती है।
+          </td>
+        </tr>
+      </table>
+      <h2>7. Recovery from Deadlock</h2>
+      <h3>7.1 Definition of Deadlock Recovery</h3>
+      <div>
+        <strong>Deadlock Recovery</strong> एक ऐसी process है जिसमें detected
+        Deadlock को remove किया जाता है ताकि blocked processes आगे चल सकें या
+        system normal operating state में वापस आ सके।
+      </div>
+      <p>
+        Recovery, Operating System द्वारा Deadlock detect किए जाने के बाद
+        perform की जाती है। इसके दो commonly used approaches हैं: Process
+        Termination और Resource Preemption।
+      </p>
+      <h3>7.2 Process Termination</h3>
+      <p>
+        Process Termination में Deadlock को समाप्त करने के लिए उसमें शामिल एक या
+        अधिक processes को end कर दिया जाता है। किसी process को terminate करने पर
+        उसके पास मौजूद resources release हो जाते हैं।
+      </p>
+      <h4>1. Abort All Deadlocked Processes</h4>
+      <p>
+        Operating System Deadlock में शामिल सभी processes को terminate कर देता
+        है। यह method सरल है और Deadlock को जल्दी समाप्त करती है, लेकिन उन
+        processes द्वारा किया गया पूरा work खो सकता है।
+      </p>
+      <h4>2. Abort One Process at a Time</h4>
+      <p>
+        Operating System एक समय में एक process को terminate करता है और detection
+        procedure को फिर से run करता है। यह प्रक्रिया Deadlock cycle टूटने तक
+        जारी रहती है।
+      </p>
+      <p>
+        Terminate करने के लिए process select करते समय Operating System निम्न
+        factors पर विचार कर सकता है:
+      </p>
+      <ul>
+        <li>Process की priority।</li>
+        <li>पहले से complete हुए work और remaining work की मात्रा।</li>
+        <li>Process के पास currently मौजूद resources।</li>
+        <li>Process को complete करने के लिए आवश्यक additional resources।</li>
+        <li>इससे प्रभावित होने वाले अन्य processes की संख्या।</li>
+        <li>Process interactive है या batch-oriented।</li>
+      </ul>
+      <h3>7.3 Resource Preemption</h3>
+      <p>
+        Resource Preemption का अर्थ Deadlock तोड़ने के लिए किसी process से
+        resource वापस लेकर दूसरे process को assign करना है। इसका उपयोग सावधानी
+        से करना चाहिए, क्योंकि resource हटाने से process की state inconsistent
+        हो सकती है।
+      </p>
+      <h4>1. Selecting a Victim</h4>
+      <p>
+        Operating System ऐसे process को select करता है जिससे resources वापस लिए
+        जा सकते हैं। Selection ऐसा होना चाहिए जिससे recovery की total cost
+        कम-से-कम रहे। इसमें process priority, held resources, completed work और
+        process को restart करने की cost जैसे factors शामिल हो सकते हैं।
+      </p>
+      <h4>2. Rollback</h4>
+      <p>
+        Preemption के बाद affected process को पहले से saved किसी safe state पर
+        rollback करना पड़ सकता है। Required resources available होने पर उसे
+        दोबारा restart किया जा सकता है। Checkpoints की सहायता से दोहराए जाने
+        वाले work की मात्रा कम की जा सकती है।
+      </p>
+      <h4>3. Starvation</h4>
+      <p>
+        <strong>Starvation</strong> may occur if the same process is repeatedly
+        selected as the victim and never gets a fair chance to complete. The
+        operating system can reduce this problem by including the number of
+        previous rollbacks in the victim-selection cost.
+      </p>
+      <h3>7.4 Advantages and Disadvantages of Recovery Methods</h3>
+      <table>
+        <tr>
+          <th>Recovery Method</th>
+          <th>Advantages</th>
+          <th>Disadvantages</th>
+        </tr>
+        <tr>
+          <td>Abort All Processes</td>
+          <td>सरल है और Deadlock को जल्दी समाप्त करता है।</td>
+          <td>पहले से complete किए गए work का काफी loss हो सकता है।</td>
+        </tr>
+        <tr>
+          <td>Abort One at a Time</td>
+          <td>
+            जिन processes को terminate करने की आवश्यकता नहीं है, उनका work
+            सुरक्षित रह सकता है।
+          </td>
+          <td>बार-बार detection करना पड़ता है और अधिक समय लग सकता है।</td>
+        </tr>
+        <tr>
+          <td>Resource Preemption</td>
+          <td>
+            हर affected process को terminate किए बिना Deadlock resolve कर सकता
+            है।
+          </td>
+          <td>
+            Victim selection, rollback support और starvation control की आवश्यकता
+            होती है।
+          </td>
+        </tr>
+      </table>
+    
+    </main>
+  </body>
+</html>
