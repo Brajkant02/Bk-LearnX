@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DBMS Chapter 3 - Relational Model</title>
+</head>
+<body>
+<h1>Relational Model</h1>
+<h2>Relational Model</h2>
+<p>Relational Model एक database model है, जिसमें data को relations (tables) के रूप में व्यवस्थित किया जाता है। प्रत्येक relation किसी विशेष विषय, जैसे students, employees, products या orders की जानकारी रखता है। एक relation rows और columns से मिलकर बनता है तथा अलग-अलग relations के बीच संबंध स्थापित करने के लिए keys का उपयोग किया जाता है।</p>
+<p>इस model को Dr. Edgar F. Codd ने 1970 में प्रस्तुत किया था। यह data को store, retrieve और manage करने का सरल तथा व्यवस्थित तरीका प्रदान करता है। MySQL, PostgreSQL, Oracle Database और Microsoft SQL Server जैसे अधिकांश आधुनिक relational database management systems इसी model पर आधारित हैं।</p>
+<h3>Concept of Relational Model</h3>
+<p>Relational Model का मुख्य विचार data को tables के रूप में प्रस्तुत करना है, जिन्हें relations कहा जाता है। प्रत्येक table किसी entity या विषय को दर्शाती है, प्रत्येक column एक attribute को और प्रत्येक row एक record को दर्शाती है। Related tables को connect करने के लिए एक common field का उपयोग किया जाता है, जो सामान्यतः एक table में primary key और दूसरी table में foreign key होती है।</p>
+<p>उदाहरण के लिए, कोई college students की details को STUDENT table में और courses की details को COURSE table में store कर सकता है। एक अलग ENROLLMENT table students को उन courses से connect करती है, जिनमें उन्होंने admission लिया है।</p>
+<pre>
+STUDENT                         ENROLLMENT                    COURSE
++-----------+----------+        +-----------+----------+      +----------+-------------+
+| StudentID | Name     |        | StudentID | CourseID |      | CourseID | CourseName  |
++-----------+----------+        +-----------+----------+      +----------+-------------+
+| 101       | Aman     |-------&gt;| 101       | C01      |&lt;-----| C01      | DBMS        |
+| 102       | Riya     |-------&gt;| 102       | C02      |&lt;-----| C02      | Networking  |
++-----------+----------+        +-----------+----------+      +----------+-------------+
+ Primary Key                    Foreign Keys                   Primary Key
+</pre>
+<p>इस उदाहरण में StudentID किसी student की पहचान करता है, CourseID किसी course की पहचान करता है और ENROLLMENT दोनों tables को connect करती है। यह structure अनावश्यक data repetition को कम करता है और related information को maintain करना आसान बनाता है।</p>
+<h3>Characteristics of Relational Model</h3>
+<ol>
+<li><strong>Data is stored in tables:</strong><br/> Information को rows और columns से बने relations में व्यवस्थित किया जाता है।</li>
+<li><strong>Unique rows:</strong><br/> प्रत्येक row की पहचान अन्य सभी rows से अलग होनी चाहिए। Records की unique पहचान के लिए key का उपयोग किया जाता है।</li>
+<li><strong>Column names are unique within a table:</strong><br/> प्रत्येक column का अलग नाम होता है, जो उसमें store होने वाली information के प्रकार को बताता है।</li>
+<li><strong>Values in a column belong to a domain:</strong><br/> किसी column में निर्धारित data type या allowed set के values होते हैं, जैसे integers, dates या character strings।</li>
+<li><strong>Each cell contains a single value:</strong><br/> Logical level पर प्रत्येक row और column के intersection में एक ही atomic value होती है।</li>
+<li><strong>Order is not important:</strong><br/> किसी relation का logical meaning उसकी rows या columns के क्रम पर निर्भर नहीं करता।</li>
+<li><strong>Relationships are created through keys:</strong><br/> Primary keys और foreign keys का उपयोग related tables को connect करने के लिए किया जाता है।</li>
+<li><strong>Data manipulation is set-oriented:</strong><br/> Operations एक समय में केवल एक record के बजाय rows के पूरे set पर कार्य कर सकती हैं।</li>
+<li><strong>Integrity is maintained through constraints:</strong><br/> Constraints के rules stored data को accurate और consistent बनाए रखने में मदद करते हैं।</li>
+</ol>
+<h3>Advantages of Relational Model</h3>
+<ol>
+<li><strong>Simple structure:</strong><br/> Data को परिचित table format में store किया जाता है, इसलिए इसे समझना comparatively आसान होता है।</li>
+<li><strong>Easy data retrieval:</strong><br/> SQL की सहायता से data को efficiently search, filter, sort और combine किया जा सकता है।</li>
+<li><strong>Reduced data redundancy:</strong><br/> Proper table design और normalization अनावश्यक data duplication को कम करते हैं।</li>
+<li><strong>Data consistency:</strong><br/> Constraints invalid या conflicting data को रोकने में मदद करते हैं।</li>
+<li><strong>Data independence:</strong><br/> Physical storage structure में बदलाव करने पर सामान्यतः application programs में बदलाव करने की आवश्यकता नहीं होती।</li>
+<li><strong>Flexible relationships:</strong><br/> Primary keys और foreign keys की सहायता से tables को आपस में connect किया जा सकता है।</li>
+<li><strong>Security:</strong><br/> Permissions और views की सहायता से यह नियंत्रित किया जा सकता है कि users किस data को access कर सकते हैं।</li>
+<li><strong>Powerful query support:</strong><br/> Relational algebra operations का formal foundation प्रदान करता है, जबकि SQL practical queries को execute करने की सुविधा देता है।</li>
+<li><strong>Reliable transaction processing:</strong><br/> Relational DBMS सामान्यतः atomicity, consistency, isolation और durability (ACID) जैसी transaction properties को support करते हैं।</li>
+</ol>
+<h3>Disadvantages of Relational Model</h3>
+<ol>
+<li><strong>Complex table design:</strong><br/> एक बड़े database में कई related tables और carefully planned keys की आवश्यकता हो सकती है।</li>
+<li><strong>Expensive joins:</strong><br/> कई बड़ी tables को combine करने वाली queries में अधिक processing time और resources लग सकते हैं।</li>
+<li><strong>Limited suitability for some data:</strong><br/> कुछ परिस्थितियों में highly connected, irregular, multimedia या तेजी से बदलने वाले data को अन्य database models में अधिक आसानी से represent किया जा सकता है।</li>
+<li><strong>Scaling challenges:</strong><br/> कुछ relational workloads को कई servers पर distribute और scale करने के लिए careful design और administration की आवश्यकता होती है।</li>
+<li><strong>Schema changes may be difficult:</strong><br/> Table structure में बदलाव का प्रभाव queries, applications, reports और integrations पर पड़ सकता है।</li>
+<li><strong>Object-relational mismatch:</strong><br/> Complex objects पर आधारित applications में application objects और relational tables के बीच additional mapping की आवश्यकता हो सकती है।</li>
+<li><strong>Strict structure:</strong><br/> पहले से निर्धारित schema के कारण बहुत अलग-अलग structures वाले records को store करना कम सुविधाजनक हो सकता है।</li>
+</ol>
+<h2>Codd's 12 Rules</h2>
+<p>Dr. Edgar F. Codd ने एक true Relational Database Management System (RDBMS) की आवश्यक विशेषताओं को समझाने के लिए rules का एक set प्रस्तुत किया। इन rules की numbering 0 से 12 तक है, इसलिए सामान्य नाम “Codd's 12 Rules” में Rule 0 और Rules 1–12 शामिल होते हैं। ये rules यह जाँचने का standard प्रदान करते हैं कि कोई database system Relational Model का कितनी अच्छी तरह पालन करता है।</p>
+<ol start="0">
+<li><strong>Foundation Rule:</strong><br/> किसी system को relational कहलाने के लिए database का पूरा management अपनी relational capabilities के माध्यम से करना चाहिए।</li>
+<li><strong>Information Rule:</strong><br/> Database की सभी information को logical रूप से केवल tables (rows और columns) में values के रूप में represent किया जाना चाहिए।</li>
+<li><strong>Guaranteed Access Rule:</strong><br/> प्रत्येक data value को table name, row की पहचान करने वाली key और column name बताकर access किया जा सकना चाहिए।</li>
+<li><strong>Systematic Treatment of NULL Values:</strong><br/> Missing, unknown या inapplicable information को represent करने के लिए NULL values को सभी data types में consistently support किया जाना चाहिए।</li>
+<li><strong>Dynamic Online Catalog Based on the Relational Model:</strong><br/> Database का description (catalog या metadata) relational form में represent होना चाहिए और उसी relational language से access किया जा सकना चाहिए।</li>
+<li><strong>Comprehensive Data Sublanguage Rule:</strong><br/> System को data definition, data manipulation, view definition, integrity rules, authorization और transaction control के लिए कम-से-कम एक relational language support करनी चाहिए।</li>
+<li><strong>View Updating Rule:</strong><br/> जो views सैद्धांतिक रूप से updatable हैं, उन्हें system द्वारा update किया जा सकना चाहिए।</li>
+<li><strong>High-Level Insert, Update, and Delete Rule:</strong><br/> System को केवल एक-एक record पर नहीं, बल्कि set-level पर insert, update और delete operations support करनी चाहिए।</li>
+<li><strong>Physical Data Independence:</strong><br/> Physical storage या access methods में बदलाव के कारण application programs में बदलाव की आवश्यकता नहीं होनी चाहिए।</li>
+<li><strong>Logical Data Independence:</strong><br/> Information को सुरक्षित रखने वाले logical structure के बदलावों के कारण applications या user views में अनावश्यक बदलाव की आवश्यकता नहीं होनी चाहिए।</li>
+<li><strong>Integrity Independence:</strong><br/> Integrity constraints relational language में define और catalog में store किए जा सकने चाहिए; इन्हें केवल application programs के अंदर नहीं छिपाना चाहिए।</li>
+<li><strong>Distribution Independence:</strong><br/> Users और applications को यह जानने की आवश्यकता नहीं होनी चाहिए कि database एक location पर है या कई locations में distributed है।</li>
+<li><strong>Non-Subversion Rule:</strong><br/> यदि system low-level access method देता है, तो उसके माध्यम से relational integrity rules या restrictions को bypass करने की अनुमति नहीं होनी चाहिए।</li>
+</ol>
+<p>Codd's 12 Rules को याद रखने के लिए क्रम के मुख्य शब्द याद रखें: <em>Foundation – Information – Access – NULL – Catalog – Language – Views – Set Operations – Physical Independence – Logical Independence – Integrity – Distribution – No Bypass.</em></p>
+<h2>Basic Concepts of Relations</h2>
+<p>इस section में इस chapter के लिए आवश्यक relation-related terms पर ध्यान दिया गया है। Attribute (column) और tuple (row) के basic meanings पिछले chapter में समझाए जा चुके हैं, इसलिए उन्हें यहाँ दोबारा विस्तार से नहीं बताया गया है।</p>
+<h3>Relation</h3>
+<p>Relational database में relation एक table होती है। यह rows और columns के set से मिलकर बनती है तथा किसी एक विषय की information को represent करती है। उदाहरण के लिए, STUDENT एक relation है, जिसमें students की information store होती है।</p>
+<pre>
+STUDENT
++-----------+----------+-----+
+| StudentID | Name     | Age |
++-----------+----------+-----+
+| 101       | Aman     | 20  |
+| 102       | Riya     | 21  |
+| 103       | Kabir    | 19  |
++-----------+----------+-----+
+</pre>
+<h3>Relation Schema</h3>
+<p>Relation schema किसी relation के structure को describe करता है। इसमें relation का name, उसके attributes और अक्सर उन attributes से जुड़े constraints बताए जाते हैं। उदाहरण के लिए:</p>
+<pre>STUDENT(StudentID, Name, Age)</pre>
+<p>यहाँ STUDENT relation का name है, जबकि StudentID, Name और Age इसके attributes हैं। Schema notation में primary key को भी दिखाया जा सकता है, उदाहरण के लिए: STUDENT(<u>StudentID</u>, Name, Age)।</p>
+<h3>Relation Instance</h3>
+<p>Relation instance किसी विशेष समय पर relation में store rows का वास्तविक set होता है। Schema structure को describe करता है, जबकि instance में वर्तमान data होता है। यदि नया student insert किया जाए या किसी existing student की details update की जाएँ, तो relation instance बदल जाता है, लेकिन schema समान रह सकता है।</p>
+<h3>Subschema</h3>
+<p>Subschema पूरे database schema के किसी हिस्से का user-specific या application-specific view होता है। यह केवल उस data structure या view को describe करता है जिसकी किसी particular user या application को आवश्यकता होती है। उदाहरण के लिए, student portal में StudentID, Name और Course दिखाए जा सकते हैं, जबकि accounts department StudentID, Name और FeeStatus access कर सकता है।</p>
+<pre>
+Complete STUDENT information:
+STUDENT(StudentID, Name, DateOfBirth, Address, Phone, FeeStatus, Course)
+
+Student Portal Subschema:
+STUDENT_PORTAL(StudentID, Name, Course)
+
+Accounts Subschema:
+STUDENT_ACCOUNTS(StudentID, Name, FeeStatus)
+</pre>
+<h3>Difference Between Schema and Subschema</h3>
+<table border="1">
+<tr><th>Schema</th><th>Subschema</th></tr>
+<tr><td>Describes the overall logical structure of the database or a relation.</td><td>Database के selected part या user-specific view को describe करता है।</td></tr>
+<tr><td>सभी relevant data structures को define करता है।</td><td>केवल वही data दिखाता है जिसकी किसी particular user या application को आवश्यकता होती है।</td></tr>
+<tr><td>Database designers और administrators द्वारा database structure define करने के लिए उपयोग किया जाता है।</td><td>Users या applications को limited view दिखाने के लिए उपयोग किया जाता है।</td></tr>
+<tr><td>Example: STUDENT(StudentID, Name, Address, Phone, FeeStatus).</td><td>Example: STUDENT_VIEW(StudentID, Name).</td></tr>
+</table>
+<h3>Cardinality of a Relation</h3>
+<p>किसी relation की cardinality का अर्थ उस relation में वर्तमान समय पर मौजूद tuples (rows) की कुल संख्या है। सरल शब्दों में, यह बताती है कि किसी table में कितने records हैं। Rows insert या delete होने पर cardinality बदल सकती है।</p>
+<pre>
+STUDENT
++-----------+----------+
+| StudentID | Name     |
++-----------+----------+
+| 101       | Aman     |
+| 102       | Riya     |
+| 103       | Kabir    |
++-----------+----------+
+
+Number of rows = 3
+Cardinality = 3
+</pre>
+<p><strong>ध्यान दें:</strong><br/> Cardinality का अर्थ relation में rows की संख्या है, जबकि Degree का अर्थ relation में columns (attributes) की संख्या है।</p>
+<h2>Relational Model Constraints</h2>
+<p>Relational constraints वे rules हैं जो tables पर लागू किए जाते हैं, ताकि database में store data valid, accurate और consistent रहे। ये invalid values, duplicate identification और tables के बीच incorrect relationships को रोकते हैं।</p>
+<h3>Domain Constraints</h3>
+<p>Domain constraint किसी attribute के लिए permitted values का set निर्धारित करता है। यह column के data type, format, range या allowed values को control करता है।</p>
+<p><strong>Real-life example:</strong><br/>: College database में Age को 16 से 100 तक के integers तक सीमित किया जा सकता है और Gender के लिए केवल निर्धारित list में से values को अनुमति दी जा सकती है।</p>
+<pre>
+STUDENT
++-----------+------+--------+
+| StudentID | Age  | Status |
++-----------+------+--------+
+| 101       | 20   | Active |
+| 102       | 21   | Active |
++-----------+------+--------+
+
+Age domain: whole numbers from 16 to 100
+Status domain: {Active, Inactive}
+Invalid examples: Age = 'Twenty', Status = 'Unknown'
+</pre>
+<h3>Tuple Uniqueness Constraint</h3>
+<p>Tuple uniqueness constraint के अनुसार relation की प्रत्येक row अन्य सभी rows से अलग पहचानी जा सकनी चाहिए। व्यवहार में, एक या अधिक attributes को key के रूप में चुना जाता है, ताकि दो records की key value समान न हो।</p>
+<p><strong>Real-life example:</strong><br/>: दो students के names समान हो सकते हैं, लेकिन उनके StudentID समान नहीं होने चाहिए।</p>
+<pre>
+Valid:
++-----------+--------+
+| StudentID | Name   |
++-----------+--------+
+| 101       | Aman   |
+| 102       | Aman   |
++-----------+--------+
+
+Invalid if StudentID is a key:
++-----------+--------+
+| StudentID | Name   |
++-----------+--------+
+| 101       | Aman   |
+| 101       | Riya   |  &lt;- duplicate key value
++-----------+--------+
+</pre>
+<h3>Key Constraints</h3>
+<p>Key constraint यह सुनिश्चित करता है कि कोई key attribute या attributes का combination relation के प्रत्येक tuple की unique पहचान करे। Candidate key attributes का ऐसा minimal set है, जो किसी row की unique पहचान करता है। Candidate keys में से एक को primary key चुना जाता है और बाकी candidate keys alternate keys कहलाती हैं।</p>
+<p><strong>Real-life example:</strong><br/>: STUDENT(StudentID, Email, Name) में StudentID और Email दोनों किसी student की unique पहचान कर सकते हैं। यदि StudentID को primary key चुना जाता है, तो Email alternate key हो सकती है और इसे UNIQUE भी declare किया जा सकता है।</p>
+<h3>Integrity Constraints</h3>
+<p>Integrity constraints ऐसे rules हैं, जो database के data की correctness और consistency बनाए रखते हैं। इनके दो प्रमुख प्रकार Entity Integrity और Referential Integrity हैं।</p>
+<h4>Entity Integrity Constraint</h4>
+<p>Entity integrity के अनुसार किसी relation की primary key unique होनी चाहिए और उसमें NULL values नहीं होनी चाहिए। इससे प्रत्येक row की reliable पहचान सुनिश्चित होती है।</p>
+<p><strong>Real-life example:</strong><br/>: प्रत्येक student के पास StudentID होना आवश्यक है। यदि StudentID primary key है, तो StudentID के बिना या duplicate StudentID वाला record valid नहीं होगा।</p>
+<pre>
+STUDENT(StudentID PRIMARY KEY, Name)
+
+Valid:   (101, 'Aman')
+Invalid: (NULL, 'Riya')  -&gt; primary key cannot be NULL
+Invalid: (101, 'Kabir') -&gt; duplicate primary key
+</pre>
+<h4>Referential Integrity Constraint</h4>
+<p>Referential integrity यह सुनिश्चित करती है कि एक relation की foreign key value, referenced relation में मौजूद primary key (या candidate key) value को refer करे, जब तक design में NULL की अनुमति न हो।</p>
+<p><strong>Real-life example:</strong><br/>: ENROLLMENT में enter किया गया प्रत्येक CourseID पहले से COURSE table में मौजूद होना चाहिए।</p>
+<pre>
+COURSE                         ENROLLMENT
++----------+----------+        +-----------+----------+
+| CourseID | Name     |        | StudentID | CourseID |
++----------+----------+        +-----------+----------+
+| C01      | DBMS     |&lt;-------| 101       | C01      |
+| C02      | Python   |        | 102       | C02      |
++----------+----------+        +-----------+----------+
+
+C01 and C02 are valid references.
+C99 in ENROLLMENT is invalid if C99 does not exist in COURSE.
+</pre>
+<h3>Entity Constraints</h3>
+<p>Entity constraints ऐसे rules हैं, जो सुनिश्चित करते हैं कि प्रत्येक entity record की पहचान की जा सके और उसकी आवश्यक identifying information valid हो। Relational Model में मुख्य entity-integrity requirement यह है कि primary key unique और NOT NULL होनी चाहिए। इसलिए Entity constraints का primary-key तथा entity-integrity rules से निकट संबंध है।</p>
+<h2>Relational Algebra</h2>
+<p>Relational Algebra एक formal और procedural query language है, जिसका उपयोग relations (tables) पर operations perform करने के लिए किया जाता है। यह एक या अधिक relations को input के रूप में लेती है और एक नया relation output के रूप में देती है। यह relational databases का महत्वपूर्ण theoretical foundation है और समझाती है कि database queries किस प्रकार process होती हैं।</p>
+<p>Relational Algebra, DBMS examinations, practical query understanding और technical interviews के लिए महत्वपूर्ण है, क्योंकि यह Selection, Projection, Union, Difference और Join जैसे operations के पीछे का logic समझाती है।</p>
+<h3>Basic Operations of Relational Algebra</h3>
+<p>Basic set operations में Union, Intersection, Set Difference और Cartesian Product शामिल हैं। Union, Intersection और Difference के लिए relations का union-compatible होना आवश्यक है। अर्थात दोनों relations में attributes की संख्या समान होनी चाहिए और corresponding attributes के domains compatible होने चाहिए।</p>
+<h3>Union Operation (∪)</h3>
+<p>Union दो union-compatible relations के सभी tuples को combine करता है और प्रत्येक tuple को केवल एक बार return करता है। इसमें वे tuples शामिल होते हैं जो किसी एक relation में या दोनों relations में मौजूद हों।</p>
+<p><strong>Example:</strong><br/>: मान लीजिए CS_STUDENTS और IT_STUDENTS में दो groups के students की StudentID values store हैं।</p>
+<pre>
+CS_STUDENTS             IT_STUDENTS
++-----------+           +-----------+
+| StudentID |           | StudentID |
++-----------+           +-----------+
+| 101       |           | 102       |
+| 102       |           | 103       |
++-----------+           +-----------+
+
+CS_STUDENTS ∪ IT_STUDENTS
++-----------+
+| StudentID |
++-----------+
+| 101       |
+| 102       |
+| 103       |
++-----------+
+</pre>
+<p><strong>Relational Algebra Expression:</strong><br/> CS_STUDENTS ∪ IT_STUDENTS</p>
+<h3>Intersection Operation (∩)</h3>
+<p>Intersection केवल उन tuples को return करता है, जो दोनों union-compatible relations में common होते हैं।</p>
+<pre>
+CS_STUDENTS             IT_STUDENTS
++-----------+           +-----------+
+| StudentID |           | StudentID |
++-----------+           +-----------+
+| 101       |           | 102       |
+| 102       |           | 103       |
++-----------+           +-----------+
+
+CS_STUDENTS ∩ IT_STUDENTS
++-----------+
+| StudentID |
++-----------+
+| 102       |
++-----------+
+</pre>
+<p><strong>Relational Algebra Expression:</strong><br/> CS_STUDENTS ∩ IT_STUDENTS</p>
+<h3>Set Difference Operation (−)</h3>
+<p>Set Difference उन tuples को return करता है, जो first relation में मौजूद हों लेकिन second relation में मौजूद न हों। Relations का order महत्वपूर्ण होता है: सामान्यतः A − B और B − A समान नहीं होते।</p>
+<pre>
+A                         B
++-----------+             +-----------+
+| StudentID |             | StudentID |
++-----------+             +-----------+
+| 101       |             | 102       |
+| 102       |             | 103       |
++-----------+             +-----------+
+
+A − B
++-----------+
+| StudentID |
++-----------+
+| 101       |
++-----------+
+</pre>
+<p><strong>Relational Algebra Expression:</strong><br/> A − B</p>
+<h3>Cartesian Product Operation (×)</h3>
+<p>Cartesian Product first relation के प्रत्येक tuple को second relation के प्रत्येक tuple के साथ combine करता है। यदि relation A में m tuples और relation B में n tuples हैं, तो A × B में m × n tuples होंगे।</p>
+<p><strong>Real-life example:</strong><br/>: किसी shop में shirts के दो sizes और तीन colours हैं। Cartesian Product इनसे size और colour के सभी possible combinations generate कर सकता है।</p>
+<pre>
+SIZE                     COLOUR
++------+                 +--------+
+| Size |                 | Colour |
++------+                 +--------+
+| S    |                 | Red    |
+| M    |                 | Blue   |
+                         | Black  |
+                         +--------+
+
+SIZE × COLOUR
++------+--------+
+| Size | Colour |
++------+--------+
+| S    | Red    |
+| S    | Blue   |
+| S    | Black  |
+| M    | Red    |
+| M    | Blue   |
+| M    | Black  |
++------+--------+
+
+Number of output rows = 2 × 3 = 6
+</pre>
+<h2>Additional Relational Algebra Operations</h2>
+<p>Additional Relational Algebra operations specific columns को retrieve करने, rows select करने, groups compare करने, relations rename करने और related data combine करने को आसान बनाते हैं। इन operations का उपयोग practical database queries को express करने में व्यापक रूप से होता है।</p>
+<h3>Projection Operation (π)</h3>
+<p>Projection किसी relation से निर्धारित columns (attributes) को select करता है। Result से duplicate rows हटा दी जाती हैं, क्योंकि relation tuples का एक set होता है।</p>
+<p><strong>Real-life example:</strong><br/>: College केवल students के names display करना चाहता है, उनकी IDs या phone numbers नहीं।</p>
+<pre>
+STUDENT
++-----------+----------+-----+
+| StudentID | Name     | Age |
++-----------+----------+-----+
+| 101       | Aman     | 20  |
+| 102       | Riya     | 21  |
+| 103       | Kabir    | 19  |
++-----------+----------+-----+
+
+π Name (STUDENT)
++----------+
+| Name     |
++----------+
+| Aman     |
+| Riya     |
+| Kabir    |
++----------+
+</pre>
+<p><strong>Expression:</strong><br/> π<sub>Name</sub>(STUDENT)</p>
+<h3>Selection Operation (σ)</h3>
+<p>Selection किसी relation से उन rows (tuples) को चुनता है, जो दी गई condition को satisfy करती हैं। इसका उपयोग records को filter करने के लिए किया जाता है। सामान्य comparison operators में =, ≠, &gt;, &lt;, ≥ और ≤ शामिल हैं।</p>
+<p><strong>Real-life example:</strong><br/>: College ऐसे students को find करना चाहता है जिनकी Age 20 से अधिक है।</p>
+<pre>
+STUDENT
++-----------+----------+-----+
+| StudentID | Name     | Age |
++-----------+----------+-----+
+| 101       | Aman     | 20  |
+| 102       | Riya     | 21  |
+| 103       | Kabir    | 19  |
++-----------+----------+-----+
+
+σ Age &gt; 20 (STUDENT)
++-----------+----------+-----+
+| StudentID | Name     | Age |
++-----------+----------+-----+
+| 102       | Riya     | 21  |
++-----------+----------+-----+
+</pre>
+<p><strong>Expression:</strong><br/> σ<sub>Age &gt; 20</sub>(STUDENT)</p>
+<h3>Division Operation (÷)</h3>
+<p>Division का उपयोग उन queries का answer देने के लिए किया जाता है जिनमें “for all” का अर्थ शामिल होता है। यह एक relation की उन values को find करता है, जो दूसरे relation की प्रत्येक value से associated हों।</p>
+<p><strong>Real-life example:</strong><br/>: एक training institute ऐसे students को find करना चाहता है जिन्होंने सभी required courses complete कर लिए हैं। ENROLLED(StudentID, CourseID) में course registrations store होते हैं, जबकि REQUIRED(CourseID) में required courses store होते हैं।</p>
+<pre>
+ENROLLED                         REQUIRED
++-----------+----------+         +----------+
+| StudentID | CourseID |         | CourseID |
++-----------+----------+         +----------+
+| 101       | C1       |         | C1       |
+| 101       | C2       |         | C2       |
+| 102       | C1       |         +----------+
+| 103       | C1       |
+| 103       | C2       |
++-----------+----------+
+
+ENROLLED ÷ REQUIRED
++-----------+
+| StudentID |
++-----------+
+| 101       |
+| 103       |
++-----------+
+
+Students 101 and 103 have completed every required course.
+</pre>
+<p><strong>Expression:</strong><br/> ENROLLED ÷ REQUIRED</p>
+<h3>Rename Operation (ρ)</h3>
+<p>Rename किसी relational algebra expression में relation या उसके attributes का name बदलता है। जब एक ही relation का एक से अधिक बार उपयोग हो या छोटे और स्पष्ट names की आवश्यकता हो, तब यह उपयोगी होता है।</p>
+<p><strong>Real-life example:</strong><br/>: किसी query में employee की तुलना उसके manager से करने के लिए EMPLOYEE relation का दो बार उपयोग हो सकता है। E और M जैसे temporary names expression को समझना आसान बनाते हैं।</p>
+<pre>
+Original relation:
+EMPLOYEE(EmpID, EmpName, ManagerID)
+
+Rename relation:
+ρ E (EMPLOYEE)
+
+Rename relation and attributes (illustrative notation):
+ρ E(EID, Name, MID) (EMPLOYEE)
+</pre>
+<p><strong>Expression:</strong><br/> ρ<sub>E</sub>(EMPLOYEE)</p>
+<h3>Join Operation (⋈)</h3>
+<p>Join matching condition के आधार पर दो relations के related tuples को combine करता है। इसका उपयोग तब किया जाता है जब आवश्यक information कई tables में store हो।</p>
+<p><strong>Real-life example:</strong><br/>: Student names STUDENT में और course names COURSE में store होते हैं। ENROLLMENT इन दोनों को connect करता है, जिससे college यह display कर सकता है कि कौन-सा student किस course में enrolled है।</p>
+<pre>
+STUDENT                         ENROLLMENT
++-----------+----------+        +-----------+----------+
+| StudentID | Name     |        | StudentID | CourseID |
++-----------+----------+        +-----------+----------+
+| 101       | Aman     |&lt;-------| 101       | C01      |
+| 102       | Riya     |&lt;-------| 102       | C02      |
++-----------+----------+        +-----------+----------+
+
+COURSE
++----------+-------------+
+| CourseID | CourseName  |
++----------+-------------+
+| C01      | DBMS        |
+| C02      | Networking  |
++----------+-------------+
+
+Joined Result (conceptual):
++-----------+----------+-------------+
+| StudentID | Name     | CourseName  |
++-----------+----------+-------------+
+| 101       | Aman     | DBMS        |
+| 102       | Riya     | Networking  |
++-----------+----------+-------------+
+</pre>
+<h4>Types of Join</h4>
+<p><strong>1. Inner Join:</strong><br/>: केवल उन्हीं rows को return करता है जिनकी values दोनों relations में match करती हैं।</p>
+<pre>
+A: ID 1, 2, 3       B: ID 2, 3, 4
+INNER JOIN result:  ID 2, 3
+</pre>
+<p><strong>2. Equi Join:</strong><br/>: यह ऐसा join है, जो दो relations के attributes के बीच equality (=) condition का उपयोग करता है। यदि Projection किसी एक column को remove न करे, तो दोनों join columns result में दिखाई दे सकते हैं।</p>
+<pre>
+STUDENT ⋈ STUDENT.DeptID = DEPARTMENT.DeptID DEPARTMENT
+</pre>
+<p><strong>3. Natural Join:</strong><br/>: यह समान name और compatible domains वाले attributes का उपयोग करके relations को automatically join करता है। Natural Join के result में common join attribute केवल एक बार represent होता है।</p>
+<pre>
+STUDENT(StudentID, Name, DeptID)
+DEPARTMENT(DeptID, DeptName)
+
+STUDENT ⋈ DEPARTMENT
+Matching attribute: DeptID
+</pre>
+<p><strong>4. Left Outer Join:</strong><br/>: Left relation की सभी rows और right relation की matching rows return करता है। यदि match नहीं मिलता, तो right-side attributes में NULL होता है।</p>
+<p><strong>5. Right Outer Join:</strong><br/>: Right relation की सभी rows और left relation की matching rows return करता है। यदि match नहीं मिलता, तो left-side attributes में NULL होता है।</p>
+<p><strong>6. Full Outer Join:</strong><br/>: दोनों relations की सभी matching और non-matching rows return करता है। किसी भी side पर missing values को NULL के रूप में represent किया जाता है।</p>
+<pre>
+LEFT OUTER JOIN  : all rows from left + matching rows from right
+RIGHT OUTER JOIN : all rows from right + matching rows from left
+FULL OUTER JOIN  : all rows from both sides, matched where possible
+</pre>
+<h3>Difference Between Selection and Projection</h3>
+<table border="1">
+<tr><th>Selection (σ)</th><th>Projection (π)</th></tr>
+<tr><td>Relation से rows select करता है।</td><td>Relation से columns select करता है।</td></tr>
+<tr><td>Tuples को filter करने के लिए condition का उपयोग करता है।</td><td>Columns चुनने के लिए attribute names का उपयोग करता है।</td></tr>
+<tr><td>Usually keeps the same number of columns.</td><td>Usually keeps the same number of rows before duplicate elimination, but may reduce columns and remove duplicate tuples.</td></tr>
+<tr><td>Example: σ Age &gt; 20(STUDENT)</td><td>Example: π Name(STUDENT)</td></tr>
+</table>
+<h2>Converting E-R Model into Relational Model</h2>
+<p>E-R Model को Relational Model में convert करने का अर्थ E-R diagram की entities, attributes और relationships को relational tables में transform करना है। इस conversion में entity sets tables बनते हैं, attributes columns बनते हैं तथा relationships को represent करने के लिए keys और foreign keys का उपयोग किया जाता है।</p>
+<h3>Step 1: Convert Strong Entity Sets</h3>
+<p>प्रत्येक strong entity set को एक अलग relation में convert किया जाता है। इसके simple attributes columns बनते हैं और इसका key attribute primary key बनता है।</p>
+<p><strong>Example:</strong><br/>: StudentID, Name और Age वाली STUDENT entity, STUDENT relation में convert हो जाती है।</p>
+<pre>
+E-R Entity: STUDENT
+Attributes: StudentID (Key), Name, Age
+
+Relational Table:
+STUDENT(StudentID PRIMARY KEY, Name, Age)
+</pre>
+<h3>Step 2: Convert Weak Entity Sets</h3>
+<p>Weak entity set को एक अलग relation में convert किया जाता है। इसकी owner (strong) entity की primary key को foreign key के रूप में शामिल किया जाता है। Weak entity की partial key को owner की key के साथ combine करके composite primary key बनाई जाती है।</p>
+<p><strong>Example:</strong><br/>: DEPENDENT, EMPLOYEE से संबंधित है। DependentName इसकी partial key है।</p>
+<pre>
+EMPLOYEE(EmpID PRIMARY KEY, EmpName)
+DEPENDENT(EmpID, DependentName, Age)
+
+DEPENDENT primary key: (EmpID, DependentName)
+EmpID is also a foreign key referencing EMPLOYEE(EmpID).
+</pre>
+<h3>Step 3: Convert Simple and Composite Attributes</h3>
+<p>Simple attribute एक column बनता है। Composite attribute को उसके component attributes में divide किया जाता है और ये components अलग-अलग columns बन जाते हैं।</p>
+<p><strong>Example:</strong><br/>: Name को FirstName और LastName में तथा Address को Street, City और PINCode में divide किया जा सकता है।</p>
+<pre>
+E-R Attributes:
+STUDENT(StudentID, Name, Address)
+Name = (FirstName, LastName)
+Address = (Street, City, PINCode)
+
+Relational Table:
+STUDENT(StudentID, FirstName, LastName, Street, City, PINCode)
+</pre>
+<h3>Step 4: Convert Multivalued Attributes</h3>
+<p>Multivalued attribute को एक अलग relation में convert किया जाता है। Original entity की primary key को नई relation में foreign key के रूप में शामिल किया जाता है। इन keys का combination सामान्यतः नई relation की primary key बनता है।</p>
+<p><strong>Example:</strong><br/>: किसी student के एक से अधिक phone numbers हो सकते हैं।</p>
+<pre>
+STUDENT(StudentID PRIMARY KEY, Name)
+STUDENT_PHONE(StudentID, PhoneNumber)
+
+STUDENT_PHONE primary key: (StudentID, PhoneNumber)
+StudentID references STUDENT(StudentID).
+</pre>
+<h3>Step 5: Convert Derived Attributes</h3>
+<p>यदि derived attribute की गणना अन्य stored attributes से की जा सकती है, तो सामान्यतः उसे अलग column के रूप में store नहीं किया जाता। आवश्यकता पड़ने पर उसकी calculation की जाती है।</p>
+<p><strong>Example:</strong><br/>: Age की calculation DateOfBirth और current date से की जा सकती है। इसलिए database में Age की ऐसी value store करने के बजाय DateOfBirth store किया जा सकता है, जो समय के साथ outdated हो जाती है।</p>
+<pre>
+STUDENT(StudentID, Name, DateOfBirth)
+Age = calculated from DateOfBirth when required
+</pre>
+<h3>Step 6: Convert One-to-One (1:1) Relationship</h3>
+<p>One-to-One relationship में एक relation की primary key को दूसरी relation में foreign key के रूप में add किया जाता है। अनावश्यक NULL values से बचने के लिए इसे सामान्यतः total participation वाली side पर रखा जाता है। One-to-one condition बनाए रखने के लिए UNIQUE constraint का उपयोग किया जाता है।</p>
+<p><strong>Real-life example:</strong><br/>: प्रत्येक person को एक passport दिया जाता है और प्रत्येक passport केवल एक person का होता है।</p>
+<pre>
+PERSON(PersonID PRIMARY KEY, PersonName)
+PASSPORT(PassportNo PRIMARY KEY, IssueDate, PersonID UNIQUE FOREIGN KEY)
+
+PersonID in PASSPORT references PERSON(PersonID).
+UNIQUE ensures that one person is not linked to multiple passport rows in this relationship design.
+</pre>
+<h3>Step 7: Convert One-to-Many (1:N) Relationship</h3>
+<p>One-to-Many relationship में “one” side की primary key को “many” side वाली relation में foreign key के रूप में add किया जाता है।</p>
+<p><strong>Real-life example:</strong><br/>: एक department में कई employees हो सकते हैं, लेकिन प्रत्येक employee एक ही department से संबंधित होता है।</p>
+<pre>
+DEPARTMENT(DeptID PRIMARY KEY, DeptName)
+EMPLOYEE(EmpID PRIMARY KEY, EmpName, DeptID FOREIGN KEY)
+
+DeptID in EMPLOYEE references DEPARTMENT(DeptID).
+</pre>
+<h3>Step 8: Convert Many-to-One (N:1) Relationship</h3>
+<p>Many-to-One relationship, One-to-Many relationship को उल्टी दिशा से देखने पर वही relationship होती है। “One” side की primary key को “many” side में foreign key के रूप में रखा जाता है।</p>
+<p><strong>Real-life example:</strong><br/>: कई employees एक department में काम करते हैं। इसलिए DeptID को EMPLOYEE table में foreign key के रूप में store किया जाता है।</p>
+<pre>
+EMPLOYEE(EmpID PRIMARY KEY, EmpName, DeptID FOREIGN KEY)
+DEPARTMENT(DeptID PRIMARY KEY, DeptName)
+</pre>
+<h3>Step 9: Convert Many-to-Many (M:N) Relationship</h3>
+<p>Many-to-Many relationship को एक नई relation में convert किया जाता है। दोनों participating relations की primary keys को नई relation में foreign keys के रूप में शामिल किया जाता है। इनका combination सामान्यतः composite primary key बनाता है।</p>
+<p><strong>Real-life example:</strong><br/>: एक student कई courses में enroll कर सकता है और प्रत्येक course में कई students हो सकते हैं।</p>
+<pre>
+STUDENT(StudentID PRIMARY KEY, Name)
+COURSE(CourseID PRIMARY KEY, CourseName)
+ENROLLMENT(StudentID, CourseID, EnrollDate)
+
+ENROLLMENT primary key: (StudentID, CourseID)
+StudentID references STUDENT(StudentID).
+CourseID references COURSE(CourseID).
+</pre>
+<h3>Step 10: Convert Relationships Having Attributes</h3>
+<p>यदि किसी relationship के अपने attributes हैं, तो उन attributes को भी store करना आवश्यक है। M:N relationship के लिए इन्हें नई relationship relation में रखा जाता है। 1:N relationship में, यदि design relationship को सही तरह represent करता है, तो इन्हें सामान्यतः many-side relation में रखा जा सकता है।</p>
+<p><strong>Real-life example:</strong><br/>: ENROLLMENT में EnrollDate और Grade हो सकते हैं। ये details किसी particular course में student के enrollment को describe करती हैं, न कि केवल student या course को।</p>
+<pre>
+ENROLLMENT(StudentID, CourseID, EnrollDate, Grade)
+Primary key: (StudentID, CourseID)
+Foreign keys: StudentID, CourseID
+</pre>
+<h3>Complete E-R to Relational Model Conversion Example</h3>
+<p>एक college database पर विचार करें, जिसमें STUDENT और COURSE entities हैं। एक student कई courses में enroll कर सकता है और प्रत्येक course में कई students हो सकते हैं। ENROLLS relationship के EnrollDate और Grade attributes हैं। यह M:N relationship है, इसलिए इसे अलग ENROLLMENT relation में convert किया जाता है।</p>
+<pre>
+E-R MODEL (Conceptual)
+
++------------------+       M       +------------------+
+|     STUDENT      |---------------|      COURSE      |
++------------------+    ENROLLS    +------------------+
+| StudentID (Key)  |               | CourseID (Key)   |
+| Name             |               | CourseName       |
++------------------+               +------------------+
+                         |
+                  EnrollDate, Grade
+
+                 M : N Relationship
+
+RELATIONAL MODEL (Tables)
+
+STUDENT(
+    StudentID PRIMARY KEY,
+    Name
+)
+
+COURSE(
+    CourseID PRIMARY KEY,
+    CourseName
+)
+
+ENROLLMENT(
+    StudentID FOREIGN KEY,
+    CourseID FOREIGN KEY,
+    EnrollDate,
+    Grade,
+    PRIMARY KEY (StudentID, CourseID)
+)
+</pre>
+<p>ENROLLMENT table many-to-many relationship को resolve करती है। इसमें प्रत्येक student-course combination के लिए एक row store होती है और enrollment relationship से संबंधित attributes भी store किए जाते हैं।</p>
+<h2>Important Relational Algebra Symbols</h2>
+<table border="1">
+<tr><th>Symbol</th><th>Operation</th><th>Purpose</th></tr>
+<tr><td>∪</td><td>Union</td><td>Combines tuples from two union-compatible relations.</td></tr>
+<tr><td>∩</td><td>Intersection</td><td>Returns common tuples.</td></tr>
+<tr><td>−</td><td>Set Difference</td><td>Returns tuples in the first relation but not the second.</td></tr>
+<tr><td>×</td><td>Cartesian Product</td><td>Combines every tuple of one relation with every tuple of another.</td></tr>
+<tr><td>π</td><td>Projection</td><td>Selects columns.</td></tr>
+<tr><td>σ</td><td>Selection</td><td>Selects rows based on a condition.</td></tr>
+<tr><td>÷</td><td>Division</td><td>Finds values related to all values in another relation.</td></tr>
+<tr><td>ρ</td><td>Rename</td><td>Renames a relation or its attributes.</td></tr>
+<tr><td>⋈</td><td>Join</td><td>Combines related tuples from relations.</td></tr>
+</table>
+</body>
+</html>

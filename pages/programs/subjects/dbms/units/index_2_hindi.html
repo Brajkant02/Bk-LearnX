@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Model</title>
+</head>
+
+<body>
+  <header>
+    <h1>Data Model</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Data Model</h2>
+      <p>Data Model उन concepts का समूह है जिनकी मदद से Database की structure, data के बीच relationships, data पर लागू
+        constraints और data पर किए जा सकने वाले operations को describe किया जाता है। यह Database System में information
+        किस प्रकार organize और connect होती है, इसे स्पष्ट रूप से represent करने का तरीका प्रदान करता है।</p>
+
+      <h3>Need and Purpose of Data Model</h3>
+      <p>Data को store करने से पहले Database की planning और designing करने के लिए Data Model की आवश्यकता होती है। यह
+        Database Development के लिए एक blueprint की तरह काम करता है और Database Designers, Developers तथा Users को एक ही
+        data structure समझने में मदद करता है।</p>
+      <ul>
+        <li><strong>Organizes data:</strong> यह बताता है कि data किस प्रकार arrange और connect किया गया है।</li>
+        <li><strong>Improves understanding:</strong> यह Users और Developers के लिए data का एक common representation
+          प्रदान करता है।</li>
+        <li><strong>Reduces data redundancy:</strong> अच्छी तरह design किया गया Model data की unnecessary duplication को
+          कम करने में मदद करता है।</li>
+        <li><strong>Maintains data consistency:</strong> यह ऐसे rules और constraints define करने में मदद करता है जिनसे
+          data accurate बना रहता है।</li>
+        <li><strong>Supports database design:</strong> यह requirements को Database Structures में convert करने के लिए
+          guidance देता है।</li>
+        <li><strong>Improves communication:</strong> इससे Database requirements पर चर्चा करना और उन्हें verify करना आसान
+          होता है।</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Types of Data Models</h2>
+
+      <h3>Network Model</h3>
+      <p>Network Model में data को records के रूप में organize किया जाता है, जो आपस में links के माध्यम से connected
+        होते हैं। एक record कई records से connect हो सकता है और किसी record के एक से अधिक parent भी हो सकते हैं। इसलिए
+        यह Model many-to-many relationships और simple tree structure से अधिक complex connections को represent कर सकता
+        है।</p>
+      <h4>Example</h4>
+      <p>एक Student कई Courses में enroll हो सकता है और प्रत्येक Course में कई Students enroll हो सकते हैं।</p>
+      <pre>
+        +-----------+             +-----------+
+        | STUDENT 1 |-------------|  COURSE A |
+        +-----------+ \         / +-----------+
+                      \       /
+                       \     /
+        +-----------+   \   /   +-----------+
+        | STUDENT 2 |----X------|  COURSE B |
+        +-----------+   / \     +-----------+
+                      /     \
+                     /       \
+        +-----------+         +-----------+
+        | STUDENT 3 |---------|  COURSE C |
+        +-----------+         +-----------+
+      </pre>
+      <p><strong>Concept:</strong> Records links के माध्यम से connected होते हैं, जिससे related records तक पहुँचने के
+        लिए multiple paths मिलते हैं।</p>
+      <h4>Advantages</h4>
+      <ul>
+        <li>यह many-to-many relationships सहित complex relationships को support करता है।</li>
+        <li>यह Records के बीच flexible links प्रदान करता है।</li>
+        <li>Data को multiple paths के माध्यम से access किया जा सकता है।</li>
+        <li>जब required access paths की जानकारी हो, तब यह data को efficiently access करने में मदद कर सकता है।</li>
+      </ul>
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>Database का size बढ़ने पर इसकी structure complicated हो सकती है।</li>
+        <li>Data retrieve करने के लिए Users को links और access paths समझने पड़ सकते हैं।</li>
+        <li>Database की structure में changes करना कठिन हो सकता है।</li>
+        <li>Database की designing और maintenance में अधिक effort लग सकता है।</li>
+      </ul>
+
+      <h3>Hierarchical Model</h3>
+      <p>Hierarchical Model में data को tree-like structure में organize किया जाता है। इसमें Parent और Child Records
+        होते हैं। प्रत्येक Child Record का केवल एक Parent होता है, जबकि एक Parent के कई Child Records हो सकते हैं। यह
+        Model मुख्य रूप से one-to-many relationships को represent करता है।</p>
+      <h4>Example</h4>
+      <p>एक College में कई Departments होते हैं और प्रत्येक Department में कई Students हो सकते हैं।</p>
+      <pre>
+                    +----------+
+                    | COLLEGE  |
+                    +----------+
+                         |
+             +-----------+-----------+
+             |                       |
+       +------------+          +------------+
+       | DEPARTMENT |          | DEPARTMENT |
+       |     A      |          |     B      |
+       +------------+          +------------+
+          /      \                 /     \
+         /        \               /       \
+     +--------+ +--------+    +--------+ +--------+
+     |STUDENT1| |STUDENT2|    |STUDENT3| |STUDENT4|
+     +--------+ +--------+    +--------+ +--------+
+      </pre>
+      <h4>Advantages</h4>
+      <ul>
+        <li>One-to-many data के लिए इसकी tree structure को समझना आसान होता है।</li>
+        <li>जब data defined hierarchy को follow करता है, तब यह fast access प्रदान कर सकता है।</li>
+        <li>Parent-Child Relationships को स्पष्ट रूप से represent किया जाता है।</li>
+        <li>यह ऐसे data के लिए suitable है जो naturally hierarchy को follow करता है।</li>
+      </ul>
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>यह naturally many-to-many relationships को support नहीं करता।</li>
+        <li>एक Child Record का केवल एक Parent हो सकता है।</li>
+        <li>Hierarchy में changes करने के लिए structure में बदलाव करने पड़ सकते हैं।</li>
+        <li>Defined path के बाहर के data को access करना कठिन हो सकता है।</li>
+      </ul>
+
+      <h3>E-R Model (Entity-Relationship Model)</h3>
+      <p>Entity-Relationship (E-R) Model में Database को Entities, Attributes और Relationships की मदद से represent किया
+        जाता है। इसका use मुख्य रूप से Database की conceptual designing के दौरान किया जाता है। Entity किसी real-world
+        object को represent करती है, Attribute किसी Entity की विशेषता बताता है और Relationship यह दिखाता है कि Entities
+        आपस में किस प्रकार associated हैं।</p>
+      <h4>Example</h4>
+      <p>एक Student किसी Course में enroll होता है। यहाँ Student और Course, Entities हैं जबकि Enrolls, Relationship है।
+      </p>
+      <pre>
+       +-----------+       ENROLLS       +----------+
+       |  STUDENT  |---------------------|  COURSE  |
+       +-----------+                     +----------+
+       | StudentID |                     | CourseID |
+       | Name      |                     | Title    |
+       +-----------+                     +----------+
+      </pre>
+      <h4>Advantages</h4>
+      <ul>
+        <li>यह Database requirements का simple visual representation प्रदान करता है।</li>
+        <li>इसे Users और Developers आसानी से समझ सकते हैं।</li>
+        <li>यह Entities, Attributes और Relationships को स्पष्ट रूप से represent करता है।</li>
+        <li>यह Tables create करने से पहले Database requirements identify करने में मदद करता है।</li>
+      </ul>
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>बड़े E-R Diagrams को पढ़ना और समझना कठिन हो सकता है।</li>
+        <li>यह सभी physical storage details को directly describe नहीं करता।</li>
+        <li>Complex business rules को basic E-R Diagram में represent करना कठिन हो सकता है।</li>
+        <li>Relational DBMS में implement करने से पहले इसे सामान्यतः Logical Database Model में convert करना पड़ता है।
+        </li>
+      </ul>
+
+      <h3>Relational Model</h3>
+      <p>Relational Model में data को Tables के रूप में organize किया जाता है, जिन्हें Relations भी कहा जाता है।
+        प्रत्येक Table में Rows (Tuples) और Columns (Attributes) होते हैं। Rows की पहचान करने के लिए Key का use किया
+        जाता है और Tables के बीच Relationships बनाने के लिए Foreign Keys का use होता है। यह Model Relational Database
+        Management Systems में व्यापक रूप से use किया जाता है।</p>
+      <h4>Example</h4>
+      <p>नीचे दी गई STUDENT और DEPARTMENT Tables को देखें। STUDENT Table में DepartmentID, DEPARTMENT Table के
+        DepartmentID को refer करता है।</p>
+      <pre>
+      STUDENT
+      +-----------+-------+--------------+
+      | StudentID | Name  | DepartmentID |
+      +-----------+-------+--------------+
+      | 101       | Asha  | D01          |
+      | 102       | Ravi  | D02          |
+      +-----------+-------+--------------+
+
+      DEPARTMENT
+      +--------------+----------------+
+      | DepartmentID | DepartmentName |
+      +--------------+----------------+
+      | D01          | Computer       |
+      | D02          | Science        |
+      +--------------+----------------+
+
+      STUDENT.DepartmentID
+                |
+                +------ references ------+
+                                        |
+                             DEPARTMENT.DepartmentID
+      </pre>
+      <h4>Advantages</h4>
+      <ul>
+        <li>Data को simple tabular form में organize किया जाता है।</li>
+        <li>SQL की मदद से data को insert, update, delete और retrieve करना आसान होता है।</li>
+        <li>Keys और Constraints, Data Integrity बनाए रखने में मदद करते हैं।</li>
+        <li>Primary Keys और Foreign Keys का use करके Relationships को represent किया जा सकता है।</li>
+        <li>Normalization की मदद से unnecessary Data Redundancy को कम किया जा सकता है।</li>
+      </ul>
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>कई Tables वाली complex queries में multiple joins की आवश्यकता हो सकती है।</li>
+        <li>Highly normalized Database को design करने के लिए careful planning की आवश्यकता होती है।</li>
+        <li>यदि Join Operations को सही तरीके से design नहीं किया गया है, तो बड़े joins performance को affect कर सकते
+          हैं।</li>
+        <li>कुछ deeply nested या graph-shaped data को represent करने के लिए यह Model कम natural हो सकता है।</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Entity and Entity Sets</h2>
+      <h3>Entity</h3>
+      <p>Entity कोई real-world object, person, place, thing या concept होती है जिसकी अलग पहचान की जा सकती है और जिसके
+        बारे में Database में data store किया जाता है। उदाहरण के लिए Student, Teacher, Course या Department एक Entity हो
+        सकते हैं।</p>
+      <h4>Example</h4>
+      <pre>
+       +----------------------+
+       |       STUDENT        |
+       +----------------------+
+       | StudentID: 101       |
+       | Name: Asha           |
+       | Course: PGDCA        |
+       +----------------------+
+      </pre>
+
+      <h3>Entity Set</h3>
+      <p>Entity Set समान प्रकार की Entities का collection होता है, जिनमें एक ही प्रकार के Attributes होते हैं। उदाहरण के
+        लिए किसी College में registered सभी Students मिलकर STUDENT Entity Set बनाते हैं।</p>
+      <h4>Example</h4>
+      <pre>
+              STUDENT ENTITY SET
+       +---------------------------+
+       | StudentID | Name          |
+       +---------------------------+
+       | 101       | Asha          |
+       | 102       | Ravi          |
+       | 103       | Neha          |
+       +---------------------------+
+      </pre>
+
+      <h3>Strong Entity Set</h3>
+      <p>Strong Entity Set ऐसा Entity Set होता है जिसकी अपनी Primary Key होती है। इसमें प्रत्येक Entity की पहचान किसी
+        दूसरे Entity Set पर depend किए बिना uniquely की जा सकती है।</p>
+      <p><strong>उदाहरण:</strong> STUDENT can be a strong entity set when StudentID uniquely identifies every student.
+      </p>
+      <pre>
+       +----------------------+
+       |       STUDENT        |
+       +----------------------+
+       | _StudentID_ (Key)    |
+       | Name                 |
+       | Course               |
+       +----------------------+
+      </pre>
+
+      <h3>Weak Entity Set</h3>
+      <p>Weak Entity Set ऐसा Entity Set होता है जिसकी पहचान केवल उसके अपने Attributes से uniquely नहीं की जा सकती। इसकी
+        पहचान के लिए यह associated Strong Entity Set पर depend करता है। Weak Entity Set में Partial Key होती है और इसकी
+        complete identification के लिए Owner Strong Entity की Primary Key तथा Partial Key दोनों का use किया जाता है।</p>
+      <p><strong>उदाहरण:</strong> DEPENDENT may be a weak entity set because a dependent is identified in relation to an
+        employee. DependentName alone may not be unique across all employees.</p>
+      <pre>
+       +------------------+       ╔══════════════════╗
+       |    EMPLOYEE      |=======║    DEPENDENT     ║
+       +------------------+       ║                  ║
+       | _EmployeeID_     |       ║ DependentName    ║
+       | Name             |       ║ Age              ║
+       +------------------+       ╚══════════════════╝
+           Strong Entity              Weak Entity
+      </pre>
+
+      <h3>Difference Between Strong Entity Set and Weak Entity Set</h3>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Strong Entity Set</th>
+            <th>Weak Entity Set</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>इसकी अपनी Primary Key होती है।</td>
+            <td>इसकी अपनी complete Primary Key नहीं होती।</td>
+          </tr>
+          <tr>
+            <td>यह independently exist कर सकता है।</td>
+            <td>यह Relationship में अपनी पहचान और existence के लिए Owner Strong Entity पर depend करता है।</td>
+          </tr>
+          <tr>
+            <td>इसे E-R Diagram में Single Rectangle से represent किया जाता है।</td>
+            <td>इसे Double Rectangle से represent किया जाता है।</td>
+          </tr>
+          <tr>
+            <td>इसके Key Attributes को underline किया जाता है।</td>
+            <td>इसकी Partial Key को सामान्यतः Dashed Underline से show किया जाता है।</td>
+          </tr>
+          <tr>
+            <td>उदाहरण: STUDENT।</td>
+            <td>उदाहरण: EMPLOYEE का DEPENDENT।</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Relationship and Relationship Sets</h2>
+      <h3>Relationship</h3>
+      <p>Relationship दो या दो से अधिक Entities के बीच association को represent करता है। उदाहरण के लिए STUDENT किसी
+        COURSE में enroll करता है। यहाँ ENROLLS शब्द दोनों Entities के बीच association को describe करता है।</p>
+      <h4>Example</h4>
+      <pre>
+       +-----------+      ENROLLS      +----------+
+       |  STUDENT  |-------------------|  COURSE  |
+       +-----------+                   +----------+
+      </pre>
+
+      <h3>Relationship Set</h3>
+      <p>Relationship Set, Entity Sets के बीच एक ही प्रकार के Relationships का collection होता है। उदाहरण के लिए
+        Students और Courses के बीच सभी enrollment associations मिलकर ENROLLS Relationship Set बनाते हैं।</p>
+      <h4>Example</h4>
+      <pre>
+       STUDENT             ENROLLS              COURSE
+       Asha       -------------------------->   DBMS
+       Ravi       -------------------------->   Python
+       Asha       -------------------------->   Python
+      </pre>
+
+      <h3>Degree of Relationship</h3>
+      <p>Relationship की Degree यह बताती है कि उस Relationship में कितने Entity Sets participate कर रहे हैं।</p>
+      <ul>
+        <li><strong>Unary (Recursive) Relationship:</strong> एक ही Entity Set की Entities के बीच बनने वाला Relationship।
+        </li>
+        <li><strong>Binary Relationship:</strong> दो Entity Sets के बीच बनने वाला Relationship।</li>
+        <li><strong>Ternary Relationship:</strong> तीन Entity Sets के बीच बनने वाला Relationship।</li>
+      </ul>
+      <h4>Examples</h4>
+      <pre>
+      Unary:                    Binary:
+      +----------+              +---------+   WORKS_IN   +------------+
+      | EMPLOYEE |----manages---| EMPLOYEE|               | DEPARTMENT |
+      +----------+              +---------+               +------------+
+
+      Ternary:
+                 +---------+
+                 | SUPPLIER|
+                 +---------+
+                      \
+                       \
+                    +----------+
+                    | SUPPLIES |
+                    +----------+
+                     /        \
+                    /          \
+             +---------+    +---------+
+             |  PART   |    | PROJECT |
+             +---------+    +---------+
+      </pre>
+    </section>
+
+    <section>
+      <h2>Attributes</h2>
+      <p>Attribute किसी Entity या Relationship की property या characteristic होती है। उदाहरण के लिए StudentID, Name,
+        DateOfBirth और Address, STUDENT Entity को describe कर सकते हैं।</p>
+      <h3>Types of Attributes</h3>
+
+      <h4>Simple Attribute</h4>
+      <p>Simple Attribute को छोटे meaningful parts में divide नहीं किया जा सकता। उदाहरण के लिए Age को सामान्यतः Simple
+        Attribute माना जाता है।</p>
+      <pre>STUDENT ---- (Age)</pre>
+
+      <h4>Composite Attribute</h4>
+      <p>Composite Attribute को छोटे subparts में divide किया जा सकता है और प्रत्येक subpart का अपना meaning होता है।
+        उदाहरण के लिए Name को FirstName, MiddleName और LastName में divide किया जा सकता है।</p>
+      <pre>
+                    (Name)
+                   /  |   \
+          (FirstName)(MiddleName)(LastName)
+      </pre>
+
+      <h4>Single-Valued Attribute</h4>
+      <p>Single-Valued Attribute प्रत्येक Entity के लिए केवल एक value store करता है। उदाहरण के लिए DateOfBirth किसी
+        Student की एक ही date store करता है।</p>
+      <pre>STUDENT ---- (DateOfBirth)</pre>
+
+      <h4>Multivalued Attribute</h4>
+      <p>Multivalued Attribute एक Entity के लिए एक से अधिक values store कर सकता है। उदाहरण के लिए किसी Student के
+        multiple phone numbers हो सकते हैं। इसे Double Oval से represent किया जाता है।</p>
+      <pre>STUDENT ---- ((PhoneNumber))</pre>
+
+      <h4>Derived Attribute</h4>
+      <p>Derived Attribute की value किसी दूसरे Attribute से calculate की जाती है। उदाहरण के लिए Age को DateOfBirth से
+        calculate किया जा सकता है। इसे Dashed Oval से represent किया जाता है।</p>
+      <pre>STUDENT ---- - - (Age) - -    calculated from DateOfBirth</pre>
+
+      <h4>Key Attribute</h4>
+      <p>Key Attribute किसी Entity Set में एक Entity की uniquely पहचान करता है। उदाहरण के लिए StudentID प्रत्येक Student
+        की पहचान कर सकता है। इसे underline किए गए Attribute Name से represent किया जाता है।</p>
+      <pre>STUDENT ---- (_StudentID_)</pre>
+
+      <h4>Null or Optional Attribute</h4>
+      <p>कुछ Entities के लिए Optional Attribute की value मौजूद नहीं हो सकती। Relational Table में Database Rules के
+        अनुसार ऐसी स्थिति में Attribute में NULL हो सकता है, जब उसकी value unknown, unavailable या not applicable हो।
+      </p>
+      <pre>STUDENT ---- (MiddleName)   [may be NULL]</pre>
+    </section>
+
+    <section>
+      <h2>Keys in Entity and Relationship Sets</h2>
+      <p>Key एक Attribute या Attributes का ऐसा set होता है जिसका use Records या Entities की पहचान करने के लिए किया जाता
+        है। Keys एक Entity को दूसरी Entity से अलग पहचानने और Tables के बीच Relationships establish करने में मदद करती
+        हैं।</p>
+
+      <h3>Super Key</h3>
+      <p>Super Key कोई भी ऐसा Attribute या Attributes का combination होता है जो Table की प्रत्येक Row को uniquely
+        identify करता है। इसमें ऐसे extra Attributes भी हो सकते हैं जिनकी unique identification के लिए आवश्यकता नहीं
+        होती।</p>
+      <p><strong>उदाहरण:</strong> In STUDENT(StudentID, Email, Name), if StudentID and Email are each unique, then
+        {StudentID}, {Email}, {StudentID, Name}, and {Email, Name} are super keys.</p>
+      <pre>
+       STUDENT
+       +-----------+-------------------+------+
+       | StudentID | Email             | Name |
+       +-----------+-------------------+------+
+       | 101       | asha@example.com  | Asha |
+       | 102       | ravi@example.com  | Ravi |
+       +-----------+-------------------+------+
+
+       Super keys: {StudentID}, {Email},
+                   {StudentID, Name}, {Email, Name}
+      </pre>
+
+      <h3>Candidate Key</h3>
+      <p>Candidate Key एक Minimal Super Key होती है। यह प्रत्येक Row को uniquely identify करती है और इसमें से किसी
+        Attribute को हटाने पर इसकी uniqueness समाप्त हो जाती है।</p>
+      <p><strong>उदाहरण:</strong> If both StudentID and Email are individually unique, each can be a candidate key.</p>
+      <pre>
+       STUDENT
+       +-----------+-------------------+
+       | StudentID | Email             |
+       +-----------+-------------------+
+       | 101       | asha@example.com  |
+       | 102       | ravi@example.com  |
+       +-----------+-------------------+
+
+       Candidate Keys: StudentID, Email
+      </pre>
+
+      <h3>Primary Key</h3>
+      <p>Primary Key वह Candidate Key होती है जिसे Table की प्रत्येक Row की पहचान के लिए select किया जाता है। इसका
+        unique होना जरूरी है और इसमें NULL values नहीं हो सकतीं। एक Table में एक Primary Key constraint होता है, जिसमें
+        एक या अधिक Columns हो सकते हैं।</p>
+      <pre>
+       STUDENT
+       +-------------------------+
+       | StudentID (PRIMARY KEY) |
+       +-------------------------+
+       | 101                     |
+       | 102                     |
+       +-------------------------+
+      </pre>
+
+      <h3>Alternate Key</h3>
+      <p>Alternate Key वह Candidate Key होती है जिसे Primary Key के रूप में select नहीं किया गया है। फिर भी यह किसी Row
+        को uniquely identify कर सकती है।</p>
+      <p><strong>उदाहरण:</strong> If StudentID is selected as the primary key and Email is another candidate key, Email
+        is an alternate key.</p>
+      <pre>
+       Candidate Keys: StudentID, Email
+       Selected Primary Key: StudentID
+       Alternate Key: Email
+      </pre>
+
+      <h3>Foreign Key</h3>
+      <p>Foreign Key एक Table का ऐसा Attribute या Attributes का set होता है जो किसी दूसरी Table की Candidate Key,
+        सामान्यतः Primary Key, को refer करता है। इसका use Tables के बीच Relationships establish और maintain करने के लिए
+        किया जाता है।</p>
+      <pre>
+       DEPARTMENT
+       +--------------+----------------+
+       | DepartmentID | DepartmentName |
+       +--------------+----------------+
+       | D01          | Computer       |
+       | D02          | Science        |
+       +--------------+----------------+
+               ^ 
+               | referenced by
+               |
+       STUDENT
+       +-----------+--------------+
+       | StudentID | DepartmentID |
+       +-----------+--------------+
+       | 101       | D01          |
+       | 102       | D02          |
+       +-----------+--------------+
+
+       STUDENT.DepartmentID = Foreign Key
+       DEPARTMENT.DepartmentID = Primary Key
+      </pre>
+
+      <h3>Unique Key</h3>
+      <p>UNIQUE Constraint यह ensure करता है कि constrained Column या Columns के combination में duplicate values allow
+        न हों। UNIQUE Constraint में NULL को handle करने का तरीका अलग-अलग Database Systems में अलग हो सकता है। Primary
+        Key के विपरीत, एक Table में multiple UNIQUE Constraints हो सकते हैं और DBMS के अनुसार UNIQUE Column में NULL
+        allow हो सकता है।</p>
+      <pre>
+       STUDENT
+       +-----------+--------------------------+
+       | StudentID | Email (UNIQUE)           |
+       +-----------+--------------------------+
+       | 101       | asha@example.com         |
+       | 102       | ravi@example.com         |
+       +-----------+--------------------------+
+      </pre>
+
+      <h3>Composite Key</h3>
+      <p>Composite Key दो या दो से अधिक Attributes से मिलकर बनती है, जो एक साथ किसी Row को uniquely identify करते हैं।
+        भले ही प्रत्येक Attribute अकेले unique न हो, लेकिन उनका combined value unique होता है।</p>
+      <p><strong>उदाहरण:</strong> In ENROLLMENT, StudentID and CourseID together can identify one enrollment record.</p>
+      <pre>
+       ENROLLMENT
+       +-----------+----------+-------+
+       | StudentID | CourseID | Grade |
+       +-----------+----------+-------+
+       | 101       | C01      | A     |
+       | 101       | C02      | B     |
+       | 102       | C01      | A     |
+       +-----------+----------+-------+
+
+       Composite Key: (StudentID, CourseID)
+      </pre>
+
+      <h3>Simple Key</h3>
+      <p>Simple Key में केवल एक Attribute होता है जो किसी Row को uniquely identify करता है। उदाहरण के लिए, जब StudentID
+        प्रत्येक Student की अलग पहचान करता है, तब यह Simple Key हो सकता है।</p>
+      <pre>STUDENT:  StudentID → identifies one student</pre>
+
+      <h3>Surrogate Key</h3>
+      <p>Surrogate Key एक artificial या system-generated identifier होती है जिसे प्रत्येक Row की uniquely पहचान करने के
+        लिए create किया जाता है। सामान्यतः इसका कोई business meaning नहीं होता। उदाहरण के लिए automatically generated
+        StudentID एक Surrogate Key हो सकता है।</p>
+      <pre>
+       STUDENT
+       +---------------------+----------+
+       | StudentID (Generated)| Name    |
+       +---------------------+----------+
+       | 1                   | Asha     |
+       | 2                   | Ravi     |
+       +---------------------+----------+
+      </pre>
+
+      <h3>Difference Between Important Keys</h3>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Main Purpose</th>
+            <th>Important Point</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Super Key</td>
+            <td>किसी Row को uniquely identify करती है।</td>
+            <td>इसमें extra Attributes हो सकते हैं।</td>
+          </tr>
+          <tr>
+            <td>Candidate Key</td>
+            <td>Minimum Attributes के साथ किसी Row को uniquely identify करती है।</td>
+            <td>Minimal Super Key होती है।</td>
+          </tr>
+          <tr>
+            <td>Primary Key</td>
+            <td>किसी Row के लिए select किया गया identifier।</td>
+            <td>Unique और NOT NULL; प्रत्येक Table में एक Primary Key Constraint।</td>
+          </tr>
+          <tr>
+            <td>Alternate Key</td>
+            <td>वह दूसरी Candidate Key जिसे Primary Key select नहीं किया गया।</td>
+            <td>फिर भी Row को uniquely identify करती है।</td>
+          </tr>
+          <tr>
+            <td>Foreign Key</td>
+            <td>Related Tables को link करती है।</td>
+            <td>दूसरी या उसी Table की Key को reference करती है।</td>
+          </tr>
+          <tr>
+            <td>Unique Key</td>
+            <td>Constrained values को duplicate होने से रोकती है।</td>
+            <td>NULL के rules DBMS पर depend करते हैं।</td>
+          </tr>
+          <tr>
+            <td>Composite Key</td>
+            <td>Multiple Attributes का use करके Row की पहचान करती है।</td>
+            <td>दो या अधिक Attributes मिलकर काम करते हैं।</td>
+          </tr>
+          <tr>
+            <td>Simple Key</td>
+            <td>एक Attribute का use करके Row की पहचान करती है।</td>
+            <td>इसमें केवल एक Attribute होता है।</td>
+          </tr>
+          <tr>
+            <td>Surrogate Key</td>
+            <td>Artificial Identifier प्रदान करती है।</td>
+            <td>सामान्यतः System द्वारा generate की जाती है।</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Mapping Constraints</h2>
+      <p>Mapping Constraints यह specify करते हैं कि एक Entity Set की कितनी Entities, Relationship के माध्यम से दूसरे
+        Entity Set की Entities से associate हो सकती हैं। मुख्य Mapping Cardinalities हैं: One-to-One, One-to-Many,
+        Many-to-One और Many-to-Many।</p>
+
+      <h3>One-to-One (1:1)</h3>
+      <p>One-to-One Relationship में पहले Entity Set की एक Entity, दूसरे Entity Set की अधिकतम एक Entity से associate
+        होती है और इसके विपरीत भी यही नियम लागू होता है।</p>
+      <p><strong>उदाहरण:</strong> Each person is assigned one passport, and each passport is assigned to one person.</p>
+      <pre>
+       +--------+       HAS       +----------+
+       | PERSON | 1 -------- 1    | PASSPORT |
+       +--------+                 +----------+
+          P1 ------------------------ PP1
+          P2 ------------------------ PP2
+      </pre>
+
+      <h3>One-to-Many (1:N)</h3>
+      <p>One-to-Many Relationship में पहले Entity Set की एक Entity, दूसरे Entity Set की कई Entities से associate हो सकती
+        है। इस Relationship में दूसरी ओर की प्रत्येक Entity, पहली ओर की अधिकतम एक Entity से associate होती है।</p>
+      <p><strong>उदाहरण:</strong> One department can have many employees.</p>
+      <pre>
+       +------------+    HAS    +----------+
+       | DEPARTMENT | 1 ------ N| EMPLOYEE |
+       +------------+           +----------+
+           D1 -------------------- E1
+            \-------------------- E2
+             \------------------- E3
+      </pre>
+
+      <h3>Many-to-One (N:1)</h3>
+      <p>Many-to-One Relationship में पहले Entity Set की कई Entities, दूसरे Entity Set की एक Entity से associate हो सकती
+        हैं।</p>
+      <p><strong>उदाहरण:</strong> Many employees work in one department.</p>
+      <pre>
+       +----------+  WORKS_IN  +------------+
+       | EMPLOYEE | N -------- 1| DEPARTMENT |
+       +----------+              +------------+
+          E1 ----\
+          E2 -----+-------------- D1
+          E3 ----/
+      </pre>
+
+      <h3>Many-to-Many (M:N)</h3>
+      <p>Many-to-Many Relationship में पहले Entity Set की कई Entities, दूसरे Entity Set की कई Entities से associate हो
+        सकती हैं।</p>
+      <p><strong>उदाहरण:</strong> एक Student कई Courses में enroll हो सकता है और प्रत्येक Course में कई Students enroll
+        हो सकते हैं।</p>
+      <pre>
+       +---------+    ENROLLS    +--------+
+       | STUDENT | M ---------- N| COURSE |
+       +---------+               +--------+
+          S1 ----------- C1
+          S1 ----------- C2
+          S2 ----------- C1
+          S2 ----------- C3
+      </pre>
+    </section>
+
+    <section>
+      <h2>Participation Constraints</h2>
+      <p>Participation Constraints यह specify करते हैं कि किसी Entity Set की प्रत्येक Entity का Relationship में
+        participate करना जरूरी है या participation optional है।</p>
+
+      <h3>Total Participation</h3>
+      <p>Total Participation का अर्थ है कि Entity Set की प्रत्येक Entity को कम-से-कम एक Relationship Instance में
+        participate करना जरूरी है। E-R Diagram में Entity Set और Relationship के बीच Double Line से इसे represent किया
+        जाता है।</p>
+      <p><strong>उदाहरण:</strong> If every dependent must be associated with an employee, DEPENDENT has total
+        participation in the relationship.</p>
+      <pre>
+       +----------+       HAS       ╔════════════╗
+       | EMPLOYEE |----------------║  DEPENDENT ║
+       +----------+                ╚════════════╝
+                                   Total participation
+                                   (double line at DEPENDENT)
+      </pre>
+
+      <h3>Partial Participation</h3>
+      <p>Partial Participation का अर्थ है कि कुछ Entities किसी भी Relationship Instance में participate न करें। E-R
+        Diagram में Entity Set और Relationship के बीच Single Line से इसे represent किया जाता है।</p>
+      <p><strong>उदाहरण:</strong> Some employees may not manage any department. Therefore, EMPLOYEE may have partial
+        participation in MANAGES.</p>
+      <pre>
+       +----------+       MANAGES       +------------+
+       | EMPLOYEE |-------------------- | DEPARTMENT |
+       +----------+                     +------------+
+          Single line = Partial participation
+      </pre>
+    </section>
+
+    <section>
+      <h2>E-R Diagram and Notations</h2>
+      <p>E-R Diagram, Database में Entities, Attributes और Relationships का graphical representation होता है। Tables
+        create करने से पहले यह Database Designers को Database की structure समझने और communicate करने में मदद करता है।
+      </p>
+
+      <h3>Common E-R Diagram Notations</h3>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Notation</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Strong Entity</td>
+            <td>Rectangle</td>
+            <td>ऐसे Entity Set को represent करता है जिसकी अपनी Key होती है।</td>
+          </tr>
+          <tr>
+            <td>Weak Entity</td>
+            <td>Double rectangle</td>
+            <td>ऐसे Entity Set को represent करता है जो Owner Entity पर depend करता है।</td>
+          </tr>
+          <tr>
+            <td>Relationship</td>
+            <td>Diamond</td>
+            <td>Entity Sets के बीच association को represent करता है।</td>
+          </tr>
+          <tr>
+            <td>Identifying Relationship</td>
+            <td>Double diamond</td>
+            <td>Weak Entity को उसकी Owner Entity से connect करता है।</td>
+          </tr>
+          <tr>
+            <td>Attribute</td>
+            <td>Oval</td>
+            <td>Entity या Relationship की property को represent करता है।</td>
+          </tr>
+          <tr>
+            <td>Key Attribute</td>
+            <td>Underlined name inside an oval</td>
+            <td>किसी Entity को uniquely identify करता है।</td>
+          </tr>
+          <tr>
+            <td>Multivalued Attribute</td>
+            <td>Double oval</td>
+            <td>एक Entity के लिए multiple values रख सकता है।</td>
+          </tr>
+          <tr>
+            <td>Derived Attribute</td>
+            <td>Dashed oval</td>
+            <td>दूसरे stored Attributes से calculate किया जाता है।</td>
+          </tr>
+          <tr>
+            <td>Composite Attribute</td>
+            <td>One oval connected to component ovals</td>
+            <td>इसे meaningful sub-attributes में divide किया जा सकता है।</td>
+          </tr>
+          <tr>
+            <td>Total Participation</td>
+            <td>Double line</td>
+            <td>प्रत्येक Entity का participate करना जरूरी है।</td>
+          </tr>
+          <tr>
+            <td>Partial Participation</td>
+            <td>Single line</td>
+            <td>कुछ Entities के लिए Participation optional होता है।</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Example of a Complete E-R Diagram</h3>
+      <pre>
+             ( _StudentID_ )       (Name)
+                    \              /
+                     \            /
+                    +-------------+
+                    |   STUDENT   |
+                    +-------------+
+                           |
+                           | M
+                      /----------\
+                     <  ENROLLS   >
+                      \----------/
+                           | N
+                    +-------------+
+                    |    COURSE   |
+                    +-------------+
+                     /           \
+              ( _CourseID_ )    (Title)
+      </pre>
+      <p>इस Diagram में STUDENT और COURSE को Entity Sets के रूप में, उनकी properties को Attributes के रूप में और उनके
+        बीच ENROLLS को Relationship के रूप में दिखाया गया है। M:N label, Many-to-Many Relationship को indicate करता है।
+      </p>
+    </section>
+
+    <section>
+      <h2>Relational Model</h2>
+      <p>Relational Model में data को Relations (Tables) में store किया जाता है। Relational Database में implementation
+        के लिए E-R Design को convert करने पर सामान्यतः यही Logical Model तैयार होता है। Tables को Primary Keys और
+        Foreign Keys के माध्यम से connect किया जाता है।</p>
+
+      <h3>How to Convert an E-R Model into a Relational Model</h3>
+      <p>E-R Model को Relational Model में convert करने का अर्थ है Entity Sets, Attributes और Relationships को
+        Relational Tables में transform करना। इस conversion के लिए कुछ Mapping Rules follow किए जाते हैं।</p>
+
+      <h4>Step 1: Convert Strong Entity Sets into Tables</h4>
+      <p>प्रत्येक Strong Entity Set के लिए एक अलग Table create करें। उसमें उसके Simple Attributes शामिल करें और उसके Key
+        Attribute को Table की Primary Key select करें। Composite Attributes को उनके component attributes के रूप में
+        represent किया जाता है।</p>
+      <p><strong>E-R Representation:</strong></p>
+      <pre>
+          +------------------+
+          |     STUDENT      |
+          +------------------+
+          | StudentID (Key)  |
+          | Name             |
+          | City             |
+          +------------------+
+      </pre>
+      <p><strong>Relational Table:</strong></p>
+      <pre>
+       STUDENT(StudentID, Name, City)
+       Primary Key: StudentID
+      </pre>
+
+      <h4>Step 2: Convert Weak Entity Sets into Tables</h4>
+      <p>Weak Entity के लिए एक अलग Table create करें। इसमें उसके Attributes, Owner Entity की Primary Key को Foreign Key
+        के रूप में और उसकी Partial Key को शामिल करें। Owner की Primary Key तथा Weak Entity की Partial Key का
+        combination, Weak Entity Table की Primary Key बनता है।</p>
+      <pre>
+       E-R idea:
+       EMPLOYEE (EmployeeID) == HAS == DEPENDENT (DependentName)
+
+       Relational tables:
+       EMPLOYEE(EmployeeID, EmployeeName)
+       DEPENDENT(EmployeeID, DependentName, Age)
+
+       DEPENDENT primary key: (EmployeeID, DependentName)
+       DEPENDENT foreign key: EmployeeID references EMPLOYEE
+      </pre>
+
+      <h4>Step 3: Convert One-to-One Relationships</h4>
+      <p>One-to-One Relationship में एक Entity Table की Primary Key को दूसरी Table में Foreign Key के रूप में रखें।
+        सामान्यतः इसे उस Side में रखना बेहतर होता है जहाँ Total Participation होती है। One-to-One Rule maintain करने के
+        लिए UNIQUE Constraint add करें। Relationship के Attributes को उस Table में include करें जिसमें Foreign Key store
+        की गई है।</p>
+      <pre>
+       E-R:
+       PERSON 1 -------- HAS -------- 1 PASSPORT
+
+       Relational tables:
+       PERSON(PersonID, Name)
+       PASSPORT(PassportNo, IssueDate, PersonID)
+
+       PASSPORT.PersonID:
+       Foreign Key references PERSON(PersonID)
+       UNIQUE and NOT NULL when every passport must belong to one person
+      </pre>
+
+      <h4>Step 4: Convert One-to-Many Relationships</h4>
+      <p>One-to-Many Relationship में One-Side Table की Primary Key को Many-Side Table में Foreign Key के रूप में रखें।
+        यदि Relationship के Attributes हों, तो उन्हें Many-Side Table में add करें।</p>
+      <pre>
+       E-R:
+       DEPARTMENT 1 -------- HAS -------- N EMPLOYEE
+
+       Relational tables:
+       DEPARTMENT(DepartmentID, DepartmentName)
+       EMPLOYEE(EmployeeID, EmployeeName, DepartmentID)
+
+       EMPLOYEE.DepartmentID:
+       Foreign Key references DEPARTMENT(DepartmentID)
+      </pre>
+
+      <h4>Step 5: Convert Many-to-Many Relationships</h4>
+      <p>Many-to-Many Relationship के लिए एक नई Table create करें। इसमें participate करने वाली Entity Tables की Primary
+        Keys को Foreign Keys के रूप में include करें। सामान्यतः इनका combination नई Table की Primary Key होता है।
+        Relationship के अन्य Attributes भी इस नई Table में add करें।</p>
+      <pre>
+       E-R:
+       STUDENT M -------- ENROLLS -------- N COURSE
+
+       Relational tables:
+       STUDENT(StudentID, StudentName)
+       COURSE(CourseID, CourseName)
+       ENROLLMENT(StudentID, CourseID, EnrollDate, Grade)
+
+       ENROLLMENT primary key: (StudentID, CourseID)
+       StudentID references STUDENT
+       CourseID references COURSE
+      </pre>
+
+      <h4>Step 6: Convert Multivalued Attributes</h4>
+      <p>प्रत्येक Multivalued Attribute के लिए एक अलग Table create करें। इसमें Owner Entity की Primary Key और
+        Multivalued Attribute को include करें। सामान्यतः इन दोनों का combination Primary Key के रूप में use किया जाता
+        है।</p>
+      <pre>
+       E-R:
+       STUDENT ---- ((PhoneNumber))
+
+       Relational tables:
+       STUDENT(StudentID, Name)
+       STUDENT_PHONE(StudentID, PhoneNumber)
+
+       STUDENT_PHONE primary key:
+       (StudentID, PhoneNumber)
+      </pre>
+
+      <h4>Step 7: Convert N-ary Relationships</h4>
+      <p>तीन या अधिक Entity Sets वाले Relationship के लिए एक अलग Relation create करें। इसमें सभी participating Entity
+        Sets की Primary Keys को Foreign Keys के रूप में और Relationship Attributes को include करें। Relationship की
+        Cardinality Constraints के अनुसार Primary Key select करें।</p>
+      <pre>
+       E-R:
+       SUPPLIER ----\
+       PART --------- SUPPLIES
+       PROJECT -----/
+
+       Relational tables:
+       SUPPLIER(SupplierID, SupplierName)
+       PART(PartID, PartName)
+       PROJECT(ProjectID, ProjectName)
+       SUPPLIES(SupplierID, PartID, ProjectID, Quantity)
+      </pre>
+
+      <h3>Complete Example: E-R Model to Relational Model</h3>
+      <p>एक College Database पर विचार करें जिसमें एक Department में कई Students हैं और Students कई Courses में enroll कर
+        सकते हैं। ENROLLS Relationship के Attributes EnrollDate और Grade हैं।</p>
+
+      <h4>E-R Model</h4>
+      <pre>
+       +--------------+       HAS       +-----------+
+       | DEPARTMENT   | 1 ------------ N|  STUDENT  |
+       +--------------+                 +-----------+
+       | _DeptID_     |                 | _StudentID_|
+       | DeptName     |                 | Name      |
+       +--------------+                 | DeptID    |
+                                        +-----------+
+                                              |
+                                              | M
+                                        /-----------\
+                                       <  ENROLLS    >
+                                        \-----------/
+                                              | N
+                                        +-----------+
+                                        |   COURSE  |
+                                        +-----------+
+                                        | _CourseID_|
+                                        | Title     |
+                                        +-----------+
+                                  Relationship attributes:
+                                  EnrollDate, Grade
+      </pre>
+
+      <h4>Relational Model (Tables)</h4>
+      <pre>
+       DEPARTMENT
+       +--------+------------+
+       | DeptID | DeptName   |
+       +--------+------------+
+       | D01    | Computer   |
+       | D02    | Science    |
+       +--------+------------+
+       Primary Key: DeptID
+
+
+       STUDENT
+       +-----------+-------+--------+
+       | StudentID | Name  | DeptID |
+       +-----------+-------+--------+
+       | S01       | Asha  | D01    |
+       | S02       | Ravi  | D02    |
+       +-----------+-------+--------+
+       Primary Key: StudentID
+       Foreign Key: DeptID references DEPARTMENT
+
+
+       COURSE
+       +----------+--------+
+       | CourseID | Title  |
+       +----------+--------+
+       | C01      | DBMS   |
+       | C02      | Python |
+       +----------+--------+
+       Primary Key: CourseID
+
+
+       ENROLLMENT
+       +-----------+----------+------------+-------+
+       | StudentID | CourseID | EnrollDate | Grade |
+       +-----------+----------+------------+-------+
+       | S01       | C01      | 10-07-2026 | A     |
+       | S01       | C02      | 12-07-2026 | B     |
+       | S02       | C01      | 15-07-2026 | A     |
+       +-----------+----------+------------+-------+
+       Primary Key: (StudentID, CourseID)
+       Foreign Key: StudentID references STUDENT
+       Foreign Key: CourseID references COURSE
+      </pre>
+
+      <h4>Explanation of the Conversion</h4>
+      <ol>
+        <li>DEPARTMENT, STUDENT और COURSE Strong Entity Sets हैं, इसलिए प्रत्येक के लिए एक अलग Table बनाई जाती है।</li>
+        <li>DeptID को STUDENT Table में Foreign Key के रूप में add किया जाता है, क्योंकि एक Department में कई Students
+          हो सकते हैं।</li>
+        <li>STUDENT और COURSE के बीच Many-to-Many Relationship है, इसलिए एक अलग ENROLLMENT Table create की जाती है।</li>
+        <li>StudentID और CourseID को ENROLLMENT में Foreign Keys के रूप में store किया जाता है।</li>
+        <li>StudentID और CourseID का combination प्रत्येक Enrollment Record की पहचान करता है, इसलिए यह Composite Primary
+          Key बनता है।</li>
+        <li>EnrollDate और Grade, ENROLLS Relationship के Attributes हैं, इसलिए इन्हें ENROLLMENT Table में include किया
+          जाता है।</li>
+      </ol>
+    </section>
+  </main>
+</body>
+
+</html>

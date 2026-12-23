@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBMS Chapter 3 - Relational Model</title>
+</head>
+<body>
+<h1>Relational Model</h1>
+
+<h2>Relational Model</h2>
+<p>The Relational Model is a database model in which data is organized into relations (tables). Each relation stores information about a particular subject, such as students, employees, products, or orders. A relation consists of rows and columns, and relationships between different relations are established using keys.</p>
+<p>The model was proposed by <strong>Dr. Edgar F. Codd</strong> in 1970. It provides a simple and systematic way to store, retrieve, and manage data. Most modern relational database management systems, such as MySQL, PostgreSQL, Oracle Database, and Microsoft SQL Server, are based on this model.</p>
+
+<h3>Concept of Relational Model</h3>
+<p>The central idea of the Relational Model is to represent data in the form of tables called relations. Each table represents an entity or a subject, each column represents an attribute, and each row represents one record. A common field, usually a primary key in one table and a foreign key in another, is used to connect related tables.</p>
+<p>For example, a college may store student details in a STUDENT table and course details in a COURSE table. A separate ENROLLMENT table can connect students with the courses in which they are enrolled.</p>
+<pre>
+STUDENT                         ENROLLMENT                    COURSE
++-----------+----------+        +-----------+----------+      +----------+-------------+
+| StudentID | Name     |        | StudentID | CourseID |      | CourseID | CourseName  |
++-----------+----------+        +-----------+----------+      +----------+-------------+
+| 101       | Aman     |------->| 101       | C01      |<-----| C01      | DBMS        |
+| 102       | Riya     |------->| 102       | C02      |<-----| C02      | Networking  |
++-----------+----------+        +-----------+----------+      +----------+-------------+
+ Primary Key                    Foreign Keys                   Primary Key
+</pre>
+<p>In this example, StudentID identifies a student, CourseID identifies a course, and ENROLLMENT connects the two tables. This structure reduces unnecessary repetition and makes it easier to maintain related information.</p>
+
+<h3>Characteristics of Relational Model</h3>
+<ol>
+<li><strong>Data is stored in tables:</strong> Information is organized into relations consisting of rows and columns.</li>
+<li><strong>Unique rows:</strong> Each row should be distinguishable from every other row. A key is used to identify records uniquely.</li>
+<li><strong>Column names are unique within a table:</strong> Every column has a distinct name that identifies the type of information it stores.</li>
+<li><strong>Values in a column belong to a domain:</strong> A column contains values of a defined type or permitted set, such as integers, dates, or character strings.</li>
+<li><strong>Each cell contains a single value:</strong> At the logical level, each row-column intersection contains one atomic value.</li>
+<li><strong>Order is not important:</strong> The logical meaning of a relation does not depend on the order of its rows or columns.</li>
+<li><strong>Relationships are created through keys:</strong> Primary keys and foreign keys connect related tables.</li>
+<li><strong>Data manipulation is set-oriented:</strong> Operations can work on a set of rows rather than processing only one record at a time.</li>
+<li><strong>Integrity is maintained through constraints:</strong> Rules help keep stored data accurate and consistent.</li>
+</ol>
+<p><strong>Memory Trick:</strong> <em>T-U-N-D-A-O-K-S-I</em> — Tables, Unique rows, Named columns, Domain values, Atomic cells, Order-independent, Keys, Set operations, Integrity. Use the first letters as a quick revision cue.</p>
+
+<h3>Advantages of Relational Model</h3>
+<ol>
+<li><strong>Simple structure:</strong> Data is stored in familiar table form, so it is comparatively easy to understand.</li>
+<li><strong>Easy data retrieval:</strong> SQL makes it possible to search, filter, sort, and combine data efficiently.</li>
+<li><strong>Reduced data redundancy:</strong> Proper table design and normalization reduce unnecessary duplication.</li>
+<li><strong>Data consistency:</strong> Constraints help prevent invalid or conflicting data.</li>
+<li><strong>Data independence:</strong> Changes to the physical storage structure generally do not require changes to application programs.</li>
+<li><strong>Flexible relationships:</strong> Tables can be connected using primary keys and foreign keys.</li>
+<li><strong>Security:</strong> Permissions and views can restrict which data users are allowed to access.</li>
+<li><strong>Powerful query support:</strong> Relational algebra provides a formal foundation for operations, while SQL offers practical query facilities.</li>
+<li><strong>Reliable transaction processing:</strong> Relational DBMSs commonly support transaction properties such as atomicity, consistency, isolation, and durability (ACID).</li>
+</ol>
+<p><strong>Memory Trick:</strong> <em>S-E-R-C-I-F-S-Q-T</em> — Simple, Easy retrieval, Reduced redundancy, Consistency, Independence, Flexible links, Security, Queries, Transactions.</p>
+
+<h3>Disadvantages of Relational Model</h3>
+<ol>
+<li><strong>Complex table design:</strong> A large database may require many related tables and carefully planned keys.</li>
+<li><strong>Expensive joins:</strong> Queries that combine many large tables may require significant processing time and resources.</li>
+<li><strong>Limited suitability for some data:</strong> Highly connected, irregular, multimedia, or rapidly changing data may be more naturally represented by other database models in some situations.</li>
+<li><strong>Scaling challenges:</strong> Distributing and scaling some relational workloads across many servers can require careful design and administration.</li>
+<li><strong>Schema changes may be difficult:</strong> Changes to table structures can affect queries, applications, reports, and integrations.</li>
+<li><strong>Object-relational mismatch:</strong> Applications built around complex objects may need additional mapping between application objects and relational tables.</li>
+<li><strong>Strict structure:</strong> A predefined schema can make it less convenient to store records with very different structures.</li>
+</ol>
+<p><strong>Memory Trick:</strong> <em>C-J-L-S-S-O-S</em> — Complex design, Joins, Limited fit, Scaling, Schema changes, Object mismatch, Strict structure.</p>
+
+<h2>Codd's 12 Rules</h2>
+<p>Dr. Edgar F. Codd proposed a set of rules to describe the features expected from a true Relational Database Management System (RDBMS). The rules are numbered from 0 to 12, so the commonly used name “Codd's 12 Rules” includes Rule 0 and Rules 1–12. They provide a standard for evaluating how closely a database system follows the relational model.</p>
+<ol start="0">
+<li><strong>Foundation Rule:</strong> A system must manage the database entirely through its relational capabilities to qualify as relational.</li>
+<li><strong>Information Rule:</strong> All information in the database must be represented logically in one way only: as values in tables (rows and columns).</li>
+<li><strong>Guaranteed Access Rule:</strong> Every individual data value must be accessible by specifying the table name, a row-identifying value (key), and the column name.</li>
+<li><strong>Systematic Treatment of NULL Values:</strong> NULL values must be supported consistently to represent missing, unknown, or inapplicable information, independently of data type.</li>
+<li><strong>Dynamic Online Catalog Based on the Relational Model:</strong> The database description (catalog or metadata) must itself be represented in relational form and accessible using the same relational language.</li>
+<li><strong>Comprehensive Data Sublanguage Rule:</strong> The system must support at least one relational language for data definition, data manipulation, view definition, integrity rules, authorization, and transaction control.</li>
+<li><strong>View Updating Rule:</strong> Views that are theoretically updatable must be updatable by the system.</li>
+<li><strong>High-Level Insert, Update, and Delete Rule:</strong> The system must support set-level insert, update, and delete operations, not only record-at-a-time operations.</li>
+<li><strong>Physical Data Independence:</strong> Changes in physical storage or access methods should not require changes to application programs.</li>
+<li><strong>Logical Data Independence:</strong> Changes to the logical structure that preserve information should not unnecessarily require changes to applications or user views.</li>
+<li><strong>Integrity Independence:</strong> Integrity constraints must be definable in the relational language and stored in the catalog, rather than being hidden only inside application programs.</li>
+<li><strong>Distribution Independence:</strong> Users and applications should not need to know whether the database is stored at one location or distributed across multiple locations.</li>
+<li><strong>Non-Subversion Rule:</strong> If the system provides a low-level access method, it must not allow that method to bypass relational integrity rules or restrictions.</li>
+</ol>
+<p><strong>Quick Revision Trick:</strong> Remember the order by the key idea: <em>Foundation – Information – Access – NULL – Catalog – Language – Views – Set Operations – Physical Independence – Logical Independence – Integrity – Distribution – No Bypass.</em></p>
+
+<h2>Basic Concepts of Relations</h2>
+<p>This section focuses on the relation-related terms needed for this chapter. The basic meanings of attribute (column) and tuple (row) are assumed from the earlier chapter, so they are not repeated in detail here.</p>
+
+<h3>Relation</h3>
+<p>A relation is a table in a relational database. It consists of a set of rows and columns and represents information about one subject. For example, STUDENT is a relation that stores information about students.</p>
+<pre>
+STUDENT
++-----------+----------+-----+
+| StudentID | Name     | Age |
++-----------+----------+-----+
+| 101       | Aman     | 20  |
+| 102       | Riya     | 21  |
+| 103       | Kabir    | 19  |
++-----------+----------+-----+
+</pre>
+
+<h3>Relation Schema</h3>
+<p>A relation schema describes the structure of a relation. It specifies the relation name, its attributes, and often the constraints associated with those attributes. For example:</p>
+<pre>STUDENT(StudentID, Name, Age)</pre>
+<p>Here, STUDENT is the relation name, while StudentID, Name, and Age are its attributes. A primary key may be shown as part of the schema notation, for example: STUDENT(<u>StudentID</u>, Name, Age).</p>
+
+<h3>Relation Instance</h3>
+<p>A relation instance is the actual set of rows stored in a relation at a particular moment. The schema describes the structure; the instance contains the current data. If a new student is inserted or an existing student's details are updated, the relation instance changes, but the schema may remain the same.</p>
+
+<h3>Subschema</h3>
+<p>A subschema is a user- or application-specific view of part of the overall database schema. It describes only the data structure or view that a particular user or application needs. For example, a student portal may show StudentID, Name, and Course, while the accounts department may access StudentID, Name, and FeeStatus.</p>
+<pre>
+Complete STUDENT information:
+STUDENT(StudentID, Name, DateOfBirth, Address, Phone, FeeStatus, Course)
+
+Student Portal Subschema:
+STUDENT_PORTAL(StudentID, Name, Course)
+
+Accounts Subschema:
+STUDENT_ACCOUNTS(StudentID, Name, FeeStatus)
+</pre>
+
+<h3>Difference Between Schema and Subschema</h3>
+<table border="1">
+<tr><th>Schema</th><th>Subschema</th></tr>
+<tr><td>Describes the overall logical structure of the database or a relation.</td><td>Describes a selected part or user-specific view of the database.</td></tr>
+<tr><td>Defines the complete set of relevant data structures.</td><td>Shows only the data required by a particular user or application.</td></tr>
+<tr><td>Used by database designers and administrators to define database structure.</td><td>Used to present a limited view to users or applications.</td></tr>
+<tr><td>Example: STUDENT(StudentID, Name, Address, Phone, FeeStatus).</td><td>Example: STUDENT_VIEW(StudentID, Name).</td></tr>
+</table>
+
+<h3>Cardinality of a Relation</h3>
+<p>The cardinality of a relation is the total number of tuples (rows) currently present in that relation. In simple words, it tells us how many records a table contains. Cardinality can change when rows are inserted or deleted.</p>
+<pre>
+STUDENT
++-----------+----------+
+| StudentID | Name     |
++-----------+----------+
+| 101       | Aman     |
+| 102       | Riya     |
+| 103       | Kabir    |
++-----------+----------+
+
+Number of rows = 3
+Cardinality = 3
+</pre>
+<p><strong>Note:</strong> Cardinality means the number of rows in a relation. Degree means the number of columns (attributes) in a relation.</p>
+
+<h2>Relational Model Constraints</h2>
+<p>Relational constraints are rules applied to tables to ensure that the data stored in a database is valid, accurate, and consistent. They prevent invalid values, duplicate identification, and incorrect relationships between tables.</p>
+
+<h3>Domain Constraints</h3>
+<p>A domain constraint specifies the permitted set of values for an attribute. It controls the data type, format, range, or allowed values of a column.</p>
+<p><strong>Real-life example:</strong> In a college database, Age may be restricted to integers from 16 to 100, and Gender may be restricted to values selected from an allowed list.</p>
+<pre>
+STUDENT
++-----------+------+--------+
+| StudentID | Age  | Status |
++-----------+------+--------+
+| 101       | 20   | Active |
+| 102       | 21   | Active |
++-----------+------+--------+
+
+Age domain: whole numbers from 16 to 100
+Status domain: {Active, Inactive}
+Invalid examples: Age = 'Twenty', Status = 'Unknown'
+</pre>
+
+<h3>Tuple Uniqueness Constraint</h3>
+<p>A tuple uniqueness constraint requires each row in a relation to be distinguishable from every other row. In practice, one or more attributes are selected as a key so that two records cannot have the same key value.</p>
+<p><strong>Real-life example:</strong> Two students may have the same name, but they must not have the same StudentID.</p>
+<pre>
+Valid:
++-----------+--------+
+| StudentID | Name   |
++-----------+--------+
+| 101       | Aman   |
+| 102       | Aman   |
++-----------+--------+
+
+Invalid if StudentID is a key:
++-----------+--------+
+| StudentID | Name   |
++-----------+--------+
+| 101       | Aman   |
+| 101       | Riya   |  <- duplicate key value
++-----------+--------+
+</pre>
+
+<h3>Key Constraints</h3>
+<p>A key constraint ensures that a key attribute or combination of attributes uniquely identifies each tuple in a relation. A candidate key is a minimal set of attributes that uniquely identifies a row. One candidate key is selected as the primary key; other candidate keys are alternate keys.</p>
+<p><strong>Real-life example:</strong> In STUDENT(StudentID, Email, Name), both StudentID and Email may uniquely identify a student. If StudentID is selected as the primary key, Email can be an alternate key and may also be declared UNIQUE.</p>
+
+<h3>Integrity Constraints</h3>
+<p>Integrity constraints are rules that maintain correctness and consistency of data in a database. Two major forms are entity integrity and referential integrity.</p>
+
+<h4>Entity Integrity Constraint</h4>
+<p>Entity integrity states that the primary key of a relation must be unique and must not contain NULL values. This ensures that every row can be identified reliably.</p>
+<p><strong>Real-life example:</strong> Every student must have a StudentID. A record with a missing StudentID or a duplicate StudentID is not valid when StudentID is the primary key.</p>
+<pre>
+STUDENT(StudentID PRIMARY KEY, Name)
+
+Valid:   (101, 'Aman')
+Invalid: (NULL, 'Riya')  -> primary key cannot be NULL
+Invalid: (101, 'Kabir') -> duplicate primary key
+</pre>
+
+<h4>Referential Integrity Constraint</h4>
+<p>Referential integrity ensures that a foreign key value in one relation refers to an existing primary key (or candidate key) value in the referenced relation, unless NULL is permitted by the design.</p>
+<p><strong>Real-life example:</strong> Every CourseID entered in ENROLLMENT must already exist in the COURSE table.</p>
+<pre>
+COURSE                         ENROLLMENT
++----------+----------+        +-----------+----------+
+| CourseID | Name     |        | StudentID | CourseID |
++----------+----------+        +-----------+----------+
+| C01      | DBMS     |<-------| 101       | C01      |
+| C02      | Python   |        | 102       | C02      |
++----------+----------+        +-----------+----------+
+
+C01 and C02 are valid references.
+C99 in ENROLLMENT is invalid if C99 does not exist in COURSE.
+</pre>
+
+<h3>Entity Constraints</h3>
+<p>Entity constraints are rules that ensure each entity record can be identified and that essential identifying data is valid. In the relational model, the central entity-integrity requirement is that a primary key must be unique and NOT NULL. Entity constraints are therefore closely connected with primary-key and entity-integrity rules.</p>
+
+<h2>Relational Algebra</h2>
+<p>Relational Algebra is a formal, procedural query language used to perform operations on relations (tables). It takes one or more relations as input and produces a new relation as output. It forms an important theoretical foundation of relational databases and helps explain how database queries are processed.</p>
+<p>Relational algebra is important for DBMS examinations, practical query understanding, and technical interviews because it explains the logic behind operations such as selection, projection, union, difference, and join.</p>
+
+<h3>Basic Operations of Relational Algebra</h3>
+<p>The basic set operations are Union, Intersection, Set Difference, and Cartesian Product. Union, intersection, and difference require union-compatible relations: both relations must have the same number of attributes and corresponding attributes must have compatible domains.</p>
+
+<h3>Union Operation (∪)</h3>
+<p>Union combines all tuples from two union-compatible relations and returns each tuple only once. It includes tuples that appear in either relation or in both relations.</p>
+<p><strong>Example:</strong> Suppose CS_STUDENTS and IT_STUDENTS contain the StudentID values of students in two groups.</p>
+<pre>
+CS_STUDENTS             IT_STUDENTS
++-----------+           +-----------+
+| StudentID |           | StudentID |
++-----------+           +-----------+
+| 101       |           | 102       |
+| 102       |           | 103       |
++-----------+           +-----------+
+
+CS_STUDENTS ∪ IT_STUDENTS
++-----------+
+| StudentID |
++-----------+
+| 101       |
+| 102       |
+| 103       |
++-----------+
+</pre>
+<p><strong>Relational Algebra Expression:</strong> CS_STUDENTS ∪ IT_STUDENTS</p>
+
+<h3>Intersection Operation (∩)</h3>
+<p>Intersection returns only those tuples that are common to both union-compatible relations.</p>
+<pre>
+CS_STUDENTS             IT_STUDENTS
++-----------+           +-----------+
+| StudentID |           | StudentID |
++-----------+           +-----------+
+| 101       |           | 102       |
+| 102       |           | 103       |
++-----------+           +-----------+
+
+CS_STUDENTS ∩ IT_STUDENTS
++-----------+
+| StudentID |
++-----------+
+| 102       |
++-----------+
+</pre>
+<p><strong>Relational Algebra Expression:</strong> CS_STUDENTS ∩ IT_STUDENTS</p>
+
+<h3>Set Difference Operation (−)</h3>
+<p>Set Difference returns tuples that are present in the first relation but not present in the second relation. The order of relations matters: A − B is not generally the same as B − A.</p>
+<pre>
+A                         B
++-----------+             +-----------+
+| StudentID |             | StudentID |
++-----------+             +-----------+
+| 101       |             | 102       |
+| 102       |             | 103       |
++-----------+             +-----------+
+
+A − B
++-----------+
+| StudentID |
++-----------+
+| 101       |
++-----------+
+</pre>
+<p><strong>Relational Algebra Expression:</strong> A − B</p>
+
+<h3>Cartesian Product Operation (×)</h3>
+<p>Cartesian Product combines every tuple of the first relation with every tuple of the second relation. If relation A contains m tuples and relation B contains n tuples, then A × B contains m × n tuples.</p>
+<p><strong>Real-life example:</strong> A shop has two shirt sizes and three colours. A Cartesian product can generate every possible size-colour combination.</p>
+<pre>
+SIZE                     COLOUR
++------+                 +--------+
+| Size |                 | Colour |
++------+                 +--------+
+| S    |                 | Red    |
+| M    |                 | Blue   |
+                         | Black  |
+                         +--------+
+
+SIZE × COLOUR
++------+--------+
+| Size | Colour |
++------+--------+
+| S    | Red    |
+| S    | Blue   |
+| S    | Black  |
+| M    | Red    |
+| M    | Blue   |
+| M    | Black  |
++------+--------+
+
+Number of output rows = 2 × 3 = 6
+</pre>
+
+<h2>Additional Relational Algebra Operations</h2>
+<p>Additional relational algebra operations make it easier to retrieve specific columns, select rows, compare groups, rename relations, and combine related data. These operations are widely used to express practical database queries.</p>
+
+<h3>Projection Operation (π)</h3>
+<p>Projection selects specified columns (attributes) from a relation. It removes duplicate rows from the result because a relation is a set of tuples.</p>
+<p><strong>Real-life example:</strong> A college wants to display only the names of students, not their IDs or phone numbers.</p>
+<pre>
+STUDENT
++-----------+----------+-----+
+| StudentID | Name     | Age |
++-----------+----------+-----+
+| 101       | Aman     | 20  |
+| 102       | Riya     | 21  |
+| 103       | Kabir    | 19  |
++-----------+----------+-----+
+
+π Name (STUDENT)
++----------+
+| Name     |
++----------+
+| Aman     |
+| Riya     |
+| Kabir    |
++----------+
+</pre>
+<p><strong>Expression:</strong> π<sub>Name</sub>(STUDENT)</p>
+
+<h3>Selection Operation (σ)</h3>
+<p>Selection chooses rows (tuples) from a relation that satisfy a specified condition. It is used to filter records. Common comparison operators include =, ≠, &gt;, &lt;, ≥, and ≤.</p>
+<p><strong>Real-life example:</strong> A college wants to find students whose Age is greater than 20.</p>
+<pre>
+STUDENT
++-----------+----------+-----+
+| StudentID | Name     | Age |
++-----------+----------+-----+
+| 101       | Aman     | 20  |
+| 102       | Riya     | 21  |
+| 103       | Kabir    | 19  |
++-----------+----------+-----+
+
+σ Age > 20 (STUDENT)
++-----------+----------+-----+
+| StudentID | Name     | Age |
++-----------+----------+-----+
+| 102       | Riya     | 21  |
++-----------+----------+-----+
+</pre>
+<p><strong>Expression:</strong> σ<sub>Age &gt; 20</sub>(STUDENT)</p>
+
+<h3>Division Operation (÷)</h3>
+<p>Division is used to answer queries that involve the phrase “for all”. It finds values in one relation that are associated with every value in another relation.</p>
+<p><strong>Real-life example:</strong> A training institute wants to find students who have completed all required courses. ENROLLED(StudentID, CourseID) stores course registrations, while REQUIRED(CourseID) stores the required courses.</p>
+<pre>
+ENROLLED                         REQUIRED
++-----------+----------+         +----------+
+| StudentID | CourseID |         | CourseID |
++-----------+----------+         +----------+
+| 101       | C1       |         | C1       |
+| 101       | C2       |         | C2       |
+| 102       | C1       |         +----------+
+| 103       | C1       |
+| 103       | C2       |
++-----------+----------+
+
+ENROLLED ÷ REQUIRED
++-----------+
+| StudentID |
++-----------+
+| 101       |
+| 103       |
++-----------+
+
+Students 101 and 103 have completed every required course.
+</pre>
+<p><strong>Expression:</strong> ENROLLED ÷ REQUIRED</p>
+
+<h3>Rename Operation (ρ)</h3>
+<p>Rename changes the name of a relation or its attributes in a relational algebra expression. It is useful when the same relation is used more than once or when shorter, clearer names are required.</p>
+<p><strong>Real-life example:</strong> A query may use EMPLOYEE twice to compare an employee with their manager. Temporary names such as E and M make the expression easier to understand.</p>
+<pre>
+Original relation:
+EMPLOYEE(EmpID, EmpName, ManagerID)
+
+Rename relation:
+ρ E (EMPLOYEE)
+
+Rename relation and attributes (illustrative notation):
+ρ E(EID, Name, MID) (EMPLOYEE)
+</pre>
+<p><strong>Expression:</strong> ρ<sub>E</sub>(EMPLOYEE)</p>
+
+<h3>Join Operation (⋈)</h3>
+<p>Join combines related tuples from two relations based on a matching condition. It is used when required information is stored in multiple tables.</p>
+<p><strong>Real-life example:</strong> Student names are stored in STUDENT and course names are stored in COURSE. ENROLLMENT connects the two, allowing the college to display which student is enrolled in which course.</p>
+<pre>
+STUDENT                         ENROLLMENT
++-----------+----------+        +-----------+----------+
+| StudentID | Name     |        | StudentID | CourseID |
++-----------+----------+        +-----------+----------+
+| 101       | Aman     |<-------| 101       | C01      |
+| 102       | Riya     |<-------| 102       | C02      |
++-----------+----------+        +-----------+----------+
+
+COURSE
++----------+-------------+
+| CourseID | CourseName  |
++----------+-------------+
+| C01      | DBMS        |
+| C02      | Networking  |
++----------+-------------+
+
+Joined Result (conceptual):
++-----------+----------+-------------+
+| StudentID | Name     | CourseName  |
++-----------+----------+-------------+
+| 101       | Aman     | DBMS        |
+| 102       | Riya     | Networking  |
++-----------+----------+-------------+
+</pre>
+
+<h4>Types of Join</h4>
+<p><strong>1. Inner Join:</strong> Returns only the rows that have matching values in both relations.</p>
+<pre>
+A: ID 1, 2, 3       B: ID 2, 3, 4
+INNER JOIN result:  ID 2, 3
+</pre>
+<p><strong>2. Equi Join:</strong> A join that uses an equality (=) condition between attributes of two relations. Both join columns may appear in the result unless a projection removes one.</p>
+<pre>
+STUDENT ⋈ STUDENT.DeptID = DEPARTMENT.DeptID DEPARTMENT
+</pre>
+<p><strong>3. Natural Join:</strong> Automatically joins relations using attributes that have the same name and compatible domains. The common join attribute is represented once in the natural-join result.</p>
+<pre>
+STUDENT(StudentID, Name, DeptID)
+DEPARTMENT(DeptID, DeptName)
+
+STUDENT ⋈ DEPARTMENT
+Matching attribute: DeptID
+</pre>
+<p><strong>4. Left Outer Join:</strong> Returns all rows from the left relation and matching rows from the right relation. If no match exists, right-side attributes contain NULL.</p>
+<p><strong>5. Right Outer Join:</strong> Returns all rows from the right relation and matching rows from the left relation. If no match exists, left-side attributes contain NULL.</p>
+<p><strong>6. Full Outer Join:</strong> Returns all matching and non-matching rows from both relations. Missing values on either side are represented by NULL.</p>
+<pre>
+LEFT OUTER JOIN  : all rows from left + matching rows from right
+RIGHT OUTER JOIN : all rows from right + matching rows from left
+FULL OUTER JOIN  : all rows from both sides, matched where possible
+</pre>
+
+<h3>Difference Between Selection and Projection</h3>
+<table border="1">
+<tr><th>Selection (σ)</th><th>Projection (π)</th></tr>
+<tr><td>Selects rows from a relation.</td><td>Selects columns from a relation.</td></tr>
+<tr><td>Uses a condition to filter tuples.</td><td>Uses attribute names to choose columns.</td></tr>
+<tr><td>Usually keeps the same number of columns.</td><td>Usually keeps the same number of rows before duplicate elimination, but may reduce columns and remove duplicate tuples.</td></tr>
+<tr><td>Example: σ Age &gt; 20(STUDENT)</td><td>Example: π Name(STUDENT)</td></tr>
+</table>
+
+<h2>Converting E-R Model into Relational Model</h2>
+<p>Converting an E-R Model into a Relational Model means transforming entities, attributes, and relationships from an E-R diagram into relational tables. During conversion, entity sets become tables, attributes become columns, and keys and foreign keys are used to represent relationships.</p>
+
+<h3>Step 1: Convert Strong Entity Sets</h3>
+<p>Each strong entity set is converted into a separate relation. Its simple attributes become columns, and its key attribute becomes the primary key.</p>
+<p><strong>Example:</strong> A STUDENT entity with StudentID, Name, and Age becomes the STUDENT relation.</p>
+<pre>
+E-R Entity: STUDENT
+Attributes: StudentID (Key), Name, Age
+
+Relational Table:
+STUDENT(StudentID PRIMARY KEY, Name, Age)
+</pre>
+
+<h3>Step 2: Convert Weak Entity Sets</h3>
+<p>A weak entity set is converted into a separate relation. The primary key of its owner (strong) entity is included as a foreign key. The partial key of the weak entity is combined with the owner's key to form a composite primary key.</p>
+<p><strong>Example:</strong> A DEPENDENT belongs to an EMPLOYEE. DependentName is a partial key.</p>
+<pre>
+EMPLOYEE(EmpID PRIMARY KEY, EmpName)
+DEPENDENT(EmpID, DependentName, Age)
+
+DEPENDENT primary key: (EmpID, DependentName)
+EmpID is also a foreign key referencing EMPLOYEE(EmpID).
+</pre>
+
+<h3>Step 3: Convert Simple and Composite Attributes</h3>
+<p>A simple attribute becomes one column. A composite attribute is divided into its component attributes, and those components become separate columns.</p>
+<p><strong>Example:</strong> Name may be divided into FirstName and LastName; Address may be divided into Street, City, and PINCode.</p>
+<pre>
+E-R Attributes:
+STUDENT(StudentID, Name, Address)
+Name = (FirstName, LastName)
+Address = (Street, City, PINCode)
+
+Relational Table:
+STUDENT(StudentID, FirstName, LastName, Street, City, PINCode)
+</pre>
+
+<h3>Step 4: Convert Multivalued Attributes</h3>
+<p>A multivalued attribute is converted into a separate relation. The primary key of the original entity is included in the new relation as a foreign key. The combined key generally becomes the primary key of the new relation.</p>
+<p><strong>Example:</strong> A student may have more than one phone number.</p>
+<pre>
+STUDENT(StudentID PRIMARY KEY, Name)
+STUDENT_PHONE(StudentID, PhoneNumber)
+
+STUDENT_PHONE primary key: (StudentID, PhoneNumber)
+StudentID references STUDENT(StudentID).
+</pre>
+
+<h3>Step 5: Convert Derived Attributes</h3>
+<p>A derived attribute is generally not stored as a separate column if it can be calculated from other stored attributes. It is calculated when required.</p>
+<p><strong>Example:</strong> Age can be calculated from DateOfBirth and the current date, so the database may store DateOfBirth rather than storing Age as a value that becomes outdated.</p>
+<pre>
+STUDENT(StudentID, Name, DateOfBirth)
+Age = calculated from DateOfBirth when required
+</pre>
+
+<h3>Step 6: Convert One-to-One (1:1) Relationship</h3>
+<p>For a one-to-one relationship, the primary key of one relation is added as a foreign key to the other relation. It is usually placed on the side with total participation to avoid unnecessary NULL values. A UNIQUE constraint is used to maintain the one-to-one condition.</p>
+<p><strong>Real-life example:</strong> Each person is assigned one passport, and each passport belongs to one person.</p>
+<pre>
+PERSON(PersonID PRIMARY KEY, PersonName)
+PASSPORT(PassportNo PRIMARY KEY, IssueDate, PersonID UNIQUE FOREIGN KEY)
+
+PersonID in PASSPORT references PERSON(PersonID).
+UNIQUE ensures that one person is not linked to multiple passport rows in this relationship design.
+</pre>
+
+<h3>Step 7: Convert One-to-Many (1:N) Relationship</h3>
+<p>For a one-to-many relationship, the primary key of the “one” side is added as a foreign key to the relation on the “many” side.</p>
+<p><strong>Real-life example:</strong> One department can have many employees, but each employee belongs to one department.</p>
+<pre>
+DEPARTMENT(DeptID PRIMARY KEY, DeptName)
+EMPLOYEE(EmpID PRIMARY KEY, EmpName, DeptID FOREIGN KEY)
+
+DeptID in EMPLOYEE references DEPARTMENT(DeptID).
+</pre>
+
+<h3>Step 8: Convert Many-to-One (N:1) Relationship</h3>
+<p>A many-to-one relationship is the same relationship viewed in the reverse direction of a one-to-many relationship. The primary key of the “one” side is placed as a foreign key on the “many” side.</p>
+<p><strong>Real-life example:</strong> Many employees work in one department. DeptID is therefore stored as a foreign key in EMPLOYEE.</p>
+<pre>
+EMPLOYEE(EmpID PRIMARY KEY, EmpName, DeptID FOREIGN KEY)
+DEPARTMENT(DeptID PRIMARY KEY, DeptName)
+</pre>
+
+<h3>Step 9: Convert Many-to-Many (M:N) Relationship</h3>
+<p>A many-to-many relationship is converted into a new relation. The primary keys of both participating relations are included in the new relation as foreign keys. Their combination usually forms the composite primary key.</p>
+<p><strong>Real-life example:</strong> A student can enroll in many courses, and each course can have many students.</p>
+<pre>
+STUDENT(StudentID PRIMARY KEY, Name)
+COURSE(CourseID PRIMARY KEY, CourseName)
+ENROLLMENT(StudentID, CourseID, EnrollDate)
+
+ENROLLMENT primary key: (StudentID, CourseID)
+StudentID references STUDENT(StudentID).
+CourseID references COURSE(CourseID).
+</pre>
+
+<h3>Step 10: Convert Relationships Having Attributes</h3>
+<p>If a relationship has its own attributes, those attributes must also be stored. For an M:N relationship, they are placed in the new relationship relation. For a 1:N relationship, they can generally be placed on the many-side relation when that design correctly represents the relationship.</p>
+<p><strong>Real-life example:</strong> ENROLLMENT may have EnrollDate and Grade. These details describe the student's enrollment in a particular course, not the student or course alone.</p>
+<pre>
+ENROLLMENT(StudentID, CourseID, EnrollDate, Grade)
+Primary key: (StudentID, CourseID)
+Foreign keys: StudentID, CourseID
+</pre>
+
+<h3>Complete E-R to Relational Model Conversion Example</h3>
+<p>Consider a college database with STUDENT and COURSE entities. A student can enroll in many courses, and each course can have many students. The ENROLLS relationship has EnrollDate and Grade attributes. This is an M:N relationship, so it is converted into a separate ENROLLMENT relation.</p>
+<pre>
+E-R MODEL (Conceptual)
+
++------------------+       M       +------------------+
+|     STUDENT      |---------------|      COURSE      |
++------------------+    ENROLLS    +------------------+
+| StudentID (Key)  |               | CourseID (Key)   |
+| Name             |               | CourseName       |
++------------------+               +------------------+
+                         |
+                  EnrollDate, Grade
+
+                 M : N Relationship
+
+RELATIONAL MODEL (Tables)
+
+STUDENT(
+    StudentID PRIMARY KEY,
+    Name
+)
+
+COURSE(
+    CourseID PRIMARY KEY,
+    CourseName
+)
+
+ENROLLMENT(
+    StudentID FOREIGN KEY,
+    CourseID FOREIGN KEY,
+    EnrollDate,
+    Grade,
+    PRIMARY KEY (StudentID, CourseID)
+)
+</pre>
+<p>The ENROLLMENT table resolves the many-to-many relationship. It stores one row for each student-course combination and also stores the attributes that belong to the enrollment relationship.</p>
+
+<h2>Important Relational Algebra Symbols</h2>
+<table border="1">
+<tr><th>Symbol</th><th>Operation</th><th>Purpose</th></tr>
+<tr><td>∪</td><td>Union</td><td>Combines tuples from two union-compatible relations.</td></tr>
+<tr><td>∩</td><td>Intersection</td><td>Returns common tuples.</td></tr>
+<tr><td>−</td><td>Set Difference</td><td>Returns tuples in the first relation but not the second.</td></tr>
+<tr><td>×</td><td>Cartesian Product</td><td>Combines every tuple of one relation with every tuple of another.</td></tr>
+<tr><td>π</td><td>Projection</td><td>Selects columns.</td></tr>
+<tr><td>σ</td><td>Selection</td><td>Selects rows based on a condition.</td></tr>
+<tr><td>÷</td><td>Division</td><td>Finds values related to all values in another relation.</td></tr>
+<tr><td>ρ</td><td>Rename</td><td>Renames a relation or its attributes.</td></tr>
+<tr><td>⋈</td><td>Join</td><td>Combines related tuples from relations.</td></tr>
+</table>
+
+<h2>Chapter Revision</h2>
+<ul>
+<li>The Relational Model stores data in relations (tables).</li>
+<li>Dr. Edgar F. Codd proposed the relational model in 1970.</li>
+<li>Codd's rules describe the expected capabilities of a relational DBMS.</li>
+<li>A relation schema describes the structure; a relation instance contains the current rows.</li>
+<li>A subschema provides a user-specific view of database information.</li>
+<li>Cardinality is the number of rows; degree is the number of columns.</li>
+<li>Constraints maintain valid and consistent data.</li>
+<li>Relational Algebra is a formal language for operations on relations.</li>
+<li>Selection (σ) selects rows; Projection (π) selects columns.</li>
+<li>Join combines related rows; Division is useful for “for all” queries.</li>
+<li>E-R entities and relationships are transformed into relations using primary keys and foreign keys.</li>
+</ul>
+
+</body>
+</html>

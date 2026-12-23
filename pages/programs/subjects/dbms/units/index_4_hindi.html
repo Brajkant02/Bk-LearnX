@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Relational Database Design</title>
+</head>
+<body>
+<h1>Relational Database Design</h1>
+<h2>Relational Database Design</h2>
+<p>Relational Database Design वह प्रक्रिया है जिसमें Data को व्यवस्थित और उचित संरचना वाली Tables में रखा जाता है, ताकि Data को आसानी से Store, Access और Manage किया जा सके। एक अच्छा Relational Database Design अनावश्यक Data Duplication को कम करता है, Data की Accuracy बनाए रखता है और Information को Insert, Update, Delete तथा Retrieve करना आसान बनाता है। विश्वसनीय Database Structure तैयार करने के लिए इसमें Functional Dependencies, Decomposition और Normalization जैसी Concepts का उपयोग किया जाता है।</p>
+<h3>Purpose of Relational Database Design</h3>
+<p>Relational Database Design का मुख्य Purpose संबंधित Information को Logical और Systematic तरीके से व्यवस्थित करना है। इसमें उचित Attributes और Relationships वाली Tables बनाई जाती हैं, ताकि प्रत्येक जानकारी को सही स्थान पर Store किया जा सके।</p>
+<ul>
+<li>अनावश्यक Data Redundancy को कम करना।</li>
+<li>Insertion, Update और Deletion Anomalies को रोकना।</li>
+<li>Data की Accuracy और Consistency बनाए रखना।</li>
+<li>Tables के बीच उचित Relationships स्थापित करना।</li>
+<li>Database Operations को आसान और अधिक Efficient बनाना।</li>
+<li>भविष्य में होने वाले Changes और Database Expansion को Support करना।</li>
+</ul>
+<h3>Need for Relational Database Design</h3>
+<p>यदि Database का Design सही तरीके से नहीं किया गया है, तो एक ही Information अलग-अलग Rows या Tables में बार-बार Store हो सकती है। इससे Data में Inconsistency आ सकती है और Database को Maintain करना कठिन हो जाता है। Proper Design आवश्यक है, ताकि Data को Logical तरीके से Store किया जाए, Dependencies को सही ढंग से Handle किया जाए और एक स्थान पर किए गए Changes के कारण दूसरी जगह अनचाही Problems उत्पन्न न हों।</p>
+<h3>Characteristics of a Good Relational Database Design</h3>
+<ul>
+<li><strong>Minimum Redundancy:</strong><br/>
+    एक ही Information को बिना आवश्यकता के कई स्थानों पर Store नहीं करना चाहिए।</li>
+<li><strong>Data Consistency:</strong><br/>
+    Database में किसी Information का Reference जहाँ भी हो, उसका सही Value समान बना रहना चाहिए।</li>
+<li><strong>Data Integrity:</strong><br/>
+    Constraints यह सुनिश्चित करने चाहिए कि Stored Data निर्धारित Rules का पालन करे।</li>
+<li><strong>Proper Relationships:</strong><br/>
+    Tables को उचित Keys और Relationships के माध्यम से Connect किया जाना चाहिए।</li>
+<li><strong>Easy Maintenance:</strong><br/>
+    Database की Structure ऐसी होनी चाहिए कि Data को बिना अनावश्यक कठिनाई के Insert, Update और Delete किया जा सके।</li>
+<li><strong>Efficient Data Access:</strong><br/>
+    Data को इस प्रकार व्यवस्थित करना चाहिए कि आवश्यक Information को प्रभावी ढंग से Retrieve किया जा सके।</li>
+</ul>
+<h2>Data Redundancy</h2>
+<p>Data Redundancy तब होती है जब एक ही Information Database में एक से अधिक बार Store की जाती है। उदाहरण के लिए, यदि किसी Student का Name और Address उसकी Course Details वाली प्रत्येक Row में दोहराया जाता है, तो एक ही Information अनावश्यक रूप से Store हो रही है। कुछ विशेष परिस्थितियों में Data की Duplication आवश्यक हो सकती है, लेकिन अनियंत्रित Redundancy Storage Space को व्यर्थ करती है और Data Inconsistency उत्पन्न कर सकती है।</p>
+<h3>Causes of Data Redundancy</h3>
+<ul>
+<li><strong>Improper Database Design:</strong><br/>
+    जब Tables की Planning सही तरीके से नहीं की जाती, तब एक ही Information कई Rows या Tables में Store हो सकती है।</li>
+<li><strong>Repeated Data Entry:</strong><br/>
+    प्रत्येक Transaction या Record के लिए समान Details को दोबारा Enter किया जा सकता है।</li>
+<li><strong>Combining Unrelated Information:</strong><br/>
+    अलग-अलग Entities की Details को एक ही Table में Store करने से Values बार-बार दोहराई जा सकती हैं।</li>
+<li><strong>Absence of Normalization:</strong><br/>
+    जब Database को Properly Normalize नहीं किया जाता, तब उसकी Structure में अनावश्यक Duplication बनी रह सकती है।</li>
+</ul>
+<h3>Problems Caused by Data Redundancy</h3>
+<ul>
+<li><strong>Wastage of Storage:</strong><br/>
+    बार-बार Store की गई Values अतिरिक्त Storage Space लेती हैं।</li>
+<li><strong>Data Inconsistency:</strong><br/>
+    एक ही Information की अलग-अलग Copies में अलग-अलग Values हो सकती हैं।</li>
+<li><strong>Difficult Maintenance:</strong><br/>
+    एक ही Information को कई स्थानों पर Change करना पड़ सकता है।</li>
+<li><strong>More Chances of Errors:</strong><br/>
+    Data को बार-बार Enter करने से गलतियाँ होने की संभावना बढ़ जाती है।</li>
+<li><strong>Updating Anomalies:</strong><br/>
+    किसी Value के प्रत्येक Repeated Record में Changes एक समान तरीके से लागू नहीं हो पाते।</li>
+</ul>
+<h3>Updating Anomalies</h3>
+<p>Updating Anomalies वे Problems हैं जो तब उत्पन्न होती हैं जब Database Table में Redundant Information मौजूद होती है और किसी Change को सभी Repeated Records में सही तरीके से Apply नहीं किया जाता। Anomalies के कारण Database Operations अविश्वसनीय हो सकते हैं। इन्हें सामान्यतः Normalization के माध्यम से कम किया जाता है।</p>
+<h3>Types of Updating Anomalies</h3>
+<ul>
+<li><strong>Insertion Anomaly:</strong><br/>
+    Insertion Anomaly तब होती है जब किसी Information को Table में Add करने के लिए उससे असंबंधित दूसरी Information को भी Add करना आवश्यक हो जाता है। उदाहरण के लिए, यदि Course और Student की Details एक ही Table में Store हैं, तो किसी नए Course को तब तक Record नहीं किया जा सकता जब तक उसमें कम-से-कम एक Student Enroll न हो।</li>
+<li><strong>Update Anomaly:</strong><br/>
+    Update Anomaly तब होती है जब एक ही Information कई Rows में मौजूद होती है और उसे प्रत्येक Row में Change करना पड़ता है। यदि किसी एक Row को Update नहीं किया जाता, तो Database में एक ही Information की अलग-अलग Values हो सकती हैं।</li>
+<li><strong>Deletion Anomaly:</strong><br/>
+    Deletion Anomaly तब होती है जब किसी एक Record को Delete करने पर अनजाने में दूसरी उपयोगी Information भी Delete हो जाती है। उदाहरण के लिए, किसी Course में Enroll एकमात्र Student का Record Delete करने पर उस Course की एकमात्र उपलब्ध Details भी हट सकती हैं।</li>
+</ul>
+<h3>Real-Life Example of Updating Anomalies</h3>
+<p>एक ऐसी College Table पर विचार कीजिए जिसमें Student ID, Student Name, Course ID, Course Name और Course Coordinator को एक ही Table में Store किया गया है।</p>
+<table border="1">
+<tr><th>Student ID</th><th>Student Name</th><th>Course ID</th><th>Course Name</th><th>Course Coordinator</th></tr>
+<tr><td>101</td><td>Aman</td><td>C01</td><td>PGDCA</td><td>Mr. Sharma</td></tr>
+<tr><td>102</td><td>Neha</td><td>C01</td><td>PGDCA</td><td>Mr. Sharma</td></tr>
+<tr><td>103</td><td>Ravi</td><td>C02</td><td>DSML</td><td>Mrs. Verma</td></tr>
+</table>
+<p>यदि PGDCA के Coordinator Mr. Sharma के स्थान पर Mr. Gupta हो जाते हैं, तो Course C01 वाली प्रत्येक Row में इस Value को Update करना होगा। यदि केवल एक Row को Change किया जाता है, तो एक ही Course के लिए Table में दो अलग-अलग Coordinators दिखाई देंगे। Course की Information बार-बार Store होने के कारण उत्पन्न होने वाली यह Update Anomaly है।</p>
+<h2>Functional Dependency</h2>
+<p>Functional Dependency किसी Relation में Attributes के दो Sets के बीच ऐसा Relationship है, जिसमें एक Attribute या Attributes का Set दूसरे Attribute या Attributes के Set की Value को Determine करता है। इसे X → Y के रूप में Represent किया जाता है, जहाँ X, Y को Determine करता है। यदि X की Value समान है, तो प्रत्येक Valid Record में Y की Value भी समान होनी चाहिए।</p>
+<h3>Determinant and Dependent Attributes</h3>
+<ul>
+<li><strong>Determinant Attribute:</strong><br/>
+    Functional Dependency के Left Side में मौजूद Attribute या Attributes के Group को Determinant कहा जाता है, क्योंकि यह किसी दूसरे Attribute की Value को Determine करता है।</li>
+<li><strong>Dependent Attribute:</strong><br/>
+    Right Side में मौजूद Attribute या Attributes के Group को Dependent Attribute कहा जाता है, क्योंकि इसकी Value Determinant पर निर्भर करती है।</li>
+</ul>
+<p>उदाहरण के लिए, Student_ID → Student_Name का अर्थ है कि Student_ID, Student_Name को Determine करता है। यहाँ Student_ID, Determinant है और Student_Name, Dependent Attribute है।</p>
+<h3>Types of Functional Dependency</h3>
+<ul>
+<li><strong>Trivial Functional Dependency:</strong><br/>
+    Functional Dependency को Trivial कहा जाता है, जब Right Side के Attributes पहले से ही Left Side के Attributes में शामिल होते हैं। उदाहरण के लिए, {Student_ID, Student_Name} → Student_Name एक Trivial Dependency है, क्योंकि Student_Name पहले से ही Left Side के Attribute Set का हिस्सा है।</li>
+<li><strong>Non-Trivial Functional Dependency:</strong><br/>
+    Functional Dependency को Non-Trivial कहा जाता है, जब Right Side का कम-से-कम एक Attribute, Left Side के Attribute Set में शामिल नहीं होता। उदाहरण के लिए, Student_ID → Student_Name एक Non-Trivial Dependency है, क्योंकि Student_ID और Student_Name अलग-अलग Attributes हैं।</li>
+<li><strong>Full Functional Dependency:</strong><br/>
+    Functional Dependency को Full कहा जाता है, जब Dependent Attribute पूरे Determinant पर निर्भर करता है, न कि उसके किसी छोटे Subset पर। उदाहरण के लिए, (Student_ID, Subject_ID) → Marks एक Full Dependency हो सकती है, जब केवल Student_ID या केवल Subject_ID से Marks Determine न होते हों।</li>
+<li><strong>Partial Functional Dependency:</strong><br/>
+    Partial Functional Dependency तब होती है जब कोई Non-Key Attribute, Composite Candidate Key के केवल एक भाग पर निर्भर करता है। उदाहरण के लिए, यदि केवल Student_ID से Student_Name Determine हो जाता है, तो (Student_ID, Subject_ID) → Student_Name एक Partial Dependency है।</li>
+<li><strong>Transitive Functional Dependency:</strong><br/>
+    Transitive Dependency तब होती है जब एक Attribute दूसरे Attribute को Determine करता है और दूसरा Attribute तीसरे Attribute को Determine करता है। उदाहरण के लिए, Student_ID → Department_ID और Department_ID → Department_Name से Student_ID → Department_Name प्राप्त होता है।</li>
+</ul>
+<h2>Decomposition</h2>
+<p>Decomposition वह प्रक्रिया है जिसमें किसी Relation को दो या अधिक छोटी Relations में विभाजित किया जाता है, जबकि Original Relation में मौजूद Information को सुरक्षित रखा जाता है। इसका उपयोग Redundancy कम करने, अवांछित Dependencies हटाने और Relational Database की Structure को बेहतर बनाने के लिए किया जाता है। छोटी Relations को Common Attributes, सामान्यतः Keys, के माध्यम से आपस में Connect किया जाता है।</p>
+<h3>Purpose of Decomposition</h3>
+<ul>
+<li>Relations में बार-बार दोहराए जाने वाले Data को कम करना।</li>
+<li>Insertion, Update और Deletion Anomalies को हटाना।</li>
+<li>Attributes को Logical रूप से संबंधित Tables में व्यवस्थित करना।</li>
+<li>Normalization को Support करना और Data Integrity को बेहतर बनाना।</li>
+</ul>
+<h3>Lossless-Join Decomposition</h3>
+<p>Decomposition को Lossless तब कहा जाता है, जब Decomposed Relations को Join करके Original Relation को बिना Extra Rows बनाए और बिना कोई Information खोए दोबारा प्राप्त किया जा सके। Join करने के लिए उपयोग किए गए Common Attributes को Records के बीच सही Relationship सुरक्षित रखना चाहिए।</p>
+<h3>Lossy-Join Decomposition</h3>
+<p>Decomposition को Lossy तब कहा जाता है, जब छोटी Relations को Join करने पर Original Relation सही रूप में वापस प्राप्त नहीं होती। इसमें Information खो सकती है या Rows के ऐसे अतिरिक्त Combinations बन सकते हैं जो Original Relation में मौजूद नहीं थे। ऐसी Decomposition उचित नहीं होती, क्योंकि इससे गलत Results प्राप्त हो सकते हैं।</p>
+<h3>Dependency Preservation</h3>
+<p>Decomposition को Dependency Preserving तब कहा जाता है, जब Original Relation की Functional Dependencies को Decomposed Relations को अलग-अलग Check करके Verify किया जा सके और उन्हें दोबारा Join करने की आवश्यकता न पड़े। इससे Database Rules लागू करना और Data Integrity बनाए रखना आसान होता है।</p>
+<h3>Properties of a Good Decomposition</h3>
+<ul>
+<li><strong>Lossless Join:</strong><br/>
+    Decomposed Relations को Join करके Original Relation सही रूप में दोबारा प्राप्त की जा सके।</li>
+<li><strong>Dependency Preservation:</strong><br/>
+    महत्वपूर्ण Functional Dependencies को Decomposed Relations में लागू और Verify किया जा सके।</li>
+<li><strong>Reduced Redundancy:</strong><br/>
+    Decomposition से Information का अनावश्यक दोहराव कम होना चाहिए।</li>
+<li><strong>Data Integrity:</strong><br/>
+    Decomposed Structure में Data की Correctness और Consistency बनी रहनी चाहिए।</li>
+</ul>
+<h2>Normalization</h2>
+<p>Normalization Relational Database में Data को व्यवस्थित करने की एक Systematic Process है, जिसमें बड़ी या खराब Structure वाली Tables को छोटी और उचित Structure वाली Tables में विभाजित किया जाता है। इसमें Normal Forms और Functional Dependencies का उपयोग करके Redundancy कम की जाती है तथा Insertion, Update और Deletion Anomalies को रोका जाता है।</p>
+<h3>Purpose of Normalization</h3>
+<ul>
+<li>अनावश्यक Data Redundancy को न्यूनतम करना।</li>
+<li>Database Anomalies को समाप्त करना या कम करना।</li>
+<li>Data Consistency और Integrity को बेहतर बनाना।</li>
+<li>Data को उसकी Dependencies के अनुसार व्यवस्थित करना।</li>
+<li>Database Maintenance को आसान बनाना।</li>
+</ul>
+<h3>Process of Normalization</h3>
+<p>Normalization को अलग-अलग Stages में पूरा किया जाता है। इसमें Relation को Repeating Groups, Partial Dependencies, Transitive Dependencies और अन्य Complex Dependencies के लिए Examine किया जाता है। इसके बाद Relation को ऐसी छोटी Relations में Decompose किया जाता है जो आवश्यक Normal Form को Satisfy करती हैं।</p>
+<p><strong>Normalization Sequence:</strong><br/>
+  Unnormalized Form → 1NF → 2NF → 3NF → BCNF → 4NF → 5NF</p>
+<h2>First Normal Form (1NF)</h2>
+<p>कोई Relation First Normal Form में तब होती है, जब प्रत्येक Cell में केवल एक Atomic Value हो और किसी एक Field में Repeating Groups या Multiple Values मौजूद न हों। प्रत्येक Row की पहचान की जा सकनी चाहिए और प्रत्येक Column में एक ही प्रकार के Domain से संबंधित Values होनी चाहिए।</p>
+<h3>Rules of First Normal Form</h3>
+<ul>
+<li>प्रत्येक Cell में केवल एक Value होनी चाहिए।</li>
+<li>किसी Column में Repeating Groups या Values की Arrays नहीं होनी चाहिए।</li>
+<li>एक Column की सभी Values एक ही Domain से संबंधित होनी चाहिए।</li>
+<li>प्रत्येक Record की पहचान अन्य Records से अलग की जा सकनी चाहिए।</li>
+</ul>
+<h3>Example of a Table Not in 1NF</h3>
+<table border="1">
+<tr><th>Student ID</th><th>Student Name</th><th>Subjects</th></tr>
+<tr><td>101</td><td>Aman</td><td>DBMS, Python</td></tr>
+<tr><td>102</td><td>Neha</td><td>Java, Networking</td></tr>
+</table>
+<p>Subjects Column के एक ही Cell में एक से अधिक Values मौजूद हैं, इसलिए यह Relation 1NF में नहीं है।</p>
+<h3>Conversion into 1NF</h3>
+<table border="1">
+<tr><th>Student ID</th><th>Student Name</th><th>Subject</th></tr>
+<tr><td>101</td><td>Aman</td><td>DBMS</td></tr>
+<tr><td>101</td><td>Aman</td><td>Python</td></tr>
+<tr><td>102</td><td>Neha</td><td>Java</td></tr>
+<tr><td>102</td><td>Neha</td><td>Networking</td></tr>
+</table>
+<p>अब प्रत्येक Cell में केवल एक Value है, इसलिए यह Relation 1NF को Satisfy करती है। हालाँकि, Student की Details अभी भी दोहराई जा रही हैं, जिससे Redundancy हो सकती है।</p>
+<h2>Second Normal Form (2NF)</h2>
+<p>कोई Relation Second Normal Form में तब होती है, जब वह पहले से 1NF में हो और प्रत्येक Non-Prime Attribute, प्रत्येक Candidate Key पर Fully Functionally Dependent हो। सरल शब्दों में, किसी Non-Key Attribute को पूरी Candidate Key पर निर्भर होना चाहिए, न कि Composite Key के केवल एक भाग पर। इसलिए 2NF, Partial Functional Dependencies को हटाती है।</p>
+<h3>Rules of Second Normal Form</h3>
+<ul>
+<li>Relation को सबसे पहले 1NF Satisfy करना चाहिए।</li>
+<li>इसमें Candidate Key पर Non-Prime Attributes की Partial Functional Dependencies नहीं होनी चाहिए।</li>
+<li>प्रत्येक Non-Prime Attribute पूरी Candidate Key पर निर्भर होना चाहिए।</li>
+</ul>
+<h3>Example of a Relation Not in 2NF</h3>
+<p>Student_Subject(Student_ID, Subject_ID, Student_Name, Subject_Name, Marks) Relation पर विचार कीजिए, जहाँ Combined Key (Student_ID, Subject_ID) है।</p>
+<table border="1">
+<tr><th>Student_ID</th><th>Subject_ID</th><th>Student_Name</th><th>Subject_Name</th><th>Marks</th></tr>
+<tr><td>101</td><td>S01</td><td>Aman</td><td>DBMS</td><td>85</td></tr>
+<tr><td>101</td><td>S02</td><td>Aman</td><td>Python</td><td>90</td></tr>
+<tr><td>102</td><td>S01</td><td>Neha</td><td>DBMS</td><td>88</td></tr>
+</table>
+<p>Student_Name केवल Student_ID पर निर्भर करता है और Subject_Name केवल Subject_ID पर निर्भर करता है। Primary Key Composite होने के कारण ये Partial Dependencies हैं। Marks, Student_ID और Subject_ID के पूरे Combination पर निर्भर करता है।</p>
+<h3>Conversion into 2NF</h3>
+<p>इस Relation को तीन Relations में Decompose किया जा सकता है:</p>
+<table border="1">
+<tr><th colspan="2">Student</th></tr>
+<tr><th>Student_ID</th><th>Student_Name</th></tr>
+<tr><td>101</td><td>Aman</td></tr>
+<tr><td>102</td><td>Neha</td></tr>
+</table>
+<table border="1">
+<tr><th colspan="2">Subject</th></tr>
+<tr><th>Subject_ID</th><th>Subject_Name</th></tr>
+<tr><td>S01</td><td>DBMS</td></tr>
+<tr><td>S02</td><td>Python</td></tr>
+</table>
+<table border="1">
+<tr><th colspan="3">Student_Subject</th></tr>
+<tr><th>Student_ID</th><th>Subject_ID</th><th>Marks</th></tr>
+<tr><td>101</td><td>S01</td><td>85</td></tr>
+<tr><td>101</td><td>S02</td><td>90</td></tr>
+<tr><td>102</td><td>S01</td><td>88</td></tr>
+</table>
+<p>अब Student_Name और Subject_Name को उनकी अलग-अलग Relations में Store किया गया है। शेष Marks Attribute पूरी Composite Key पर निर्भर करता है, इसलिए Partial Dependencies हट गई हैं।</p>
+<h2>Third Normal Form (3NF)</h2>
+<p>कोई Relation Third Normal Form में तब होती है, जब वह पहले से 2NF में हो और कोई भी Non-Prime Attribute Candidate Key पर Transitively Dependent न हो। Practical रूप से, किसी Non-Key Attribute को दूसरे Non-Key Attribute पर निर्भर नहीं होना चाहिए। प्रत्येक Non-Prime Attribute को केवल Key पर और पूरी Key पर निर्भर होना चाहिए।</p>
+<h3>Rules of Third Normal Form</h3>
+<ul>
+<li>Relation को 2NF Satisfy करना चाहिए।</li>
+<li>इसमें Candidate Keys पर Non-Prime Attributes की Transitive Dependencies नहीं होनी चाहिए।</li>
+<li>Non-Prime Attributes को Candidate Keys पर Directly निर्भर होना चाहिए।</li>
+</ul>
+<h3>Example of a Relation Not in 3NF</h3>
+<p>Student(Student_ID, Student_Name, Department_ID, Department_Name) पर विचार कीजिए। Student_ID, Department_ID को Determine करता है और Department_ID, Department_Name को Determine करता है। इसलिए Department_Name, Student_ID पर Transitively Dependent है।</p>
+<table border="1">
+<tr><th>Student_ID</th><th>Student_Name</th><th>Department_ID</th><th>Department_Name</th></tr>
+<tr><td>101</td><td>Aman</td><td>D01</td><td>Computer</td></tr>
+<tr><td>102</td><td>Neha</td><td>D01</td><td>Computer</td></tr>
+<tr><td>103</td><td>Ravi</td><td>D02</td><td>Management</td></tr>
+</table>
+<h3>Conversion into 3NF</h3>
+<p>Department की Details को Student की Details से अलग कर दीजिए।</p>
+<table border="1">
+<tr><th colspan="3">Student</th></tr>
+<tr><th>Student_ID</th><th>Student_Name</th><th>Department_ID</th></tr>
+<tr><td>101</td><td>Aman</td><td>D01</td></tr>
+<tr><td>102</td><td>Neha</td><td>D01</td></tr>
+<tr><td>103</td><td>Ravi</td><td>D02</td></tr>
+</table>
+<table border="1">
+<tr><th colspan="2">Department</th></tr>
+<tr><th>Department_ID</th><th>Department_Name</th></tr>
+<tr><td>D01</td><td>Computer</td></tr>
+<tr><td>D02</td><td>Management</td></tr>
+</table>
+<p>Department_Name को Department Relation में Store किया गया है और यह Department_ID से Determine होता है। इस प्रकार Student Relation में मौजूद Transitive Dependency हट गई है।</p>
+<h2>Boyce-Codd Normal Form (BCNF)</h2>
+<p>Boyce-Codd Normal Form, 3NF का अधिक Strict Form है। कोई Relation BCNF में तब होती है, जब प्रत्येक Non-Trivial Functional Dependency X → Y के लिए X एक Superkey हो। इसका अर्थ है कि प्रत्येक Determinant का Superkey होना आवश्यक है। BCNF उन Dependency से संबंधित कुछ Problems को भी दूर करता है जो 3NF Satisfy करने वाली Relation में रह सकती हैं।</p>
+<h3>Rules of BCNF</h3>
+<ul>
+<li>Relation को 1NF की Requirements Satisfy करनी चाहिए।</li>
+<li>प्रत्येक Non-Trivial Functional Dependency X → Y के लिए X एक Superkey होना चाहिए।</li>
+<li>Relation में प्रत्येक Determinant को एक पूरी Row की Unique पहचान करनी चाहिए।</li>
+</ul>
+<h3>Example of a Relation Not in BCNF</h3>
+<p>Class(Student, Subject, Instructor) पर विचार कीजिए। इसमें माना गया है कि एक Student कई Subjects ले सकता है, प्रत्येक Instructor केवल एक Subject पढ़ाता है और एक Subject को एक से अधिक Instructors पढ़ा सकते हैं। इसमें (Student, Subject) → Instructor और Instructor → Subject Dependencies मौजूद हैं। यदि Instructor एक Superkey नहीं है, तो Instructor → Subject Dependency, BCNF का उल्लंघन करती है।</p>
+<table border="1">
+<tr><th>Student</th><th>Subject</th><th>Instructor</th></tr>
+<tr><td>Aman</td><td>DBMS</td><td>Mr. Rao</td></tr>
+<tr><td>Neha</td><td>DBMS</td><td>Mr. Rao</td></tr>
+<tr><td>Ravi</td><td>Python</td><td>Ms. Singh</td></tr>
+</table>
+<h3>Conversion into BCNF</h3>
+<p>BCNF का उल्लंघन करने वाली Dependency Instructor → Subject का उपयोग करके Relation को Decompose कीजिए।</p>
+<table border="1">
+<tr><th colspan="2">Instructor_Subject</th></tr>
+<tr><th>Instructor</th><th>Subject</th></tr>
+<tr><td>Mr. Rao</td><td>DBMS</td></tr>
+<tr><td>Ms. Singh</td><td>Python</td></tr>
+</table>
+<table border="1">
+<tr><th colspan="2">Student_Instructor</th></tr>
+<tr><th>Student</th><th>Instructor</th></tr>
+<tr><td>Aman</td><td>Mr. Rao</td></tr>
+<tr><td>Neha</td><td>Mr. Rao</td></tr>
+<tr><td>Ravi</td><td>Ms. Singh</td></tr>
+</table>
+<p>Instructor_Subject में Instructor, Subject को Determine करता है और Key है। Student_Instructor में दी गई Assumptions के अनुसार Student और Instructor का Combination Records की पहचान करता है। इस Decomposition से BCNF का उल्लंघन दूर हो जाता है।</p>
+<h3>Difference Between 3NF and BCNF</h3>
+<table border="1">
+<tr><th>3NF</th><th>BCNF</th></tr>
+<tr><td>For every non-trivial dependency X → A, X is a superkey or A is a prime attribute.</td><td>For every non-trivial dependency X → Y, X must be a superkey.</td></tr>
+<tr><td>It allows some dependencies where the determinant is not a superkey if the dependent attribute is prime.</td><td>It does not allow a determinant that is not a superkey.</td></tr>
+<tr><td>It is less restrictive than BCNF.</td><td>It is stricter than 3NF.</td></tr>
+</table>
+<h2>Multivalued Dependency and Fourth Normal Form (4NF)</h2>
+<p>Multivalued Dependency तब होती है जब किसी Relation का एक Attribute, दूसरे Attribute की कई Independent Values को Determine करता है। इसे X →→ Y के रूप में Represent किया जाता है। Functional Dependency से अलग, Multivalued Dependency ऐसी Values के Set को दर्शाती है जो Relation के अन्य Attributes से Independent होती हैं।</p>
+<h3>Example of Multivalued Dependency</h3>
+<p>मान लीजिए कि किसी Student के कई Hobbies और कई Languages हो सकती हैं तथा Hobbies, Languages से Independent हैं। यदि दोनों को एक ही Relation में Store किया जाता है, तो उस Student की प्रत्येक Hobby को प्रत्येक Language के साथ Combine करना पड़ सकता है।</p>
+<table border="1">
+<tr><th>Student</th><th>Hobby</th><th>Language</th></tr>
+<tr><td>Aman</td><td>Music</td><td>English</td></tr>
+<tr><td>Aman</td><td>Music</td><td>Hindi</td></tr>
+<tr><td>Aman</td><td>Cricket</td><td>English</td></tr>
+<tr><td>Aman</td><td>Cricket</td><td>Hindi</td></tr>
+</table>
+<p>इस Example में Student →→ Hobby और Student →→ Language हैं। Values के ये दोनों Sets एक-दूसरे से Independent हैं, इसलिए इन्हें एक साथ Store करने से अनावश्यक Combinations बनते हैं।</p>
+<h3>Fourth Normal Form (4NF)</h3>
+<p>कोई Relation Fourth Normal Form में तब होती है, जब वह BCNF में हो और उसमें कोई Non-Trivial Multivalued Dependency मौजूद न हो, जब तक कि उसका Determinant Superkey न हो। 4NF का उपयोग एक ही Relation में Store किए गए Independent Multivalued Facts के कारण उत्पन्न Redundancy को हटाने के लिए किया जाता है।</p>
+<h3>Rules of Fourth Normal Form</h3>
+<ul>
+<li>Relation को BCNF Satisfy करना चाहिए।</li>
+<li>प्रत्येक Non-Trivial Multivalued Dependency X →→ Y के लिए X एक Superkey होना चाहिए।</li>
+<li>आवश्यकता होने पर Independent Multivalued Facts को अलग-अलग Relations में Store करना चाहिए।</li>
+</ul>
+<h3>Conversion into 4NF</h3>
+<p>Independent Hobbies और Languages को दो अलग-अलग Relations में Store कीजिए।</p>
+<table border="1">
+<tr><th colspan="2">Student_Hobby</th></tr>
+<tr><th>Student</th><th>Hobby</th></tr>
+<tr><td>Aman</td><td>Music</td></tr>
+<tr><td>Aman</td><td>Cricket</td></tr>
+</table>
+<table border="1">
+<tr><th colspan="2">Student_Language</th></tr>
+<tr><th>Student</th><th>Language</th></tr>
+<tr><td>Aman</td><td>English</td></tr>
+<tr><td>Aman</td><td>Hindi</td></tr>
+</table>
+<p>अब Independent Multivalued Facts को अलग-अलग Store किया गया है। इससे Original Relation में मौजूद अनावश्यक Combinations हट जाते हैं।</p>
+<h2>Fifth Normal Form (5NF)</h2>
+<p>Fifth Normal Form को Project-Join Normal Form (PJNF) भी कहा जाता है और यह Join Dependencies से संबंधित है। कोई Relation 5NF में तब होती है, जब प्रत्येक Non-Trivial Join Dependency, Candidate Keys से Implied हो। यह सुनिश्चित करता है कि Candidate Keys पर आधारित Decomposition के अतिरिक्त Relation को बिना Information खोए और छोटी Relations में आगे Decompose नहीं किया जा सकता।</p>
+<h3>Join Dependency</h3>
+<p>Join Dependency तब मौजूद होती है, जब किसी Relation के तीन या अधिक Projections को Join करके Original Relation को दोबारा प्राप्त किया जा सकता है। यह दर्शाती है कि किसी Relation की Information को कई छोटी Relations में Represent किया जा सकता है और उन Relations को Join करने पर गलत Combinations बनाए बिना Original Relation वापस प्राप्त हो जाती है।</p>
+<h3>Rules of Fifth Normal Form</h3>
+<ul>
+<li>Relation को 4NF सहित सभी Lower Normal Forms Satisfy करना चाहिए।</li>
+<li>प्रत्येक Non-Trivial Join Dependency, Candidate Keys से Implied होनी चाहिए।</li>
+<li>Relation में ऐसी कोई अतिरिक्त Lossless Decomposition आवश्यक नहीं होनी चाहिए जो Join Dependency की Problem को दूर करने के लिए जरूरी हो।</li>
+</ul>
+<h3>Example of Fifth Normal Form</h3>
+<p>एक Supplier-Part-Project Relation पर विचार कीजिए, जिसमें कोई Supplier कुछ Parts को कुछ Projects के लिए Supply कर सकता है। एक विशेष Business Rule के अंतर्गत Valid Supplier-Part-Project Combinations को तीन Pairwise Relationships से Determine किया जा सकता है: Supplier-Part, Supplier-Project और Part-Project। यदि Original Relation में केवल वही Combinations मौजूद हैं जो इन Relationships से Implied होते हैं, तो इसे निम्नलिखित तीन Relations में Decompose किया जा सकता है।</p>
+<table border="1">
+<tr><th colspan="2">Supplier_Part</th></tr>
+<tr><th>Supplier</th><th>Part</th></tr>
+<tr><td>S1</td><td>P1</td></tr>
+<tr><td>S1</td><td>P2</td></tr>
+</table>
+<table border="1">
+<tr><th colspan="2">Supplier_Project</th></tr>
+<tr><th>Supplier</th><th>Project</th></tr>
+<tr><td>S1</td><td>J1</td></tr>
+<tr><td>S1</td><td>J2</td></tr>
+</table>
+<table border="1">
+<tr><th colspan="2">Part_Project</th></tr>
+<tr><th>Part</th><th>Project</th></tr>
+<tr><td>P1</td><td>J1</td></tr>
+<tr><td>P2</td><td>J2</td></tr>
+</table>
+<p>जब Business Rules यह सुनिश्चित करते हैं कि ये तीन Pairwise Relationships सभी Valid Combinations को पूरी तरह Determine करती हैं, तब तीनों छोटी Relations को Join करके Original Relation को दोबारा प्राप्त किया जा सकता है। यह 5NF का Purpose दर्शाता है: अनावश्यक Combinations Store किए बिना Complex Join Relationships को Represent करना।</p>
+<h3>Advantages of Fifth Normal Form</h3>
+<ul>
+<li>यह Complex Join Dependencies के कारण उत्पन्न Redundancy को कम करता है।</li>
+<li>यह संबंधित Facts के बीच Consistency बनाए रखने में सहायता करता है।</li>
+<li>यह Original Relation को Lossless तरीके से दोबारा प्राप्त करने में सहायता करता है।</li>
+<li>यह Complex Many-to-Many Relationships वाले Databases के लिए अधिक व्यवस्थित Structure प्रदान करता है।</li>
+</ul>
+</body>
+</html>

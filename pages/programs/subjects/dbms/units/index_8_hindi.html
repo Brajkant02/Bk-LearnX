@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DBMS Chapter 7 - Security (Hindi)</title>
+</head>
+<body>
+<h1>Security</h1>
+<h2>Introduction to Database Security</h2>
+<p>Database Security उन methods, rules और techniques को कहते हैं जिनका उपयोग database को unauthorized access, misuse, modification, disclosure और destruction से सुरक्षित रखने के लिए किया जाता है। यह सुनिश्चित करती है कि केवल authorized users ही data को access कर सकें और उन्हें केवल permitted operations करने की अनुमति हो।</p>
+<p>एक database में student records, employee details, banking information और business records जैसी महत्वपूर्ण जानकारी हो सकती है। इसलिए data की confidentiality, accuracy और availability बनाए रखने के लिए उचित security आवश्यक है।</p>
+<h3>Objectives of Database Security</h3>
+<ul>
+<li><strong>Confidentiality:</strong> यह सुनिश्चित करता है कि information केवल authorized users को ही उपलब्ध हो।</li>
+<li><strong>Integrity:</strong> यह सुनिश्चित करता है कि data accurate और consistent रहे तथा unauthorized changes से सुरक्षित हो।</li>
+<li><strong>Availability:</strong> यह सुनिश्चित करता है कि authorized users आवश्यकता पड़ने पर database को access कर सकें।</li>
+<li><strong>Authentication:</strong> Access देने से पहले user की identity verify करता है।</li>
+<li><strong>Authorization:</strong> यह निर्धारित करता है कि authenticated user कौन-कौन से operations कर सकता है।</li>
+</ul>
+<h2>Authorization and Views</h2>
+<p>Authorization वह process है जिसमें database users को specific permissions दी जाती हैं। User के authenticate होने के बाद DBMS उसके privileges check करता है और निर्धारित करता है कि वह किन database objects तथा operations को access कर सकता है।</p>
+<p>Authorization unauthorized users को database information read, insert, update या delete करने से रोकने में सहायता करता है।</p>
+<h3>Types of Database Privileges</h3>
+<p>Database में सामान्य रूप से निम्नलिखित privileges दिए जाते हैं:</p>
+<ul>
+<li><strong>SELECT:</strong> User को किसी table या view से data retrieve या read करने की अनुमति देता है।</li>
+<li><strong>INSERT:</strong> User को table में नए records जोड़ने की अनुमति देता है।</li>
+<li><strong>UPDATE:</strong> User को पहले से मौजूद records modify करने की अनुमति देता है।</li>
+<li><strong>DELETE:</strong> User को table से records हटाने की अनुमति देता है।</li>
+<li><strong>CREATE:</strong> DBMS के अनुसार user को database objects create करने की अनुमति देता है।</li>
+<li><strong>ALL PRIVILEGES:</strong> किसी specified database object पर लागू होने वाले सभी privileges प्रदान करता है।</li>
+</ul>
+<h3>GRANT Command</h3>
+<p>GRANT command का उपयोग database user को privileges देने के लिए किया जाता है।</p>
+<p><strong>Syntax:</strong><br/>
+<code>GRANT privilege_name ON object_name TO user_name;</code></p>
+<p><strong>Example:</strong><br/>
+<code>GRANT SELECT, INSERT ON Student TO user1;</code></p>
+<p>This command gives <code>user1</code> permission to read records from and insert records into the <code>Student</code> table.</p>
+<h3>REVOKE Command</h3>
+<p>REVOKE command का उपयोग user को पहले दिए गए privileges वापस लेने के लिए किया जाता है।</p>
+<p><strong>Syntax:</strong><br/>
+<code>REVOKE privilege_name ON object_name FROM user_name;</code></p>
+<p><strong>Example:</strong><br/>
+<code>REVOKE INSERT ON Student FROM user1;</code></p>
+<p>This command removes the INSERT privilege from <code>user1</code>. The user may still have other privileges, such as SELECT, if they were granted separately.</p>
+<h3>Views</h3>
+<p>View एक virtual table होती है जो SQL query के result पर आधारित होती है। सामान्यतः यह actual data को अलग से store नहीं करती, बल्कि एक या अधिक underlying tables से चुना हुआ data display करती है।</p>
+<p>Views database security के लिए उपयोगी होती हैं, क्योंकि इनके माध्यम से किसी user को केवल आवश्यक columns और rows दिखाई जा सकती हैं। ऐसी sensitive information को उन users से छिपाया जा सकता है जिन्हें उसकी आवश्यकता नहीं है।</p>
+<h3>Creating a View</h3>
+<p><strong>Syntax:</strong><br/>
+<code>CREATE VIEW view_name AS SELECT column1, column2 FROM table_name WHERE condition;</code></p>
+<p><strong>Example:</strong><br/>
+Suppose the <code>Student</code> table contains <code>RollNo</code>, <code>Name</code>, <code>Department</code>, and <code>Fee</code>. A view can be created to show only student names and departments:</p>
+<pre><code>CREATE VIEW Student_Public AS
+SELECT RollNo, Name, Department
+FROM Student;</code></pre>
+<p>इस view को access करने वाले users केवल selected columns देख सकते हैं। इसके लिए उन्हें original table के सभी columns का direct access देना आवश्यक नहीं है।</p>
+<h3>Advantages of Views for Security</h3>
+<ul>
+<li>Views salary, password या fee details जैसे confidential columns को छिपा सकती हैं।</li>
+<li>ये users को table की केवल selected rows तक सीमित कर सकती हैं।</li>
+<li>ये अलग-अलग users को एक ही database का अलग-अलग presentation प्रदान कर सकती हैं।</li>
+<li>इनसे users को base tables का direct access देने की आवश्यकता कम हो जाती है।</li>
+<li>ये केवल आवश्यक information दिखाकर data access को सरल बनाती हैं।</li>
+</ul>
+<h3>Example of Row-Level Restriction Using a View</h3>
+<p>यदि किसी department manager को केवल Computer Science department के records दिखाने हैं, तो निम्न प्रकार से view create किया जा सकता है:</p>
+<pre><code>CREATE VIEW Computer_Students AS
+SELECT RollNo, Name, Department
+FROM Student
+WHERE Department = 'Computer Science';</code></pre>
+<p>यह view केवल उन्हीं students को display करती है जिनका department Computer Science है। वास्तविक security, DBMS permissions और underlying table पर access किस प्रकार configure किया गया है, इस पर निर्भर करती है।</p>
+<h2>Security Constraints</h2>
+<p>Security Constraints वे rules और restrictions हैं जिनका उपयोग database के access को control करने और उसकी information को सुरक्षित रखने के लिए किया जाता है। ये निर्धारित करते हैं कि कौन database access कर सकता है, किन objects को access कर सकता है और कौन-से operations perform कर सकता है।</p>
+<p>ये constraints किसी organization को confidential information सुरक्षित रखने तथा unauthorized access या misuse के risk को कम करने में सहायता करते हैं।</p>
+<h3>Types of Security Controls</h3>
+<ul>
+<li><strong>User Authentication:</strong> Username और password जैसे credentials के माध्यम से user की identity verify करता है।</li>
+<li><strong>Access Control:</strong> प्रत्येक user को दी गई permissions के अनुसार database operations को restrict करता है।</li>
+<li><strong>Role-Based Access Control:</strong> Permissions को roles को assign किया जाता है और users को उनके assigned roles के माध्यम से permissions मिलती हैं।</li>
+<li><strong>Account Restrictions:</strong> Account expiry, login limits या permitted connections पर restrictions जैसे rules लागू करता है।</li>
+<li><strong>Auditing:</strong> Database activities का record रखता है, ताकि access और changes की समीक्षा की जा सके।</li>
+</ul>
+<h3>Role-Based Access Control (RBAC)</h3>
+<p>Role-Based Access Control एक security approach है जिसमें प्रत्येक user को अलग-अलग permissions देने के बजाय permissions को roles के साथ assign किया जाता है। इसके बाद users की responsibilities के अनुसार उन्हें suitable roles दिए जाते हैं।</p>
+<p><strong>Example:</strong><br/>
+College database में Administrator को सभी records manage करने की permission मिल सकती है, Teacher marks को view और update कर सकता है तथा Student केवल अपनी academic details देख सकता है।</p>
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr><th>Role</th><th>Possible Permissions</th></tr>
+</thead>
+<tbody>
+<tr><td>Administrator</td><td>Users create करना, tables manage करना तथा records view और modify करना।</td></tr>
+<tr><td>Teacher</td><td>Student details देखना और marks update करना।</td></tr>
+<tr><td>Student</td><td>अनुमति प्राप्त personal और academic information देखना।</td></tr>
+</tbody>
+</table>
+<h3>Principle of Least Privilege</h3>
+<p>Principle of Least Privilege के अनुसार प्रत्येक user को अपना assigned work करने के लिए केवल minimum आवश्यक permissions ही मिलनी चाहिए। अनावश्यक privileges नहीं दिए जाने चाहिए।</p>
+<p><strong>Example:</strong><br/>
+यदि किसी employee को केवल customer records देखने की आवश्यकता है, तो उसे UPDATE या DELETE के बजाय SELECT permission दी जानी चाहिए।</p>
+<h3>Importance of Security Constraints</h3>
+<ul>
+<li>Confidential और sensitive database information को सुरक्षित रखना।</li>
+<li>Data की unauthorized reading, modification और deletion को रोकना।</li>
+<li>Database resources के accidental या intentional misuse को कम करना।</li>
+<li>महत्वपूर्ण database activities का record रखकर accountability बनाए रखना।</li>
+<li>Database system की reliability और trustworthiness बनाए रखने में सहायता करना।</li>
+</ul>
+<h2>Integrity Constraints</h2>
+<p>Integrity Constraints वे rules हैं जिन्हें database tables पर stored data की accuracy, validity और consistency बनाए रखने के लिए लागू किया जाता है। ये ऐसे invalid data को insert, update या delete होने से रोकते हैं जो database के rules का उल्लंघन करता हो।</p>
+<p>Integrity Constraints, Security Constraints से अलग होते हैं। Security Constraints यह control करते हैं कि कौन data access कर सकता है और क्या operations कर सकता है, जबकि Integrity Constraints यह सुनिश्चित करते हैं कि data स्वयं valid और consistent बना रहे।</p>
+<h3>Types of Integrity Constraints</h3>
+<h3>1. Domain Constraint</h3>
+<p>Domain Constraint किसी attribute के लिए permitted values निर्धारित करता है। यह column में store किए जा सकने वाले values का data type, size, range या format define करता है।</p>
+<p><strong>Example:</strong><br/>
+Age column को integer के रूप में define किया जा सकता है और इसकी values को zero या उससे अधिक तक सीमित किया जा सकता है।</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT,
+    Name VARCHAR(50),
+    Age INT CHECK (Age &gt;= 0)
+);</code></pre>
+<p>इस example में CHECK condition negative age enter होने से रोकती है।</p>
+<h3>2. Key Constraint</h3>
+<p>Key Constraint यह सुनिश्चित करता है कि key value table में किसी record की uniquely पहचान करे। Primary key में duplicate values नहीं हो सकतीं, इसलिए प्रत्येक row की अलग पहचान होती है।</p>
+<p><strong>Example:</strong><br/>
+RollNo column को Student table की primary key बनाया जा सकता है।</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Department VARCHAR(30)
+);</code></pre>
+<p>इस table में दो students का RollNo समान नहीं हो सकता।</p>
+<h3>3. Entity Integrity Constraint</h3>
+<p>Entity Integrity के अनुसार table की primary key unique होनी चाहिए और उसमें NULL value नहीं होनी चाहिए। इससे प्रत्येक record की valid identity सुनिश्चित होती है।</p>
+<p><strong>Example:</strong><br/>
+यदि RollNo primary key है, तो प्रत्येक student record में non-NULL और unique RollNo होना आवश्यक है।</p>
+<h3>4. Referential Integrity Constraint</h3>
+<p>Referential Integrity यह सुनिश्चित करती है कि एक table की foreign key value संबंधित table में मौजूद primary key value को refer करे, या जहाँ NULL की अनुमति हो वहाँ NULL हो। यह tables के बीच valid relationships बनाए रखती है।</p>
+<p><strong>Example:</strong><br/>
+Department table में department identifiers store होते हैं। Student table में DepartmentID का उपयोग foreign key के रूप में किया जाता है।</p>
+<pre><code>CREATE TABLE Department (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(50)
+);
+
+CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50),
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID)
+        REFERENCES Department(DepartmentID)
+);</code></pre>
+<p>किसी student को ऐसा DepartmentID assign नहीं किया जा सकता जो Department table में मौजूद न हो। अपवाद केवल तब है जब foreign key में NULL की अनुमति हो और value NULL हो।</p>
+<h3>5. NOT NULL Constraint</h3>
+<p>NOT NULL constraint यह सुनिश्चित करता है कि किसी column में NULL value store न हो। इसका उपयोग तब किया जाता है जब value देना अनिवार्य हो।</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL
+);</code></pre>
+<h3>6. UNIQUE Constraint</h3>
+<p>UNIQUE constraint यह सुनिश्चित करता है कि किसी column या columns के combination में duplicate values न हों। NULL values को handle करने का तरीका अलग-अलग database systems में भिन्न हो सकता है।</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Email VARCHAR(100) UNIQUE
+);</code></pre>
+<h3>7. CHECK Constraint</h3>
+<p>CHECK constraint ऐसी condition निर्धारित करता है जिसे प्रत्येक inserted या updated value को satisfy करना आवश्यक होता है।</p>
+<pre><code>CREATE TABLE Employee (
+    EmployeeID INT PRIMARY KEY,
+    Salary DECIMAL(10,2) CHECK (Salary &gt;= 0)
+);</code></pre>
+<h3>8. DEFAULT Constraint</h3>
+<p>DEFAULT constraint तब एक predefined value प्रदान करता है जब INSERT statement में उस column के लिए कोई value नहीं दी जाती।</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50),
+    City VARCHAR(30) DEFAULT 'Kanpur'
+);</code></pre>
+<h3>Summary of Integrity Constraints</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr><th>Constraint</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Domain</td><td>Defined data type, range या condition के अनुसार values को सीमित करता है।</td></tr>
+<tr><td>Key</td><td>यह सुनिश्चित करता है कि key values records की uniquely पहचान करें।</td></tr>
+<tr><td>Entity Integrity</td><td>यह सुनिश्चित करता है कि primary key unique हो और NULL न हो।</td></tr>
+<tr><td>Referential Integrity</td><td>Related tables के बीच valid relationships बनाए रखता है।</td></tr>
+<tr><td>NOT NULL</td><td>किसी column में NULL values को रोकता है।</td></tr>
+<tr><td>UNIQUE</td><td>Duplicate values को रोकता है।</td></tr>
+<tr><td>CHECK</td><td>केवल उन्हीं values को स्वीकार करता है जो specified condition को satisfy करती हैं।</td></tr>
+<tr><td>DEFAULT</td><td>Value न दिए जाने पर predefined value प्रदान करता है।</td></tr>
+</tbody>
+</table>
+<h2>Encryption</h2>
+<p>Encryption एक security technique है जिसमें readable information, जिसे plaintext कहते हैं, को unreadable form में बदला जाता है, जिसे ciphertext कहते हैं। यह conversion encryption algorithm और key की सहायता से किया जाता है। उचित key का उपयोग करके decryption के माध्यम से original information वापस प्राप्त की जा सकती है।</p>
+<p>Encryption data को unauthorized persons द्वारा समझे जाने से बचाता है, भले ही उन्हें encrypted information तक access मिल जाए।</p>
+<h3>Basic Terms of Encryption</h3>
+<ul>
+<li><strong>Plaintext:</strong> Encryption से पहले का original readable data।</li>
+<li><strong>Ciphertext:</strong> Encryption के बाद data का unreadable या encoded form।</li>
+<li><strong>Encryption:</strong> Plaintext को ciphertext में बदलने की process।</li>
+<li><strong>Decryption:</strong> Ciphertext को वापस plaintext में बदलने की process।</li>
+<li><strong>Encryption Key:</strong> Encryption algorithm द्वारा data को encrypt या decrypt करने के लिए उपयोग की जाने वाली value।</li>
+<li><strong>Encryption Algorithm:</strong> Encryption और decryption करने के लिए उपयोग की जाने वाली mathematical procedure।</li>
+</ul>
+<h3>Working of Encryption</h3>
+<p>Encryption सामान्यतः निम्नलिखित steps के माध्यम से कार्य करता है:</p>
+<ol>
+<li>Sender original readable information (plaintext) तैयार करता है।</li>
+<li>Encryption algorithm एक key का उपयोग करके plaintext को ciphertext में बदलता है।</li>
+<li>Ciphertext को किसी system या network के माध्यम से store या transmit किया जाता है।</li>
+<li>Authorized receiver appropriate decryption key का उपयोग करके original information प्राप्त करता है।</li>
+</ol>
+<p><strong>Basic Encryption Flow:</strong></p>
+<pre><code>Plaintext
+    |
+    v
+Encryption Algorithm + Key
+    |
+    v
+Ciphertext
+    |
+    v
+Decryption Algorithm + Key
+    |
+    v
+Original Plaintext</code></pre>
+<h3>Types of Encryption</h3>
+<h3>1. Symmetric Encryption</h3>
+<p>Symmetric Encryption में encryption और decryption दोनों के लिए एक ही secret key का उपयोग किया जाता है। Encrypted information exchange करने से पहले sender और receiver को यह key सुरक्षित तरीके से share करनी होती है।</p>
+<p><strong>Example:</strong><br/>
+AES (Advanced Encryption Standard) एक widely used symmetric encryption algorithm है।</p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>यह सामान्यतः fast होता है और large amounts of data encrypt करने के लिए उपयुक्त है।</li>
+<li>कई public-key encryption methods की तुलना में इसमें कम computational work की आवश्यकता होती है।</li>
+</ul>
+<p><strong>Limitation:</strong><br/>
+Secret key को सुरक्षित तरीके से share करना आवश्यक है। यदि कोई unauthorized person key प्राप्त कर लेता है, तो protected data उजागर हो सकता है।</p>
+<h3>2. Asymmetric Encryption</h3>
+<p>Asymmetric Encryption में mathematically related keys की एक pair का उपयोग होता है: public key और private key। Public key को share किया जा सकता है, जबकि private key को secret रखना आवश्यक है। Confidentiality के एक सामान्य उपयोग में recipient की public key से encrypt किए गए data को recipient की private key से decrypt किया जा सकता है।</p>
+<p><strong>Example:</strong><br/>
+RSA एक प्रसिद्ध asymmetric encryption algorithm है।</p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>इसमें private decryption key को सीधे share करने की आवश्यकता कम हो जाती है।</li>
+<li>यह secure key exchange और digital signature systems को support कर सकता है।</li>
+</ul>
+<p><strong>Limitation:</strong><br/>
+यह सामान्यतः symmetric encryption से धीमा होता है और बहुत अधिक data को encrypt करने के लिए आमतौर पर अकेले उपयोग नहीं किया जाता।</p>
+<h3>Difference Between Symmetric and Asymmetric Encryption</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr><th>Basis</th><th>Symmetric Encryption</th><th>Asymmetric Encryption</th></tr>
+</thead>
+<tbody>
+<tr><td>Keys Used</td><td>एक shared secret key का उपयोग करता है।</td><td>Public key और private key का उपयोग करता है।</td></tr>
+<tr><td>Speed</td><td>सामान्यतः अधिक fast।</td><td>सामान्यतः अधिक slow।</td></tr>
+<tr><td>Key Sharing</td><td>Secret key को सुरक्षित तरीके से share करना आवश्यक है।</td><td>Public key को खुले रूप से share किया जा सकता है; private key secret रहती है।</td></tr>
+<tr><td>Common Use</td><td>बड़ी मात्रा में stored या transmitted data को encrypt करना।</td><td>Key exchange, digital signatures और कुछ विशेष encryption tasks।</td></tr>
+<tr><td>Examples</td><td>AES, DES.</td><td>RSA, ECC-based cryptography.</td></tr>
+</tbody>
+</table>
+<h3>Applications of Encryption in DBMS</h3>
+<ul>
+<li><strong>Data at Rest:</strong> Database files, backups और storage devices में store data को सुरक्षित करता है।</li>
+<li><strong>Data in Transit:</strong> Client application और database server के बीच travel करते समय information को सुरक्षित करता है; इसके लिए सामान्यतः TLS का उपयोग होता है।</li>
+<li><strong>Column-Level Encryption:</strong> Financial या personal information जैसे selected sensitive columns को सुरक्षित करता है।</li>
+<li><strong>Password Protection:</strong> Passwords को सामान्यतः reversible encryption के बजाय strong, salted password-hashing method से store करना चाहिए।</li>
+<li><strong>Backup Protection:</strong> Database backup files को unauthorized disclosure से सुरक्षित रखने में सहायता करता है।</li>
+</ul>
+<h3>Advantages of Encryption</h3>
+<ul>
+<li>Confidential information को unauthorized disclosure से सुरक्षित करता है।</li>
+<li>Stored और transmitted data की security बेहतर बनाता है।</li>
+<li>यदि कोई unauthorized person storage media या network traffic access कर ले, तो sensitive information उजागर होने के risk को कम करता है।</li>
+<li>Privacy और data protection requirements को support करता है।</li>
+<li>Database backups और selected sensitive fields को सुरक्षित रखने में सहायता करता है।</li>
+</ul>
+<h3>Limitations of Encryption</h3>
+<ul>
+<li>Encryption और decryption के लिए additional processing resources की आवश्यकता होती है।</li>
+<li>Secure key management आवश्यक है।</li>
+<li>Lost या damaged keys के कारण encrypted data inaccessible हो सकता है।</li>
+<li>केवल Encryption किसी authorized लेकिन malicious user को data का misuse करने से नहीं रोकता।</li>
+<li>इसे authentication, authorization, auditing और अन्य security controls के साथ उपयोग करना चाहिए।</li>
+</ul>
+<h2>Difference Between Security Constraints and Integrity Constraints</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr><th>Basis</th><th>Security Constraints</th><th>Integrity Constraints</th></tr>
+</thead>
+<tbody>
+<tr><td>Meaning</td><td>वे rules जो database resources के access को control करते हैं।</td><td>वे rules जो data की accuracy और consistency बनाए रखते हैं।</td></tr>
+<tr><td>Main Purpose</td><td>Data को unauthorized access और operations से सुरक्षित रखना।</td><td>Invalid या inconsistent data को रोकना।</td></tr>
+<tr><td>Focus</td><td>Users, permissions और access rights।</td><td>Values, records और tables के बीच relationships।</td></tr>
+<tr><td>Examples</td><td>GRANT, REVOKE, user roles और access restrictions।</td><td>PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE और CHECK।</td></tr>
+<tr><td>Question Answered</td><td>Data को कौन access या modify कर सकता है?</td><td>क्या data valid और consistent है?</td></tr>
+</tbody>
+</table>
+</body>
+</html>

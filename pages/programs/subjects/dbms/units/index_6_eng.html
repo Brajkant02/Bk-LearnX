@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PL/SQL</title>
+</head>
+<body>
+<h1>PL/SQL</h1>
+
+<h2>Introduction to PL/SQL</h2>
+<p>PL/SQL stands for Procedural Language extensions to SQL. It is Oracle Database's procedural programming language. SQL is used to retrieve and manipulate data, while PL/SQL adds programming features such as variables, conditions, loops, procedures, functions, and exception handling. These features allow multiple SQL statements and programming instructions to be written together as a single program unit.</p>
+<p>PL/SQL programs are commonly executed inside the Oracle Database. This reduces repeated communication between an application and the database and allows business rules to be stored and executed centrally.</p>
+
+<h3>Features of PL/SQL</h3>
+<ul>
+<li><strong>Block Structure:</strong><br>PL/SQL programs are organized into blocks containing declaration, execution, and exception-handling sections.</li>
+<li><strong>SQL Integration:</strong><br>SQL statements such as SELECT, INSERT, UPDATE, and DELETE can be used directly in PL/SQL blocks.</li>
+<li><strong>Procedural Statements:</strong><br>It supports variables, conditions, loops, functions, and procedures.</li>
+<li><strong>Error Handling:</strong><br>Exceptions can be handled so that a program can respond to runtime errors.</li>
+<li><strong>Code Reusability:</strong><br>Stored procedures, functions, and packages allow program logic to be reused.</li>
+<li><strong>Database Security:</strong><br>Privileges can be controlled for stored program units and database objects.</li>
+</ul>
+
+<h3>Advantages of PL/SQL</h3>
+<ul>
+<li>It combines SQL with procedural programming features.</li>
+<li>It reduces network traffic by executing a group of statements on the database server.</li>
+<li>It supports modular programming through procedures and functions.</li>
+<li>It provides structured error and exception handling.</li>
+<li>It helps implement business rules close to the database.</li>
+</ul>
+
+<h3>Structure of a PL/SQL Block</h3>
+<p>A PL/SQL block is the basic unit of a PL/SQL program. A block may contain three sections. The DECLARE section and EXCEPTION section are optional, while the BEGIN and END statements are required.</p>
+<table border="1">
+<tr><th>Section</th><th>Purpose</th></tr>
+<tr><td>DECLARE</td><td>Declares variables, constants, cursors, and other local items. It is optional.</td></tr>
+<tr><td>BEGIN</td><td>Contains executable statements. This section is mandatory.</td></tr>
+<tr><td>EXCEPTION</td><td>Handles runtime errors raised during execution. It is optional.</td></tr>
+<tr><td>END</td><td>Marks the end of the block.</td></tr>
+</table>
+<h3>General Syntax of a PL/SQL Block</h3>
+<pre><code>DECLARE
+    -- Declaration section
+BEGIN
+    -- Executable statements
+EXCEPTION
+    -- Exception-handling statements
+END;
+/</code></pre>
+<p>The slash (/) on a separate line is commonly used in tools such as SQL*Plus and SQL Developer to submit the completed PL/SQL block for execution.</p>
+
+<h3>Example of a Simple PL/SQL Block</h3>
+<pre><code>SET SERVEROUTPUT ON;
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Welcome to PL/SQL');
+END;
+/</code></pre>
+<p><strong>Explanation:</strong><br>SET SERVEROUTPUT ON enables the display of messages written through DBMS_OUTPUT. The BEGIN section contains a statement that prints a message. END marks the end of the block.</p>
+<p><strong>Output:</strong></p>
+<pre><code>Welcome to PL/SQL</code></pre>
+
+<h2>User-Defined Functions</h2>
+<p>A user-defined function is a named PL/SQL program unit created by a user to perform a particular task and return a value. A function can accept input parameters, process them, and return a result using the RETURN statement. Functions are useful when the same calculation or operation is required in different parts of a program.</p>
+
+<h3>Purpose of User-Defined Functions</h3>
+<ul>
+<li>To perform a specific calculation or operation.</li>
+<li>To avoid writing the same logic repeatedly.</li>
+<li>To make programs modular and easier to maintain.</li>
+<li>To return a calculated value to the calling program.</li>
+</ul>
+
+<h3>Syntax of a Function</h3>
+<pre><code>CREATE [OR REPLACE] FUNCTION function_name
+    (parameter_name datatype)
+RETURN return_datatype
+IS
+    -- Local declarations
+BEGIN
+    -- Function statements
+    RETURN value;
+END;
+/</code></pre>
+<p><strong>Explanation:</strong><br>CREATE FUNCTION creates a function. OR REPLACE allows an existing function to be replaced. Parameters receive values from the calling program. RETURN specifies the datatype of the value returned by the function. The RETURN statement sends the result back to the caller.</p>
+
+<h3>Example: Function to Calculate Square</h3>
+<pre><code>CREATE OR REPLACE FUNCTION calculate_square
+    (n NUMBER)
+RETURN NUMBER
+IS
+BEGIN
+    RETURN n * n;
+END;
+/</code></pre>
+<p><strong>Calling the Function:</strong></p>
+<pre><code>SELECT calculate_square(5) AS square
+FROM dual;</code></pre>
+<p><strong>Expected Output:</strong></p>
+<table border="1">
+<tr><th>SQUARE</th></tr>
+<tr><td>25</td></tr>
+</table>
+<p><strong>Explanation:</strong><br>The function receives 5 through parameter n, multiplies it by itself, and returns 25. DUAL is a special one-row table commonly used in Oracle SQL when an expression or function is to be evaluated without reading a user table.</p>
+
+<h3>Function with More Than One Parameter</h3>
+<pre><code>CREATE OR REPLACE FUNCTION calculate_total
+    (price NUMBER, quantity NUMBER)
+RETURN NUMBER
+IS
+BEGIN
+    RETURN price * quantity;
+END;
+/</code></pre>
+<p><strong>Calling the Function:</strong></p>
+<pre><code>SELECT calculate_total(250, 4) AS total_amount
+FROM dual;</code></pre>
+<p><strong>Expected Output:</strong></p>
+<table border="1">
+<tr><th>TOTAL_AMOUNT</th></tr>
+<tr><td>1000</td></tr>
+</table>
+
+<h3>Important Points About Functions</h3>
+<ul>
+<li>A function must return a value through RETURN.</li>
+<li>A function can accept zero or more parameters.</li>
+<li>The returned value must match the declared return datatype.</li>
+<li>A function can be called from a PL/SQL block or, subject to SQL restrictions, from an SQL statement.</li>
+</ul>
+
+<h2>Control of Flow Statements of PL/SQL</h2>
+<p>Control of flow statements determine the order in which PL/SQL statements are executed. They allow a program to make decisions, repeat instructions, and skip or stop parts of a program according to specified conditions.</p>
+
+<h3>1. IF Statement</h3>
+<p>The IF statement executes a group of statements only when a given condition is TRUE. If the condition is FALSE or NULL, the statements inside the IF section are not executed.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>IF condition THEN
+    statements;
+END IF;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>DECLARE
+    marks NUMBER := 75;
+BEGIN
+    IF marks >= 40 THEN
+        DBMS_OUTPUT.PUT_LINE('Pass');
+    END IF;
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Pass</code></pre>
+
+<h3>2. IF-THEN-ELSE Statement</h3>
+<p>The IF-THEN-ELSE statement provides two execution paths. The THEN section runs when the condition is TRUE; otherwise, the ELSE section runs.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>IF condition THEN
+    statements_if_true;
+ELSE
+    statements_if_false;
+END IF;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>DECLARE
+    age NUMBER := 17;
+BEGIN
+    IF age >= 18 THEN
+        DBMS_OUTPUT.PUT_LINE('Eligible to vote');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Not eligible to vote');
+    END IF;
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Not eligible to vote</code></pre>
+
+<h3>3. IF-THEN-ELSIF Statement</h3>
+<p>The IF-THEN-ELSIF statement is used when several conditions must be checked in sequence. PL/SQL tests the conditions from top to bottom and executes the statements belonging to the first condition that is TRUE. ELSE is optional and runs when none of the conditions is TRUE.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>IF condition1 THEN
+    statements1;
+ELSIF condition2 THEN
+    statements2;
+ELSIF condition3 THEN
+    statements3;
+ELSE
+    default_statements;
+END IF;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>DECLARE
+    marks NUMBER := 82;
+BEGIN
+    IF marks >= 90 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade A');
+    ELSIF marks >= 75 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade B');
+    ELSIF marks >= 40 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade C');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Fail');
+    END IF;
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Grade B</code></pre>
+
+<h3>4. CASE Statement</h3>
+<p>The CASE statement selects one execution path from multiple alternatives. It can be used as a simple CASE statement, which compares one expression with different values, or as a searched CASE statement, which evaluates conditions.</p>
+<p><strong>Example: Simple CASE</strong></p>
+<pre><code>DECLARE
+    grade CHAR(1) := 'A';
+BEGIN
+    CASE grade
+        WHEN 'A' THEN DBMS_OUTPUT.PUT_LINE('Excellent');
+        WHEN 'B' THEN DBMS_OUTPUT.PUT_LINE('Very Good');
+        WHEN 'C' THEN DBMS_OUTPUT.PUT_LINE('Good');
+        ELSE DBMS_OUTPUT.PUT_LINE('Other Grade');
+    END CASE;
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Excellent</code></pre>
+
+<h3>5. Basic LOOP Statement</h3>
+<p>A basic LOOP repeatedly executes its statements until an EXIT or EXIT WHEN statement terminates the loop. If no exit condition is provided, the loop continues indefinitely.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>LOOP
+    statements;
+    EXIT WHEN condition;
+END LOOP;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>DECLARE
+    counter NUMBER := 1;
+BEGIN
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(counter);
+        counter := counter + 1;
+        EXIT WHEN counter > 5;
+    END LOOP;
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1
+2
+3
+4
+5</code></pre>
+
+<h3>6. WHILE LOOP</h3>
+<p>A WHILE LOOP checks its condition before each iteration. The loop body executes repeatedly while the condition is TRUE. If the condition is FALSE at the beginning, the body does not execute.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>WHILE condition LOOP
+    statements;
+END LOOP;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>DECLARE
+    counter NUMBER := 1;
+BEGIN
+    WHILE counter <= 5 LOOP
+        DBMS_OUTPUT.PUT_LINE(counter);
+        counter := counter + 1;
+    END LOOP;
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1
+2
+3
+4
+5</code></pre>
+
+<h3>7. FOR LOOP</h3>
+<p>A FOR LOOP repeats a set of statements for a specified range of integer values. PL/SQL automatically declares and manages the loop counter. By default, the counter moves from the lower bound to the upper bound. REVERSE makes it move in the opposite direction.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>FOR counter IN lower_bound..upper_bound LOOP
+    statements;
+END LOOP;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>BEGIN
+    FOR i IN 1..5 LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1
+2
+3
+4
+5</code></pre>
+
+<h3>8. EXIT and CONTINUE Statements</h3>
+<p>EXIT immediately terminates the current loop. EXIT WHEN terminates the loop when its condition is TRUE. CONTINUE skips the remaining statements in the current iteration and starts the next iteration. CONTINUE WHEN performs this action only when its condition is TRUE.</p>
+<p><strong>Example: CONTINUE</strong></p>
+<pre><code>BEGIN
+    FOR i IN 1..5 LOOP
+        CONTINUE WHEN i = 3;
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1
+2
+4
+5</code></pre>
+
+<h3>Difference Between PL/SQL Loop Statements</h3>
+<table border="1">
+<tr><th>Loop</th><th>Condition Check</th><th>Typical Use</th></tr>
+<tr><td>Basic LOOP</td><td>Usually checked inside the loop using EXIT WHEN.</td><td>When the loop must execute at least once.</td></tr>
+<tr><td>WHILE LOOP</td><td>Before each iteration.</td><td>When repetition depends on a condition.</td></tr>
+<tr><td>FOR LOOP</td><td>Uses a predefined numeric range.</td><td>When the number or range of iterations is known.</td></tr>
+</table>
+
+<h2>Procedures / Stored Procedures</h2>
+<p>A procedure is a named PL/SQL program unit that performs one or more operations. A stored procedure is a procedure saved in the Oracle Database and can be executed whenever required. Unlike a function, a procedure is not required to return a value using RETURN, although it can send values back through OUT or IN OUT parameters.</p>
+
+<h3>Purpose of Procedures</h3>
+<ul>
+<li>To store frequently used database operations.</li>
+<li>To divide a large program into smaller modules.</li>
+<li>To apply business rules consistently.</li>
+<li>To reduce repeated code and simplify maintenance.</li>
+<li>To control access by allowing users to execute a procedure without directly receiving all privileges on its underlying tables, subject to Oracle's security rules.</li>
+</ul>
+
+<h3>Syntax of a Stored Procedure</h3>
+<pre><code>CREATE [OR REPLACE] PROCEDURE procedure_name
+    (parameter_name [IN | OUT | IN OUT] datatype)
+IS
+    -- Local declarations
+BEGIN
+    -- Executable statements
+EXCEPTION
+    -- Exception handling
+END;
+/</code></pre>
+
+<h3>Types of Procedure Parameters</h3>
+<table border="1">
+<tr><th>Parameter Mode</th><th>Purpose</th><th>Use</th></tr>
+<tr><td>IN</td><td>Passes a value into the procedure.</td><td>Input data.</td></tr>
+<tr><td>OUT</td><td>Returns a value from the procedure to the caller.</td><td>Output result.</td></tr>
+<tr><td>IN OUT</td><td>Passes an initial value in and returns its modified value.</td><td>Input and output data.</td></tr>
+</table>
+
+<h3>Example: Procedure Using an IN Parameter</h3>
+<pre><code>CREATE OR REPLACE PROCEDURE show_message
+    (student_name IN VARCHAR2)
+IS
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Welcome ' || student_name);
+END;
+/</code></pre>
+<p><strong>Executing the Procedure:</strong></p>
+<pre><code>SET SERVEROUTPUT ON;
+
+BEGIN
+    show_message('Amit');
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Welcome Amit</code></pre>
+
+<h3>Example: Procedure Using an OUT Parameter</h3>
+<pre><code>CREATE OR REPLACE PROCEDURE get_square
+    (n IN NUMBER, result OUT NUMBER)
+IS
+BEGIN
+    result := n * n;
+END;
+/</code></pre>
+<p><strong>Executing the Procedure:</strong></p>
+<pre><code>SET SERVEROUTPUT ON;
+
+DECLARE
+    answer NUMBER;
+BEGIN
+    get_square(6, answer);
+    DBMS_OUTPUT.PUT_LINE('Square = ' || answer);
+END;
+/</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Square = 36</code></pre>
+
+<h3>Executing and Managing Stored Procedures</h3>
+<p>A stored procedure can be executed from a PL/SQL block or by using the EXECUTE command in tools that support it.</p>
+<pre><code>EXECUTE show_message('Ravi');</code></pre>
+<p>An existing procedure can be removed using DROP PROCEDURE.</p>
+<pre><code>DROP PROCEDURE show_message;</code></pre>
+
+<h3>Difference Between Function and Procedure</h3>
+<table border="1">
+<tr><th>Function</th><th>Procedure</th></tr>
+<tr><td>Must return a value using RETURN.</td><td>Does not have to return a value using RETURN.</td></tr>
+<tr><td>Can be used in SQL expressions when it satisfies SQL function restrictions.</td><td>Called as a program unit; it is not used as a SQL expression in the same way.</td></tr>
+<tr><td>Commonly used to calculate and return a value.</td><td>Commonly used to perform an operation or a group of operations.</td></tr>
+<tr><td>Uses a RETURN datatype in its declaration.</td><td>Does not declare a return datatype.</td></tr>
+<tr><td>Can use parameters to receive input.</td><td>Can use IN, OUT, and IN OUT parameters.</td></tr>
+</table>
+
+<h2>Transactions</h2>
+<p>A transaction is a logical unit of database work that consists of one or more SQL statements. A transaction should be completed as a whole. If the work is successful, its changes can be permanently saved; if an error occurs or the work must be cancelled, changes can be undone. Oracle Database uses transaction control statements to manage these changes.</p>
+
+<h3>Properties of a Transaction (ACID)</h3>
+<table border="1">
+<tr><th>Property</th><th>Meaning</th></tr>
+<tr><td>Atomicity</td><td>All operations in a transaction are treated as one unit; the transaction is committed completely or rolled back.</td></tr>
+<tr><td>Consistency</td><td>A transaction should take the database from one valid state to another while maintaining defined rules and constraints.</td></tr>
+<tr><td>Isolation</td><td>Concurrent transactions are controlled so that their intermediate work does not improperly interfere with one another.</td></tr>
+<tr><td>Durability</td><td>Once a transaction is committed, its changes are permanent, subject to database recovery mechanisms.</td></tr>
+</table>
+
+<h3>1. COMMIT Statement</h3>
+<p>COMMIT permanently saves all changes made in the current transaction. After a commit, those changes are visible to other users according to transaction isolation rules and cannot be undone using ROLLBACK.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>COMMIT;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>INSERT INTO students (student_id, student_name)
+VALUES (101, 'Amit');
+
+COMMIT;</code></pre>
+<p><strong>Explanation:</strong><br>The INSERT statement adds a row to the students table. COMMIT saves that change permanently.</p>
+
+<h3>2. ROLLBACK Statement</h3>
+<p>ROLLBACK cancels uncommitted changes made in the current transaction. It restores the data to the state it had before the transaction or before the specified savepoint.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>ROLLBACK;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>UPDATE students
+SET student_name = 'Rahul'
+WHERE student_id = 101;
+
+ROLLBACK;</code></pre>
+<p><strong>Explanation:</strong><br>The UPDATE statement changes the student's name temporarily. ROLLBACK cancels the uncommitted update.</p>
+
+<h3>3. SAVEPOINT Statement</h3>
+<p>SAVEPOINT creates a named point inside the current transaction. It allows a transaction to be rolled back partially, up to that point, without cancelling all earlier changes in the transaction.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>SAVEPOINT savepoint_name;
+ROLLBACK TO savepoint_name;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>INSERT INTO students (student_id, student_name)
+VALUES (102, 'Neha');
+
+SAVEPOINT after_first_insert;
+
+INSERT INTO students (student_id, student_name)
+VALUES (103, 'Karan');
+
+ROLLBACK TO after_first_insert;
+
+COMMIT;</code></pre>
+<p><strong>Explanation:</strong><br>The first INSERT is performed before the savepoint. The second INSERT is performed after it. ROLLBACK TO cancels the second INSERT but keeps the first one. COMMIT then saves the remaining change.</p>
+
+<h3>Important Transaction Points</h3>
+<ul>
+<li>COMMIT saves the current transaction's changes.</li>
+<li>ROLLBACK cancels uncommitted changes.</li>
+<li>SAVEPOINT marks a position to which a partial rollback can be performed.</li>
+<li>In Oracle, many DDL statements cause an implicit commit. Therefore, DDL should not be treated like ordinary transactional DML.</li>
+<li>COMMIT and ROLLBACK end the current transaction.</li>
+</ul>
+
+<h2>Triggers</h2>
+<p>A trigger is a stored PL/SQL program unit that runs automatically when a specified event occurs in the database. Triggers are commonly associated with tables or views and can respond to events such as INSERT, UPDATE, or DELETE. They are used to enforce business rules, maintain audit information, and perform automatic actions when data changes.</p>
+
+<h3>Purpose of Triggers</h3>
+<ul>
+<li>To maintain an audit record of data changes.</li>
+<li>To enforce additional business rules.</li>
+<li>To validate data before it is stored.</li>
+<li>To perform automatic actions when a database event occurs.</li>
+<li>To maintain related information when specified data changes.</li>
+</ul>
+
+<h3>Types of Triggers</h3>
+<table border="1">
+<tr><th>Type</th><th>Description</th></tr>
+<tr><td>BEFORE Trigger</td><td>Runs before the triggering DML event is performed.</td></tr>
+<tr><td>AFTER Trigger</td><td>Runs after the triggering DML event is performed.</td></tr>
+<tr><td>Row-Level Trigger</td><td>Runs once for each row affected by the triggering statement. It uses FOR EACH ROW.</td></tr>
+<tr><td>Statement-Level Trigger</td><td>Runs once for the triggering SQL statement, regardless of how many rows it affects.</td></tr>
+<tr><td>INSTEAD OF Trigger</td><td>Runs instead of the triggering DML operation, commonly on a view.</td></tr>
+</table>
+
+<h3>General Syntax of a Trigger</h3>
+<pre><code>CREATE [OR REPLACE] TRIGGER trigger_name
+BEFORE | AFTER INSERT OR UPDATE OR DELETE
+ON table_name
+[FOR EACH ROW]
+BEGIN
+    -- Trigger statements
+END;
+/</code></pre>
+
+<h3>Example: BEFORE INSERT Trigger</h3>
+<p>Suppose an employee table stores employee details. A trigger can automatically place the current date into a created_date column before a new row is inserted.</p>
+<pre><code>CREATE OR REPLACE TRIGGER set_employee_date
+BEFORE INSERT ON employees
+FOR EACH ROW
+BEGIN
+    :NEW.created_date := SYSDATE;
+END;
+/</code></pre>
+<p><strong>Explanation:</strong><br>BEFORE INSERT specifies that the trigger runs before a new row is inserted. FOR EACH ROW makes it a row-level trigger. :NEW refers to the new row values, and SYSDATE returns the current database date and time.</p>
+
+<h3>Example: AFTER UPDATE Trigger for Audit</h3>
+<p>An audit table can store information about changes made to employee salaries.</p>
+<pre><code>CREATE TABLE salary_audit (
+    employee_id NUMBER,
+    old_salary NUMBER,
+    new_salary NUMBER,
+    changed_on DATE
+);
+
+CREATE OR REPLACE TRIGGER audit_salary_change
+AFTER UPDATE OF salary ON employees
+FOR EACH ROW
+BEGIN
+    INSERT INTO salary_audit
+        (employee_id, old_salary, new_salary, changed_on)
+    VALUES
+        (:OLD.employee_id, :OLD.salary, :NEW.salary, SYSDATE);
+END;
+/</code></pre>
+<p><strong>Explanation:</strong><br>The trigger runs after the salary column of an employee row is updated. :OLD refers to the value before the update, while :NEW refers to the value after the update. The trigger inserts both values and the change date into salary_audit.</p>
+
+<h3>OLD and NEW Qualifiers</h3>
+<table border="1">
+<tr><th>Qualifier</th><th>Meaning</th></tr>
+<tr><td>:OLD</td><td>Refers to the column values before the triggering DML operation.</td></tr>
+<tr><td>:NEW</td><td>Refers to the column values after the triggering DML operation, or the values being inserted.</td></tr>
+</table>
+
+<h3>Managing Triggers</h3>
+<pre><code>-- Disable a trigger
+ALTER TRIGGER audit_salary_change DISABLE;
+
+-- Enable a trigger
+ALTER TRIGGER audit_salary_change ENABLE;
+
+-- Remove a trigger
+DROP TRIGGER audit_salary_change;</code></pre>
+
+<h3>Advantages and Limitations of Triggers</h3>
+<p><strong>Advantages:</strong><br>Triggers automate actions, support auditing, and help enforce rules consistently when the specified database event occurs.</p>
+<p><strong>Limitations:</strong><br>Triggers execute automatically and may make application behavior harder to trace. Complex trigger logic can affect performance and should be designed carefully. A trigger should not be used when an ordinary constraint or explicit application operation is a clearer solution.</p>
+
+<h2>Cursors</h2>
+<p>A cursor is a pointer to the context area that stores information about the processing of a SQL statement. When a query returns multiple rows, a cursor allows PL/SQL to process the result set one row at a time. Cursors are useful when each retrieved row requires individual processing.</p>
+
+<h3>Types of Cursors</h3>
+<table border="1">
+<tr><th>Implicit Cursor</th><th>Explicit Cursor</th></tr>
+<tr><td>Created and managed automatically by Oracle for SQL statements.</td><td>Declared and controlled by the programmer for a query that returns multiple rows.</td></tr>
+<tr><td>Commonly used with INSERT, UPDATE, DELETE, and single-row SELECT INTO statements.</td><td>Used when rows from a query must be fetched and processed individually.</td></tr>
+<tr><td>The programmer does not explicitly OPEN, FETCH, or CLOSE it.</td><td>The programmer generally performs OPEN, FETCH, and CLOSE operations, or uses a cursor FOR LOOP.</td></tr>
+</table>
+
+<h3>Implicit Cursor</h3>
+<p>Oracle automatically creates an implicit cursor when a SQL statement is executed. PL/SQL provides the SQL cursor attribute to obtain information about the most recently executed implicit SQL statement.</p>
+<p><strong>Example:</strong></p>
+<pre><code>BEGIN
+    UPDATE employees
+    SET salary = salary + 1000
+    WHERE department_id = 10;
+
+    DBMS_OUTPUT.PUT_LINE(
+        SQL%ROWCOUNT || ' rows updated'
+    );
+END;
+/</code></pre>
+<p><strong>Explanation:</strong><br>Oracle automatically manages the cursor for the UPDATE statement. SQL%ROWCOUNT returns the number of rows affected by that statement.</p>
+
+<h3>Explicit Cursor</h3>
+<p>An explicit cursor is declared by the programmer for a SELECT statement that may return multiple rows. The programmer controls the cursor to retrieve and process rows one at a time.</p>
+
+<h3>Steps of an Explicit Cursor</h3>
+<ol>
+<li><strong>Declare:</strong><br>Define the cursor and its SELECT statement.</li>
+<li><strong>Open:</strong><br>Execute the query and make its result set available.</li>
+<li><strong>Fetch:</strong><br>Retrieve the next row from the result set into variables.</li>
+<li><strong>Close:</strong><br>Release the cursor resources after processing is complete.</li>
+</ol>
+
+<h3>Syntax of an Explicit Cursor</h3>
+<pre><code>DECLARE
+    CURSOR cursor_name IS
+        SELECT column_name FROM table_name;
+    -- Declare variables
+BEGIN
+    OPEN cursor_name;
+
+    LOOP
+        FETCH cursor_name INTO variable_name;
+        EXIT WHEN cursor_name%NOTFOUND;
+
+        -- Process the fetched row
+    END LOOP;
+
+    CLOSE cursor_name;
+END;
+/</code></pre>
+
+<h3>Example: Display Employee Names Using a Cursor</h3>
+<pre><code>SET SERVEROUTPUT ON;
+
+DECLARE
+    CURSOR emp_cursor IS
+        SELECT employee_name FROM employees;
+
+    v_name employees.employee_name%TYPE;
+BEGIN
+    OPEN emp_cursor;
+
+    LOOP
+        FETCH emp_cursor INTO v_name;
+        EXIT WHEN emp_cursor%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(v_name);
+    END LOOP;
+
+    CLOSE emp_cursor;
+END;
+/</code></pre>
+<p><strong>Explanation:</strong><br>The cursor emp_cursor is declared with a SELECT query. OPEN executes the query. FETCH retrieves one employee name at a time into v_name. %NOTFOUND becomes TRUE when no more rows are available, so the loop ends. CLOSE releases the cursor.</p>
+
+<h3>Cursor FOR LOOP</h3>
+<p>A cursor FOR LOOP is a simpler way to process the rows returned by an explicit cursor. PL/SQL automatically opens the cursor, fetches each row, and closes the cursor when the loop finishes.</p>
+<p><strong>Example:</strong></p>
+<pre><code>BEGIN
+    FOR emp_rec IN (
+        SELECT employee_id, employee_name
+        FROM employees
+    ) LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            emp_rec.employee_id || ' - ' || emp_rec.employee_name
+        );
+    END LOOP;
+END;
+/</code></pre>
+
+<h3>Cursor Attributes</h3>
+<table border="1">
+<tr><th>Attribute</th><th>Meaning</th></tr>
+<tr><td>%FOUND</td><td>TRUE if the most recent FETCH returned a row, or the SQL statement affected at least one row.</td></tr>
+<tr><td>%NOTFOUND</td><td>TRUE if the most recent FETCH did not return a row, or the SQL statement affected no rows.</td></tr>
+<tr><td>%ROWCOUNT</td><td>Returns the number of rows fetched so far for an explicit cursor, or rows affected by the implicit SQL statement.</td></tr>
+<tr><td>%ISOPEN</td><td>TRUE if an explicit cursor is currently open.</td></tr>
+</table>
+
+<h3>Advantages of Cursors</h3>
+<ul>
+<li>They allow row-by-row processing of query results.</li>
+<li>They are useful when each row requires separate calculations or actions.</li>
+<li>They provide control over fetching and processing multiple rows.</li>
+</ul>
+
+<h2>Granting and Revoking</h2>
+<p>GRANT and REVOKE are Data Control Language (DCL) statements used to manage database privileges. GRANT gives specified privileges to a user or role, while REVOKE removes privileges that were previously granted. These statements help database administrators control who can access database objects and perform particular operations.</p>
+
+<h3>Database Privileges</h3>
+<p>A privilege is permission to perform a particular action in the database. Oracle privileges are commonly classified into system privileges and object privileges.</p>
+<table border="1">
+<tr><th>Type</th><th>Description</th><th>Examples</th></tr>
+<tr><td>System Privileges</td><td>Allow a user to perform a particular type of database operation or administrative action.</td><td>CREATE SESSION, CREATE TABLE, CREATE VIEW</td></tr>
+<tr><td>Object Privileges</td><td>Allow a user to perform specified operations on a particular database object.</td><td>SELECT, INSERT, UPDATE, DELETE on a table</td></tr>
+</table>
+
+<h3>1. GRANT Statement</h3>
+<p>The GRANT statement is used to provide privileges to a user or role. A database administrator or another authorized user can grant privileges according to the permissions they hold.</p>
+<p><strong>Syntax for System Privilege:</strong></p>
+<pre><code>GRANT privilege_name
+TO user_name;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>GRANT CREATE SESSION TO student_user;</code></pre>
+<p><strong>Explanation:</strong><br>This statement grants the CREATE SESSION system privilege to student_user, allowing that user to create a database session.</p>
+
+<h3>Granting Object Privileges</h3>
+<p>Object privileges are granted on a specific table, view, or other supported database object.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>GRANT privilege_name
+ON object_name
+TO user_name;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>GRANT SELECT, INSERT
+ON employees
+TO student_user;</code></pre>
+<p><strong>Explanation:</strong><br>The user student_user receives permission to retrieve rows from the employees table and insert new rows into it.</p>
+
+<h3>Granting Privileges to Another User</h3>
+<p>The WITH GRANT OPTION clause allows the recipient of an object privilege to grant that privilege to other users, subject to Oracle's rules.</p>
+<pre><code>GRANT SELECT
+ON employees
+TO student_user
+WITH GRANT OPTION;</code></pre>
+<p>For system privileges, Oracle provides the WITH ADMIN OPTION clause to allow the recipient to grant the system privilege to other users or roles.</p>
+<pre><code>GRANT CREATE TABLE
+TO student_user
+WITH ADMIN OPTION;</code></pre>
+
+<h3>2. REVOKE Statement</h3>
+<p>The REVOKE statement removes previously granted privileges from a user or role. It is used when a user no longer requires a particular permission.</p>
+<p><strong>Syntax for System Privilege:</strong></p>
+<pre><code>REVOKE privilege_name
+FROM user_name;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>REVOKE CREATE SESSION
+FROM student_user;</code></pre>
+
+<h3>Revoking Object Privileges</h3>
+<p><strong>Syntax:</strong></p>
+<pre><code>REVOKE privilege_name
+ON object_name
+FROM user_name;</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>REVOKE INSERT
+ON employees
+FROM student_user;</code></pre>
+<p><strong>Explanation:</strong><br>This statement removes the INSERT privilege on the employees table from student_user. The user may still have other privileges, such as SELECT, if those privileges have not also been revoked.</p>
+
+<h3>Difference Between GRANT and REVOKE</h3>
+<table border="1">
+<tr><th>GRANT</th><th>REVOKE</th></tr>
+<tr><td>Provides privileges to a user or role.</td><td>Removes previously granted privileges from a user or role.</td></tr>
+<tr><td>Used to allow database operations.</td><td>Used to withdraw permission for database operations.</td></tr>
+<tr><td>Can grant system or object privileges.</td><td>Can revoke system or object privileges.</td></tr>
+<tr><td>Example: GRANT SELECT ON employees TO student_user;</td><td>Example: REVOKE SELECT ON employees FROM student_user;</td></tr>
+</table>
+
+<h3>Important Points About GRANT and REVOKE</h3>
+<ul>
+<li>Only a user with sufficient authority can grant or revoke a privilege.</li>
+<li>Privileges should be granted according to the user's actual work requirements.</li>
+<li>Object privileges apply to specific database objects.</li>
+<li>System privileges allow broader database operations.</li>
+<li>Roles can be used to group privileges and simplify privilege management.</li>
+</ul>
+
+</body>
+</html>

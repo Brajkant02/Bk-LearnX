@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relational Database Design</title>
+</head>
+<body>
+  <h1>Relational Database Design</h1>
+
+  <h2>Relational Database Design</h2>
+  <p>Relational Database Design is the process of organizing data into well-structured tables so that data can be stored, accessed, and managed efficiently. A good relational database design reduces unnecessary duplication, maintains data accuracy, and makes it easier to insert, update, delete, and retrieve information. It uses concepts such as functional dependencies, decomposition, and normalization to create reliable database structures.</p>
+
+  <h3>Purpose of Relational Database Design</h3>
+  <p>The main purpose of relational database design is to organize related information in a logical and systematic manner. It helps create tables with appropriate attributes and relationships so that each fact is stored in a suitable place.</p>
+  <ul>
+    <li>To reduce unnecessary data redundancy.</li>
+    <li>To prevent insertion, update, and deletion anomalies.</li>
+    <li>To maintain data accuracy and consistency.</li>
+    <li>To establish meaningful relationships between tables.</li>
+    <li>To make database operations easier and more efficient.</li>
+    <li>To support future changes and database expansion.</li>
+  </ul>
+
+  <h3>Need for Relational Database Design</h3>
+  <p>A poorly designed database may store the same information repeatedly in different rows or tables. This can cause inconsistency and make database maintenance difficult. Proper design is needed to ensure that data is stored logically, dependencies are handled correctly, and changes in one place do not create unexpected problems elsewhere.</p>
+
+  <h3>Characteristics of a Good Relational Database Design</h3>
+  <ul>
+    <li><strong>Minimum Redundancy:</strong><br>
+    The same fact should not be stored unnecessarily in multiple places.</li>
+    <li><strong>Data Consistency:</strong><br>
+    The database should maintain the same correct value wherever a fact is referenced.</li>
+    <li><strong>Data Integrity:</strong><br>
+    Constraints should ensure that stored data follows defined rules.</li>
+    <li><strong>Proper Relationships:</strong><br>
+    Tables should be connected through suitable keys and relationships.</li>
+    <li><strong>Easy Maintenance:</strong><br>
+    The structure should allow data to be inserted, updated, and deleted without unnecessary complications.</li>
+    <li><strong>Efficient Data Access:</strong><br>
+    Data should be organized so that required information can be retrieved effectively.</li>
+  </ul>
+
+  <h2>Data Redundancy</h2>
+  <p>Data redundancy occurs when the same piece of information is stored more than once in a database. For example, if a student's name and address are repeated in every row containing that student's course details, the same information is being stored unnecessarily. Some duplication may be required for specific purposes, but uncontrolled redundancy wastes storage and can create data inconsistency.</p>
+
+  <h3>Causes of Data Redundancy</h3>
+  <ul>
+    <li><strong>Improper Database Design:</strong><br>
+    When tables are not planned properly, the same information may be stored in multiple rows or tables.</li>
+    <li><strong>Repeated Data Entry:</strong><br>
+    The same details may be entered again for every transaction or record.</li>
+    <li><strong>Combining Unrelated Information:</strong><br>
+    Storing details about different entities in one table can cause repeated values.</li>
+    <li><strong>Absence of Normalization:</strong><br>
+    When a database is not normalized properly, unnecessary duplication may remain in its structure.</li>
+  </ul>
+
+  <h3>Problems Caused by Data Redundancy</h3>
+  <ul>
+    <li><strong>Wastage of Storage:</strong><br>
+    Repeated values occupy additional storage space.</li>
+    <li><strong>Data Inconsistency:</strong><br>
+    Different copies of the same information may contain different values.</li>
+    <li><strong>Difficult Maintenance:</strong><br>
+    The same information may need to be changed at several places.</li>
+    <li><strong>More Chances of Errors:</strong><br>
+    Repeated data entry increases the possibility of mistakes.</li>
+    <li><strong>Updating Anomalies:</strong><br>
+    Changes may not be applied consistently to every repeated occurrence of a value.</li>
+  </ul>
+
+  <h3>Updating Anomalies</h3>
+  <p>Updating anomalies are problems that occur when a database table contains redundant information and a change is not correctly applied to all repeated records. Anomalies make database operations unreliable and are commonly reduced through normalization.</p>
+
+  <h3>Types of Updating Anomalies</h3>
+  <ul>
+    <li><strong>Insertion Anomaly:</strong><br>
+    An insertion anomaly occurs when some information cannot be added to a table unless another unrelated piece of information is also added. For example, a new course cannot be recorded until at least one student enrolls in it, if course and student details are stored together in the same table.</li>
+    <li><strong>Update Anomaly:</strong><br>
+    An update anomaly occurs when the same information appears in multiple rows and must be changed in every occurrence. If one row is not updated, the database may contain conflicting values.</li>
+    <li><strong>Deletion Anomaly:</strong><br>
+    A deletion anomaly occurs when deleting one record unintentionally removes other useful information. For example, deleting the only student's enrollment in a course may also remove the only stored details about that course.</li>
+  </ul>
+
+  <h3>Real-Life Example of Updating Anomalies</h3>
+  <p>Consider a college table that stores Student ID, Student Name, Course ID, Course Name, and Course Coordinator in the same table.</p>
+  <table border="1">
+    <tr><th>Student ID</th><th>Student Name</th><th>Course ID</th><th>Course Name</th><th>Course Coordinator</th></tr>
+    <tr><td>101</td><td>Aman</td><td>C01</td><td>PGDCA</td><td>Mr. Sharma</td></tr>
+    <tr><td>102</td><td>Neha</td><td>C01</td><td>PGDCA</td><td>Mr. Sharma</td></tr>
+    <tr><td>103</td><td>Ravi</td><td>C02</td><td>DSML</td><td>Mrs. Verma</td></tr>
+  </table>
+  <p>If the coordinator of PGDCA changes from Mr. Sharma to Mr. Gupta, the value must be updated in every row containing course C01. If only one row is changed, the table will show two different coordinators for the same course. This is an update anomaly caused by repeated course information.</p>
+
+  <h2>Functional Dependency</h2>
+  <p>A Functional Dependency is a relationship between two sets of attributes in a relation in which the value of one attribute or set of attributes determines the value of another attribute or set of attributes. It is represented as X → Y, where X determines Y. For every valid occurrence of the same value of X, the value of Y must also be the same.</p>
+
+  <h3>Determinant and Dependent Attributes</h3>
+  <ul>
+    <li><strong>Determinant Attribute:</strong><br>
+    The attribute or group of attributes on the left side of a functional dependency is called the determinant because it determines the value of another attribute.</li>
+    <li><strong>Dependent Attribute:</strong><br>
+    The attribute or group of attributes on the right side is called the dependent attribute because its value depends on the determinant.</li>
+  </ul>
+  <p>For example, Student_ID → Student_Name means that Student_ID determines Student_Name. Here, Student_ID is the determinant and Student_Name is the dependent attribute.</p>
+
+  <h3>Types of Functional Dependency</h3>
+  <ul>
+    <li><strong>Trivial Functional Dependency:</strong><br>
+    A functional dependency is trivial when the attributes on the right side are already included in the attributes on the left side. For example, {Student_ID, Student_Name} → Student_Name is trivial because Student_Name is part of the left-side attribute set.</li>
+    <li><strong>Non-Trivial Functional Dependency:</strong><br>
+    A functional dependency is non-trivial when at least one attribute on the right side is not included in the left-side attribute set. For example, Student_ID → Student_Name is non-trivial when Student_ID and Student_Name are different attributes.</li>
+    <li><strong>Full Functional Dependency:</strong><br>
+    A functional dependency is full when the dependent attribute depends on the complete determinant and not on any proper subset of it. For example, (Student_ID, Subject_ID) → Marks may be a full dependency when neither Student_ID alone nor Subject_ID alone determines Marks.</li>
+    <li><strong>Partial Functional Dependency:</strong><br>
+    A partial functional dependency occurs when a non-key attribute depends on only a part of a composite candidate key. For example, (Student_ID, Subject_ID) → Student_Name is partial if Student_ID alone determines Student_Name.</li>
+    <li><strong>Transitive Functional Dependency:</strong><br>
+    A transitive dependency occurs when one attribute determines a second attribute, and the second attribute determines a third attribute. For example, Student_ID → Department_ID and Department_ID → Department_Name together imply Student_ID → Department_Name.</li>
+  </ul>
+
+  <h2>Decomposition</h2>
+  <p>Decomposition is the process of dividing a relation into two or more smaller relations while retaining the information represented by the original relation. It is used to reduce redundancy, remove undesirable dependencies, and improve the structure of a relational database. The smaller relations are connected through common attributes, usually keys.</p>
+
+  <h3>Purpose of Decomposition</h3>
+  <ul>
+    <li>To reduce repeated data in relations.</li>
+    <li>To remove insertion, update, and deletion anomalies.</li>
+    <li>To organize attributes into logically related tables.</li>
+    <li>To support normalization and improve data integrity.</li>
+  </ul>
+
+  <h3>Lossless-Join Decomposition</h3>
+  <p>A decomposition is lossless when the original relation can be reconstructed by joining the decomposed relations without generating extra rows or losing any information. The common attributes used for joining should preserve the correct relationship between the records.</p>
+
+  <h3>Lossy-Join Decomposition</h3>
+  <p>A decomposition is lossy when joining the smaller relations does not reproduce the original relation correctly. It may lose information or generate additional combinations of rows that were not present in the original relation. Such a decomposition is undesirable because it can produce incorrect results.</p>
+
+  <h3>Dependency Preservation</h3>
+  <p>A decomposition is dependency preserving when the functional dependencies of the original relation can be checked by examining the decomposed relations individually, without needing to join them again. This makes it easier to enforce database rules and maintain data integrity.</p>
+
+  <h3>Properties of a Good Decomposition</h3>
+  <ul>
+    <li><strong>Lossless Join:</strong><br>
+    The original relation should be reconstructed correctly by joining the decomposed relations.</li>
+    <li><strong>Dependency Preservation:</strong><br>
+    Important functional dependencies should remain enforceable in the decomposed relations.</li>
+    <li><strong>Reduced Redundancy:</strong><br>
+    The decomposition should reduce unnecessary repetition of information.</li>
+    <li><strong>Data Integrity:</strong><br>
+    The decomposed structure should maintain the correctness and consistency of data.</li>
+  </ul>
+
+  <h2>Normalization</h2>
+  <p>Normalization is the systematic process of organizing data in a relational database by dividing large or poorly structured tables into smaller, well-structured tables. It uses normal forms and functional dependencies to reduce redundancy and prevent insertion, update, and deletion anomalies.</p>
+
+  <h3>Purpose of Normalization</h3>
+  <ul>
+    <li>To minimize unnecessary data redundancy.</li>
+    <li>To eliminate or reduce database anomalies.</li>
+    <li>To improve data consistency and integrity.</li>
+    <li>To organize data according to its dependencies.</li>
+    <li>To make database maintenance easier.</li>
+  </ul>
+
+  <h3>Process of Normalization</h3>
+  <p>Normalization is performed in stages. A relation is examined for repeating groups, partial dependencies, transitive dependencies, and more complex dependencies. It is then decomposed into relations that satisfy the required normal form.</p>
+  <p><strong>Normalization Sequence:</strong><br>
+  Unnormalized Form → 1NF → 2NF → 3NF → BCNF → 4NF → 5NF</p>
+
+  <h2>First Normal Form (1NF)</h2>
+  <p>A relation is in First Normal Form when every cell contains a single, atomic value and there are no repeating groups or multivalued entries within a single field. Each row should be identifiable, and each column should contain values from a consistent domain.</p>
+
+  <h3>Rules of First Normal Form</h3>
+  <ul>
+    <li>Each cell must contain only one value.</li>
+    <li>There should be no repeating groups or arrays of values in a column.</li>
+    <li>Values in a column should belong to the same domain.</li>
+    <li>Each record should be distinguishable from other records.</li>
+  </ul>
+
+  <h3>Example of a Table Not in 1NF</h3>
+  <table border="1">
+    <tr><th>Student ID</th><th>Student Name</th><th>Subjects</th></tr>
+    <tr><td>101</td><td>Aman</td><td>DBMS, Python</td></tr>
+    <tr><td>102</td><td>Neha</td><td>Java, Networking</td></tr>
+  </table>
+  <p>The Subjects column contains more than one value in a single cell, so the relation is not in 1NF.</p>
+
+  <h3>Conversion into 1NF</h3>
+  <table border="1">
+    <tr><th>Student ID</th><th>Student Name</th><th>Subject</th></tr>
+    <tr><td>101</td><td>Aman</td><td>DBMS</td></tr>
+    <tr><td>101</td><td>Aman</td><td>Python</td></tr>
+    <tr><td>102</td><td>Neha</td><td>Java</td></tr>
+    <tr><td>102</td><td>Neha</td><td>Networking</td></tr>
+  </table>
+  <p>Now each cell contains a single value, so the relation satisfies 1NF. However, student details are repeated, which may still cause redundancy.</p>
+
+  <h2>Second Normal Form (2NF)</h2>
+  <p>A relation is in Second Normal Form when it is already in 1NF and every non-prime attribute is fully functionally dependent on every candidate key. In simple terms, a non-key attribute must depend on the whole candidate key, not just a part of a composite key. Therefore, 2NF removes partial functional dependencies.</p>
+
+  <h3>Rules of Second Normal Form</h3>
+  <ul>
+    <li>The relation must first satisfy 1NF.</li>
+    <li>It should not contain partial functional dependencies of non-prime attributes on a candidate key.</li>
+    <li>Every non-prime attribute must depend on the complete candidate key.</li>
+  </ul>
+
+  <h3>Example of a Relation Not in 2NF</h3>
+  <p>Consider the relation Student_Subject(Student_ID, Subject_ID, Student_Name, Subject_Name, Marks), where the combined key is (Student_ID, Subject_ID).</p>
+  <table border="1">
+    <tr><th>Student_ID</th><th>Subject_ID</th><th>Student_Name</th><th>Subject_Name</th><th>Marks</th></tr>
+    <tr><td>101</td><td>S01</td><td>Aman</td><td>DBMS</td><td>85</td></tr>
+    <tr><td>101</td><td>S02</td><td>Aman</td><td>Python</td><td>90</td></tr>
+    <tr><td>102</td><td>S01</td><td>Neha</td><td>DBMS</td><td>88</td></tr>
+  </table>
+  <p>Student_Name depends only on Student_ID, and Subject_Name depends only on Subject_ID. These are partial dependencies because the primary key is composite. Marks depends on the complete combination of Student_ID and Subject_ID.</p>
+
+  <h3>Conversion into 2NF</h3>
+  <p>The relation can be decomposed into three relations:</p>
+  <table border="1">
+    <tr><th colspan="2">Student</th></tr>
+    <tr><th>Student_ID</th><th>Student_Name</th></tr>
+    <tr><td>101</td><td>Aman</td></tr>
+    <tr><td>102</td><td>Neha</td></tr>
+  </table>
+  <table border="1">
+    <tr><th colspan="2">Subject</th></tr>
+    <tr><th>Subject_ID</th><th>Subject_Name</th></tr>
+    <tr><td>S01</td><td>DBMS</td></tr>
+    <tr><td>S02</td><td>Python</td></tr>
+  </table>
+  <table border="1">
+    <tr><th colspan="3">Student_Subject</th></tr>
+    <tr><th>Student_ID</th><th>Subject_ID</th><th>Marks</th></tr>
+    <tr><td>101</td><td>S01</td><td>85</td></tr>
+    <tr><td>101</td><td>S02</td><td>90</td></tr>
+    <tr><td>102</td><td>S01</td><td>88</td></tr>
+  </table>
+  <p>Student_Name and Subject_Name are now stored in their own relations. The remaining Marks attribute depends on the complete composite key, so the partial dependencies have been removed.</p>
+
+  <h2>Third Normal Form (3NF)</h2>
+  <p>A relation is in Third Normal Form when it is already in 2NF and no non-prime attribute is transitively dependent on a candidate key. In practical terms, a non-key attribute should not depend on another non-key attribute. Every non-prime attribute must depend on a key, the whole key, and nothing but the key.</p>
+
+  <h3>Rules of Third Normal Form</h3>
+  <ul>
+    <li>The relation must satisfy 2NF.</li>
+    <li>It should not contain transitive dependencies of non-prime attributes on candidate keys.</li>
+    <li>Non-prime attributes should depend directly on candidate keys.</li>
+  </ul>
+
+  <h3>Example of a Relation Not in 3NF</h3>
+  <p>Consider Student(Student_ID, Student_Name, Department_ID, Department_Name). Student_ID determines Department_ID, and Department_ID determines Department_Name. Therefore, Department_Name is transitively dependent on Student_ID.</p>
+  <table border="1">
+    <tr><th>Student_ID</th><th>Student_Name</th><th>Department_ID</th><th>Department_Name</th></tr>
+    <tr><td>101</td><td>Aman</td><td>D01</td><td>Computer</td></tr>
+    <tr><td>102</td><td>Neha</td><td>D01</td><td>Computer</td></tr>
+    <tr><td>103</td><td>Ravi</td><td>D02</td><td>Management</td></tr>
+  </table>
+
+  <h3>Conversion into 3NF</h3>
+  <p>Separate the department details from the student details.</p>
+  <table border="1">
+    <tr><th colspan="3">Student</th></tr>
+    <tr><th>Student_ID</th><th>Student_Name</th><th>Department_ID</th></tr>
+    <tr><td>101</td><td>Aman</td><td>D01</td></tr>
+    <tr><td>102</td><td>Neha</td><td>D01</td></tr>
+    <tr><td>103</td><td>Ravi</td><td>D02</td></tr>
+  </table>
+  <table border="1">
+    <tr><th colspan="2">Department</th></tr>
+    <tr><th>Department_ID</th><th>Department_Name</th></tr>
+    <tr><td>D01</td><td>Computer</td></tr>
+    <tr><td>D02</td><td>Management</td></tr>
+  </table>
+  <p>Department_Name is stored in the Department relation and is determined by Department_ID. The transitive dependency in the Student relation has been removed.</p>
+
+  <h2>Boyce-Codd Normal Form (BCNF)</h2>
+  <p>Boyce-Codd Normal Form is a stronger form of 3NF. A relation is in BCNF if, for every non-trivial functional dependency X → Y, X is a superkey. This means that every determinant must be a superkey. BCNF handles certain dependency-related problems that may remain in a relation satisfying 3NF.</p>
+
+  <h3>Rules of BCNF</h3>
+  <ul>
+    <li>The relation must satisfy the requirements of 1NF.</li>
+    <li>For every non-trivial functional dependency X → Y, X must be a superkey.</li>
+    <li>Every determinant in the relation must uniquely identify a complete row.</li>
+  </ul>
+
+  <h3>Example of a Relation Not in BCNF</h3>
+  <p>Consider Class(Student, Subject, Instructor), with the assumptions that a student can take many subjects, each instructor teaches only one subject, and a subject may be taught by more than one instructor. The dependencies include (Student, Subject) → Instructor and Instructor → Subject. If Instructor is not a superkey, the dependency Instructor → Subject violates BCNF.</p>
+  <table border="1">
+    <tr><th>Student</th><th>Subject</th><th>Instructor</th></tr>
+    <tr><td>Aman</td><td>DBMS</td><td>Mr. Rao</td></tr>
+    <tr><td>Neha</td><td>DBMS</td><td>Mr. Rao</td></tr>
+    <tr><td>Ravi</td><td>Python</td><td>Ms. Singh</td></tr>
+  </table>
+
+  <h3>Conversion into BCNF</h3>
+  <p>Decompose the relation using the violating dependency Instructor → Subject.</p>
+  <table border="1">
+    <tr><th colspan="2">Instructor_Subject</th></tr>
+    <tr><th>Instructor</th><th>Subject</th></tr>
+    <tr><td>Mr. Rao</td><td>DBMS</td></tr>
+    <tr><td>Ms. Singh</td><td>Python</td></tr>
+  </table>
+  <table border="1">
+    <tr><th colspan="2">Student_Instructor</th></tr>
+    <tr><th>Student</th><th>Instructor</th></tr>
+    <tr><td>Aman</td><td>Mr. Rao</td></tr>
+    <tr><td>Neha</td><td>Mr. Rao</td></tr>
+    <tr><td>Ravi</td><td>Ms. Singh</td></tr>
+  </table>
+  <p>In Instructor_Subject, Instructor determines Subject and is the key. In Student_Instructor, the combination of Student and Instructor identifies the records under the stated assumptions. The decomposition removes the BCNF violation.</p>
+
+  <h3>Difference Between 3NF and BCNF</h3>
+  <table border="1">
+    <tr><th>3NF</th><th>BCNF</th></tr>
+    <tr><td>For every non-trivial dependency X → A, X is a superkey or A is a prime attribute.</td><td>For every non-trivial dependency X → Y, X must be a superkey.</td></tr>
+    <tr><td>It allows some dependencies where the determinant is not a superkey if the dependent attribute is prime.</td><td>It does not allow a determinant that is not a superkey.</td></tr>
+    <tr><td>It is less restrictive than BCNF.</td><td>It is stricter than 3NF.</td></tr>
+  </table>
+
+  <h2>Multivalued Dependency and Fourth Normal Form (4NF)</h2>
+  <p>A Multivalued Dependency occurs when one attribute in a relation determines multiple independent values of another attribute. It is represented as X →→ Y. Unlike a functional dependency, a multivalued dependency describes a set of values that are independent of other attributes in the relation.</p>
+
+  <h3>Example of Multivalued Dependency</h3>
+  <p>Suppose a student can have multiple hobbies and multiple languages, and hobbies are independent of languages. If both are stored in one relation, every hobby may be combined with every language for that student.</p>
+  <table border="1">
+    <tr><th>Student</th><th>Hobby</th><th>Language</th></tr>
+    <tr><td>Aman</td><td>Music</td><td>English</td></tr>
+    <tr><td>Aman</td><td>Music</td><td>Hindi</td></tr>
+    <tr><td>Aman</td><td>Cricket</td><td>English</td></tr>
+    <tr><td>Aman</td><td>Cricket</td><td>Hindi</td></tr>
+  </table>
+  <p>For this example, Student →→ Hobby and Student →→ Language. The two sets of values are independent of each other, so storing them together creates unnecessary combinations.</p>
+
+  <h3>Fourth Normal Form (4NF)</h3>
+  <p>A relation is in Fourth Normal Form when it is in BCNF and contains no non-trivial multivalued dependency unless the determinant is a superkey. 4NF is used to remove redundancy caused by independent multivalued facts stored in the same relation.</p>
+
+  <h3>Rules of Fourth Normal Form</h3>
+  <ul>
+    <li>The relation must satisfy BCNF.</li>
+    <li>For every non-trivial multivalued dependency X →→ Y, X must be a superkey.</li>
+    <li>Independent multivalued facts should be stored in separate relations when required.</li>
+  </ul>
+
+  <h3>Conversion into 4NF</h3>
+  <p>Separate the independent hobbies and languages into two relations.</p>
+  <table border="1">
+    <tr><th colspan="2">Student_Hobby</th></tr>
+    <tr><th>Student</th><th>Hobby</th></tr>
+    <tr><td>Aman</td><td>Music</td></tr>
+    <tr><td>Aman</td><td>Cricket</td></tr>
+  </table>
+  <table border="1">
+    <tr><th colspan="2">Student_Language</th></tr>
+    <tr><th>Student</th><th>Language</th></tr>
+    <tr><td>Aman</td><td>English</td></tr>
+    <tr><td>Aman</td><td>Hindi</td></tr>
+  </table>
+  <p>The independent multivalued facts are now stored separately. This removes the unnecessary combinations from the original relation.</p>
+
+  <h2>Fifth Normal Form (5NF)</h2>
+  <p>Fifth Normal Form, also called Project-Join Normal Form (PJNF), deals with join dependencies. A relation is in 5NF when every non-trivial join dependency is implied by the candidate keys. It ensures that a relation cannot be further decomposed into smaller relations without losing information, except when the decomposition is based on its candidate keys.</p>
+
+  <h3>Join Dependency</h3>
+  <p>A Join Dependency exists when a relation can be reconstructed by joining three or more of its projections. It indicates that the information in a relation can be represented through several smaller relations and that joining those relations recreates the original relation without generating incorrect combinations.</p>
+
+  <h3>Rules of Fifth Normal Form</h3>
+  <ul>
+    <li>The relation must satisfy the lower normal forms, including 4NF.</li>
+    <li>Every non-trivial join dependency must be implied by the candidate keys.</li>
+    <li>The relation should not contain a further lossless decomposition that is required to remove a join-dependency problem.</li>
+  </ul>
+
+  <h3>Example of Fifth Normal Form</h3>
+  <p>Consider a supplier-part-project relation in which a supplier can supply certain parts to certain projects. Under a specific business rule, the valid supplier-part-project combinations may be determined by three pairwise relationships: Supplier-Part, Supplier-Project, and Part-Project. If the original relation contains exactly the combinations implied by these relationships, it can be decomposed into the following three relations.</p>
+  <table border="1">
+    <tr><th colspan="2">Supplier_Part</th></tr>
+    <tr><th>Supplier</th><th>Part</th></tr>
+    <tr><td>S1</td><td>P1</td></tr>
+    <tr><td>S1</td><td>P2</td></tr>
+  </table>
+  <table border="1">
+    <tr><th colspan="2">Supplier_Project</th></tr>
+    <tr><th>Supplier</th><th>Project</th></tr>
+    <tr><td>S1</td><td>J1</td></tr>
+    <tr><td>S1</td><td>J2</td></tr>
+  </table>
+  <table border="1">
+    <tr><th colspan="2">Part_Project</th></tr>
+    <tr><th>Part</th><th>Project</th></tr>
+    <tr><td>P1</td><td>J1</td></tr>
+    <tr><td>P2</td><td>J2</td></tr>
+  </table>
+  <p>When the business rules guarantee that these three pairwise relationships fully determine the valid combinations, the original relation can be reconstructed by joining the three smaller relations. This illustrates the purpose of 5NF: to represent complex join relationships without storing unnecessary combinations.</p>
+
+  <h3>Advantages of Fifth Normal Form</h3>
+  <ul>
+    <li>It reduces redundancy caused by complex join dependencies.</li>
+    <li>It helps maintain consistency among related facts.</li>
+    <li>It supports lossless reconstruction of the original relation.</li>
+    <li>It provides a more refined structure for databases with complex many-to-many relationships.</li>
+  </ul>
+</body>
+</html>

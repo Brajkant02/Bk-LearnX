@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MySQL/SQL</title>
+</head>
+<body>
+<h1>MySQL/SQL</h1>
+<h2>SQL</h2>
+<p>SQL (Structured Query Language) एक standard language है, जिसका उपयोग Relational Database के साथ communicate करने के लिए किया जाता है। इसकी सहायता से user database structure create कर सकता है, records store कर सकता है, information retrieve कर सकता है, existing data में बदलाव कर सकता है और database access को control कर सकता है। SQL, tables, views और indexes जैसे database objects के साथ काम करता है। User DBMS को SQL statement देता है और DBMS उस instruction के अनुसार operation perform करता है।</p>
+<p>SQL एक declarative language है। इसका अर्थ है कि user यह बताता है कि उसे कौन-सी information चाहिए या data में क्या बदलाव करना है, जबकि Database System यह तय करता है कि उस operation को किस प्रकार perform किया जाएगा।</p>
+<h3>Purpose of SQL</h3>
+<p>SQL का मुख्य उद्देश्य Relational Database में stored data को manage करना और उसके साथ काम करना है। यह database structure define करने तथा stored information पर अलग-अलग operations perform करने का एक common तरीका प्रदान करता है।</p>
+<ul>
+<li><strong>Database Structure बनाना:</strong><br/>
+    SQL का उपयोग databases, tables, views और अन्य database objects create करने के लिए किया जाता है।</li>
+<li><strong>Data Store करना:</strong><br/>
+    SQL commands की सहायता से database tables में नए records insert किए जाते हैं।</li>
+<li><strong>Data Retrieve करना:</strong><br/>
+    SQL queries का उपयोग करके एक या अधिक tables से required records retrieve किए जाते हैं।</li>
+<li><strong>Data में बदलाव करना:</strong><br/>
+    जब information में बदलाव होता है, तब SQL existing records को update करता है।</li>
+<li><strong>Data हटाना:</strong><br/>
+    SQL selected records को delete कर सकता है या आवश्यकता समाप्त होने पर database objects को remove कर सकता है।</li>
+<li><strong>Data Integrity बनाए रखना:</strong><br/>
+    Constraints यह सुनिश्चित करने में मदद करते हैं कि stored data निर्धारित rules का पालन करे।</li>
+<li><strong>Access Control करना:</strong><br/>
+    जहाँ DBMS इन commands को support करता है, वहाँ SQL की सहायता से users को permissions दी (GRANT) या वापस ली (REVOKE) जा सकती हैं।</li>
+</ul>
+<h3>Advantages of SQL</h3>
+<ul>
+<li><strong>सीखने में आसान:</strong><br/>
+    SQL में SELECT, INSERT, UPDATE और DELETE जैसे आसानी से समझ आने वाले commands का उपयोग होता है।</li>
+<li><strong>Standard Language:</strong><br/>
+    SQL का उपयोग अधिकांश Relational Database Management Systems में किया जाता है। हालांकि, अलग-अलग DBMS में कुछ अतिरिक्त features और syntax differences हो सकते हैं।</li>
+<li><strong>तेज़ Data Retrieval:</strong><br/>
+    SQL conditions, JOINs और indexes की सहायता से बड़ी tables में से specific information जल्दी retrieve कर सकता है।</li>
+<li><strong>Data Manipulation:</strong><br/>
+    यह records को insert, update और delete करने के लिए commands प्रदान करता है।</li>
+<li><strong>Data Security:</strong><br/>
+    Database permissions यह तय कर सकती हैं कि कौन-से users data को view या modify कर सकते हैं।</li>
+<li><strong>Data Integrity:</strong><br/>
+    PRIMARY KEY, FOREIGN KEY, UNIQUE और NOT NULL जैसे constraints data की accuracy और consistency बनाए रखने में मदद करते हैं।</li>
+<li><strong>बड़ी मात्रा में Data को संभालना:</strong><br/>
+    Relational Database Systems आपस में related records के बड़े collections को store और manage कर सकते हैं।</li>
+<li><strong>Multiple Tables पर Operations:</strong><br/>
+    SQL JOINs की सहायता से अलग-अलग tables में stored related information को एक साथ retrieve किया जा सकता है।</li>
+</ul>
+<h2>MySQL</h2>
+<p>MySQL एक Relational Database Management System (RDBMS) है, जो data को store, organize, retrieve और manage करने के लिए SQL का उपयोग करता है। इसमें information को rows और columns से बनी tables में store किया जाता है। Tables के बीच relationships बनाई जा सकती हैं, जिनमें सामान्यतः Primary Key और Foreign Key का उपयोग होता है। MySQL का उपयोग websites, web applications, business systems और ऐसे software में किया जाता है जिन्हें database की आवश्यकता होती है।</p>
+<p>SQL वह language है जिसका उपयोग database से communicate करने के लिए किया जाता है, जबकि MySQL एक database software है जो SQL statements को समझता है और actual data को manage करता है। MySQL user management, transactions, indexing, backup facilities और database administration tools जैसे अतिरिक्त features भी प्रदान करता है।</p>
+<h3>Uses of MySQL</h3>
+<ul>
+<li><strong>Website का Data Store करना:</strong><br/>
+    यह user accounts, product details, articles, comments और website से जुड़ी अन्य information store करता है।</li>
+<li><strong>Business Applications:</strong><br/>
+    यह customers, employees, orders, payments और inventory जैसे records manage करता है।</li>
+<li><strong>Student Management Systems:</strong><br/>
+    यह students की details, courses, attendance, marks और examination records store करता है।</li>
+<li><strong>E-commerce Applications:</strong><br/>
+    यह products, shopping carts, customer orders और order history manage करता है।</li>
+<li><strong>Web Application Development:</strong><br/>
+    इसे सामान्यतः PHP, Python, Java और Node.js जैसी server-side technologies के साथ connect किया जाता है।</li>
+</ul>
+<h3>Advantages of MySQL</h3>
+<ul>
+<li><strong>Open-Source उपलब्धता:</strong><br/>
+    MySQL Community Edition open-source software के रूप में उपलब्ध है।</li>
+<li><strong>अच्छी Performance:</strong><br/>
+    यह कई प्रकार के applications के लिए data को efficiently store और retrieve करने की सुविधा देता है।</li>
+<li><strong>आसान Administration:</strong><br/>
+    MySQL Workbench जैसे database tools users को databases create और manage करने में मदद करते हैं।</li>
+<li><strong>Security Features:</strong><br/>
+    यह user accounts, privileges और secure connection options को support करता है।</li>
+<li><strong>Multi-User Support:</strong><br/>
+    एक से अधिक users और applications अपनी permissions के अनुसार database के साथ काम कर सकते हैं।</li>
+<li><strong>Scalability:</strong><br/>
+    MySQL का उपयोग छोटे applications में भी किया जा सकता है और सही design तथा configuration के साथ यह बड़े systems को भी support कर सकता है।</li>
+<li><strong>Platform Support:</strong><br/>
+    यह Windows, Linux और macOS सहित कई commonly used operating systems के लिए उपलब्ध है।</li>
+</ul>
+<h2>SQL Command Categories</h2>
+<p>SQL statements को उनके कार्य के आधार पर अलग-अलग categories में बाँटा जाता है। मुख्य categories हैं: Data Definition Language (DDL), Data Manipulation Language (DML), Data Query Language (DQL), Data Control Language (DCL) और Transaction Control Language (TCL)। कुछ textbooks में SELECT को DML के अंतर्गत रखा जाता है, जबकि कुछ में DQL को एक अलग category माना जाता है।</p>
+<table border="1">
+<tr><th>श्रेणी</th><th>पूरा नाम</th><th>उद्देश्य</th><th>मुख्य Commands</th></tr>
+<tr><td>DDL</td><td>Data Definition Language</td><td>Database structures को define या modify करता है।</td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr>
+<tr><td>DML</td><td>Data Manipulation Language</td><td>Table records को insert, update और remove करता है।</td><td>INSERT, UPDATE, DELETE</td></tr>
+<tr><td>DQL</td><td>Data Query Language</td><td>Database tables से data retrieve करता है।</td><td>SELECT</td></tr>
+<tr><td>DCL</td><td>Data Control Language</td><td>Users की permissions को control करता है।</td><td>GRANT, REVOKE</td></tr>
+<tr><td>TCL</td><td>Transaction Control Language</td><td>Database transactions को control करता है।</td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr>
+</table>
+<h2>Data Definition Language (DDL)</h2>
+<p>Data Definition Language (DDL), SQL commands का एक group है जिसका उपयोग database objects की structure को define, create और modify करने के लिए किया जाता है। इन objects में databases, tables और indexes शामिल हैं। DDL का मुख्य काम individual records के बजाय database के design और structure पर होता है।</p>
+<h3>CREATE Command</h3>
+<p>CREATE command का उपयोग नया database या database object, जैसे table, view अथवा index create करने के लिए किया जाता है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>CREATE DATABASE database_name;
+
+CREATE TABLE table_name (
+    column1 datatype,
+    column2 datatype,
+    column3 datatype
+);</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>CREATE DATABASE college;
+
+USE college;
+
+CREATE TABLE Student (
+    StudentID INT,
+    StudentName VARCHAR(50),
+    Age INT,
+    City VARCHAR(40)
+);</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  पहला statement college नाम का database create करता है। USE command उस database को select करता है। CREATE TABLE statement चार columns वाली Student नाम की table create करता है।</p>
+<h3>ALTER Command</h3>
+<p>ALTER command का उपयोग पहले से मौजूद table की structure बदलने के लिए किया जाता है। इसकी सहायता से columns add, modify या remove किए जा सकते हैं। इसके अलावा constraints को add या remove भी किया जा सकता है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>ALTER TABLE table_name
+ADD column_name datatype;
+
+ALTER TABLE table_name
+MODIFY column_name new_datatype;
+
+ALTER TABLE table_name
+DROP COLUMN column_name;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>ALTER TABLE Student
+ADD Email VARCHAR(100);
+
+ALTER TABLE Student
+MODIFY StudentName VARCHAR(80);
+
+ALTER TABLE Student
+DROP COLUMN Age;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  पहला statement Email column add करता है। दूसरा statement StudentName की size बदलता है। तीसरा statement table से Age column remove करता है।</p>
+<h3>DROP Command</h3>
+<p>DROP command किसी database object, जैसे database, table या view को permanently remove करता है। जब किसी table को DROP किया जाता है, तो उसकी structure और उसमें stored records दोनों remove हो जाते हैं।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>DROP TABLE table_name;
+DROP DATABASE database_name;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>DROP TABLE Student;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह statement Student table को उसकी structure और stored records सहित remove कर देता है। DROP का उपयोग सावधानी से करना चाहिए, क्योंकि इससे हटाया गया object और उसका data नष्ट हो जाता है।</p>
+<h3>TRUNCATE Command</h3>
+<p>TRUNCATE command table की structure को बनाए रखते हुए उसके सभी records remove कर देता है। Columns और उनकी definitions नए records के लिए उपलब्ध रहती हैं।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>TRUNCATE TABLE table_name;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>TRUNCATE TABLE Student;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह statement Student table की सभी rows remove करता है, लेकिन table को बनाए रखता है। MySQL में TRUNCATE एक DDL operation है और इससे implicit commit होता है।</p>
+<h3>RENAME TABLE</h3>
+<p>RENAME TABLE command किसी existing table का नाम बदलता है, लेकिन उसके columns या records में बदलाव नहीं करता।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>RENAME TABLE old_table_name TO new_table_name;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>RENAME TABLE Student TO Students;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  Student table का नाम बदलकर Students कर दिया जाता है। इसकी existing structure और data में कोई बदलाव नहीं होता।</p>
+<h2>Data Manipulation Language (DML)</h2>
+<p>Data Manipulation Language (DML), SQL commands का एक group है जिसका उपयोग database tables में stored records पर काम करने के लिए किया जाता है। DML की सहायता से user नए records add कर सकता है, existing records modify कर सकता है और selected records remove कर सकता है। इससे table की basic structure नहीं बदलती।</p>
+<p>आगे दिए गए examples के लिए मान लीजिए कि Student table में StudentID, StudentName, Age और City columns मौजूद हैं।</p>
+<h3>INSERT Command</h3>
+<p>INSERT command table में नए records add करता है। इसमें सभी columns के लिए values दी जा सकती हैं या केवल selected columns के लिए values दी जा सकती हैं।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>INSERT INTO table_name (column1, column2, column3)
+VALUES (value1, value2, value3);</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>INSERT INTO Student (StudentID, StudentName, Age, City)
+VALUES (101, 'Aman', 20, 'Kanpur');</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह statement Student table में एक student record insert करता है।</p>
+<p><strong>अपेक्षित परिणाम:</strong></p>
+<table border="1">
+<tr><th>StudentID</th><th>StudentName</th><th>Age</th><th>City</th></tr>
+<tr><td>101</td><td>Aman</td><td>20</td><td>Kanpur</td></tr>
+</table>
+<h3>UPDATE Command</h3>
+<p>UPDATE command existing records की values बदलता है। जिन records में बदलाव करना हो, उन्हें select करने के लिए सामान्यतः WHERE clause का उपयोग किया जाता है। यदि WHERE clause नहीं लगाया जाता, तो table के सभी records update हो जाते हैं।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>UPDATE table_name
+SET column_name = new_value
+WHERE condition;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>UPDATE Student
+SET City = 'Lucknow'
+WHERE StudentID = 101;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह statement उस student का city बदलता है जिसका StudentID 101 है। अन्य students के records में कोई बदलाव नहीं होता।</p>
+<h3>DELETE Command</h3>
+<p>DELETE command table से records remove करता है। WHERE clause यह तय करता है कि कौन-से records remove किए जाएँ। यदि WHERE clause नहीं लगाया जाता, तो सभी records delete हो जाते हैं, लेकिन table की structure बनी रहती है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>DELETE FROM table_name
+WHERE condition;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>DELETE FROM Student
+WHERE StudentID = 101;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह statement उस record को delete करता है जिसका StudentID 101 है। Student table स्वयं remove नहीं होती।</p>
+<h3>Difference Between DELETE, TRUNCATE, and DROP</h3>
+<table border="1">
+<tr><th>आधार</th><th>DELETE</th><th>TRUNCATE</th><th>DROP</th></tr>
+<tr><td>उद्देश्य</td><td>Selected या सभी records remove करता है।</td><td>सभी records remove करता है।</td><td>पूरे table object को remove करता है।</td></tr>
+<tr><td>WHERE Clause</td><td>इसका उपयोग किया जा सकता है।</td><td>इसका उपयोग नहीं किया जा सकता।</td><td>इसका उपयोग नहीं किया जा सकता।</td></tr>
+<tr><td>Table की Structure</td><td>बनी रहती है।</td><td>बनी रहती है।</td><td>Remove हो जाती है।</td></tr>
+<tr><td>Command Category</td><td>DML</td><td>DDL in MySQL</td><td>DDL</td></tr>
+</table>
+<h2>SQL Object Naming Conventions</h2>
+<p>SQL Object Naming Conventions वे guidelines हैं जिनकी सहायता से database objects के लिए स्पष्ट और एक समान नाम चुने जाते हैं। Database objects में databases, tables, columns, views, indexes और constraints शामिल होते हैं। अच्छे names से database structure को समझना, maintain करना और SQL queries में उपयोग करना आसान हो जाता है।</p>
+<h3>Object Naming Guidelines</h3>
+<ul>
+<li><strong>Meaningful Names का उपयोग करें:</strong><br/>
+    ऐसे names चुनें जो object में stored information को स्पष्ट रूप से बताते हों। उदाहरण के लिए, Student नाम T1 की तुलना में अधिक स्पष्ट है।</li>
+<li><strong>Letters, Numbers और Underscores का सावधानी से उपयोग करें:</strong><br/>
+    Student_Details और Order_Items जैसे names पढ़ने और समझने में आसान होते हैं। Identifier के exact rules database system पर निर्भर करते हैं।</li>
+<li><strong>Name की शुरुआत Number से न करें:</strong><br/>
+    2026Student के स्थान पर Student2026 का उपयोग करना बेहतर है।</li>
+<li><strong>Spaces का उपयोग न करें:</strong><br/>
+    Spaces के स्थान पर underscore (_) का उपयोग करें, जैसे Employee_Details।</li>
+<li><strong>Reserved Keywords से बचें:</strong><br/>
+    SELECT, TABLE या ORDER जैसे reserved words को object names के रूप में उपयोग न करें, जब तक उन्हें सही तरीके से quote न किया गया हो। बेहतर है कि कोई दूसरा name चुना जाए।</li>
+<li><strong>Names में Consistency बनाए रखें:</strong><br/>
+    पूरे database में एक ही naming style follow करें, जैसे सभी table names singular रखें या सभी के लिए एक समान plural naming pattern अपनाएँ।</li>
+<li><strong>उचित Length रखें:</strong><br/>
+    Names ऐसे होने चाहिए जो अर्थ स्पष्ट करें, लेकिन बिना आवश्यकता बहुत लंबे न हों।</li>
+<li><strong>स्पष्ट Column Names का उपयोग करें:</strong><br/>
+    A, B या X1 जैसे अस्पष्ट names के स्थान पर StudentName, DateOfBirth या TotalAmount जैसे स्पष्ट names उपयोग करें।</li>
+</ul>
+<h3>Examples of Good and Poor Names</h3>
+<table border="1">
+<tr><th>गलत Name</th><th>बेहतर Name</th><th>कारण</th></tr>
+<tr><td>T1</td><td>Student</td><td>यह table की पहचान स्पष्ट करता है।</td></tr>
+<tr><td>nm</td><td>StudentName</td><td>यह stored value के बारे में बताता है।</td></tr>
+<tr><td>2026Student</td><td>Student2026</td><td>यह number से शुरू नहीं होता।</td></tr>
+<tr><td>Order Details</td><td>Order_Details</td><td>इसमें spaces का उपयोग नहीं है।</td></tr>
+<tr><td>SELECT</td><td>StudentList</td><td>यह reserved SQL keyword का उपयोग करने से बचाता है।</td></tr>
+</table>
+<h2>SQL Data Types</h2>
+<p>Data Type यह निर्धारित करता है कि कोई column किस प्रकार की value store कर सकता है। Table create करते समय प्रत्येक column को एक suitable data type दिया जाता है। सही data type चुनने से entered data का प्रकार नियंत्रित रहता है, storage का सही उपयोग होता है और calculations तथा comparisons सही तरीके से किए जा सकते हैं।</p>
+<h3>Numeric Data Types</h3>
+<p>Numeric Data Types numbers store करते हैं। इनका उपयोग age, quantity, marks, price और measurements जैसी values के लिए किया जाता है।</p>
+<table border="1">
+<tr><th>Data Type</th><th>उपयोग</th><th>उदाहरण</th></tr>
+<tr><td>INT</td><td>पूर्ण संख्याएँ store करता है।</td><td>25</td></tr>
+<tr><td>SMALLINT</td><td>कम range वाली पूर्ण संख्याएँ store करता है।</td><td>120</td></tr>
+<tr><td>BIGINT</td><td>बहुत बड़ी पूर्ण संख्याएँ store करता है।</td><td>9000000000</td></tr>
+<tr><td>DECIMAL(p,s)</td><td>Exact decimal values store करता है; money से जुड़ी values के लिए उपयोगी है।</td><td>1250.50</td></tr>
+<tr><td>FLOAT</td><td>Approximate floating-point values store करता है।</td><td>12.75</td></tr>
+<tr><td>DOUBLE</td><td>FLOAT की तुलना में अधिक precision वाली approximate floating-point values store करता है।</td><td>12345.6789</td></tr>
+</table>
+<h3>String Data Types</h3>
+<p>String Data Types letters, words, text के रूप में उपयोग किए जाने वाले numbers और अन्य character data store करते हैं।</p>
+<table border="1">
+<tr><th>Data Type</th><th>उपयोग</th><th>उदाहरण</th></tr>
+<tr><td>CHAR(n)</td><td>Fixed length वाली character strings store करता है।</td><td>'UP'</td></tr>
+<tr><td>VARCHAR(n)</td><td>दी गई limit तक variable length वाली character strings store करता है।</td><td>'Aman Kumar'</td></tr>
+<tr><td>TINYTEXT</td><td>कम मात्रा में text store करता है।</td><td>छोटा विवरण</td></tr>
+<tr><td>TEXT</td><td>बड़ी मात्रा में text store करता है।</td><td>Article का content</td></tr>
+<tr><td>MEDIUMTEXT</td><td>Medium से large size का text store करता है।</td><td>लंबे document का text</td></tr>
+<tr><td>LONGTEXT</td><td>बहुत बड़ी मात्रा में text store करता है।</td><td>बड़ा text archive</td></tr>
+</table>
+<h3>Date and Time Data Types</h3>
+<p>Date और Time Data Types calendar dates, clock times तथा date-time values store करते हैं।</p>
+<table border="1">
+<tr><th>Data Type</th><th>उपयोग</th><th>उदाहरण</th></tr>
+<tr><td>DATE</td><td>Date store करता है।</td><td>'2026-12-22'</td></tr>
+<tr><td>TIME</td><td>Time store करता है।</td><td>'14:30:00'</td></tr>
+<tr><td>DATETIME</td><td>Date और Time दोनों store करता है।</td><td>'2026-12-22 14:30:00'</td></tr>
+<tr><td>TIMESTAMP</td><td>Date और Time value store करता है। इसका उपयोग सामान्यतः events और changes का record रखने के लिए किया जाता है।</td><td>'2026-12-22 14:30:00'</td></tr>
+<tr><td>YEAR</td><td>Year की value store करता है।</td><td>2026</td></tr>
+</table>
+<h3>Other MySQL Data Types</h3>
+<table border="1">
+<tr><th>Data Type</th><th>उपयोग</th></tr>
+<tr><td>BOOLEAN / BOOL</td><td>True या False value को represent करता है। MySQL में यह TINYINT(1) का alias है।</td></tr>
+<tr><td>BLOB</td><td>Files या image data जैसे binary data को store करता है।</td></tr>
+<tr><td>JSON</td><td>MySQL के JSON data type में JSON documents store करता है।</td></tr>
+<tr><td>ENUM</td><td>पहले से निर्धारित list में से एक value store करता है।</td></tr>
+<tr><td>SET</td><td>पहले से निर्धारित list में से zero या अधिक values store करता है।</td></tr>
+</table>
+<h3>Example of Using Data Types</h3>
+<pre><code>CREATE TABLE Employee (
+    EmployeeID INT,
+    EmployeeName VARCHAR(60),
+    Salary DECIMAL(10,2),
+    JoiningDate DATE,
+    IsActive BOOLEAN
+);</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  EmployeeID एक पूर्ण संख्या store करता है, EmployeeName text store करता है, Salary exact decimal amount store करता है, JoiningDate date store करता है और IsActive True/False प्रकार की value store करता है।</p>
+<h2>Tables in MySQL</h2>
+<p>Table, Relational Database में data store करने की basic structure है। यह rows और columns से मिलकर बनती है। प्रत्येक column किसी attribute को दर्शाता है, जैसे StudentName या Age, जबकि प्रत्येक row एक complete record को दर्शाती है। Table को एक निश्चित structure के साथ create किया जाता है और इसमें अनेक records store किए जा सकते हैं।</p>
+<h3>Creating a Table</h3>
+<p>CREATE TABLE statement में table का name, columns, data types और आवश्यकतानुसार constraints specify करके table create की जाती है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>CREATE TABLE table_name (
+    column1 datatype,
+    column2 datatype,
+    column3 datatype
+);</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>CREATE TABLE Student (
+    StudentID INT,
+    StudentName VARCHAR(50),
+    Age INT,
+    City VARCHAR(40)
+);</code></pre>
+<h3>Inserting Records into a Table</h3>
+<p>Table create करने के बाद INSERT INTO command से records add किए जा सकते हैं। दी गई values की संख्या, क्रम और data types specified columns के अनुसार होने चाहिए।</p>
+<pre><code>INSERT INTO Student (StudentID, StudentName, Age, City)
+VALUES
+(101, 'Aman', 20, 'Kanpur'),
+(102, 'Neha', 21, 'Lucknow'),
+(103, 'Ravi', 19, 'Delhi');</code></pre>
+<p><strong>अपेक्षित Table:</strong></p>
+<table border="1">
+<tr><th>StudentID</th><th>StudentName</th><th>Age</th><th>City</th></tr>
+<tr><td>101</td><td>Aman</td><td>20</td><td>Kanpur</td></tr>
+<tr><td>102</td><td>Neha</td><td>21</td><td>Lucknow</td></tr>
+<tr><td>103</td><td>Ravi</td><td>19</td><td>Delhi</td></tr>
+</table>
+<h3>Updating Records in a Table</h3>
+<p>UPDATE command में SET का उपयोग करके existing records बदले जा सकते हैं। जब केवल कुछ selected records update करने हों, तब WHERE condition का उपयोग करना चाहिए।</p>
+<pre><code>UPDATE Student
+SET Age = 22
+WHERE StudentID = 102;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  StudentID 102 वाले student की Age को 22 कर दिया जाता है।</p>
+<h3>Deleting Records from a Table</h3>
+<p>DELETE command से records remove किए जा सकते हैं। WHERE clause उन records को select करता है जिन्हें remove करना है। WHERE हटाने पर table के सभी records delete हो जाते हैं।</p>
+<pre><code>DELETE FROM Student
+WHERE StudentID = 103;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  StudentID 103 वाले student का record delete कर दिया जाता है। Student table और उसके columns बने रहते हैं।</p>
+<h3>Constraints in MySQL</h3>
+<p>Constraints वे rules हैं जो table columns पर लागू किए जाते हैं और यह नियंत्रित करते हैं कि उनमें किस प्रकार का data store किया जा सकता है। ये database में accuracy, validity और consistency बनाए रखने में मदद करते हैं।</p>
+<h3>NOT NULL Constraint</h3>
+<p>NOT NULL constraint किसी column में NULL value store होने से रोकता है। Record insert करते समय उस column के लिए value देना आवश्यक होता है, जब तक कोई DEFAULT value या अन्य लागू rule value उपलब्ध न करा दे।</p>
+<pre><code>CREATE TABLE Student (
+    StudentID INT,
+    StudentName VARCHAR(50) NOT NULL
+);</code></pre>
+<h3>UNIQUE Constraint</h3>
+<p>UNIQUE constraint यह सुनिश्चित करता है कि संबंधित column या columns के combination में duplicate non-NULL values store न हों। MySQL में UNIQUE index के अंदर multiple NULL values की अनुमति होती है।</p>
+<pre><code>CREATE TABLE Student (
+    StudentID INT,
+    Email VARCHAR(100) UNIQUE
+);</code></pre>
+<h3>PRIMARY KEY Constraint</h3>
+<p>PRIMARY KEY table के प्रत्येक record की unique पहचान करती है। इसमें duplicate values और NULL values की अनुमति नहीं होती। एक table में केवल एक PRIMARY KEY हो सकती है, जो एक column या multiple columns से मिलकर बन सकती है।</p>
+<pre><code>CREATE TABLE Student (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(50)
+);</code></pre>
+<h3>FOREIGN KEY Constraint</h3>
+<p>FOREIGN KEY tables के बीच relationship बनाती है। यह दूसरी table की candidate key, सामान्यतः PRIMARY KEY, को refer करती है और Referential Integrity बनाए रखने में मदद करती है।</p>
+<pre><code>CREATE TABLE Department (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(50)
+);
+
+CREATE TABLE Employee (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID)
+        REFERENCES Department(DepartmentID)
+);</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  Employee table का DepartmentID, Department table के DepartmentID को refer करता है। Foreign Key rules के अनुसार, किसी employee record को जिस department से जोड़ना है, वह department पहले से मौजूद होना चाहिए।</p>
+<h3>DEFAULT Constraint</h3>
+<p>जब INSERT statement में किसी column के लिए value नहीं दी जाती, तब DEFAULT constraint पहले से निर्धारित value प्रदान करता है।</p>
+<pre><code>CREATE TABLE Employee (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50),
+    City VARCHAR(40) DEFAULT 'Kanpur'
+);</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यदि नया employee insert करते समय City की value नहीं दी जाती, तो MySQL उस column में Kanpur का उपयोग करता है।</p>
+<h3>CHECK Constraint</h3>
+<p>CHECK constraint एक condition निर्धारित करता है जिसे values को पूरा करना आवश्यक होता है। MySQL के supported versions में records insert या update करते समय CHECK constraints लागू किए जाते हैं।</p>
+<pre><code>CREATE TABLE Student (
+    StudentID INT PRIMARY KEY,
+    Age INT CHECK (Age &gt;= 16)
+);</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह constraint केवल उन्हीं records को allow करता है जिनकी Age value 16 या उससे अधिक हो।</p>
+<h3>AUTO_INCREMENT Attribute</h3>
+<p>AUTO_INCREMENT उस समय automatically नई numeric value generate करता है जब row insert करते समय उस column की value नहीं दी जाती। इसका उपयोग सामान्यतः identifier columns के लिए किया जाता है।</p>
+<pre><code>CREATE TABLE Student (
+    StudentID INT AUTO_INCREMENT PRIMARY KEY,
+    StudentName VARCHAR(50) NOT NULL
+);</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>INSERT INTO Student (StudentName)
+VALUES ('Aman'), ('Neha');</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  MySQL inserted records को automatically StudentID values assign करता है।</p>
+<h2>DESCRIBE Command</h2>
+<p>DESCRIBE command table की structure दिखाता है। इसमें column names, data types, NULL values की अनुमति, key information, default values और extra properties दिखाई जाती हैं। MySQL में DESC, DESCRIBE का short form है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>DESCRIBE table_name;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>DESCRIBE Student;</code></pre>
+<p><strong>नमूना Output:</strong></p>
+<table border="1">
+<tr><th>Field</th><th>Type</th><th>NULL</th><th>Key</th><th>Default</th><th>Extra</th></tr>
+<tr><td>StudentID</td><td>int</td><td>NO</td><td>PRI</td><td>NULL</td><td>auto_increment</td></tr>
+<tr><td>StudentName</td><td>varchar(50)</td><td>NO</td><td></td><td>NULL</td><td></td></tr>
+<tr><td>Age</td><td>int</td><td>YES</td><td></td><td>NULL</td><td></td></tr>
+</table>
+<p><strong>उपयोग:</strong><br/>
+  Records insert करने या queries लिखने से पहले table का design check करने के लिए DESCRIBE उपयोगी है।</p>
+<h2>SELECT Statement</h2>
+<p>SELECT statement एक या अधिक database tables से data retrieve करता है। यह सभी columns या केवल selected columns का data दिखा सकता है। Required result प्राप्त करने के लिए SELECT के साथ conditions, sorting, grouping और JOINs का उपयोग किया जा सकता है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>SELECT column1, column2
+FROM table_name;
+
+SELECT *
+FROM table_name;</code></pre>
+<p><strong>उदाहरण 1 – सभी Columns Select करना:</strong></p>
+<pre><code>SELECT * FROM Student;</code></pre>
+<p>Asterisk (*) selected table के सभी columns को represent करता है।</p>
+<p><strong>उदाहरण 2 – Specific Columns Select करना:</strong></p>
+<pre><code>SELECT StudentName, City
+FROM Student;</code></pre>
+<p>यह query केवल StudentName और City display करती है।</p>
+<p><strong>नमूना Output:</strong></p>
+<table border="1">
+<tr><th>StudentName</th><th>City</th></tr>
+<tr><td>Aman</td><td>Kanpur</td></tr>
+<tr><td>Neha</td><td>Lucknow</td></tr>
+<tr><td>Ravi</td><td>Delhi</td></tr>
+</table>
+<h2>WHERE Clause</h2>
+<p>WHERE clause किसी specified condition के आधार पर records को filter करता है। केवल वही rows result में शामिल होती हैं जो condition को satisfy करती हैं। इसका उपयोग SELECT, UPDATE और DELETE statements के साथ किया जा सकता है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>SELECT column_names
+FROM table_name
+WHERE condition;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>SELECT *
+FROM Student
+WHERE City = 'Kanpur';</code></pre>
+<p><strong>अपेक्षित Output:</strong></p>
+<table border="1">
+<tr><th>StudentID</th><th>StudentName</th><th>Age</th><th>City</th></tr>
+<tr><td>101</td><td>Aman</td><td>20</td><td>Kanpur</td></tr>
+</table>
+<p><strong>उपयोग:</strong><br/>
+  WHERE का उपयोग तब किया जाता है जब केवल किसी विशेष requirement को पूरा करने वाले records चाहिए हों, जैसे किसी निश्चित city के students या निर्धारित amount से अधिक salary वाले employees।</p>
+<h2>DISTINCT Clause</h2>
+<p>DISTINCT keyword का उपयोग SELECT statement में query result से duplicate rows हटाने के लिए किया जाता है। जब किसी column या columns के combination से केवल unique values की list चाहिए होती है, तब यह उपयोगी होता है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>SELECT DISTINCT column_name
+FROM table_name;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>SELECT DISTINCT City
+FROM Student;</code></pre>
+<p><strong>अपेक्षित Output:</strong></p>
+<table border="1">
+<tr><th>City</th></tr>
+<tr><td>Kanpur</td></tr>
+<tr><td>Lucknow</td></tr>
+<tr><td>Delhi</td></tr>
+</table>
+<p><strong>उपयोग:</strong><br/>
+  DISTINCT repeated results दिखाए बिना unique cities, departments, categories या अन्य values प्राप्त करने के लिए उपयोगी है।</p>
+<h2>ORDER BY Clause</h2>
+<p>ORDER BY clause एक या अधिक columns के आधार पर query results को sort करता है। यह values को ascending या descending order में arrange कर सकता है। ASC default sorting order है, जबकि DESC values को reverse order में sort करता है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>SELECT column_names
+FROM table_name
+ORDER BY column_name ASC|DESC;</code></pre>
+<p><strong>उदाहरण 1 – Ascending Order:</strong></p>
+<pre><code>SELECT * FROM Student
+ORDER BY StudentName ASC;</code></pre>
+<p><strong>उदाहरण 2 – Descending Order:</strong></p>
+<pre><code>SELECT * FROM Student
+ORDER BY Age DESC;</code></pre>
+<p><strong>उपयोग:</strong><br/>
+  ORDER BY का उपयोग names को alphabetical order में, prices को highest से lowest, marks को lowest से highest या dates को chronological order में display करने के लिए किया जाता है।</p>
+<h2>Logical Operations in SQL</h2>
+<p>Logical Operators SQL queries में conditions को combine करते हैं या किसी condition के result को reverse करते हैं। इनका उपयोग सामान्यतः WHERE और HAVING clauses के साथ multiple requirements के आधार पर records filter करने के लिए किया जाता है।</p>
+<h3>AND Operator</h3>
+<p>AND तभी records return करता है जब सभी specified conditions true हों।</p>
+<pre><code>SELECT * FROM Student
+WHERE City = 'Kanpur' AND Age &gt;= 18;</code></pre>
+<h3>OR Operator</h3>
+<p>OR तब records return करता है जब specified conditions में से कम-से-कम एक condition true हो।</p>
+<pre><code>SELECT * FROM Student
+WHERE City = 'Kanpur' OR City = 'Delhi';</code></pre>
+<h3>NOT Operator</h3>
+<p>NOT किसी condition के result को reverse करता है। यह उन records को return करता है जिनके लिए specified condition true नहीं होती।</p>
+<pre><code>SELECT * FROM Student
+WHERE NOT City = 'Kanpur';</code></pre>
+<h3>Combining Logical Operators</h3>
+<p>एक query में एक से अधिक logical operators का उपयोग किया जा सकता है। Parentheses लगाने से conditions के evaluation का intended order स्पष्ट रहता है।</p>
+<pre><code>SELECT * FROM Student
+WHERE (City = 'Kanpur' OR City = 'Delhi')
+AND Age &gt;= 18;</code></pre>
+<h2>SQL Operators</h2>
+<p>SQL Operators ऐसे symbols या keywords हैं जिनका उपयोग calculations करने, values compare करने, conditions combine करने और यह जाँचने के लिए किया जाता है कि कोई value दिए गए range या set में आती है या नहीं। इनका उपयोग अक्सर WHERE और HAVING clauses में होता है।</p>
+<h3>Arithmetic Operators</h3>
+<p>Arithmetic Operators numeric values पर mathematical calculations perform करते हैं।</p>
+<table border="1">
+<tr><th>Operator</th><th>अर्थ</th><th>उदाहरण</th></tr>
+<tr><td>+</td><td>जोड़</td><td>Salary + 1000</td></tr>
+<tr><td>-</td><td>घटाव</td><td>Price - 100</td></tr>
+<tr><td>*</td><td>गुणा</td><td>Quantity * Price</td></tr>
+<tr><td>/</td><td>भाग</td><td>Total / 2</td></tr>
+<tr><td>%</td><td>शेषफल (modulo)</td><td>Number % 2</td></tr>
+</table>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>SELECT ProductName, Price * Quantity AS TotalAmount
+FROM OrderItems;</code></pre>
+<h3>Comparison Operators</h3>
+<p>Comparison Operators दो values को compare करते हैं और True, False या Unknown logical result देते हैं। इसी result के आधार पर तय होता है कि कोई row condition को satisfy करती है या नहीं।</p>
+<table border="1">
+<tr><th>Operator</th><th>अर्थ</th><th>उदाहरण</th></tr>
+<tr><td>=</td><td>के बराबर</td><td>Age = 20</td></tr>
+<tr><td>&lt;&gt; or !=</td><td>के बराबर नहीं</td><td>City &lt;&gt; 'Delhi'</td></tr>
+<tr><td>&gt;</td><td>से बड़ा</td><td>Salary &gt; 30000</td></tr>
+<tr><td>&lt;</td><td>से छोटा</td><td>Age &lt; 25</td></tr>
+<tr><td>&gt;=</td><td>से बड़ा या बराबर</td><td>Marks &gt;= 40</td></tr>
+<tr><td>&lt;=</td><td>से छोटा या बराबर</td><td>Price &lt;= 500</td></tr>
+</table>
+<h3>BETWEEN Operator</h3>
+<p>BETWEEN यह जाँचता है कि कोई value दिए गए inclusive range के अंदर है या नहीं। इसमें starting और ending दोनों values शामिल होती हैं।</p>
+<pre><code>SELECT * FROM Student
+WHERE Age BETWEEN 18 AND 22;</code></pre>
+<h3>IN Operator</h3>
+<p>IN यह जाँचता है कि कोई value दी गई list की किसी value से match करती है या नहीं।</p>
+<pre><code>SELECT * FROM Student
+WHERE City IN ('Kanpur', 'Delhi', 'Lucknow');</code></pre>
+<h3>LIKE Operator</h3>
+<p>LIKE किसी string में दिए गए pattern को search करता है। Percent sign (%) zero या अधिक characters को represent करता है, जबकि underscore (_) ठीक एक character को represent करता है।</p>
+<pre><code>SELECT * FROM Student
+WHERE StudentName LIKE 'A%';</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह query ऐसे names खोजती है जो A अक्षर से शुरू होते हैं।</p>
+<p><strong>Pattern के अन्य Examples:</strong></p>
+<table border="1">
+<tr><th>Pattern</th><th>अर्थ</th></tr>
+<tr><td>'A%'</td><td>A से शुरू होता है।</td></tr>
+<tr><td>'%a'</td><td>a पर समाप्त होता है।</td></tr>
+<tr><td>'%man%'</td><td>इसमें man मौजूद है।</td></tr>
+<tr><td>'_a%'</td><td>इसका दूसरा character a है।</td></tr>
+</table>
+<h3>IS NULL Operator</h3>
+<p>IS NULL यह जाँचता है कि किसी column में NULL value है या नहीं। NULL की तुलना करने के लिए equality operator (=) का उपयोग नहीं करना चाहिए।</p>
+<pre><code>SELECT * FROM Student
+WHERE Email IS NULL;</code></pre>
+<h3>EXISTS Operator</h3>
+<p>EXISTS यह जाँचता है कि subquery कम-से-कम एक row return करती है या नहीं। इसका उपयोग अक्सर यह पता लगाने के लिए किया जाता है कि दूसरी table में related records मौजूद हैं या नहीं।</p>
+<pre><code>SELECT DepartmentName
+FROM Department d
+WHERE EXISTS (
+    SELECT 1
+    FROM Employee e
+    WHERE e.DepartmentID = d.DepartmentID
+);</code></pre>
+<h2>Aggregate Functions</h2>
+<p>Aggregate Functions rows के एक set पर calculation perform करते हैं और उस set के लिए एक result return करते हैं। इनका उपयोग सामान्यतः total, average, minimum value, maximum value और records की संख्या निकालने के लिए किया जाता है। Aggregate Functions का उपयोग अक्सर GROUP BY और HAVING के साथ किया जाता है।</p>
+<p>मान लीजिए Employee table में EmployeeID, EmployeeName, Department और Salary columns हैं।</p>
+<h3>COUNT() Function</h3>
+<p>COUNT() rows की संख्या या किसी specified column में non-NULL values की संख्या return करता है।</p>
+<pre><code>SELECT COUNT(*) AS TotalEmployees
+FROM Employee;</code></pre>
+<p><strong>उपयोग:</strong><br/>
+  COUNT(*) सभी rows की गिनती करता है, जबकि COUNT(column_name) केवल उन्हीं rows की गिनती करता है जहाँ उस column की value NULL नहीं होती।</p>
+<h3>SUM() Function</h3>
+<p>SUM() किसी column की numeric values का total निकालता है। NULL values को calculation में शामिल नहीं किया जाता।</p>
+<pre><code>SELECT SUM(Salary) AS TotalSalary
+FROM Employee;</code></pre>
+<h3>AVG() Function</h3>
+<p>AVG() किसी column की numeric values का average निकालता है। NULL values को calculation में शामिल नहीं किया जाता।</p>
+<pre><code>SELECT AVG(Salary) AS AverageSalary
+FROM Employee;</code></pre>
+<h3>MIN() Function</h3>
+<p>MIN() selected column की सबसे छोटी value return करता है।</p>
+<pre><code>SELECT MIN(Salary) AS MinimumSalary
+FROM Employee;</code></pre>
+<h3>MAX() Function</h3>
+<p>MAX() selected column की सबसे बड़ी value return करता है।</p>
+<pre><code>SELECT MAX(Salary) AS MaximumSalary
+FROM Employee;</code></pre>
+<h3>GROUP BY Clause</h3>
+<p>GROUP BY clause उन rows को एक group में रखता है जिनमें एक या अधिक columns की value समान होती है। इसके बाद Aggregate Functions प्रत्येक group के लिए result calculate कर सकते हैं।</p>
+<pre><code>SELECT Department, COUNT(*) AS TotalEmployees
+FROM Employee
+GROUP BY Department;</code></pre>
+<p><strong>उपयोग:</strong><br/>
+  यह query प्रत्येक department में employees की संख्या अलग-अलग count करती है।</p>
+<h3>HAVING Clause</h3>
+<p>HAVING clause, GROUP BY द्वारा बनाए गए groups को filter करता है। इसका उपयोग सामान्यतः Aggregate Functions के साथ किया जाता है, क्योंकि यह grouped results पर conditions लागू कर सकता है। WHERE grouping से पहले individual rows को filter करता है, जबकि HAVING grouping के बाद groups को filter करता है।</p>
+<pre><code>SELECT Department, AVG(Salary) AS AverageSalary
+FROM Employee
+GROUP BY Department
+HAVING AVG(Salary) &gt; 30000;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह query केवल उन departments को display करती है जिनकी average salary 30000 से अधिक है।</p>
+<h3>Difference Between WHERE and HAVING</h3>
+<table border="1">
+<tr><th>आधार</th><th>WHERE</th><th>HAVING</th></tr>
+<tr><td>उद्देश्य</td><td>Individual rows को filter करता है।</td><td>Rows के groups को filter करता है।</td></tr>
+<tr><td>कब लागू होता है</td><td>Grouping से पहले।</td><td>GROUP BY के बाद।</td></tr>
+<tr><td>Aggregate Functions</td><td>सामान्यतः Aggregate results के आधार पर सीधे filter नहीं करता।</td><td>Aggregate Functions का उपयोग करके filter कर सकता है।</td></tr>
+<tr><td>उपयोग</td><td>Condition को पूरा करने वाली rows select करने के लिए उपयोग होता है।</td><td>Condition को पूरा करने वाले groups select करने के लिए उपयोग होता है।</td></tr>
+</table>
+<h2>JOIN in SQL</h2>
+<p>JOIN किसी matching column या join condition की सहायता से दो या अधिक tables की related rows को combine करता है। जब database information को unnecessary repetition कम करने के लिए अलग-अलग related tables में रखा जाता है, तब JOIN उपयोगी होता है। उदाहरण के लिए, employee की details Employee table में और department की details Department table में store की जा सकती हैं।</p>
+<h3>Sample Tables for JOIN</h3>
+<p><strong>Employee Table:</strong></p>
+<table border="1">
+<tr><th>EmployeeID</th><th>EmployeeName</th><th>DepartmentID</th></tr>
+<tr><td>1</td><td>Aman</td><td>10</td></tr>
+<tr><td>2</td><td>Neha</td><td>20</td></tr>
+<tr><td>3</td><td>Ravi</td><td>10</td></tr>
+<tr><td>4</td><td>Priya</td><td>NULL</td></tr>
+</table>
+<p><strong>Department Table:</strong></p>
+<table border="1">
+<tr><th>DepartmentID</th><th>DepartmentName</th></tr>
+<tr><td>10</td><td>IT</td></tr>
+<tr><td>20</td><td>HR</td></tr>
+<tr><td>30</td><td>Sales</td></tr>
+</table>
+<h3>INNER JOIN</h3>
+<p>INNER JOIN केवल उन्हीं rows को return करता है जिनकी values join condition के अनुसार दोनों tables में match करती हैं।</p>
+<pre><code>SELECT Employee.EmployeeName, Department.DepartmentName
+FROM Employee
+INNER JOIN Department
+ON Employee.DepartmentID = Department.DepartmentID;</code></pre>
+<p><strong>अपेक्षित Output:</strong></p>
+<table border="1">
+<tr><th>EmployeeName</th><th>DepartmentName</th></tr>
+<tr><td>Aman</td><td>IT</td></tr>
+<tr><td>Neha</td><td>HR</td></tr>
+<tr><td>Ravi</td><td>IT</td></tr>
+</table>
+<h3>LEFT JOIN</h3>
+<p>LEFT JOIN left table की सभी rows और right table की matching rows return करता है। यदि right table में matching row नहीं मिलती, तो result में उसके columns की जगह NULL आता है।</p>
+<pre><code>SELECT Employee.EmployeeName, Department.DepartmentName
+FROM Employee
+LEFT JOIN Department
+ON Employee.DepartmentID = Department.DepartmentID;</code></pre>
+<p><strong>अपेक्षित Output:</strong></p>
+<table border="1">
+<tr><th>EmployeeName</th><th>DepartmentName</th></tr>
+<tr><td>Aman</td><td>IT</td></tr>
+<tr><td>Neha</td><td>HR</td></tr>
+<tr><td>Ravi</td><td>IT</td></tr>
+<tr><td>Priya</td><td>NULL</td></tr>
+</table>
+<h3>RIGHT JOIN</h3>
+<p>RIGHT JOIN right table की सभी rows और left table की matching rows return करता है। यदि left table में matching row नहीं मिलती, तो result में left-table columns की जगह NULL आता है।</p>
+<pre><code>SELECT Employee.EmployeeName, Department.DepartmentName
+FROM Employee
+RIGHT JOIN Department
+ON Employee.DepartmentID = Department.DepartmentID;</code></pre>
+<p><strong>अपेक्षित Output:</strong></p>
+<table border="1">
+<tr><th>EmployeeName</th><th>DepartmentName</th></tr>
+<tr><td>Aman</td><td>IT</td></tr>
+<tr><td>Ravi</td><td>IT</td></tr>
+<tr><td>Neha</td><td>HR</td></tr>
+<tr><td>NULL</td><td>Sales</td></tr>
+</table>
+<h3>CROSS JOIN</h3>
+<p>CROSS JOIN दो tables का Cartesian Product return करता है। पहली table की प्रत्येक row को दूसरी table की प्रत्येक row के साथ combine किया जाता है। यदि पहली table में m rows और दूसरी में n rows हैं, तो result में m × n rows होंगी।</p>
+<pre><code>SELECT Employee.EmployeeName, Department.DepartmentName
+FROM Employee
+CROSS JOIN Department;</code></pre>
+<h3>SELF JOIN</h3>
+<p>SELF JOIN किसी table को उसी table के साथ join करता है। यह तब उपयोगी होता है जब एक ही table के records आपस में related हों, जैसे employees और उनके managers।</p>
+<pre><code>SELECT e.EmployeeName AS Employee,
+       m.EmployeeName AS Manager
+FROM Employee e
+LEFT JOIN Employee m
+ON e.ManagerID = m.EmployeeID;</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  इस query में Employee table को अलग-अलग aliases के साथ दो बार उपयोग किया गया है। e alias employee को दर्शाता है, जबकि m manager को दर्शाता है। इस example में माना गया है कि Employee table में EmployeeID और ManagerID columns मौजूद हैं।</p>
+<h2>Views in MySQL</h2>
+<p>View एक virtual table है जो SQL query के result पर आधारित होती है। सामान्यतः इसमें underlying table के data की अलग copy store नहीं होती, बल्कि query की definition store होती है। View एक या अधिक tables से selected columns या rows दिखा सकती है और complex queries को दोबारा उपयोग करना आसान बनाती है।</p>
+<h3>Creating a View</h3>
+<p>CREATE VIEW statement, SELECT query का उपयोग करके एक view create करता है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>CREATE VIEW view_name AS
+SELECT column_names
+FROM table_name
+WHERE condition;</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>CREATE VIEW KanpurStudents AS
+SELECT StudentID, StudentName, City
+FROM Student
+WHERE City = 'Kanpur';</code></pre>
+<h3>Using a View</h3>
+<p>SELECT command का उपयोग करके view से भी table की तरह data retrieve किया जा सकता है।</p>
+<pre><code>SELECT * FROM KanpurStudents;</code></pre>
+<h3>Updating Data Through a View</h3>
+<p>कुछ views updatable होती हैं, अर्थात उनके माध्यम से INSERT, UPDATE या DELETE operations किए जा सकते हैं। कोई view updatable होगी या नहीं, यह उसकी query definition और database rules पर निर्भर करता है। GROUP BY, Aggregate Functions, DISTINCT या कुछ JOINs वाली views सामान्यतः directly updatable नहीं होतीं।</p>
+<pre><code>UPDATE KanpurStudents
+SET StudentName = 'Aman Kumar'
+WHERE StudentID = 101;</code></pre>
+<h3>Dropping a View</h3>
+<p>DROP VIEW statement किसी view की definition remove करता है। इससे underlying tables के records delete नहीं होते।</p>
+<pre><code>DROP VIEW KanpurStudents;</code></pre>
+<h3>Advantages of Views</h3>
+<ul>
+<li><strong>Queries को आसान बनाता है:</strong><br/>
+    एक complex SELECT query को view के रूप में save करके दोबारा उपयोग किया जा सकता है।</li>
+<li><strong>Data Security बेहतर बनाता है:</strong><br/>
+    View की सहायता से permitted users को केवल selected columns या rows दिखाई जा सकती हैं।</li>
+<li><strong>Customized Presentation प्रदान करता है:</strong><br/>
+    अलग-अलग users अपने काम के अनुसार data को उपयुक्त format में access कर सकते हैं।</li>
+<li><strong>Logical Independence को Support करता है:</strong><br/>
+    यदि view की definition valid बनी रहती है, तो underlying details में कुछ बदलाव होने पर भी view data को एक stable presentation में दिखा सकती है।</li>
+</ul>
+<h2>Indexes in MySQL</h2>
+<p>Index एक database structure है जो MySQL को rows अधिक efficiently खोजने में मदद करता है। यह किसी book के index की तरह काम करता है: हर page देखने के बजाय reader index की सहायता से topic खोज सकता है। Database में index, suitable search conditions के लिए जाँची जाने वाली rows की संख्या कम कर सकता है। Index एक या अधिक columns पर बनाया जाता है।</p>
+<h3>Creating an Index</h3>
+<p>CREATE INDEX statement किसी table के एक या अधिक columns पर index create करता है।</p>
+<p><strong>Syntax:</strong></p>
+<pre><code>CREATE INDEX index_name
+ON table_name (column_name);</code></pre>
+<p><strong>उदाहरण:</strong></p>
+<pre><code>CREATE INDEX idx_student_city
+ON Student (City);</code></pre>
+<p><strong>व्याख्या:</strong><br/>
+  यह statement City column पर index create करता है। इससे city के आधार पर students को search या filter करने वाली queries को मदद मिल सकती है।</p>
+<h3>Unique Index</h3>
+<p>UNIQUE index indexed column या columns के combination में duplicate non-NULL key values को रोकता है। यह तब उपयोगी होता है जब किसी value, जैसे email address, का unique होना आवश्यक हो।</p>
+<pre><code>CREATE UNIQUE INDEX idx_student_email
+ON Student (Email);</code></pre>
+<h3>Composite Index</h3>
+<p>Composite Index दो या अधिक columns पर बनाया जाता है। यह उन queries में मदद कर सकता है जो indexed columns का एक साथ उपयोग करती हैं। Index में columns का क्रम महत्वपूर्ण होता है।</p>
+<pre><code>CREATE INDEX idx_city_age
+ON Student (City, Age);</code></pre>
+<h3>Viewing Indexes</h3>
+<p>SHOW INDEX statement किसी table पर बनाए गए indexes की information display करता है।</p>
+<pre><code>SHOW INDEX FROM Student;</code></pre>
+<h3>Dropping an Index</h3>
+<p>DROP INDEX statement table से किसी index को remove करता है।</p>
+<pre><code>DROP INDEX idx_student_city
+ON Student;</code></pre>
+<h3>Advantages of Indexes</h3>
+<ul>
+<li><strong>तेज़ Searching:</strong><br/>
+    Indexes, indexed columns पर searching को तेज कर सकते हैं।</li>
+<li><strong>Efficient Sorting:</strong><br/>
+    Suitable indexes कुछ ORDER BY operations को तेज करने में मदद कर सकते हैं।</li>
+<li><strong>तेज़ JOIN Operations:</strong><br/>
+    Join columns पर बनाए गए indexes कई JOIN queries की performance बेहतर कर सकते हैं।</li>
+<li><strong>Uniqueness लागू करना:</strong><br/>
+    UNIQUE index duplicate key values को रोकता है।</li>
+</ul>
+<h3>Disadvantages of Indexes</h3>
+<ul>
+<li><strong>अतिरिक्त Storage:</strong><br/>
+    Indexes के लिए अतिरिक्त disk space की आवश्यकता होती है।</li>
+<li><strong>Data Modification की गति कम होना:</strong><br/>
+    INSERT, UPDATE और DELETE operations में अधिक समय लग सकता है, क्योंकि संबंधित indexes को भी maintain करना पड़ता है।</li>
+<li><strong>Maintenance की आवश्यकता:</strong><br/>
+    अनावश्यक indexes database overhead बढ़ाते हैं, इसलिए इनसे बचना चाहिए।</li>
+</ul>
+<h2>String Functions in MySQL</h2>
+<p>String Functions, SQL के built-in functions हैं जिनका उपयोग text values को process और manipulate करने के लिए किया जाता है। इनकी सहायता से letters का case बदला जा सकता है, strings को जोड़ा जा सकता है, string की length निकाली जा सकती है, उसका कोई भाग निकाला जा सकता है, अतिरिक्त spaces हटाई जा सकती हैं और characters या words replace किए जा सकते हैं।</p>
+<h3>UPPER() Function</h3>
+<p>UPPER() किसी string के सभी alphabetic characters को uppercase में convert करता है।</p>
+<pre><code>SELECT UPPER('hello world') AS Result;</code></pre>
+<p><strong>Output:</strong> HELLO WORLD</p>
+<h3>LOWER() Function</h3>
+<p>LOWER() किसी string के सभी alphabetic characters को lowercase में convert करता है।</p>
+<pre><code>SELECT LOWER('MYSQL DATABASE') AS Result;</code></pre>
+<p><strong>Output:</strong> mysql database</p>
+<h3>LENGTH() Function</h3>
+<p>LENGTH() किसी string की length bytes में return करता है। Multibyte character sets में bytes की संख्या, characters की संख्या से अलग हो सकती है।</p>
+<pre><code>SELECT LENGTH('MySQL') AS Result;</code></pre>
+<p><strong>Output:</strong> 5</p>
+<h3>CHAR_LENGTH() Function</h3>
+<p>CHAR_LENGTH() किसी string में bytes की संख्या के बजाय characters की संख्या return करता है।</p>
+<pre><code>SELECT CHAR_LENGTH('Database') AS Result;</code></pre>
+<p><strong>Output:</strong> 8</p>
+<h3>CONCAT() Function</h3>
+<p>CONCAT() दो या अधिक strings को जोड़कर एक combined string return करता है।</p>
+<pre><code>SELECT CONCAT('Aman', ' ', 'Kumar') AS FullName;</code></pre>
+<p><strong>Output:</strong> Aman Kumar</p>
+<h3>SUBSTRING() Function</h3>
+<p>SUBSTRING() किसी specified starting position से string का एक भाग extract करता है। MySQL में string positions की गिनती 1 से शुरू होती है।</p>
+<pre><code>SELECT SUBSTRING('Database', 1, 4) AS Result;</code></pre>
+<p><strong>Output:</strong> Data</p>
+<h3>TRIM() Function</h3>
+<p>TRIM() default रूप से किसी string के शुरू और अंत में मौजूद अतिरिक्त spaces remove करता है।</p>
+<pre><code>SELECT TRIM('  MySQL  ') AS Result;</code></pre>
+<p><strong>Output:</strong> MySQL</p>
+<h3>REPLACE() Function</h3>
+<p>REPLACE() किसी specified substring की प्रत्येक occurrence को दूसरी substring से replace करता है।</p>
+<pre><code>SELECT REPLACE('I like Java', 'Java', 'MySQL') AS Result;</code></pre>
+<p><strong>Output:</strong> I like MySQL</p>
+<h3>LEFT() and RIGHT() Functions</h3>
+<p>LEFT() string की शुरुआत से निर्धारित संख्या में characters return करता है। RIGHT() string के अंत से characters return करता है।</p>
+<pre><code>SELECT LEFT('Database', 4) AS LeftPart,
+       RIGHT('Database', 4) AS RightPart;</code></pre>
+<p><strong>Output:</strong></p>
+<table border="1">
+<tr><th>LeftPart</th><th>RightPart</th></tr>
+<tr><td>Data</td><td>base</td></tr>
+</table>
+<h2>Date and Time Functions in MySQL</h2>
+<p>Date और Time Functions का उपयोग current date या time प्राप्त करने, date के अलग-अलग parts extract करने, date values को format करने और दो dates के बीच अंतर निकालने के लिए किया जाता है। ये functions attendance systems, payroll applications, order management और date-time पर काम करने वाले अन्य applications में उपयोगी हैं।</p>
+<h3>NOW() Function</h3>
+<p>NOW() MySQL session के time zone के अनुसार current date और time return करता है।</p>
+<pre><code>SELECT NOW() AS CurrentDateTime;</code></pre>
+<p><strong>नमूना Output:</strong> 2026-12-22 14:30:00</p>
+<h3>CURDATE() Function</h3>
+<p>CURDATE() current date return करता है।</p>
+<pre><code>SELECT CURDATE() AS CurrentDate;</code></pre>
+<p><strong>नमूना Output:</strong> 2026-12-22</p>
+<h3>CURTIME() Function</h3>
+<p>CURTIME() current time return करता है।</p>
+<pre><code>SELECT CURTIME() AS CurrentTime;</code></pre>
+<p><strong>नमूना Output:</strong> 14:30:00</p>
+<h3>DATE() Function</h3>
+<p>DATE() किसी date-time value में से केवल date वाला भाग extract करता है।</p>
+<pre><code>SELECT DATE('2026-12-22 14:30:00') AS OnlyDate;</code></pre>
+<p><strong>Output:</strong> 2026-12-22</p>
+<h3>YEAR(), MONTH(), and DAY() Functions</h3>
+<p>YEAR() date में से year return करता है, MONTH() month number return करता है और DAY() month की date return करता है।</p>
+<pre><code>SELECT
+    YEAR('2026-12-22') AS YearValue,
+    MONTH('2026-12-22') AS MonthValue,
+    DAY('2026-12-22') AS DayValue;</code></pre>
+<p><strong>Output:</strong></p>
+<table border="1">
+<tr><th>YearValue</th><th>MonthValue</th><th>DayValue</th></tr>
+<tr><td>2026</td><td>12</td><td>22</td></tr>
+</table>
+<h3>DATE_FORMAT() Function</h3>
+<p>DATE_FORMAT() किसी date या date-time value को specified format में display करता है। इसमें date के अलग-अलग parts दिखाने के लिए format specifiers का उपयोग होता है।</p>
+<pre><code>SELECT DATE_FORMAT('2026-12-22', '%d-%m-%Y') AS FormattedDate;</code></pre>
+<p><strong>Output:</strong> 22-12-2026</p>
+<h3>DATEDIFF() Function</h3>
+<p>DATEDIFF() दो date values के बीच दिनों की संख्या return करता है। यह पहली date में से दूसरी date घटाकर result देता है।</p>
+<pre><code>SELECT DATEDIFF('2026-12-22', '2026-12-01') AS DaysDifference;</code></pre>
+<p><strong>Output:</strong> 21</p>
+<h3>DATE_ADD() Function</h3>
+<p>DATE_ADD() किसी date या date-time value में specified time interval जोड़ता है।</p>
+<pre><code>SELECT DATE_ADD('2026-12-22', INTERVAL 10 DAY) AS NewDate;</code></pre>
+<p><strong>Output:</strong> 2027-01-01</p>
+<h3>DATE_SUB() Function</h3>
+<p>DATE_SUB() किसी date या date-time value में से specified time interval घटाता है।</p>
+<pre><code>SELECT DATE_SUB('2026-12-22', INTERVAL 5 DAY) AS PreviousDate;</code></pre>
+<p><strong>Output:</strong> 2026-12-17</p>
+<h2>NULL Values in SQL</h2>
+<p>NULL किसी database column में value की अनुपस्थिति या unknown value को represent करता है। यह zero, empty string या blank space के समान नहीं होता। जब information unknown, unavailable या not applicable हो, तब NULL store हो सकता है। NULL को check करने के लिए SQL में special conditions का उपयोग किया जाता है, क्योंकि सामान्य comparison operators NULL के साथ usual तरीके से काम नहीं करते।</p>
+<h3>Difference Between NULL, Zero, and Empty String</h3>
+<table border="1">
+<tr><th>Value</th><th>अर्थ</th><th>उदाहरण</th></tr>
+<tr><td>NULL</td><td>Value मौजूद नहीं है, unknown है या लागू नहीं होती।</td><td>Phone number उपलब्ध नहीं कराया गया।</td></tr>
+<tr><td>0</td><td>Zero के बराबर numeric value।</td><td>AvailableItems = 0 (उपलब्ध items की संख्या शून्य है)।</td></tr>
+<tr><td>''</td><td>ऐसी empty string जिसमें कोई character नहीं है।</td><td>MiddleName = '' (MiddleName में empty string है)।</td></tr>
+<tr><td>' '</td><td>ऐसी string जिसमें एक space character है।</td><td>ऐसा field जिसमें एक blank space है।</td></tr>
+</table>
+<h3>IS NULL Condition</h3>
+<p>IS NULL का उपयोग ऐसे records खोजने के लिए किया जाता है जिनके selected column में NULL value हो।</p>
+<pre><code>SELECT * FROM Student
+WHERE Email IS NULL;</code></pre>
+<h3>IS NOT NULL Condition</h3>
+<p>IS NOT NULL का उपयोग ऐसे records खोजने के लिए किया जाता है जिनके selected column में NULL के अलावा कोई value हो।</p>
+<pre><code>SELECT * FROM Student
+WHERE Email IS NOT NULL;</code></pre>
+<h3>IFNULL() Function</h3>
+<p>IFNULL() किसी expression को check करता है। यदि expression NULL है, तो यह specified alternative value return करता है; अन्यथा original expression return करता है।</p>
+<pre><code>SELECT StudentName,
+       IFNULL(Email, 'Not Provided') AS EmailAddress
+FROM Student;</code></pre>
+<p><strong>उपयोग:</strong><br/>
+  IFNULL() query results में NULL के स्थान पर कोई meaningful replacement display कर सकता है।</p>
+<h3>COALESCE() Function</h3>
+<p>COALESCE() expressions की list में से पहली non-NULL value return करता है। यह तब उपयोगी होता है जब value एक से अधिक possible columns से प्राप्त की जा सकती हो।</p>
+<pre><code>SELECT COALESCE(Phone, AlternatePhone, 'No Contact')
+       AS ContactNumber
+FROM Student;</code></pre>
+<h3>Important Rules for Handling NULL</h3>
+<ul>
+<li><strong>Equality Operator का उपयोग न करें:</strong><br/>
+    ColumnName = NULL न लिखें। इसके स्थान पर ColumnName IS NULL का उपयोग करें।</li>
+<li><strong>IS NOT NULL का उपयोग करें:</strong><br/>
+    ऐसे records खोजने के लिए इस condition का उपयोग करें जिनमें कोई available value मौजूद हो।</li>
+<li><strong>Calculations में NULL:</strong><br/>
+    NULL से जुड़ी arithmetic expressions का result सामान्यतः NULL होता है।</li>
+<li><strong>Aggregate Functions:</strong><br/>
+    अधिकांश Aggregate Functions, जैसे SUM(), AVG(), MIN() और MAX(), NULL values को ignore करते हैं। COUNT(*) rows की गिनती करता है, जबकि COUNT(column_name) उस column की NULL values को count नहीं करता।</li>
+<li><strong>Replacement Functions का सावधानी से उपयोग करें:</strong><br/>
+    IFNULL() और COALESCE() display या calculation के लिए NULL को दूसरी value से replace कर सकते हैं, लेकिन replacement data के अर्थ के अनुसार होना चाहिए।</li>
+</ul>
+</body>
+</html>

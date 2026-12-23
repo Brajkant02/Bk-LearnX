@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Model</title>
+</head>
+<body>
+  <header>
+    <h1>Data Model</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Data Model</h2>
+      <p>A data model is a collection of concepts used to describe the structure of a database, the relationships among data, the constraints that apply to the data, and the operations that can be performed on the data. It provides a clear way to represent how information is organized and connected in a database system.</p>
+
+      <h3>Need and Purpose of Data Model</h3>
+      <p>A data model is needed to plan and design a database before data is stored. It acts as a blueprint for database development and helps database designers, developers, and users understand the same data structure.</p>
+      <ul>
+        <li><strong>Organizes data:</strong> It describes how data is arranged and connected.</li>
+        <li><strong>Improves understanding:</strong> It provides a common representation of data for users and developers.</li>
+        <li><strong>Reduces data redundancy:</strong> A well-designed model helps avoid unnecessary duplication of data.</li>
+        <li><strong>Maintains data consistency:</strong> It helps define rules and constraints that keep data accurate.</li>
+        <li><strong>Supports database design:</strong> It guides the conversion of requirements into database structures.</li>
+        <li><strong>Improves communication:</strong> It makes database requirements easier to discuss and verify.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Types of Data Models</h2>
+
+      <h3>Network Model</h3>
+      <p>The Network Model organizes data in the form of records connected through links. A record can be connected to multiple records, and a record can have more than one parent. Therefore, the model can represent many-to-many relationships and more complex connections than a simple tree structure.</p>
+      <h4>Example</h4>
+      <p>A student can enroll in many courses, and each course can have many students.</p>
+      <pre>
+        +-----------+             +-----------+
+        | STUDENT 1 |-------------|  COURSE A |
+        +-----------+ \         / +-----------+
+                      \       /
+                       \     /
+        +-----------+   \   /   +-----------+
+        | STUDENT 2 |----X------|  COURSE B |
+        +-----------+   / \     +-----------+
+                      /     \
+                     /       \
+        +-----------+         +-----------+
+        | STUDENT 3 |---------|  COURSE C |
+        +-----------+         +-----------+
+      </pre>
+      <p><strong>Concept:</strong> Records are connected through links, allowing multiple paths between related records.</p>
+      <h4>Advantages</h4>
+      <ul>
+        <li>It supports complex relationships, including many-to-many relationships.</li>
+        <li>It provides flexible links between records.</li>
+        <li>Data can be accessed through multiple paths.</li>
+        <li>It can provide efficient access when the required access paths are known.</li>
+      </ul>
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>The structure can become complicated when the database grows.</li>
+        <li>Users may need to understand the links and access paths to retrieve data.</li>
+        <li>Changing the database structure can be difficult.</li>
+        <li>Database design and maintenance may require more effort.</li>
+      </ul>
+
+      <h3>Hierarchical Model</h3>
+      <p>The Hierarchical Model organizes data in a tree-like structure. It contains parent and child records. Each child record has only one parent, while a parent can have multiple child records. This model mainly represents one-to-many relationships.</p>
+      <h4>Example</h4>
+      <p>A college has departments, and each department has multiple students.</p>
+      <pre>
+                    +----------+
+                    | COLLEGE  |
+                    +----------+
+                         |
+             +-----------+-----------+
+             |                       |
+       +------------+          +------------+
+       | DEPARTMENT |          | DEPARTMENT |
+       |     A      |          |     B      |
+       +------------+          +------------+
+          /      \                 /     \
+         /        \               /       \
+     +--------+ +--------+    +--------+ +--------+
+     |STUDENT1| |STUDENT2|    |STUDENT3| |STUDENT4|
+     +--------+ +--------+    +--------+ +--------+
+      </pre>
+      <h4>Advantages</h4>
+      <ul>
+        <li>Its tree structure is simple to understand for one-to-many data.</li>
+        <li>It can provide fast access when data follows the defined hierarchy.</li>
+        <li>Parent-child relationships are clearly represented.</li>
+        <li>It is suitable for data that naturally follows a hierarchy.</li>
+      </ul>
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>It does not naturally support many-to-many relationships.</li>
+        <li>A child record can have only one parent.</li>
+        <li>Changes in the hierarchy may require structural changes.</li>
+        <li>Accessing data outside the defined path can be difficult.</li>
+      </ul>
+
+      <h3>E-R Model (Entity-Relationship Model)</h3>
+      <p>The Entity-Relationship (E-R) Model represents a database using entities, attributes, and relationships. It is mainly used during the conceptual design of a database. An entity represents a real-world object, an attribute describes an entity, and a relationship shows how entities are associated.</p>
+      <h4>Example</h4>
+      <p>A student enrolls in a course. Student and Course are entities, while Enrolls is the relationship.</p>
+      <pre>
+       +-----------+       ENROLLS       +----------+
+       |  STUDENT  |---------------------|  COURSE  |
+       +-----------+                     +----------+
+       | StudentID |                     | CourseID |
+       | Name      |                     | Title    |
+       +-----------+                     +----------+
+      </pre>
+      <h4>Advantages</h4>
+      <ul>
+        <li>It provides a simple visual representation of database requirements.</li>
+        <li>It is easy for users and developers to understand.</li>
+        <li>It clearly represents entities, attributes, and relationships.</li>
+        <li>It helps identify database requirements before creating tables.</li>
+      </ul>
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>Large E-R diagrams can become difficult to read.</li>
+        <li>It does not directly describe all physical storage details.</li>
+        <li>Complex business rules may be difficult to represent in a basic E-R diagram.</li>
+        <li>It must usually be converted into a logical database model before implementation in a relational DBMS.</li>
+      </ul>
+
+      <h3>Relational Model</h3>
+      <p>The Relational Model organizes data into tables, also called relations. Each table contains rows (tuples) and columns (attributes). A key is used to identify rows, and foreign keys are used to create relationships between tables. This model is widely used in relational database management systems.</p>
+      <h4>Example</h4>
+      <p>Consider the following STUDENT and DEPARTMENT tables. DepartmentID in STUDENT refers to DepartmentID in DEPARTMENT.</p>
+      <pre>
+      STUDENT
+      +-----------+-------+--------------+
+      | StudentID | Name  | DepartmentID |
+      +-----------+-------+--------------+
+      | 101       | Asha  | D01          |
+      | 102       | Ravi  | D02          |
+      +-----------+-------+--------------+
+
+      DEPARTMENT
+      +--------------+----------------+
+      | DepartmentID | DepartmentName |
+      +--------------+----------------+
+      | D01          | Computer       |
+      | D02          | Science        |
+      +--------------+----------------+
+
+      STUDENT.DepartmentID
+                |
+                +------ references ------+
+                                        |
+                             DEPARTMENT.DepartmentID
+      </pre>
+      <h4>Advantages</h4>
+      <ul>
+        <li>Data is organized in a simple tabular form.</li>
+        <li>SQL makes it convenient to insert, update, delete, and retrieve data.</li>
+        <li>Keys and constraints help maintain data integrity.</li>
+        <li>Relationships can be represented using primary and foreign keys.</li>
+        <li>Normalization can reduce unnecessary data redundancy.</li>
+      </ul>
+      <h4>Disadvantages</h4>
+      <ul>
+        <li>Complex queries involving many tables may require multiple joins.</li>
+        <li>Designing a highly normalized database requires careful planning.</li>
+        <li>Large join operations may affect performance if they are not designed well.</li>
+        <li>It may be less natural for representing some deeply nested or graph-shaped data.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Entity and Entity Sets</h2>
+      <h3>Entity</h3>
+      <p>An entity is a real-world object, person, place, thing, or concept that can be identified separately and about which data is stored in a database. For example, a Student, Teacher, Course, or Department can be an entity.</p>
+      <h4>Example</h4>
+      <pre>
+       +----------------------+
+       |       STUDENT        |
+       +----------------------+
+       | StudentID: 101       |
+       | Name: Asha           |
+       | Course: PGDCA        |
+       +----------------------+
+      </pre>
+
+      <h3>Entity Set</h3>
+      <p>An entity set is a collection of similar entities that share the same type of attributes. For example, all students registered in a college form the STUDENT entity set.</p>
+      <h4>Example</h4>
+      <pre>
+              STUDENT ENTITY SET
+       +---------------------------+
+       | StudentID | Name          |
+       +---------------------------+
+       | 101       | Asha          |
+       | 102       | Ravi          |
+       | 103       | Neha          |
+       +---------------------------+
+      </pre>
+
+      <h3>Strong Entity Set</h3>
+      <p>A strong entity set is an entity set that has its own primary key. Each entity can be uniquely identified without depending on another entity set.</p>
+      <p><strong>Example:</strong> STUDENT can be a strong entity set when StudentID uniquely identifies every student.</p>
+      <pre>
+       +----------------------+
+       |       STUDENT        |
+       +----------------------+
+       | _StudentID_ (Key)    |
+       | Name                 |
+       | Course               |
+       +----------------------+
+      </pre>
+
+      <h3>Weak Entity Set</h3>
+      <p>A weak entity set is an entity set that cannot be uniquely identified by its own attributes alone. It depends on an associated strong entity set for identification. A weak entity set has a partial key, and its complete identification uses the primary key of the owner strong entity together with the partial key.</p>
+      <p><strong>Example:</strong> DEPENDENT may be a weak entity set because a dependent is identified in relation to an employee. DependentName alone may not be unique across all employees.</p>
+      <pre>
+       +------------------+       ╔══════════════════╗
+       |    EMPLOYEE      |=======║    DEPENDENT     ║
+       +------------------+       ║                  ║
+       | _EmployeeID_     |       ║ DependentName    ║
+       | Name             |       ║ Age              ║
+       +------------------+       ╚══════════════════╝
+           Strong Entity              Weak Entity
+      </pre>
+
+      <h3>Difference Between Strong Entity Set and Weak Entity Set</h3>
+      <table border="1">
+        <thead>
+          <tr><th>Strong Entity Set</th><th>Weak Entity Set</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>It has its own primary key.</td><td>It does not have a complete primary key of its own.</td></tr>
+          <tr><td>It can exist independently.</td><td>It depends on an owner strong entity for identification and existence in the relationship.</td></tr>
+          <tr><td>It is represented by a single rectangle in an E-R diagram.</td><td>It is represented by a double rectangle.</td></tr>
+          <tr><td>Its key attributes are underlined.</td><td>Its partial key is commonly shown with a dashed underline.</td></tr>
+          <tr><td>Example: STUDENT.</td><td>Example: DEPENDENT of an EMPLOYEE.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Relationship and Relationship Sets</h2>
+      <h3>Relationship</h3>
+      <p>A relationship represents an association among two or more entities. For example, a STUDENT enrolls in a COURSE. The word ENROLLS describes the association between the two entities.</p>
+      <h4>Example</h4>
+      <pre>
+       +-----------+      ENROLLS      +----------+
+       |  STUDENT  |-------------------|  COURSE  |
+       +-----------+                   +----------+
+      </pre>
+
+      <h3>Relationship Set</h3>
+      <p>A relationship set is a collection of relationships of the same type among entity sets. For example, all student-course enrollment associations form the ENROLLS relationship set.</p>
+      <h4>Example</h4>
+      <pre>
+       STUDENT             ENROLLS              COURSE
+       Asha       -------------------------->   DBMS
+       Ravi       -------------------------->   Python
+       Asha       -------------------------->   Python
+      </pre>
+
+      <h3>Degree of Relationship</h3>
+      <p>The degree of a relationship indicates the number of entity sets participating in that relationship.</p>
+      <ul>
+        <li><strong>Unary (Recursive) Relationship:</strong> A relationship among entities of the same entity set.</li>
+        <li><strong>Binary Relationship:</strong> A relationship between two entity sets.</li>
+        <li><strong>Ternary Relationship:</strong> A relationship among three entity sets.</li>
+      </ul>
+      <h4>Examples</h4>
+      <pre>
+      Unary:                    Binary:
+      +----------+              +---------+   WORKS_IN   +------------+
+      | EMPLOYEE |----manages---| EMPLOYEE|               | DEPARTMENT |
+      +----------+              +---------+               +------------+
+
+      Ternary:
+                 +---------+
+                 | SUPPLIER|
+                 +---------+
+                      \
+                       \
+                    +----------+
+                    | SUPPLIES |
+                    +----------+
+                     /        \
+                    /          \
+             +---------+    +---------+
+             |  PART   |    | PROJECT |
+             +---------+    +---------+
+      </pre>
+    </section>
+
+    <section>
+      <h2>Attributes</h2>
+      <p>An attribute is a property or characteristic that describes an entity or a relationship. For example, StudentID, Name, DateOfBirth, and Address can describe a STUDENT entity.</p>
+      <h3>Types of Attributes</h3>
+
+      <h4>Simple Attribute</h4>
+      <p>A simple attribute cannot be divided into smaller meaningful parts. For example, Age is generally treated as a simple attribute.</p>
+      <pre>STUDENT ---- (Age)</pre>
+
+      <h4>Composite Attribute</h4>
+      <p>A composite attribute can be divided into smaller subparts, each having its own meaning. For example, Name can be divided into FirstName, MiddleName, and LastName.</p>
+      <pre>
+                    (Name)
+                   /  |   \
+          (FirstName)(MiddleName)(LastName)
+      </pre>
+
+      <h4>Single-Valued Attribute</h4>
+      <p>A single-valued attribute stores only one value for each entity. For example, DateOfBirth stores one date for a student.</p>
+      <pre>STUDENT ---- (DateOfBirth)</pre>
+
+      <h4>Multivalued Attribute</h4>
+      <p>A multivalued attribute can store more than one value for a single entity. For example, a student may have multiple phone numbers. It is represented by a double oval.</p>
+      <pre>STUDENT ---- ((PhoneNumber))</pre>
+
+      <h4>Derived Attribute</h4>
+      <p>A derived attribute is calculated from another attribute. For example, Age can be calculated from DateOfBirth. It is represented by a dashed oval.</p>
+      <pre>STUDENT ---- - - (Age) - -    calculated from DateOfBirth</pre>
+
+      <h4>Key Attribute</h4>
+      <p>A key attribute uniquely identifies an entity in an entity set. For example, StudentID can identify each student. It is represented by an underlined attribute name.</p>
+      <pre>STUDENT ---- (_StudentID_)</pre>
+
+      <h4>Null or Optional Attribute</h4>
+      <p>An optional attribute may have no value for some entities. In a relational table, such an attribute may contain NULL when its value is unknown, unavailable, or not applicable, subject to the database rules.</p>
+      <pre>STUDENT ---- (MiddleName)   [may be NULL]</pre>
+    </section>
+
+    <section>
+      <h2>Keys in Entity and Relationship Sets</h2>
+      <p>A key is an attribute or a set of attributes used to identify records or entities. Keys help distinguish one entity from another and establish relationships between tables.</p>
+
+      <h3>Super Key</h3>
+      <p>A super key is any attribute or combination of attributes that uniquely identifies each row in a table. It may contain extra attributes that are not necessary for unique identification.</p>
+      <p><strong>Example:</strong> In STUDENT(StudentID, Email, Name), if StudentID and Email are each unique, then {StudentID}, {Email}, {StudentID, Name}, and {Email, Name} are super keys.</p>
+      <pre>
+       STUDENT
+       +-----------+-------------------+------+
+       | StudentID | Email             | Name |
+       +-----------+-------------------+------+
+       | 101       | asha@example.com  | Asha |
+       | 102       | ravi@example.com  | Ravi |
+       +-----------+-------------------+------+
+
+       Super keys: {StudentID}, {Email},
+                   {StudentID, Name}, {Email, Name}
+      </pre>
+
+      <h3>Candidate Key</h3>
+      <p>A candidate key is a minimal super key. It uniquely identifies each row, and no attribute can be removed from it without losing the uniqueness property.</p>
+      <p><strong>Example:</strong> If both StudentID and Email are individually unique, each can be a candidate key.</p>
+      <pre>
+       STUDENT
+       +-----------+-------------------+
+       | StudentID | Email             |
+       +-----------+-------------------+
+       | 101       | asha@example.com  |
+       | 102       | ravi@example.com  |
+       +-----------+-------------------+
+
+       Candidate Keys: StudentID, Email
+      </pre>
+
+      <h3>Primary Key</h3>
+      <p>A primary key is the candidate key selected to identify each row in a table. It must be unique and cannot contain NULL values. A table has one primary key, which may consist of one or more columns.</p>
+      <pre>
+       STUDENT
+       +-------------------------+
+       | StudentID (PRIMARY KEY) |
+       +-------------------------+
+       | 101                     |
+       | 102                     |
+       +-------------------------+
+      </pre>
+
+      <h3>Alternate Key</h3>
+      <p>An alternate key is a candidate key that has not been selected as the primary key. It can still uniquely identify a row.</p>
+      <p><strong>Example:</strong> If StudentID is selected as the primary key and Email is another candidate key, Email is an alternate key.</p>
+      <pre>
+       Candidate Keys: StudentID, Email
+       Selected Primary Key: StudentID
+       Alternate Key: Email
+      </pre>
+
+      <h3>Foreign Key</h3>
+      <p>A foreign key is an attribute or set of attributes in one table that refers to a candidate key, usually the primary key, of another table. It is used to establish and maintain relationships between tables.</p>
+      <pre>
+       DEPARTMENT
+       +--------------+----------------+
+       | DepartmentID | DepartmentName |
+       +--------------+----------------+
+       | D01          | Computer       |
+       | D02          | Science        |
+       +--------------+----------------+
+               ^ 
+               | referenced by
+               |
+       STUDENT
+       +-----------+--------------+
+       | StudentID | DepartmentID |
+       +-----------+--------------+
+       | 101       | D01          |
+       | 102       | D02          |
+       +-----------+--------------+
+
+       STUDENT.DepartmentID = Foreign Key
+       DEPARTMENT.DepartmentID = Primary Key
+      </pre>
+
+      <h3>Unique Key</h3>
+      <p>A UNIQUE constraint ensures that duplicate values are not allowed in the constrained column or combination of columns. NULL handling for UNIQUE constraints can vary between database systems. Unlike a primary key, a table can have multiple UNIQUE constraints, and a UNIQUE column may allow NULL depending on the DBMS.</p>
+      <pre>
+       STUDENT
+       +-----------+--------------------------+
+       | StudentID | Email (UNIQUE)           |
+       +-----------+--------------------------+
+       | 101       | asha@example.com         |
+       | 102       | ravi@example.com         |
+       +-----------+--------------------------+
+      </pre>
+
+      <h3>Composite Key</h3>
+      <p>A composite key consists of two or more attributes that work together to uniquely identify a row. The combined values are unique even if each attribute alone is not unique.</p>
+      <p><strong>Example:</strong> In ENROLLMENT, StudentID and CourseID together can identify one enrollment record.</p>
+      <pre>
+       ENROLLMENT
+       +-----------+----------+-------+
+       | StudentID | CourseID | Grade |
+       +-----------+----------+-------+
+       | 101       | C01      | A     |
+       | 101       | C02      | B     |
+       | 102       | C01      | A     |
+       +-----------+----------+-------+
+
+       Composite Key: (StudentID, CourseID)
+      </pre>
+
+      <h3>Simple Key</h3>
+      <p>A simple key consists of a single attribute that uniquely identifies a row. For example, StudentID can be a simple key when it uniquely identifies each student.</p>
+      <pre>STUDENT:  StudentID → identifies one student</pre>
+
+      <h3>Surrogate Key</h3>
+      <p>A surrogate key is an artificial or system-generated identifier created to uniquely identify each row. It does not normally carry business meaning. For example, an automatically generated StudentID can be a surrogate key.</p>
+      <pre>
+       STUDENT
+       +---------------------+----------+
+       | StudentID (Generated)| Name    |
+       +---------------------+----------+
+       | 1                   | Asha     |
+       | 2                   | Ravi     |
+       +---------------------+----------+
+      </pre>
+
+      <h3>Difference Between Important Keys</h3>
+      <table border="1">
+        <thead>
+          <tr><th>Key</th><th>Main Purpose</th><th>Important Point</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Super Key</td><td>Uniquely identifies a row.</td><td>May contain extra attributes.</td></tr>
+          <tr><td>Candidate Key</td><td>Uniquely identifies a row with minimum attributes.</td><td>Minimal super key.</td></tr>
+          <tr><td>Primary Key</td><td>Selected identifier for a row.</td><td>Unique and NOT NULL; one primary-key constraint per table.</td></tr>
+          <tr><td>Alternate Key</td><td>Other candidate key not selected as primary.</td><td>Still uniquely identifies a row.</td></tr>
+          <tr><td>Foreign Key</td><td>Links related tables.</td><td>References a key in another or the same table.</td></tr>
+          <tr><td>Unique Key</td><td>Prevents duplicate constrained values.</td><td>NULL rules depend on the DBMS.</td></tr>
+          <tr><td>Composite Key</td><td>Identifies a row using multiple attributes.</td><td>Two or more attributes work together.</td></tr>
+          <tr><td>Simple Key</td><td>Identifies a row using one attribute.</td><td>Contains one attribute only.</td></tr>
+          <tr><td>Surrogate Key</td><td>Provides an artificial identifier.</td><td>Usually generated by the system.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Mapping Constraints</h2>
+      <p>Mapping constraints specify how many entities of one entity set can be associated with entities of another entity set through a relationship. The main mapping cardinalities are one-to-one, one-to-many, many-to-one, and many-to-many.</p>
+
+      <h3>One-to-One (1:1)</h3>
+      <p>In a one-to-one relationship, one entity of the first entity set is associated with at most one entity of the second entity set, and vice versa.</p>
+      <p><strong>Example:</strong> Each person is assigned one passport, and each passport is assigned to one person.</p>
+      <pre>
+       +--------+       HAS       +----------+
+       | PERSON | 1 -------- 1    | PASSPORT |
+       +--------+                 +----------+
+          P1 ------------------------ PP1
+          P2 ------------------------ PP2
+      </pre>
+
+      <h3>One-to-Many (1:N)</h3>
+      <p>In a one-to-many relationship, one entity of the first entity set can be associated with many entities of the second entity set. Each entity on the second side is associated with at most one entity on the first side in this relationship.</p>
+      <p><strong>Example:</strong> One department can have many employees.</p>
+      <pre>
+       +------------+    HAS    +----------+
+       | DEPARTMENT | 1 ------ N| EMPLOYEE |
+       +------------+           +----------+
+           D1 -------------------- E1
+            \-------------------- E2
+             \------------------- E3
+      </pre>
+
+      <h3>Many-to-One (N:1)</h3>
+      <p>In a many-to-one relationship, many entities of the first entity set can be associated with one entity of the second entity set.</p>
+      <p><strong>Example:</strong> Many employees work in one department.</p>
+      <pre>
+       +----------+  WORKS_IN  +------------+
+       | EMPLOYEE | N -------- 1| DEPARTMENT |
+       +----------+              +------------+
+          E1 ----\
+          E2 -----+-------------- D1
+          E3 ----/
+      </pre>
+
+      <h3>Many-to-Many (M:N)</h3>
+      <p>In a many-to-many relationship, many entities of the first entity set can be associated with many entities of the second entity set.</p>
+      <p><strong>Example:</strong> A student can enroll in many courses, and each course can have many students.</p>
+      <pre>
+       +---------+    ENROLLS    +--------+
+       | STUDENT | M ---------- N| COURSE |
+       +---------+               +--------+
+          S1 ----------- C1
+          S1 ----------- C2
+          S2 ----------- C1
+          S2 ----------- C3
+      </pre>
+    </section>
+
+    <section>
+      <h2>Participation Constraints</h2>
+      <p>Participation constraints specify whether every entity in an entity set must participate in a relationship or whether participation is optional.</p>
+
+      <h3>Total Participation</h3>
+      <p>Total participation means every entity in the entity set must participate in at least one relationship instance. It is represented by a double line between the entity set and the relationship in an E-R diagram.</p>
+      <p><strong>Example:</strong> If every dependent must be associated with an employee, DEPENDENT has total participation in the relationship.</p>
+      <pre>
+       +----------+       HAS       ╔════════════╗
+       | EMPLOYEE |----------------║  DEPENDENT ║
+       +----------+                ╚════════════╝
+                                   Total participation
+                                   (double line at DEPENDENT)
+      </pre>
+
+      <h3>Partial Participation</h3>
+      <p>Partial participation means some entities may not participate in any relationship instance. It is represented by a single line between the entity set and the relationship.</p>
+      <p><strong>Example:</strong> Some employees may not manage any department. Therefore, EMPLOYEE may have partial participation in MANAGES.</p>
+      <pre>
+       +----------+       MANAGES       +------------+
+       | EMPLOYEE |-------------------- | DEPARTMENT |
+       +----------+                     +------------+
+          Single line = Partial participation
+      </pre>
+    </section>
+
+    <section>
+      <h2>E-R Diagram and Notations</h2>
+      <p>An E-R diagram is a graphical representation of entities, attributes, and relationships in a database. It helps database designers understand and communicate the structure of a database before creating its tables.</p>
+
+      <h3>Common E-R Diagram Notations</h3>
+      <table border="1">
+        <thead><tr><th>Component</th><th>Notation</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Strong Entity</td><td>Rectangle</td><td>Represents an entity set with its own key.</td></tr>
+          <tr><td>Weak Entity</td><td>Double rectangle</td><td>Represents an entity set dependent on an owner entity.</td></tr>
+          <tr><td>Relationship</td><td>Diamond</td><td>Represents an association between entity sets.</td></tr>
+          <tr><td>Identifying Relationship</td><td>Double diamond</td><td>Connects a weak entity to its owner entity.</td></tr>
+          <tr><td>Attribute</td><td>Oval</td><td>Represents a property of an entity or relationship.</td></tr>
+          <tr><td>Key Attribute</td><td>Underlined name inside an oval</td><td>Uniquely identifies an entity.</td></tr>
+          <tr><td>Multivalued Attribute</td><td>Double oval</td><td>Can contain multiple values for one entity.</td></tr>
+          <tr><td>Derived Attribute</td><td>Dashed oval</td><td>Calculated from other stored attributes.</td></tr>
+          <tr><td>Composite Attribute</td><td>One oval connected to component ovals</td><td>Can be divided into meaningful sub-attributes.</td></tr>
+          <tr><td>Total Participation</td><td>Double line</td><td>Every entity must participate.</td></tr>
+          <tr><td>Partial Participation</td><td>Single line</td><td>Participation is optional for some entities.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Example of a Complete E-R Diagram</h3>
+      <pre>
+             ( _StudentID_ )       (Name)
+                    \              /
+                     \            /
+                    +-------------+
+                    |   STUDENT   |
+                    +-------------+
+                           |
+                           | M
+                      /----------\
+                     <  ENROLLS   >
+                      \----------/
+                           | N
+                    +-------------+
+                    |    COURSE   |
+                    +-------------+
+                     /           \
+              ( _CourseID_ )    (Title)
+      </pre>
+      <p>The diagram shows STUDENT and COURSE as entity sets, their properties as attributes, and ENROLLS as the relationship between them. The M:N label indicates a many-to-many relationship.</p>
+    </section>
+
+    <section>
+      <h2>Relational Model</h2>
+      <p>The Relational Model stores data in relations (tables). It is the logical model commonly produced when an E-R design is converted for implementation in a relational database. Tables are connected through primary keys and foreign keys.</p>
+
+      <h3>How to Convert an E-R Model into a Relational Model</h3>
+      <p>Converting an E-R model into a relational model means transforming entity sets, attributes, and relationships into relational tables. The conversion follows a set of mapping rules.</p>
+
+      <h4>Step 1: Convert Strong Entity Sets into Tables</h4>
+      <p>Create one table for each strong entity set. Include its simple attributes, and choose its key attribute as the table's primary key. Composite attributes are represented by their component attributes.</p>
+      <p><strong>E-R representation:</strong></p>
+      <pre>
+          +------------------+
+          |     STUDENT      |
+          +------------------+
+          | StudentID (Key)  |
+          | Name             |
+          | City             |
+          +------------------+
+      </pre>
+      <p><strong>Relational table:</strong></p>
+      <pre>
+       STUDENT(StudentID, Name, City)
+       Primary Key: StudentID
+      </pre>
+
+      <h4>Step 2: Convert Weak Entity Sets into Tables</h4>
+      <p>Create a separate table for the weak entity. Include its attributes, the primary key of its owner entity as a foreign key, and its partial key. The combination of the owner's primary key and the weak entity's partial key becomes the primary key of the weak entity table.</p>
+      <pre>
+       E-R idea:
+       EMPLOYEE (EmployeeID) == HAS == DEPENDENT (DependentName)
+
+       Relational tables:
+       EMPLOYEE(EmployeeID, EmployeeName)
+       DEPENDENT(EmployeeID, DependentName, Age)
+
+       DEPENDENT primary key: (EmployeeID, DependentName)
+       DEPENDENT foreign key: EmployeeID references EMPLOYEE
+      </pre>
+
+      <h4>Step 3: Convert One-to-One Relationships</h4>
+      <p>For a one-to-one relationship, place the primary key of one entity table as a foreign key in the other table. It is generally preferable to place it on the side with total participation. Add a UNIQUE constraint to maintain the one-to-one rule. Include any relationship attributes in the table that stores the foreign key.</p>
+      <pre>
+       E-R:
+       PERSON 1 -------- HAS -------- 1 PASSPORT
+
+       Relational tables:
+       PERSON(PersonID, Name)
+       PASSPORT(PassportNo, IssueDate, PersonID)
+
+       PASSPORT.PersonID:
+       Foreign Key references PERSON(PersonID)
+       UNIQUE and NOT NULL when every passport must belong to one person
+      </pre>
+
+      <h4>Step 4: Convert One-to-Many Relationships</h4>
+      <p>For a one-to-many relationship, place the primary key of the one-side table as a foreign key in the many-side table. Add the relationship attributes to the many-side table when applicable.</p>
+      <pre>
+       E-R:
+       DEPARTMENT 1 -------- HAS -------- N EMPLOYEE
+
+       Relational tables:
+       DEPARTMENT(DepartmentID, DepartmentName)
+       EMPLOYEE(EmployeeID, EmployeeName, DepartmentID)
+
+       EMPLOYEE.DepartmentID:
+       Foreign Key references DEPARTMENT(DepartmentID)
+      </pre>
+
+      <h4>Step 5: Convert Many-to-Many Relationships</h4>
+      <p>For a many-to-many relationship, create a new table for the relationship. Include the primary keys of the participating entity tables as foreign keys. Their combination is commonly used as the primary key. Add any attributes of the relationship to this new table.</p>
+      <pre>
+       E-R:
+       STUDENT M -------- ENROLLS -------- N COURSE
+
+       Relational tables:
+       STUDENT(StudentID, StudentName)
+       COURSE(CourseID, CourseName)
+       ENROLLMENT(StudentID, CourseID, EnrollDate, Grade)
+
+       ENROLLMENT primary key: (StudentID, CourseID)
+       StudentID references STUDENT
+       CourseID references COURSE
+      </pre>
+
+      <h4>Step 6: Convert Multivalued Attributes</h4>
+      <p>Create a separate table for each multivalued attribute. Include the primary key of the owner entity and the multivalued attribute. Their combination is commonly used as the primary key.</p>
+      <pre>
+       E-R:
+       STUDENT ---- ((PhoneNumber))
+
+       Relational tables:
+       STUDENT(StudentID, Name)
+       STUDENT_PHONE(StudentID, PhoneNumber)
+
+       STUDENT_PHONE primary key:
+       (StudentID, PhoneNumber)
+      </pre>
+
+      <h4>Step 7: Convert N-ary Relationships</h4>
+      <p>For a relationship involving three or more entity sets, create a separate relation. Include the primary keys of all participating entity sets as foreign keys, along with the relationship attributes. Select a primary key according to the relationship's cardinality constraints.</p>
+      <pre>
+       E-R:
+       SUPPLIER ----\
+       PART --------- SUPPLIES
+       PROJECT -----/
+
+       Relational tables:
+       SUPPLIER(SupplierID, SupplierName)
+       PART(PartID, PartName)
+       PROJECT(ProjectID, ProjectName)
+       SUPPLIES(SupplierID, PartID, ProjectID, Quantity)
+      </pre>
+
+      <h3>Complete Example: E-R Model to Relational Model</h3>
+      <p>Consider a college database in which one department has many students and students can enroll in many courses. The ENROLLS relationship has the attributes EnrollDate and Grade.</p>
+
+      <h4>E-R Model</h4>
+      <pre>
+       +--------------+       HAS       +-----------+
+       | DEPARTMENT   | 1 ------------ N|  STUDENT  |
+       +--------------+                 +-----------+
+       | _DeptID_     |                 | _StudentID_|
+       | DeptName     |                 | Name      |
+       +--------------+                 | DeptID    |
+                                        +-----------+
+                                              |
+                                              | M
+                                        /-----------\
+                                       <  ENROLLS    >
+                                        \-----------/
+                                              | N
+                                        +-----------+
+                                        |   COURSE  |
+                                        +-----------+
+                                        | _CourseID_|
+                                        | Title     |
+                                        +-----------+
+                                  Relationship attributes:
+                                  EnrollDate, Grade
+      </pre>
+
+      <h4>Relational Model (Tables)</h4>
+      <pre>
+       DEPARTMENT
+       +--------+------------+
+       | DeptID | DeptName   |
+       +--------+------------+
+       | D01    | Computer   |
+       | D02    | Science    |
+       +--------+------------+
+       Primary Key: DeptID
+
+
+       STUDENT
+       +-----------+-------+--------+
+       | StudentID | Name  | DeptID |
+       +-----------+-------+--------+
+       | S01       | Asha  | D01    |
+       | S02       | Ravi  | D02    |
+       +-----------+-------+--------+
+       Primary Key: StudentID
+       Foreign Key: DeptID references DEPARTMENT
+
+
+       COURSE
+       +----------+--------+
+       | CourseID | Title  |
+       +----------+--------+
+       | C01      | DBMS   |
+       | C02      | Python |
+       +----------+--------+
+       Primary Key: CourseID
+
+
+       ENROLLMENT
+       +-----------+----------+------------+-------+
+       | StudentID | CourseID | EnrollDate | Grade |
+       +-----------+----------+------------+-------+
+       | S01       | C01      | 10-07-2026 | A     |
+       | S01       | C02      | 12-07-2026 | B     |
+       | S02       | C01      | 15-07-2026 | A     |
+       +-----------+----------+------------+-------+
+       Primary Key: (StudentID, CourseID)
+       Foreign Key: StudentID references STUDENT
+       Foreign Key: CourseID references COURSE
+      </pre>
+
+      <h4>Explanation of the Conversion</h4>
+      <ol>
+        <li>DEPARTMENT, STUDENT, and COURSE are strong entity sets, so each becomes a separate table.</li>
+        <li>DeptID is added to STUDENT as a foreign key because one department can have many students.</li>
+        <li>STUDENT and COURSE have a many-to-many relationship, so a separate ENROLLMENT table is created.</li>
+        <li>StudentID and CourseID are stored in ENROLLMENT as foreign keys.</li>
+        <li>The combination of StudentID and CourseID identifies each enrollment record, so it forms the composite primary key.</li>
+        <li>EnrollDate and Grade are attributes of the ENROLLS relationship, so they are included in ENROLLMENT.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

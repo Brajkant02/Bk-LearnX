@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBMS Chapter 7 - Security</title>
+</head>
+<body>
+
+<h1>Security</h1>
+
+<h2>Introduction to Database Security</h2>
+<p>Database security refers to the methods, rules, and techniques used to protect a database from unauthorized access, misuse, modification, disclosure, or destruction. It ensures that only authorized users can access the data and perform permitted operations.</p>
+<p>A database may contain important information such as student records, employee details, banking information, and business records. Therefore, proper security is necessary to maintain the confidentiality, accuracy, and availability of data.</p>
+
+<h3>Objectives of Database Security</h3>
+<ul>
+<li><strong>Confidentiality:</strong> Ensures that information is available only to authorized users.</li>
+<li><strong>Integrity:</strong> Ensures that data remains accurate, consistent, and protected from unauthorized changes.</li>
+<li><strong>Availability:</strong> Ensures that authorized users can access the database whenever required.</li>
+<li><strong>Authentication:</strong> Verifies the identity of a user before allowing access.</li>
+<li><strong>Authorization:</strong> Determines which operations an authenticated user is allowed to perform.</li>
+</ul>
+
+<h2>Authorization and Views</h2>
+<p>Authorization is the process of granting specific permissions to database users. After a user is authenticated, the DBMS checks the user's privileges to determine which database objects and operations the user can access.</p>
+<p>Authorization helps prevent unauthorized users from reading, inserting, updating, or deleting database information.</p>
+
+<h3>Types of Database Privileges</h3>
+<p>Common database privileges include the following:</p>
+<ul>
+<li><strong>SELECT:</strong> Allows a user to retrieve or read data from a table or view.</li>
+<li><strong>INSERT:</strong> Allows a user to add new records to a table.</li>
+<li><strong>UPDATE:</strong> Allows a user to modify existing records.</li>
+<li><strong>DELETE:</strong> Allows a user to remove records from a table.</li>
+<li><strong>CREATE:</strong> Allows a user to create database objects, depending on the DBMS.</li>
+<li><strong>ALL PRIVILEGES:</strong> Grants all applicable privileges on a specified database object.</li>
+</ul>
+
+<h3>GRANT Command</h3>
+<p>The GRANT command is used to provide privileges to a database user.</p>
+<p><strong>Syntax:</strong><br>
+<code>GRANT privilege_name ON object_name TO user_name;</code></p>
+<p><strong>Example:</strong><br>
+<code>GRANT SELECT, INSERT ON Student TO user1;</code></p>
+<p>This command gives <code>user1</code> permission to read records from and insert records into the <code>Student</code> table.</p>
+
+<h3>REVOKE Command</h3>
+<p>The REVOKE command is used to withdraw privileges that were previously granted to a user.</p>
+<p><strong>Syntax:</strong><br>
+<code>REVOKE privilege_name ON object_name FROM user_name;</code></p>
+<p><strong>Example:</strong><br>
+<code>REVOKE INSERT ON Student FROM user1;</code></p>
+<p>This command removes the INSERT privilege from <code>user1</code>. The user may still have other privileges, such as SELECT, if they were granted separately.</p>
+
+<h3>Views</h3>
+<p>A view is a virtual table based on the result of an SQL query. It usually does not store the actual data separately; instead, it displays selected data from one or more underlying tables.</p>
+<p>Views are useful for database security because they can show only the columns and rows that a particular user needs. Sensitive information can be hidden from users who do not require it.</p>
+
+<h3>Creating a View</h3>
+<p><strong>Syntax:</strong><br>
+<code>CREATE VIEW view_name AS SELECT column1, column2 FROM table_name WHERE condition;</code></p>
+<p><strong>Example:</strong><br>
+Suppose the <code>Student</code> table contains <code>RollNo</code>, <code>Name</code>, <code>Department</code>, and <code>Fee</code>. A view can be created to show only student names and departments:</p>
+<pre><code>CREATE VIEW Student_Public AS
+SELECT RollNo, Name, Department
+FROM Student;</code></pre>
+<p>Users who access this view can see the selected columns without being given direct access to every column in the original table.</p>
+
+<h3>Advantages of Views for Security</h3>
+<ul>
+<li>Views can hide confidential columns, such as salary, password, or fee details.</li>
+<li>They can restrict users to selected rows of a table.</li>
+<li>They provide different users with different presentations of the same database.</li>
+<li>They reduce the need to give users direct access to base tables.</li>
+<li>They simplify data access by presenting only the required information.</li>
+</ul>
+
+<h3>Example of Row-Level Restriction Using a View</h3>
+<p>If a department manager should see only the records of the Computer Science department, a view can be created as follows:</p>
+<pre><code>CREATE VIEW Computer_Students AS
+SELECT RollNo, Name, Department
+FROM Student
+WHERE Department = 'Computer Science';</code></pre>
+<p>This view displays only the students whose department is Computer Science. The actual security provided depends on the DBMS permissions and how access to the underlying table is configured.</p>
+
+<h2>Security Constraints</h2>
+<p>Security constraints are rules and restrictions used to control access to a database and protect its information. They define who can access the database, which objects can be accessed, and what operations can be performed.</p>
+<p>These constraints help an organization protect confidential information and reduce the risk of unauthorized access or misuse.</p>
+
+<h3>Types of Security Controls</h3>
+<ul>
+<li><strong>User Authentication:</strong> Verifies a user's identity through credentials such as a username and password.</li>
+<li><strong>Access Control:</strong> Restricts database operations according to the permissions assigned to each user.</li>
+<li><strong>Role-Based Access Control:</strong> Assigns permissions to roles, and users receive permissions through their assigned roles.</li>
+<li><strong>Account Restrictions:</strong> Applies rules such as account expiry, login limits, or restrictions on permitted connections.</li>
+<li><strong>Auditing:</strong> Records database activities so that access and changes can be reviewed.</li>
+</ul>
+
+<h3>Role-Based Access Control (RBAC)</h3>
+<p>Role-Based Access Control is a security approach in which permissions are assigned to roles instead of assigning every permission separately to each user. Users are then assigned suitable roles according to their responsibilities.</p>
+<p><strong>Example:</strong><br>
+In a college database, an Administrator may have permission to manage all records, a Teacher may view and update marks, and a Student may view only their own academic details.</p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr><th>Role</th><th>Possible Permissions</th></tr>
+</thead>
+<tbody>
+<tr><td>Administrator</td><td>Create users, manage tables, view and modify records.</td></tr>
+<tr><td>Teacher</td><td>View student details and update marks.</td></tr>
+<tr><td>Student</td><td>View permitted personal and academic information.</td></tr>
+</tbody>
+</table>
+
+<h3>Principle of Least Privilege</h3>
+<p>The Principle of Least Privilege states that every user should receive only the minimum permissions required to perform their assigned work. Unnecessary privileges should not be granted.</p>
+<p><strong>Example:</strong><br>
+If an employee only needs to view customer records, the employee should receive SELECT permission rather than UPDATE or DELETE permission.</p>
+
+<h3>Importance of Security Constraints</h3>
+<ul>
+<li>Protect confidential and sensitive database information.</li>
+<li>Prevent unauthorized reading, modification, and deletion of data.</li>
+<li>Reduce accidental or intentional misuse of database resources.</li>
+<li>Support accountability by recording important database activities.</li>
+<li>Help maintain the reliability and trustworthiness of a database system.</li>
+</ul>
+
+<h2>Integrity Constraints</h2>
+<p>Integrity constraints are rules applied to database tables to maintain the accuracy, validity, and consistency of stored data. They prevent invalid data from being inserted, updated, or deleted in a way that would violate the rules of the database.</p>
+<p>Integrity constraints are different from security constraints. Security constraints control who can access data and what they can do, whereas integrity constraints ensure that the data itself remains valid and consistent.</p>
+
+<h3>Types of Integrity Constraints</h3>
+
+<h3>1. Domain Constraint</h3>
+<p>A domain constraint specifies the permitted values for an attribute. It defines the data type, size, range, or format of values that can be stored in a column.</p>
+<p><strong>Example:</strong><br>
+The Age column may be defined as an integer and restricted to values greater than or equal to zero.</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT,
+    Name VARCHAR(50),
+    Age INT CHECK (Age >= 0)
+);</code></pre>
+<p>In this example, the CHECK condition prevents a negative age from being entered.</p>
+
+<h3>2. Key Constraint</h3>
+<p>A key constraint ensures that a key value uniquely identifies a record in a table. A primary key cannot contain duplicate values, so each row can be identified separately.</p>
+<p><strong>Example:</strong><br>
+The RollNo column can be used as the primary key of the Student table.</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Department VARCHAR(30)
+);</code></pre>
+<p>Two students cannot have the same RollNo in this table.</p>
+
+<h3>3. Entity Integrity Constraint</h3>
+<p>Entity integrity states that the primary key of a table must be unique and must not contain NULL values. This ensures that every record has a valid identity.</p>
+<p><strong>Example:</strong><br>
+If RollNo is the primary key, every student record must contain a non-NULL and unique RollNo.</p>
+
+<h3>4. Referential Integrity Constraint</h3>
+<p>Referential integrity ensures that a foreign key value in one table refers to an existing primary key value in the related table, or is NULL when NULL is permitted. It maintains valid relationships between tables.</p>
+<p><strong>Example:</strong><br>
+A Department table stores department identifiers. The Student table uses DepartmentID as a foreign key.</p>
+<pre><code>CREATE TABLE Department (
+    DepartmentID INT PRIMARY KEY,
+    DepartmentName VARCHAR(50)
+);
+
+CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50),
+    DepartmentID INT,
+    FOREIGN KEY (DepartmentID)
+        REFERENCES Department(DepartmentID)
+);</code></pre>
+<p>A student cannot be assigned a DepartmentID that does not exist in the Department table, unless the foreign key permits NULL and the value is NULL.</p>
+
+<h3>5. NOT NULL Constraint</h3>
+<p>The NOT NULL constraint ensures that a column cannot store a NULL value. It is used when a value is compulsory.</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL
+);</code></pre>
+
+<h3>6. UNIQUE Constraint</h3>
+<p>The UNIQUE constraint ensures that duplicate values are not allowed in a column or a combination of columns. The exact treatment of NULL values can vary between database systems.</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Email VARCHAR(100) UNIQUE
+);</code></pre>
+
+<h3>7. CHECK Constraint</h3>
+<p>The CHECK constraint specifies a condition that each inserted or updated value must satisfy.</p>
+<pre><code>CREATE TABLE Employee (
+    EmployeeID INT PRIMARY KEY,
+    Salary DECIMAL(10,2) CHECK (Salary >= 0)
+);</code></pre>
+
+<h3>8. DEFAULT Constraint</h3>
+<p>The DEFAULT constraint supplies a predefined value when an INSERT statement does not provide a value for that column.</p>
+<pre><code>CREATE TABLE Student (
+    RollNo INT PRIMARY KEY,
+    Name VARCHAR(50),
+    City VARCHAR(30) DEFAULT 'Kanpur'
+);</code></pre>
+
+<h3>Summary of Integrity Constraints</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr><th>Constraint</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td>Domain</td><td>Restricts values according to the defined data type, range, or condition.</td></tr>
+<tr><td>Key</td><td>Ensures that key values uniquely identify records.</td></tr>
+<tr><td>Entity Integrity</td><td>Ensures that a primary key is unique and not NULL.</td></tr>
+<tr><td>Referential Integrity</td><td>Maintains valid relationships between related tables.</td></tr>
+<tr><td>NOT NULL</td><td>Prevents NULL values in a column.</td></tr>
+<tr><td>UNIQUE</td><td>Prevents duplicate values.</td></tr>
+<tr><td>CHECK</td><td>Allows only values that satisfy a specified condition.</td></tr>
+<tr><td>DEFAULT</td><td>Provides a predefined value when no value is supplied.</td></tr>
+</tbody>
+</table>
+
+<h2>Encryption</h2>
+<p>Encryption is a security technique used to protect data by converting readable information, called plaintext, into an unreadable form, called ciphertext. The conversion is performed using an encryption algorithm and a key. The original information can be recovered through decryption by using the appropriate key.</p>
+<p>Encryption protects data from being understood by unauthorized persons, even if they obtain access to the encrypted information.</p>
+
+<h3>Basic Terms of Encryption</h3>
+<ul>
+<li><strong>Plaintext:</strong> The original readable data before encryption.</li>
+<li><strong>Ciphertext:</strong> The unreadable or encoded form of data after encryption.</li>
+<li><strong>Encryption:</strong> The process of converting plaintext into ciphertext.</li>
+<li><strong>Decryption:</strong> The process of converting ciphertext back into plaintext.</li>
+<li><strong>Encryption Key:</strong> A value used by an encryption algorithm to encrypt or decrypt data.</li>
+<li><strong>Encryption Algorithm:</strong> A mathematical procedure used to perform encryption and decryption.</li>
+</ul>
+
+<h3>Working of Encryption</h3>
+<p>Encryption generally works through the following steps:</p>
+<ol>
+<li>The sender prepares the original readable information (plaintext).</li>
+<li>An encryption algorithm uses a key to convert the plaintext into ciphertext.</li>
+<li>The ciphertext is stored or transmitted through a system or network.</li>
+<li>The authorized receiver uses the appropriate decryption key to recover the original information.</li>
+</ol>
+
+<p><strong>Basic Encryption Flow:</strong></p>
+<pre><code>Plaintext
+    |
+    v
+Encryption Algorithm + Key
+    |
+    v
+Ciphertext
+    |
+    v
+Decryption Algorithm + Key
+    |
+    v
+Original Plaintext</code></pre>
+
+<h3>Types of Encryption</h3>
+
+<h3>1. Symmetric Encryption</h3>
+<p>Symmetric encryption uses the same secret key for both encryption and decryption. The sender and receiver must securely share the key before exchanging encrypted information.</p>
+<p><strong>Example:</strong><br>
+AES (Advanced Encryption Standard) is a widely used symmetric encryption algorithm.</p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>It is generally fast and suitable for encrypting large amounts of data.</li>
+<li>It requires less computational work than many public-key encryption methods.</li>
+</ul>
+<p><strong>Limitation:</strong><br>
+The secret key must be shared securely. If an unauthorized person obtains the key, the protected data may be exposed.</p>
+
+<h3>2. Asymmetric Encryption</h3>
+<p>Asymmetric encryption uses a pair of mathematically related keys: a public key and a private key. The public key can be shared, while the private key must be kept secret. In a common confidentiality use case, data encrypted with the recipient's public key can be decrypted using the recipient's private key.</p>
+<p><strong>Example:</strong><br>
+RSA is a well-known asymmetric encryption algorithm.</p>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>It reduces the need to share a private decryption key directly.</li>
+<li>It can support secure key exchange and digital signature systems.</li>
+</ul>
+<p><strong>Limitation:</strong><br>
+It is generally slower than symmetric encryption and is not usually used alone to encrypt very large amounts of data.</p>
+
+<h3>Difference Between Symmetric and Asymmetric Encryption</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr><th>Basis</th><th>Symmetric Encryption</th><th>Asymmetric Encryption</th></tr>
+</thead>
+<tbody>
+<tr><td>Keys Used</td><td>Uses one shared secret key.</td><td>Uses a public key and a private key.</td></tr>
+<tr><td>Speed</td><td>Generally faster.</td><td>Generally slower.</td></tr>
+<tr><td>Key Sharing</td><td>The secret key must be shared securely.</td><td>The public key can be shared openly; the private key remains secret.</td></tr>
+<tr><td>Common Use</td><td>Encrypting large amounts of stored or transmitted data.</td><td>Key exchange, digital signatures, and selected encryption tasks.</td></tr>
+<tr><td>Examples</td><td>AES, DES.</td><td>RSA, ECC-based cryptography.</td></tr>
+</tbody>
+</table>
+
+<h3>Applications of Encryption in DBMS</h3>
+<ul>
+<li><strong>Data at Rest:</strong> Protects data stored in database files, backups, and storage devices.</li>
+<li><strong>Data in Transit:</strong> Protects information while it travels between a client application and a database server, commonly through TLS.</li>
+<li><strong>Column-Level Encryption:</strong> Protects selected sensitive columns, such as financial or personal information.</li>
+<li><strong>Password Protection:</strong> Passwords should normally be stored using a strong, salted password-hashing method rather than reversible encryption.</li>
+<li><strong>Backup Protection:</strong> Helps protect database backup files from unauthorized disclosure.</li>
+</ul>
+
+<h3>Advantages of Encryption</h3>
+<ul>
+<li>Protects confidential information from unauthorized disclosure.</li>
+<li>Improves the security of stored and transmitted data.</li>
+<li>Reduces the risk of exposing sensitive information if storage media or network traffic is accessed by an unauthorized person.</li>
+<li>Supports privacy and data protection requirements.</li>
+<li>Helps protect database backups and selected sensitive fields.</li>
+</ul>
+
+<h3>Limitations of Encryption</h3>
+<ul>
+<li>Encryption and decryption require additional processing resources.</li>
+<li>Secure key management is essential.</li>
+<li>Lost or damaged keys may make encrypted data inaccessible.</li>
+<li>Encryption alone does not prevent an authorized but malicious user from misusing data.</li>
+<li>It should be combined with authentication, authorization, auditing, and other security controls.</li>
+</ul>
+
+<h2>Difference Between Security Constraints and Integrity Constraints</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+<thead>
+<tr><th>Basis</th><th>Security Constraints</th><th>Integrity Constraints</th></tr>
+</thead>
+<tbody>
+<tr><td>Meaning</td><td>Rules that control access to database resources.</td><td>Rules that maintain the accuracy and consistency of data.</td></tr>
+<tr><td>Main Purpose</td><td>Protect data from unauthorized access and operations.</td><td>Prevent invalid or inconsistent data.</td></tr>
+<tr><td>Focus</td><td>Users, permissions, and access rights.</td><td>Values, records, and relationships between tables.</td></tr>
+<tr><td>Examples</td><td>GRANT, REVOKE, user roles, and access restrictions.</td><td>PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, and CHECK.</td></tr>
+<tr><td>Question Answered</td><td>Who can access or modify the data?</td><td>Is the data valid and consistent?</td></tr>
+</tbody>
+</table>
+
+</body>
+</html>
