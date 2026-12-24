@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Maps and Hashing</title>
+</head>
+<body>
+<h1>Introduction to Maps and Hashing</h1>
+
+<h2>Introduction to Maps and Hashing</h2>
+<h3>Definition of Maps and Hashing</h3>
+<p>A <strong>Map</strong> is an abstract data structure that stores data in the form of key-value pairs. Each key is associated with a value, and a key is used to retrieve, insert, update or delete its corresponding value. In Python, the built-in <code>dict</code> type provides map functionality.</p>
+<p><strong>Hashing</strong> is a technique that converts a key into a numeric value called a hash value by using a hash function. This value helps determine where the key-value pair should be stored in a hash table, allowing efficient access to data.</p>
+<h3>Meaning of Key-Value Pairs</h3>
+<p>A key-value pair consists of two related parts: a <strong>key</strong>, which identifies an item, and a <strong>value</strong>, which stores the information associated with that key. For example, in <code>{"name": "Aman", "age": 21}</code>, <code>"name"</code> and <code>"age"</code> are keys, while <code>"Aman"</code> and <code>21</code> are their values.</p>
+<h3>Need and Importance of Maps and Hashing</h3>
+<ul>
+<li>They provide fast access to data through meaningful keys.</li>
+<li>They make it convenient to maintain relationships between identifiers and values.</li>
+<li>They support efficient frequency counting, duplicate detection and membership testing.</li>
+<li>They reduce the need to scan an entire collection for every lookup.</li>
+<li>They are useful when data must be updated or retrieved repeatedly.</li>
+</ul>
+<h3>Role of Maps in Data Structures</h3>
+<p>Maps provide an association between unique keys and values. Unlike a simple list, where an item is generally located by its numeric position, a map allows an item to be located by a meaningful key such as a username, roll number or product code. A map is an abstract data type; it can be implemented using a hash table, a search tree or another suitable structure.</p>
+<h3>Applications in Computer Science</h3>
+<ul>
+<li>Database indexing and record lookup.</li><li>Symbol tables in compilers.</li><li>Caching and session management.</li><li>Counting words or events.</li><li>Storing configuration settings.</li><li>Representing graphs through adjacency maps.</li><li>Checking whether an item has already been processed.</li>
+</ul>
+<h3>Overview of Sets, Maps and Hash Tables</h3>
+<p>A <strong>Set</strong> stores unique elements without assigning a separate value to each element. A <strong>Map</strong> stores key-value pairs. A <strong>Hash Table</strong> is an implementation technique that uses a hash function to organize keys into storage slots. Python sets and dictionaries are hash-based collections.</p>
+<table border="1">
+<tr><th>Structure</th><th>Stored data</th><th>Main purpose</th></tr>
+<tr><td>Set</td><td>Unique elements</td><td>Membership testing and set operations</td></tr>
+<tr><td>Map</td><td>Key-value pairs</td><td>Retrieve a value using its key</td></tr>
+<tr><td>Hash table</td><td>Entries arranged using hash values</td><td>Efficient insertion, lookup and deletion</td></tr>
+</table>
+<h3>Difference Between Linear and Hash-Based Data Structures</h3>
+<table border="1">
+<tr><th>Basis</th><th>Linear structure</th><th>Hash-based structure</th></tr>
+<tr><td>Organization</td><td>Elements are arranged in a sequence.</td><td>Keys are mapped to storage locations using hashing.</td></tr>
+<tr><td>Lookup</td><td>May require scanning elements one by one.</td><td>Usually finds an item directly through its hash location.</td></tr>
+<tr><td>Order</td><td>Often follows positional order.</td><td>Storage position is based on hashing, not sorted order.</td></tr>
+<tr><td>Typical lookup cost</td><td>O(n) for an unsorted list.</td><td>O(1) average; O(n) worst case.</td></tr>
+<tr><td>Examples</td><td>List, array</td><td>Set, dictionary, hash table</td></tr>
+</table>
+
+<h2>Sets in Python</h2>
+<h3>Definition and Introduction to Sets</h3>
+<p>A <strong>set</strong> is an unordered collection of unique, hashable elements. Duplicate values are automatically removed. Python provides the built-in <code>set</code> type for storing sets.</p>
+<h3>Characteristics of Sets</h3>
+<ul><li>Every element is unique.</li><li>Sets are mutable, so elements can be added or removed.</li><li>Set elements must be hashable, so lists and dictionaries cannot be elements.</li><li>Sets do not support indexing or slicing.</li><li>Set membership testing is O(1) on average.</li><li>The displayed iteration order should not be treated as a sorting guarantee.</li></ul>
+<h3>Creating and Initializing Sets</h3>
+<pre><code>numbers = {10, 20, 30, 40}
+names = set(["Aman", "Riya", "Aman"])
+print(numbers)
+print(names)</code></pre>
+<p><strong>Output (illustrative order):</strong></p>
+<pre><code>{10, 20, 30, 40}
+{'Aman', 'Riya'}</code></pre>
+<h3>Empty Set and Set Literals</h3>
+<p>Curly braces containing values create a set. However, <code>{}</code> creates an empty dictionary, not an empty set. Use <code>set()</code> to create an empty set.</p>
+<pre><code>empty_set = set()
+values = {1, 2, 3}
+print(type(empty_set))
+print(type(values))</code></pre>
+<pre><code>&lt;class 'set'&gt;
+&lt;class 'set'&gt;</code></pre>
+<h3>Accessing Set Elements</h3>
+<p>Sets do not support index-based access because they are unordered collections. To process their elements, use a <code>for</code> loop or test membership with the <code>in</code> operator.</p>
+<pre><code>colors = {"red", "green", "blue"}
+for color in colors:
+    print(color)
+
+print("red" in colors)</code></pre>
+<p>The loop prints each element; the order may vary. The membership test prints <code>True</code>.</p>
+<h3>Adding Elements</h3>
+<h4><code>add()</code></h4>
+<p>The <code>add()</code> method inserts one element. If the element already exists, the set remains unchanged.</p>
+<pre><code>items = {1, 2}
+items.add(3)
+items.add(2)
+print(items)</code></pre>
+<pre><code>{1, 2, 3}</code></pre>
+<h4><code>update()</code></h4>
+<p>The <code>update()</code> method adds multiple elements from an iterable such as a list, tuple or another set.</p>
+<pre><code>items = {1, 2}
+items.update([2, 3, 4])
+print(items)</code></pre>
+<pre><code>{1, 2, 3, 4}</code></pre>
+<h3>Removing Elements</h3>
+<h4><code>remove()</code></h4>
+<p><code>remove(value)</code> removes the specified element. It raises a <code>KeyError</code> if the element is not present.</p>
+<pre><code>numbers = {10, 20, 30}
+numbers.remove(20)
+print(numbers)</code></pre>
+<pre><code>{10, 30}</code></pre>
+<h4><code>discard()</code></h4>
+<p><code>discard(value)</code> removes the element if it exists. It does not raise an error if the element is absent.</p>
+<pre><code>numbers = {10, 20, 30}
+numbers.discard(50)
+print(numbers)</code></pre>
+<pre><code>{10, 20, 30}</code></pre>
+<h4><code>pop()</code></h4>
+<p><code>pop()</code> removes and returns an arbitrary element from a set. Since sets have no positional order, the removed element should not be assumed in advance. Calling it on an empty set raises a <code>KeyError</code>.</p>
+<pre><code>numbers = {10, 20, 30}
+removed = numbers.pop()
+print("Removed:", removed)
+print("Remaining:", numbers)</code></pre>
+<p>The removed value can vary because a set has no defined positional order.</p>
+<h4><code>clear()</code></h4>
+<p><code>clear()</code> removes all elements but keeps the set object.</p>
+<pre><code>numbers = {1, 2, 3}
+numbers.clear()
+print(numbers)</code></pre>
+<pre><code>set()</code></pre>
+<h3>Set Operations</h3>
+<p>Set operations are based on mathematical set theory and are useful for comparing collections.</p>
+<h4>Union</h4>
+<p><strong>Union</strong> returns all unique elements that appear in either set. The <code>|</code> operator or <code>union()</code> method can be used.</p>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A | B)</code></pre><pre><code>{1, 2, 3, 4, 5}</code></pre>
+<h4>Intersection</h4>
+<p><strong>Intersection</strong> returns elements common to both sets. Use <code>&amp;</code> or <code>intersection()</code>.</p>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A &amp; B)</code></pre><pre><code>{3}</code></pre>
+<h4>Difference</h4>
+<p><strong>Difference</strong> returns elements present in the first set but not in the second. The operation is directional.</p>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A - B)</code></pre><pre><code>{1, 2}</code></pre>
+<h4>Symmetric Difference</h4>
+<p><strong>Symmetric difference</strong> returns elements that belong to either set, but not to both. Use <code>^</code> or <code>symmetric_difference()</code>.</p>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A ^ B)</code></pre><pre><code>{1, 2, 4, 5}</code></pre>
+<h3>Set Membership Testing</h3>
+<p>The <code>in</code> and <code>not in</code> operators check whether an element is present. Set membership is O(1) on average, although collisions can make the worst case O(n).</p>
+<pre><code>students = {"Aman", "Riya", "Neha"}
+print("Riya" in students)
+print("Karan" not in students)</code></pre><pre><code>True
+True</code></pre>
+<h3>Subsets and Supersets</h3>
+<p>Set A is a <strong>subset</strong> of set B if every element of A is also in B. Set B is then a <strong>superset</strong> of A. Use <code>issubset()</code>, <code>issuperset()</code>, <code>&lt;=</code> and <code>&gt;=</code>.</p>
+<pre><code>A = {1, 2}
+B = {1, 2, 3}
+print(A.issubset(B))
+print(B.issuperset(A))</code></pre><pre><code>True
+True</code></pre>
+<h3>Disjoint Sets</h3>
+<p>Two sets are <strong>disjoint</strong> if they have no common elements. The <code>isdisjoint()</code> method returns <code>True</code> when their intersection is empty.</p>
+<pre><code>A = {1, 2}
+B = {3, 4}
+print(A.isdisjoint(B))</code></pre><pre><code>True</code></pre>
+<h3>Frozen Sets (<code>frozenset</code>)</h3>
+<p>A <code>frozenset</code> is an immutable version of a set. Its elements cannot be added or removed after creation. Since it is immutable and hashable (provided its elements are hashable), it can be used as a dictionary key or as an element of another set.</p>
+<pre><code>fixed = frozenset([1, 2, 3])
+print(fixed)
+print(2 in fixed)</code></pre><pre><code>frozenset({1, 2, 3})
+True</code></pre>
+<h3>Set Comprehension</h3>
+<p>Set comprehension creates a set using a compact expression. Duplicate results are automatically removed.</p>
+<pre><code>squares = {n * n for n in range(1, 6)}
+print(squares)</code></pre><pre><code>{1, 4, 9, 16, 25}</code></pre>
+<h3>Advantages and Disadvantages of Sets</h3>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Automatically stores only unique elements.</td><td>Does not support indexing or slicing.</td></tr>
+<tr><td>Fast average-case membership testing.</td><td>Elements must be hashable.</td></tr>
+<tr><td>Provides convenient mathematical operations.</td><td>Does not provide a sorted-order guarantee.</td></tr>
+<tr><td>Useful for removing duplicates.</td><td>Cannot store duplicate values.</td></tr></table>
+<h3>Applications of Sets</h3>
+<ul><li>Removing duplicate records from a collection.</li><li>Finding common or different items between groups.</li><li>Checking whether a user, product or identifier exists.</li><li>Tracking visited nodes in graph traversal.</li><li>Filtering unique tags, categories or keywords.</li></ul>
+
+<h2>Maps and Dictionaries in Python</h2>
+<h3>Definition and Introduction to Maps</h3>
+<p>A <strong>map</strong> is a collection that associates each unique key with a value. Python implements maps through dictionaries, written using the built-in <code>dict</code> type.</p>
+<h3>Meaning of Key-Value Pairs</h3>
+<p>A key identifies an entry, while its value contains the associated data. For example, a student roll number can be used as a key and the student's name as its value.</p>
+<h3>Dictionary Structure and Characteristics</h3>
+<ul><li>Dictionaries store data as key-value pairs.</li><li>Keys must be unique and hashable.</li><li>Values may be of any data type and may be repeated.</li><li>Dictionaries are mutable.</li><li>In modern Python, dictionaries preserve insertion order.</li><li>Lookup, insertion and deletion are O(1) on average and O(n) in the worst case.</li></ul>
+<h3>Creating and Initializing Dictionaries</h3>
+<pre><code>student = {
+    "roll_no": 101,
+    "name": "Aman",
+    "course": "PGDCA"
+}
+print(student)</code></pre><pre><code>{'roll_no': 101, 'name': 'Aman', 'course': 'PGDCA'}</code></pre>
+<p>A dictionary can also be created with <code>dict()</code> or from key-value pairs.</p>
+<pre><code>marks = dict(Math=85, English=78)
+print(marks)</code></pre><pre><code>{'Math': 85, 'English': 78}</code></pre>
+<h3>Accessing Dictionary Values</h3>
+<p>Use square brackets with a key to access its value. If the key is missing, this raises a <code>KeyError</code>. The <code>get()</code> method is safer when a key may not exist.</p>
+<pre><code>student = {"name": "Aman", "age": 21}
+print(student["name"])
+print(student.get("city", "Not available"))</code></pre><pre><code>Aman
+Not available</code></pre>
+<h3>Adding and Updating Key-Value Pairs</h3>
+<p>Assigning a value to a new key adds an entry. Assigning a value to an existing key updates that entry.</p>
+<pre><code>student = {"name": "Aman"}
+student["age"] = 21
+student["name"] = "Aman Kumar"
+print(student)</code></pre><pre><code>{'name': 'Aman Kumar', 'age': 21}</code></pre>
+<h3>Removing Dictionary Elements</h3>
+<h4><code>pop()</code></h4>
+<p><code>pop(key)</code> removes the specified key and returns its value. A default value can be supplied to avoid an error when the key is absent.</p>
+<pre><code>data = {"a": 10, "b": 20}
+value = data.pop("a")
+print(value, data)</code></pre><pre><code>10 {'b': 20}</code></pre>
+<h4><code>popitem()</code></h4>
+<p><code>popitem()</code> removes and returns the most recently inserted key-value pair in current Python dictionaries. It raises <code>KeyError</code> if the dictionary is empty.</p>
+<pre><code>data = {"a": 10, "b": 20}
+print(data.popitem())
+print(data)</code></pre><pre><code>('b', 20)
+{'a': 10}</code></pre>
+<h4><code>del</code></h4>
+<p>The <code>del</code> statement removes an entry by key. It raises <code>KeyError</code> if the key does not exist.</p>
+<pre><code>data = {"a": 10, "b": 20}
+del data["a"]
+print(data)</code></pre><pre><code>{'b': 20}</code></pre>
+<h4><code>clear()</code></h4>
+<p><code>clear()</code> removes all entries from the dictionary.</p>
+<pre><code>data = {"a": 10, "b": 20}
+data.clear()
+print(data)</code></pre><pre><code>{}</code></pre>
+<h3>Dictionary Methods</h3>
+<h4><code>keys()</code></h4><p>Returns a dynamic view of all keys.</p>
+<pre><code>data = {"a": 1, "b": 2}
+print(data.keys())</code></pre><pre><code>dict_keys(['a', 'b'])</code></pre>
+<h4><code>values()</code></h4><p>Returns a dynamic view of all values.</p>
+<pre><code>data = {"a": 1, "b": 2}
+print(data.values())</code></pre><pre><code>dict_values([1, 2])</code></pre>
+<h4><code>items()</code></h4><p>Returns a dynamic view of key-value pairs as tuples.</p>
+<pre><code>data = {"a": 1, "b": 2}
+print(data.items())</code></pre><pre><code>dict_items([('a', 1), ('b', 2)])</code></pre>
+<h4><code>get()</code></h4><p>Returns the value for a key. If the key is missing, it returns <code>None</code> or the supplied default instead of raising <code>KeyError</code>.</p>
+<pre><code>data = {"name": "Riya"}
+print(data.get("name"))
+print(data.get("age", 0))</code></pre><pre><code>Riya
+0</code></pre>
+<h4><code>update()</code></h4><p>Adds entries from another mapping or iterable of key-value pairs, replacing values for keys that already exist.</p>
+<pre><code>data = {"a": 1}
+data.update({"b": 2, "a": 5})
+print(data)</code></pre><pre><code>{'a': 5, 'b': 2}</code></pre>
+<h4><code>setdefault()</code></h4><p>Returns the value of a key. If the key is absent, it inserts the key with the supplied default value and returns that value.</p>
+<pre><code>data = {"name": "Aman"}
+result = data.setdefault("city", "Kanpur")
+print(result)
+print(data)</code></pre><pre><code>Kanpur
+{'name': 'Aman', 'city': 'Kanpur'}</code></pre>
+<h4><code>copy()</code></h4><p>Creates a shallow copy of a dictionary. The new dictionary is separate, but nested mutable objects are still shared.</p>
+<pre><code>original = {"a": 1}
+duplicate = original.copy()
+duplicate["a"] = 9
+print(original)
+print(duplicate)</code></pre><pre><code>{'a': 1}
+{'a': 9}</code></pre>
+<h3>Iterating Through Dictionaries</h3>
+<p>A <code>for</code> loop iterates over keys by default. Use <code>values()</code> for values and <code>items()</code> for both keys and values.</p>
+<pre><code>marks = {"Math": 85, "English": 78}
+for subject, score in marks.items():
+    print(subject, score)</code></pre><pre><code>Math 85
+English 78</code></pre>
+<h3>Nested Dictionaries</h3>
+<p>A nested dictionary contains another dictionary as a value. It is useful for representing structured records such as multiple students and their details.</p>
+<pre><code>students = {
+    101: {"name": "Aman", "marks": 85},
+    102: {"name": "Riya", "marks": 91}
+}
+print(students[102]["name"])</code></pre><pre><code>Riya</code></pre>
+<h3>Dictionary Comprehension</h3>
+<p>Dictionary comprehension creates a dictionary from an iterable using an expression and optional condition.</p>
+<pre><code>squares = {n: n * n for n in range(1, 5)}
+print(squares)</code></pre><pre><code>{1: 1, 2: 4, 3: 9, 4: 16}</code></pre>
+<h3>Dictionary Keys and Hashability</h3>
+<p>A dictionary key must be hashable: its hash value must remain stable during its lifetime, and it must support equality comparison. Immutable built-in values such as strings, integers and tuples containing only hashable elements can be keys. Lists, sets and dictionaries cannot be keys because they are mutable and unhashable.</p>
+<pre><code>valid = {
+    "name": "Aman",
+    10: "ten",
+    (1, 2): "coordinate"
+}
+# invalid = {[1, 2]: "list key"}  # TypeError</code></pre>
+<h3>Advantages and Disadvantages of Dictionaries</h3>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Fast average-case lookup using keys.</td><td>Keys must be hashable.</td></tr>
+<tr><td>Stores related information in a clear form.</td><td>Uses extra memory for hash-table management.</td></tr>
+<tr><td>Supports flexible values and nested structures.</td><td>Worst-case operations can take O(n).</td></tr>
+<tr><td>Preserves insertion order in modern Python.</td><td>Not designed for automatic sorting by key.</td></tr></table>
+<h3>Applications of Dictionaries</h3>
+<ul><li>Student records and employee information.</li><li>Configuration and settings storage.</li><li>Frequency counting and grouping.</li><li>Fast lookup by username, ID or code.</li><li>JSON data representation and API responses.</li><li>Caching results for repeated operations.</li></ul>
+
+<h2>Introduction to Hashing</h2>
+<h3>Definition of Hashing</h3>
+<p><strong>Hashing</strong> is a data-processing technique in which a hash function converts a key into a fixed-size integer or hash code. A hash table uses this result to determine a storage index or slot.</p>
+<h3>Meaning and Purpose of Hashing</h3>
+<p>The purpose of hashing is to make data operations such as searching, insertion and deletion efficient. Instead of comparing a search key with every stored element, a hash table computes a location from the key and checks that location.</p>
+<h3>Working Principle of Hashing</h3>
+<ol><li>Take a key, such as a student ID.</li><li>Pass the key to a hash function.</li><li>Convert the hash value into a valid table index.</li><li>Store or search for the entry at the selected slot.</li><li>If another key maps to the same slot, resolve the collision.</li></ol>
+<p><strong>Basic representation:</strong></p>
+<pre><code>        Key
+         |
+         v
+   Hash Function
+         |
+         v
+     Hash Value
+         |
+         v
+  Table Index / Slot
+         |
+         v
+    Store or Find Data</code></pre>
+<h3>Hash Functions</h3>
+<p>A <strong>hash function</strong> maps a key to a hash value. A table-specific compression step may then convert that value into an index between <code>0</code> and <code>table_size - 1</code>.</p>
+<h3>Hash Values and Hash Codes</h3>
+<p>A hash value or hash code is the integer produced by a hash function. It is not necessarily unique: different keys can produce the same hash value. A hash code is used to locate a candidate position, not to prove that two keys are equal.</p>
+<h3>Keys and Hash Addresses</h3>
+<p>A key is the input used to identify a record. A hash address is the table location calculated from the key's hash value. For example, a hash function may map key <code>42</code> to slot <code>2</code>.</p>
+<h3>Mapping Keys to Array Indexes</h3>
+<p>A common mapping uses the modulo operator: <code>index = hash(key) % table_size</code>. This ensures that the index falls within the table's valid range when the table size is positive.</p>
+<pre><code>key = 42
+table_size = 10
+index = key % table_size
+print(index)</code></pre><pre><code>2</code></pre>
+<h3>Properties of a Good Hash Function</h3>
+<ul><li><strong>Deterministic:</strong> the same key produces the same hash value under the same conditions.</li><li><strong>Uniform distribution:</strong> keys should be spread across table slots as evenly as practical.</li><li><strong>Efficient:</strong> computing the hash should require little time.</li><li><strong>Low collision tendency:</strong> different keys should not repeatedly map to the same slot.</li><li><strong>Consistent with equality:</strong> equal keys must have equal hash values.</li></ul>
+<h3>Deterministic Hashing</h3>
+<p>A deterministic hash function gives the same output for the same input in the same hashing context. Consistency is essential because a lookup must calculate the same location that was used when the entry was stored. Python may randomize the hash of some types, such as strings, between separate interpreter processes, but the hash remains consistent during a process run.</p>
+<h3>Uniform Distribution</h3>
+<p>Uniform distribution means that keys are spread across the available slots rather than concentrated in a small part of the table. Better distribution reduces collisions and helps maintain average-case performance.</p>
+<h3>Efficiency of Hashing</h3>
+<p>Hash-table operations are generally O(1) on average when the hash function distributes keys well and the load factor is controlled. Poor distribution or many collisions can increase the cost to O(n) in the worst case.</p>
+<h3>Applications of Hashing</h3>
+<ul><li>Implementing dictionaries, maps and sets.</li><li>Database indexes and in-memory lookup tables.</li><li>Caches and symbol tables.</li><li>Duplicate detection and data grouping.</li><li>Integrity checks and cryptographic applications (using specialized cryptographic hash functions).</li></ul>
+
+<h2>Hash Functions</h2>
+<h3>Definition and Working of Hash Functions</h3>
+<p>A hash function accepts a key and produces a numeric hash value. For a hash table, the value is mapped to an available index. The function should be quick and should distribute the expected keys evenly.</p>
+<h3>Characteristics of a Good Hash Function</h3>
+<ul><li>Deterministic for a given key and hashing context.</li><li>Fast to compute.</li><li>Distributes likely input keys uniformly.</li><li>Uses relevant information from the key.</li><li>Works consistently with the equality rule used by the table.</li></ul>
+<h3>Division Method</h3>
+<p>The division method calculates the remainder after dividing a key by the table size:</p>
+<p><code>h(k) = k mod m</code></p>
+<p>Here, <code>k</code> is the key and <code>m</code> is the table size. For example, if <code>k = 123</code> and <code>m = 10</code>, the index is <code>3</code>. Choosing a suitable table size, often a prime number in basic designs, can help reduce patterns for some key sets.</p>
+<h3>Multiplication Method</h3>
+<p>The multiplication method multiplies the key by a constant fraction A, extracts the fractional part and scales it by the table size:</p>
+<p><code>h(k) = floor(m × fractional_part(k × A))</code></p>
+<p>Here, <code>0 &lt; A &lt; 1</code> and <code>m</code> is the number of slots. For example, with <code>k = 25</code>, <code>A = 0.618</code> and <code>m = 10</code>, the fractional part of <code>15.45</code> is <code>0.45</code>, so the index is <code>floor(4.5) = 4</code>.</p>
+<h3>Mid-Square Method</h3>
+<p>In the mid-square method, the key is squared and selected middle digits or bits are used to form the hash address. For example, if the key is <code>44</code>, its square is <code>1936</code>. Selecting the middle two digits gives <code>93</code>; the result can be reduced to a valid table index if necessary. The exact digit selection depends on the table design.</p>
+<h3>Folding Method</h3>
+<p>In the folding method, a key is divided into groups of digits or bits. The groups are added together, and the result is mapped to a valid table index. For example, splitting <code>123456789</code> into groups <code>123</code>, <code>456</code> and <code>789</code> gives a sum of <code>1368</code>. For a table of size 100, the index is <code>68</code>.</p>
+<h3>Digit Extraction Method</h3>
+<p>The digit extraction method selects particular digits from a key to form an address. It is useful when selected positions vary sufficiently across the expected keys. If the chosen digits are similar for most keys, the method can cause many collisions.</p>
+<h3>Choosing Hash Table Size</h3>
+<p>Table size affects distribution, memory use and resizing frequency. A size that is too small creates a high load factor and more collisions. Some traditional table designs use prime capacities to reduce certain regular patterns. Modern implementations may use other capacity strategies based on their probing or resizing design.</p>
+<h3>Hash Function Examples</h3>
+<pre><code>def division_hash(key, table_size):
+    return key % table_size
+
+print(division_hash(123, 10))
+print(division_hash(42, 7))</code></pre><pre><code>3
+0</code></pre>
+<p>This simple example works for non-negative integer keys. Real hash tables need suitable handling for different key types and collisions.</p>
+<h3>Hash Function Performance</h3>
+<p>Hash-function performance depends on computation cost and distribution quality. A fast function that sends many keys to the same slot is not useful for a hash table. A good design balances low computation time with a uniform distribution for the expected input data.</p>
+
+<h2>Hash Tables</h2>
+<h3>Definition and Introduction to Hash Tables</h3>
+<p>A <strong>hash table</strong> is a data structure that stores entries in an array-like table and uses a hash function to calculate the slot for a key. It is designed to support efficient key-based insertion, searching and deletion.</p>
+<h3>Structure of a Hash Table</h3>
+<p>A hash table consists of a collection of slots and a hash function. Each slot may hold an entry directly or a structure such as a linked list when separate chaining is used.</p>
+<h3>Hash Table Representation</h3>
+<pre><code>Key: 25
+   |
+   v
+h(25) = 25 % 7 = 4
+
+Index     Stored entry
+  0       -
+  1       -
+  2       -
+  3       -
+  4       (25, "Aman")
+  5       -
+  6       -</code></pre>
+<h3>Keys, Values and Slots</h3>
+<p>The <strong>key</strong> identifies an entry, the <strong>value</strong> is the data associated with it, and a <strong>slot</strong> is a position in the table. A slot may contain one entry, a chain of entries or a marker indicating its state.</p>
+<h3>Inserting Elements into Hash Tables</h3>
+<ol><li>Receive a key-value pair.</li><li>Calculate the hash value of the key.</li><li>Convert it to a table index.</li><li>If the slot is free, insert the entry.</li><li>If occupied, apply the selected collision-resolution technique.</li></ol>
+<h3>Searching Elements in Hash Tables</h3>
+<ol><li>Receive the search key.</li><li>Calculate its hash value and table index.</li><li>Inspect the slot or collision chain.</li><li>Compare actual keys to identify the correct entry.</li><li>Return the value if found; otherwise report that the key is absent.</li></ol>
+<h3>Deleting Elements from Hash Tables</h3>
+<p>Deletion first locates the key. In separate chaining, the entry is removed from its chain. In open addressing, the slot generally cannot simply be marked as never used, because that could break later searches; a special deleted marker called a tombstone is used.</p>
+<h3>Updating Elements</h3>
+<p>To update an entry, the table locates its key and replaces the associated value. If the key is not present, some map interfaces insert a new entry instead.</p>
+<h3>Load Factor</h3>
+<p>The <strong>load factor</strong> measures how full a hash table is:</p>
+<p><code>Load Factor (α) = Number of stored entries / Number of table slots</code></p>
+<p>For example, 7 entries in a table with 10 slots gives a load factor of <code>0.7</code>. A high load factor generally increases collisions, especially in open addressing.</p>
+<h3>Table Resizing</h3>
+<p>When a table becomes too full, an implementation may allocate a larger table and redistribute the entries. Resizing reduces the load factor and helps maintain efficient operations, but it requires additional memory and work.</p>
+<h3>Rehashing</h3>
+<p><strong>Rehashing</strong> means calculating new table positions for existing entries, usually after resizing or changing the table capacity. Because the index calculation depends on table size, entries generally need to be inserted again into the new table.</p>
+<h3>Hash Table Performance</h3>
+<table border="1"><tr><th>Operation</th><th>Average case</th><th>Worst case</th></tr>
+<tr><td>Search</td><td>O(1)</td><td>O(n)</td></tr><tr><td>Insert</td><td>O(1)</td><td>O(n)</td></tr><tr><td>Delete</td><td>O(1)</td><td>O(n)</td></tr></table>
+<p>These are expected bounds for a well-designed table; resizing can cause an individual insertion to take O(n), even though insertion remains amortized O(1) over a sequence of operations under typical resizing policies.</p>
+<h3>Advantages and Disadvantages</h3>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Very fast average-case key lookup.</td><td>Collisions require additional handling.</td></tr><tr><td>Efficient insertion and deletion on average.</td><td>Worst-case operations may take O(n).</td></tr><tr><td>Useful for large key-value collections.</td><td>May use more memory than a simple list.</td></tr><tr><td>Supports flexible key-based access.</td><td>Does not naturally maintain sorted key order.</td></tr></table>
+<h3>Applications of Hash Tables</h3>
+<ul><li>Dictionary and set implementations.</li><li>Compiler symbol tables.</li><li>Database indexes and caches.</li><li>Fast routing and lookup tables.</li><li>Counting and grouping records.</li></ul>
+
+<h2>Hash Collisions</h2>
+<h3>Definition of Hash Collision</h3>
+<p>A <strong>hash collision</strong> occurs when two different keys are mapped to the same table index. A hash function cannot always assign a unique slot to every possible key because the number of possible keys is usually much larger than the number of table slots.</p>
+<h3>Causes of Collisions</h3>
+<ul><li>The key space is larger than the table capacity.</li><li>The hash function may distribute keys unevenly.</li><li>Many keys may share similar patterns.</li><li>The load factor may become high.</li></ul>
+<h3>Collision Examples</h3>
+<p>For the hash function <code>h(k) = k % 10</code>, keys <code>25</code> and <code>35</code> both map to index <code>5</code>. This is a collision.</p>
+<h3>Impact of Collisions on Performance</h3>
+<p>Collisions require the table to inspect additional locations or entries. As collisions increase, search, insertion and deletion can become slower. In a poor worst-case arrangement, an operation may require O(n) time.</p>
+<h3>Collision Resolution Techniques</h3>
+<p>Two major approaches are <strong>separate chaining</strong> and <strong>open addressing</strong>. Chaining stores multiple entries associated with a slot in a secondary collection. Open addressing searches for another available slot within the table itself.</p>
+<h3>Separate Chaining</h3>
+<h4>Concept and Working</h4>
+<p>In separate chaining, each table slot points to a collection of entries, commonly a linked list. All keys that hash to the same index are stored in that slot's chain.</p>
+<h4>Linked List-Based Chaining</h4>
+<pre><code>Index 0:  -
+Index 1:  (21, A) -> (31, B) -> (41, C) -> None
+Index 2:  -
+Index 3:  (13, D) -> None
+Index 4:  -</code></pre>
+<p>In this example, keys 21, 31 and 41 are stored in the same chain because they map to index 1 under a suitable modulo function.</p>
+<h4>Insertion, Searching and Deletion</h4>
+<ul><li><strong>Insertion:</strong> calculate the index and add the new entry to the chain at that slot.</li><li><strong>Searching:</strong> calculate the index and compare the search key with entries in that chain.</li><li><strong>Deletion:</strong> locate the key in the chain and unlink its entry.</li></ul>
+<h4>Advantages and Disadvantages</h4>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Can store more entries than there are table slots.</td><td>Requires extra memory for links or chain structures.</td></tr><tr><td>Deletion is straightforward.</td><td>Long chains slow down operations.</td></tr><tr><td>Load factor can be greater than 1.</td><td>Linked structures may have poorer cache locality.</td></tr></table>
+<h3>Open Addressing</h3>
+<h4>Concept and Working</h4>
+<p>In <strong>open addressing</strong>, every entry is stored directly in a table slot. When the calculated slot is occupied, a probing sequence checks other slots until an available slot or the required key is found.</p>
+<h4>Linear Probing</h4>
+<p>Linear probing checks the next slot one by one. A common formula is:</p>
+<p><code>h(k, i) = (h(k) + i) mod m</code></p>
+<p>where <code>i = 0, 1, 2, ...</code>. For a table of size 10, if index 5 is occupied, the next checks are 6, 7, 8 and so on, wrapping around when needed.</p>
+<h4>Quadratic Probing</h4>
+<p>Quadratic probing uses increasing quadratic offsets, for example:</p>
+<p><code>h(k, i) = (h(k) + c1 × i + c2 × i²) mod m</code></p>
+<p>This reduces the long consecutive clusters common in linear probing. However, the table size and constants must be chosen carefully to ensure that the probe sequence can reach enough slots.</p>
+<h4>Double Hashing</h4>
+<p>Double hashing uses a second hash function to determine the step size:</p>
+<p><code>h(k, i) = (h1(k) + i × h2(k)) mod m</code></p>
+<p>The second hash should produce a non-zero step that is relatively prime to the table size so that the probe sequence can visit every slot.</p>
+<h4>Advantages and Disadvantages</h4>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Does not require linked-list nodes.</td><td>Performance declines as the table becomes full.</td></tr><tr><td>Can have good memory locality.</td><td>Deletion requires special handling.</td></tr><tr><td>All entries are stored in the table array.</td><td>Probe sequences can create clustering.</td></tr></table>
+<h3>Other Collision Concepts</h3>
+<h4>Clustering</h4><p><strong>Clustering</strong> is the formation of groups of occupied slots in an open-addressed hash table. Clusters make future probing sequences longer.</p>
+<h4>Primary Clustering</h4><p><strong>Primary clustering</strong> occurs mainly with linear probing. A continuous block of occupied slots grows as new colliding keys are inserted, causing more keys to join the same block.</p>
+<h4>Secondary Clustering</h4><p><strong>Secondary clustering</strong> occurs when keys with the same initial hash value follow the same probe sequence. Quadratic probing reduces primary clustering but can still have secondary clustering.</p>
+<h4>Tombstones in Open Addressing</h4><p>A <strong>tombstone</strong> is a special marker used to show that a slot once contained an entry but that entry was deleted. Search operations continue past tombstones, while insertion may reuse them according to the implementation's rules. Treating a deleted slot as completely empty could make a key later in the probe sequence impossible to find.</p>
+
+<h2>Hash Maps</h2>
+<h3>Definition and Introduction to Hash Maps</h3>
+<p>A <strong>hash map</strong> is a map implemented using a hash table. It stores key-value pairs and uses a hash function to determine where each key-value pair should be placed.</p>
+<h3>Internal Working of Hash Maps</h3>
+<ol><li>The map receives a key and value.</li><li>It calculates the key's hash code.</li><li>It maps the hash code to a table index.</li><li>It checks the slot and resolves any collision.</li><li>During lookup, it calculates the same location and compares keys to find the matching value.</li></ol>
+<h3>Hash Map Structure</h3>
+<p>A hash map typically contains a table of slots, a hash function, and collision-management information. The exact internal design depends on the programming language and implementation.</p>
+<h3>Key-Value Storage</h3>
+<p>Each entry stores a key together with its associated value. The key is used for hashing and equality comparison; the value is returned when the key is found.</p>
+<h3>Insertion, Searching and Deletion</h3>
+<ul><li><strong>Insertion:</strong> compute the key's hash and store the pair at the appropriate slot, resolving collisions if needed.</li><li><strong>Searching:</strong> compute the hash, inspect candidate entries and compare keys.</li><li><strong>Deletion:</strong> locate the key and remove its entry while preserving the table's search rules.</li></ul>
+<h3>Handling Duplicate Keys</h3>
+<p>Map keys are unique. Inserting a key that already exists normally replaces its previous value rather than creating a second entry with the same key. Different keys may have equal values.</p>
+<h3>Handling Collisions</h3>
+<p>Hash maps use a collision-resolution strategy such as separate chaining or open addressing. The exact strategy is implementation-dependent.</p>
+<h3>Hash Maps in Python</h3>
+<p>Python's dictionary is a built-in hash-map-like mapping. It supports key-based access and preserves insertion order. Its operations are O(1) on average, with O(n) worst-case complexity.</p>
+<h3>Dictionary as a Hash Map</h3>
+<pre><code>phone_book = {
+    "Aman": "9876543210",
+    "Riya": "9123456780"
+}
+phone_book["Neha"] = "9988776655"
+print(phone_book["Riya"])
+print("Aman" in phone_book)</code></pre><pre><code>9123456780
+True</code></pre>
+<h3>Hash Map vs Hash Table</h3>
+<table border="1"><tr><th>Basis</th><th>Hash Map</th><th>Hash Table</th></tr>
+<tr><td>Meaning</td><td>A key-value mapping interface or structure implemented with hashing.</td><td>A hash-based storage structure using slots and a hash function.</td></tr>
+<tr><td>Focus</td><td>Associating keys with values.</td><td>Organizing entries and resolving collisions.</td></tr>
+<tr><td>Operations</td><td>Put, get and remove by key.</td><td>Insert, search and delete using hash positions.</td></tr>
+<tr><td>Implementation</td><td>Usually built on a hash table.</td><td>Is the underlying hashing structure.</td></tr>
+</table>
+<h3>Applications of Hash Maps</h3>
+<ul><li>Phone books and contact directories.</li><li>Student and employee records.</li><li>Word-frequency counting.</li><li>Cache and session data.</li><li>Grouping and indexing records.</li></ul>
+
+<h2>Common Problems and Approaches to Hashing</h2>
+<p>Hash-based collections are especially useful when a problem requires repeated membership checks, counting, grouping or matching. The following examples demonstrate common approaches.</p>
+<h3>Finding Duplicate Elements</h3>
+<p>Use a set to remember values already seen. If a value is already in the set, it is a duplicate.</p>
+<pre><code>numbers = [1, 2, 3, 2, 4, 1]
+seen = set()
+duplicates = set()
+
+for number in numbers:
+    if number in seen:
+        duplicates.add(number)
+    else:
+        seen.add(number)
+
+print(duplicates)</code></pre><pre><code>{1, 2}</code></pre>
+<h3>Counting Frequency of Elements</h3>
+<p>Use a dictionary where each element is a key and its frequency is the value.</p>
+<pre><code>numbers = [2, 3, 2, 4, 3, 2]
+frequency = {}
+
+for number in numbers:
+    frequency[number] = frequency.get(number, 0) + 1
+
+print(frequency)</code></pre><pre><code>{2: 3, 3: 2, 4: 1}</code></pre>
+<h3>Finding the First Non-Repeating Element</h3>
+<p>First count each element, then scan the original list in order. The first element with frequency 1 is the first non-repeating element.</p>
+<pre><code>values = [4, 5, 1, 2, 1, 4, 5]
+count = {}
+
+for value in values:
+    count[value] = count.get(value, 0) + 1
+
+for value in values:
+    if count[value] == 1:
+        print(value)
+        break</code></pre><pre><code>2</code></pre>
+<h3>Finding the First Repeating Element</h3>
+<p>Scan the list from left to right and use a set to detect the first value that appears again.</p>
+<pre><code>values = [10, 5, 3, 4, 3, 5, 6]
+seen = set()
+
+for value in values:
+    if value in seen:
+        print(value)
+        break
+    seen.add(value)</code></pre><pre><code>3</code></pre>
+<h3>Checking Whether Two Lists Have Common Elements</h3>
+<p>Convert one list to a set and check whether any element from the other list belongs to it.</p>
+<pre><code>list_a = [1, 2, 3]
+list_b = [7, 8, 3]
+set_a = set(list_a)
+
+has_common = any(item in set_a for item in list_b)
+print(has_common)</code></pre><pre><code>True</code></pre>
+<h3>Finding Common Elements in Two Lists</h3>
+<p>Use set intersection to find unique elements that occur in both lists.</p>
+<pre><code>list_a = [1, 2, 2, 3, 4]
+list_b = [2, 4, 4, 5]
+common = set(list_a) &amp; set(list_b)
+print(common)</code></pre><pre><code>{2, 4}</code></pre>
+<p>This method returns unique common values. If repeated occurrences must be preserved, a frequency-based approach is needed.</p>
+<h3>Two Sum Problem</h3>
+<p>The Two Sum problem asks for two elements whose sum equals a target. A dictionary can store previously seen values and their indexes.</p>
+<pre><code>numbers = [2, 7, 11, 15]
+target = 9
+seen = {}
+
+for index, number in enumerate(numbers):
+    needed = target - number
+    if needed in seen:
+        print(seen[needed], index)
+        break
+    seen[number] = index</code></pre><pre><code>0 1</code></pre>
+<p>The algorithm takes O(n) average time and O(n) extra space.</p>
+<h3>Checking Anagrams</h3>
+<p>Two strings are anagrams if they contain the same characters with the same frequencies, ignoring order. A dictionary can count character frequencies.</p>
+<pre><code>def are_anagrams(first, second):
+    if len(first) != len(second):
+        return False
+
+    counts = {}
+    for char in first:
+        counts[char] = counts.get(char, 0) + 1
+
+    for char in second:
+        if char not in counts:
+            return False
+        counts[char] -= 1
+        if counts[char] &lt; 0:
+            return False
+
+    return True
+
+print(are_anagrams("listen", "silent"))</code></pre><pre><code>True</code></pre>
+<h3>Grouping Anagrams</h3>
+<p>Use a common signature, such as the sorted characters of each word, as a dictionary key. Words with the same signature are placed in the same group.</p>
+<pre><code>words = ["eat", "tea", "tan", "ate", "nat", "bat"]
+groups = {}
+
+for word in words:
+    key = "".join(sorted(word))
+    groups.setdefault(key, []).append(word)
+
+print(list(groups.values()))</code></pre><pre><code>[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]</code></pre>
+<h3>Finding Pair with a Given Sum</h3>
+<p>A set can track previously seen values. For each value, check whether its complement (target minus the current value) has already appeared.</p>
+<pre><code>values = [8, 4, 1, 6]
+target = 10
+seen = set()
+
+for value in values:
+    if target - value in seen:
+        print(target - value, value)
+        break
+    seen.add(value)</code></pre><pre><code>4 6</code></pre>
+<h3>Finding Missing Elements</h3>
+<p>If the expected range is known, compare it with the values present in the list by using a set.</p>
+<pre><code>values = [1, 2, 4, 6]
+expected = set(range(1, 7))
+missing = expected - set(values)
+print(sorted(missing))</code></pre><pre><code>[3, 5]</code></pre>
+<h3>Removing Duplicate Values</h3>
+<p>Convert the list to a set to remove duplicates. If original insertion order must be preserved, use <code>dict.fromkeys()</code>.</p>
+<pre><code>values = [3, 1, 2, 1, 3]
+unique_values = list(dict.fromkeys(values))
+print(unique_values)</code></pre><pre><code>[3, 1, 2]</code></pre>
+<h3>Counting Word Frequencies</h3>
+<p>Split text into words and use a dictionary to count how many times each word occurs.</p>
+<pre><code>text = "python is easy and python is useful"
+frequency = {}
+
+for word in text.split():
+    frequency[word] = frequency.get(word, 0) + 1
+
+print(frequency)</code></pre><pre><code>{'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'useful': 1}</code></pre>
+<h3>Using Sets for Fast Membership Checking</h3>
+<p>When many membership checks are required, converting a list to a set can improve performance. Building the set takes O(n) average time, while each later membership check takes O(1) average time.</p>
+<pre><code>allowed_ids = {101, 102, 103, 104}
+user_id = 103
+
+if user_id in allowed_ids:
+    print("Access allowed")
+else:
+    print("Access denied")</code></pre><pre><code>Access allowed</code></pre>
+<h3>Using Dictionaries for Frequency Mapping</h3>
+<p>Dictionaries are useful when each distinct item must be associated with a count or another calculated value. The <code>get()</code> method provides a concise way to update a frequency.</p>
+<pre><code>items = ["pen", "book", "pen", "bag"]
+counts = {}
+
+for item in items:
+    counts[item] = counts.get(item, 0) + 1
+
+print(counts)</code></pre><pre><code>{'pen': 2, 'book': 1, 'bag': 1}</code></pre>
+
+<h2>Efficiency and Complexity Analysis</h2>
+<h3>Introduction to Hashing Efficiency</h3>
+<p>Hashing efficiency is measured by the time and memory required to insert, search and delete entries. A well-distributed hash function and a controlled load factor usually provide O(1) average-case operations. The worst case can still be O(n) when many keys collide.</p>
+<h3>Time Complexity of Hash Operations</h3>
+<p>For a typical hash table, insertion, lookup and deletion take O(1) average time. These operations may take O(n) in the worst case if a large number of entries must be examined.</p>
+<h3>Average Case and Worst Case</h3>
+<p><strong>Average-case complexity</strong> describes expected performance under a suitable distribution of keys and normal table behavior. <strong>Worst-case complexity</strong> describes the maximum work an operation may require, such as when many keys collide into one chain or probe sequence.</p>
+<h3>Space Complexity</h3>
+<p>Hash tables require memory for their slots and stored entries. Their space complexity is generally O(n) for n stored entries, with additional capacity reserved to keep the load factor under control. Some implementations also require extra space for collision-management structures.</p>
+<h3>Load Factor and Performance</h3>
+<p>The load factor is the ratio of stored entries to table capacity. In separate chaining, a higher load factor generally means longer chains. In open addressing, a high load factor can sharply increase the number of probes required. Resizing is commonly used to control the load factor.</p>
+<h3>Impact of Collisions</h3>
+<p>Collisions increase the amount of work required to distinguish between keys that map to the same slot. A good hash function, appropriate table capacity and suitable collision-resolution technique help reduce this effect.</p>
+<h3>Rehashing and Resizing Cost</h3>
+<p>Resizing requires allocating a new table and reinserting existing entries, which takes O(n) time for n entries. Although an individual resize is expensive, geometric growth policies make the average insertion cost amortized O(1) over a long sequence of insertions.</p>
+<h3>Hashing vs Linear Searching</h3>
+<p>Linear search checks elements one by one until the target is found or the collection ends. Hashing calculates a likely storage position from a key. Linear search requires no hash structure, while hashing uses additional memory and setup work to make repeated lookups faster.</p>
+<h3>Hash-Based Lookup vs List-Based Lookup</h3>
+<table border="1">
+<tr><th>Basis</th><th>Hash-based lookup</th><th>List-based lookup</th></tr>
+<tr><td>Method</td><td>Uses a hash function to locate a candidate slot.</td><td>Checks elements sequentially or by position.</td></tr>
+<tr><td>Average lookup time</td><td>O(1) for a well-behaved hash table.</td><td>O(n) for searching an unsorted list.</td></tr>
+<tr><td>Worst-case lookup time</td><td>O(n).</td><td>O(n) for linear search.</td></tr>
+<tr><td>Memory</td><td>Requires table capacity and hash-management space.</td><td>Stores elements in sequence with relatively low overhead.</td></tr>
+<tr><td>Order</td><td>Not naturally sorted by key.</td><td>Preserves sequence order.</td></tr>
+<tr><td>Best use</td><td>Repeated key-based lookup and membership checks.</td><td>Small collections, positional access and ordered traversal.</td></tr>
+</table>
+<h3>Important: Time Complexity Comparison</h3>
+<table border="1">
+<tr><th>Operation</th><th>Average Case</th><th>Worst Case</th></tr>
+<tr><td>Set Add</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Set Search</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Set Remove</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Dictionary Insert</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Dictionary Search</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Dictionary Delete</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Hash Table Lookup</td><td>O(1)</td><td>O(n)</td></tr>
+</table>
+<p><strong>Note:</strong> These are general hash-table complexity bounds. Actual performance depends on the implementation, hash function, collision strategy, key behavior and load factor.</p>
+</body>
+</html>

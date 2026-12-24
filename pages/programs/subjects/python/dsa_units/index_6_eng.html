@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Trees</title>
+</head>
+<body>
+<h1>Introduction to Trees</h1>
+
+<h2>Introduction to Trees</h2>
+<h3>Definition of Tree Data Structure</h3>
+<p>A <strong>Tree</strong> is a non-linear, hierarchical data structure made up of a collection of nodes connected by edges. It represents data in parent-child relationships. A tree has one special node called the root, and every other node is connected below it through exactly one parent. A tree does not contain cycles.</p>
+<h3>Meaning and Importance of Trees</h3>
+<p>Trees organize information in levels rather than in a single sequence. They are important when data naturally contains hierarchical relationships, such as folders, organization charts, family structures, and document elements. Suitable tree structures also support efficient searching, sorting, indexing, and priority management.</p>
+<h3>Characteristics of Tree Data Structures</h3>
+<ul>
+<li>A tree consists of nodes and edges.</li>
+<li>A non-empty tree has exactly one root node.</li>
+<li>Every node except the root has exactly one parent.</li>
+<li>A node can have zero or more child nodes, depending on the tree type.</li>
+<li>A node with no children is called a leaf node.</li>
+<li>There is exactly one path from the root to any node in a tree.</li>
+<li>A tree with n nodes has exactly n - 1 edges.</li>
+<li>A tree is connected and contains no cycles.</li>
+<li>Each child and its descendants form a subtree.</li>
+</ul>
+<h3>Hierarchical Data Representation</h3>
+<p>Hierarchical representation arranges data from a top-level element to its lower-level elements. The root represents the top level. Its children represent the next level, and their children represent further levels.</p>
+<pre><code>             College
+            /       \
+       Science      Arts
+       /    \        |
+    Physics Chemistry History</code></pre>
+<p>In this example, <code>College</code> is the root. <code>Science</code> and <code>Arts</code> are its children. The subjects are placed at lower levels.</p>
+<h3>Linear vs Non-Linear Data Structures</h3>
+<table border="1">
+<tr><th>Basis</th><th>Linear Data Structure</th><th>Non-Linear Data Structure</th></tr>
+<tr><td>Arrangement</td><td>Elements are arranged sequentially.</td><td>Elements are arranged hierarchically or as a network.</td></tr>
+<tr><td>Relationship</td><td>Usually follows a predecessor-successor relationship.</td><td>One element may be connected to multiple elements.</td></tr>
+<tr><td>Traversal</td><td>Often traversed in a single sequence.</td><td>May require different traversal strategies.</td></tr>
+<tr><td>Complexity</td><td>Structure is generally simpler.</td><td>Structure and traversal can be more complex.</td></tr>
+<tr><td>Examples</td><td>Array, Linked List, Stack, Queue.</td><td>Tree and Graph.</td></tr>
+</table>
+<h3>Applications of Trees</h3>
+<ul>
+<li><strong>File systems:</strong> Directories contain files and subdirectories.</li>
+<li><strong>Databases:</strong> B-Trees and B+ Trees support indexing.</li>
+<li><strong>Compilers:</strong> Syntax trees represent the structure of source code.</li>
+<li><strong>Searching:</strong> Binary Search Trees organize searchable keys.</li>
+<li><strong>Operating systems:</strong> Hierarchical structures represent processes, directories, and permissions.</li>
+<li><strong>Networking:</strong> Spanning trees help prevent loops in certain network topologies.</li>
+<li><strong>Artificial intelligence:</strong> Decision trees represent choices and outcomes.</li>
+<li><strong>Data compression:</strong> Huffman trees are used in lossless compression.</li>
+</ul>
+<h3>Tree Representation in Python</h3>
+<p>Python does not require a special built-in general tree type. A tree is commonly represented using objects or nested collections. For a binary tree, each node stores a value and references to its left and right children.</p>
+<pre><code>class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+root = Node("A")
+root.left = Node("B")
+root.right = Node("C")
+
+print(root.value)
+print(root.left.value)
+print(root.right.value)</code></pre>
+<pre><code>A
+B
+C</code></pre>
+<h3>Real-Life Examples of Trees</h3>
+<ul>
+<li>A computer folder structure, where a folder contains files and other folders.</li>
+<li>An organization chart, where a manager supervises several employees.</li>
+<li>A family tree, which represents relationships across generations.</li>
+<li>A website menu, where main categories contain subcategories.</li>
+<li>A decision tree, where each decision leads to further choices or outcomes.</li>
+</ul>
+
+<h2>Tree Terminology and Concepts</h2>
+<p>The following terms describe the structure and relationships among nodes in a tree. Consider this example:</p>
+<pre><code>             A
+           /   \
+          B     C
+         / \     \
+        D   E     F</code></pre>
+<h3>Node</h3>
+<p>A <strong>Node</strong> is an individual element of a tree. It stores data and may contain links or references to its child nodes. In the diagram, A, B, C, D, E, and F are nodes.</p>
+<h3>Root Node</h3>
+<p>The <strong>Root Node</strong> is the topmost node of a tree. It has no parent. In the example, A is the root node.</p>
+<h3>Parent Node</h3>
+<p>A <strong>Parent Node</strong> is a node that has one or more direct child nodes. For example, B is the parent of D and E.</p>
+<h3>Child Node</h3>
+<p>A <strong>Child Node</strong> is a node directly connected below another node. D and E are children of B.</p>
+<h3>Sibling Nodes</h3>
+<p><strong>Sibling Nodes</strong> are nodes that share the same parent. D and E are siblings because both have B as their parent.</p>
+<h3>Leaf Node (External Node)</h3>
+<p>A <strong>Leaf Node</strong>, also called an external node, is a node with no children. In the example, D, E, and F are leaf nodes.</p>
+<h3>Internal Node</h3>
+<p>An <strong>Internal Node</strong> is a node that has at least one child. In the example, A, B, and C are internal nodes.</p>
+<h3>Edge</h3>
+<p>An <strong>Edge</strong> is a connection between a parent node and a child node. A tree containing n nodes has n - 1 edges.</p>
+<h3>Path</h3>
+<p>A <strong>Path</strong> is a sequence of nodes connected by edges. For example, A → B → E is a path from the root A to node E. The path length is commonly measured by the number of edges; this path has length 2.</p>
+<h3>Ancestor and Descendant</h3>
+<p>An <strong>Ancestor</strong> of a node is any node on the path from the root to that node, excluding the node itself. A <strong>Descendant</strong> is any node below a given node. For E, the ancestors are A and B. D and E are descendants of B.</p>
+<h3>Degree of a Node</h3>
+<p>The <strong>Degree of a Node</strong> is the number of its direct children. In the example, B has degree 2, C has degree 1, and D has degree 0.</p>
+<h3>Degree of a Tree</h3>
+<p>The <strong>Degree of a Tree</strong> is the maximum degree of any node in that tree. In the example, the degree of the tree is 2.</p>
+<h3>Level of a Node</h3>
+<p>The <strong>Level</strong> of a node describes its position in the hierarchy. A common convention assigns the root level 0, its children level 1, and so on. Some textbooks start the root at level 1, so the convention should always be stated.</p>
+<h3>Depth of a Node</h3>
+<p>The <strong>Depth</strong> of a node is the number of edges on the path from the root to that node. The root has depth 0. In the example, E has depth 2.</p>
+<h3>Height of a Node</h3>
+<p>The <strong>Height of a Node</strong> is the number of edges on the longest downward path from that node to a leaf. A leaf has height 0. The height of B in the example is 1.</p>
+<h3>Height of a Tree</h3>
+<p>The <strong>Height of a Tree</strong> is the height of its root, or equivalently the maximum depth of any node. The example tree has height 2.</p>
+<h3>Subtree</h3>
+<p>A <strong>Subtree</strong> is a node together with all its descendants and the edges connecting them. The subtree rooted at B contains B, D, and E.</p>
+<h3>Forest</h3>
+<p>A <strong>Forest</strong> is a collection of zero or more disjoint trees. If the root of a tree is removed, the remaining child subtrees form a forest.</p>
+<h3>Width of a Tree</h3>
+<p>The <strong>Width of a Tree</strong> is commonly defined as the maximum number of nodes present at any one level. In the example, the maximum width is 3 at the level containing D, E, and F.</p>
+<h3>Tree Size</h3>
+<p>The <strong>Size of a Tree</strong> is the total number of nodes in it. The example contains 6 nodes.</p>
+<h3>Balanced and Unbalanced Trees</h3>
+<p>A <strong>Balanced Tree</strong> has a shape that keeps its height relatively small according to a defined balancing rule. An <strong>Unbalanced Tree</strong> has a shape that may become much taller than necessary. In a Binary Search Tree, an unbalanced shape can make searching and updating as slow as linear search.</p>
+<pre><code>Balanced:              Unbalanced:
+
+       4                    1
+      / \                    \
+     2   6                    2
+    / \                        \
+   1   3                        3</code></pre>
+
+<h2>Types of Trees</h2>
+<h3>General Tree</h3>
+<p>A <strong>General Tree</strong> is a tree in which a node can have any number of children. There is no fixed maximum number of children for each node. General trees are useful for representing folder structures, organization charts, and other hierarchies.</p>
+<h3>Binary Tree</h3>
+<p>A <strong>Binary Tree</strong> is a tree in which each node can have at most two children, commonly called the left child and right child. A node may have no child, one child, or two children.</p>
+<h3>Full Binary Tree</h3>
+<p>A <strong>Full Binary Tree</strong> is a binary tree in which every node has either zero or exactly two children. No node has only one child.</p>
+<pre><code>        A
+       / \
+      B   C
+         / \
+        D   E</code></pre>
+<h3>Complete Binary Tree</h3>
+<p>A <strong>Complete Binary Tree</strong> is a binary tree in which every level is completely filled except possibly the last level, and nodes on the last level are filled from left to right without gaps. Binary heaps use this shape property.</p>
+<h3>Perfect Binary Tree</h3>
+<p>A <strong>Perfect Binary Tree</strong> is a binary tree in which every internal node has exactly two children and all leaves are at the same level. If its height is h when the root has height 0, it contains <code>2^(h+1) - 1</code> nodes.</p>
+<h3>Balanced Binary Tree</h3>
+<p>A <strong>Balanced Binary Tree</strong> maintains a controlled height so that its operations do not degrade unnecessarily. Different structures define balance differently. AVL trees, for example, require the heights of the left and right subtrees of every node to differ by at most one.</p>
+<h3>Degenerate Tree</h3>
+<p>A <strong>Degenerate Tree</strong> is a tree in which each internal node has only one child. Its structure resembles a linked list, and its height can approach the number of nodes minus one.</p>
+<h3>Skewed Binary Tree</h3>
+<p>A <strong>Skewed Binary Tree</strong> is a degenerate binary tree in which each node has only one child, consistently on one side.</p>
+<h4>Left-Skewed Tree</h4>
+<p>In a <strong>Left-Skewed Tree</strong>, each node has only a left child.</p>
+<pre><code>       4
+      /
+     3
+    /
+   2
+  /
+ 1</code></pre>
+<h4>Right-Skewed Tree</h4>
+<p>In a <strong>Right-Skewed Tree</strong>, each node has only a right child.</p>
+<pre><code>1
+ \
+  2
+   \
+    3
+     \
+      4</code></pre>
+<h3>N-ary Tree</h3>
+<p>An <strong>N-ary Tree</strong> is a tree in which each node can have at most N children. A 3-ary tree allows up to three children per node. N-ary trees are useful for hierarchical menus, game trees, and file systems.</p>
+<h3>Ordered and Unordered Trees</h3>
+<p>In an <strong>Ordered Tree</strong>, the relative order of a node's children is significant. For example, the first child and second child have different positions. In an <strong>Unordered Tree</strong>, the children are treated as an unordered collection, so changing their order does not change the logical structure.</p>
+<h3>Applications of Different Tree Types</h3>
+<table border="1">
+<tr><th>Tree Type</th><th>Typical Applications</th></tr>
+<tr><td>General Tree</td><td>File systems, organization charts, XML or HTML document hierarchies.</td></tr>
+<tr><td>Binary Tree</td><td>Expression trees and general binary hierarchical representations.</td></tr>
+<tr><td>Full Binary Tree</td><td>Expression trees and certain coding structures.</td></tr>
+<tr><td>Complete Binary Tree</td><td>Binary heaps and priority queues.</td></tr>
+<tr><td>Perfect Binary Tree</td><td>Idealized models and analysis of binary tree properties.</td></tr>
+<tr><td>Balanced Binary Tree</td><td>Efficient searching and updating.</td></tr>
+<tr><td>N-ary Tree</td><td>Menus, game trees, and multiway hierarchies.</td></tr>
+</table>
+
+<h2>Binary Trees</h2>
+<h3>Definition and Introduction</h3>
+<p>A <strong>Binary Tree</strong> is a hierarchical data structure in which each node has at most two child references: left and right. The two child positions are distinct, so a left child and a right child are not interchangeable in an ordered binary tree.</p>
+<h3>Characteristics of Binary Trees</h3>
+<ul>
+<li>Each node has at most two children.</li>
+<li>The children are identified as left and right.</li>
+<li>A node can have zero, one, or two children.</li>
+<li>Each child subtree is itself a binary tree.</li>
+<li>Binary trees may be empty, balanced, skewed, complete, or perfect.</li>
+<li>They are used in searching, expression evaluation, sorting, and priority queues.</li>
+</ul>
+<h3>Structure of Binary Tree Nodes</h3>
+<p>A linked binary tree node commonly stores three fields: a data value, a reference to the left child, and a reference to the right child.</p>
+<pre><code>class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None</code></pre>
+<h3>Maximum Number of Nodes</h3>
+<p>For a binary tree with root at level 0, the maximum number of nodes at level i is <code>2^i</code>. The maximum number of nodes in a binary tree of height h is:</p>
+<p><code>1 + 2 + 4 + ... + 2^h = 2^(h+1) - 1</code></p>
+<p>If the tree has L levels and the root is counted as level 1, the maximum number of nodes is <code>2^L - 1</code>. A tree containing n nodes has a minimum possible height of approximately <code>log2(n)</code> when it is as full as possible.</p>
+<h3>Binary Tree Representation</h3>
+<h4>Array Representation</h4>
+<p>A complete binary tree can be stored efficiently in an array. With zero-based indexing, for a node at index i:</p>
+<ul>
+<li>Left child index: <code>2 * i + 1</code>.</li>
+<li>Right child index: <code>2 * i + 2</code>.</li>
+<li>Parent index, for i &gt; 0: <code>(i - 1) // 2</code>.</li>
+</ul>
+<pre><code>Tree:             Array:
+       A          Index: 0  1  2  3  4
+      / \         Value: A  B  C  D  E
+     B   C
+    / \
+   D   E</code></pre>
+<p>Array representation is space-efficient for complete trees. For sparse or skewed trees, many array positions may remain unused.</p>
+<h4>Linked Representation</h4>
+<p>In linked representation, each node is a separate object containing its value and references to its children. This representation handles sparse and irregular binary trees without reserving empty array positions, but it requires memory for references.</p>
+<h3>Creating a Binary Tree</h3>
+<pre><code>class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+root = Node(10)
+root.left = Node(5)
+root.right = Node(15)
+root.left.left = Node(2)
+root.left.right = Node(7)
+
+print(root.value)
+print(root.left.value)
+print(root.right.value)</code></pre>
+<pre><code>10
+5
+15</code></pre>
+<h3>Insertion in Binary Trees</h3>
+<p>There is no single universal insertion rule for every binary tree. In a general binary tree, one common method is level-order insertion: insert the new value at the first available child position while scanning from top to bottom and left to right. This keeps the tree complete or nearly complete.</p>
+<ol>
+<li>If the tree is empty, create the root.</li>
+<li>Otherwise, place the root in a queue.</li>
+<li>Remove the front node and check its left child.</li>
+<li>If the left child is empty, insert the new node there and stop; otherwise enqueue the left child.</li>
+<li>Check the right child in the same way.</li>
+<li>Continue until an empty position is found.</li>
+</ol>
+<pre><code>from collections import deque
+
+def insert_level_order(root, value):
+    new_node = Node(value)
+    if root is None:
+        return new_node
+
+    queue = deque([root])
+    while queue:
+        current = queue.popleft()
+
+        if current.left is None:
+            current.left = new_node
+            return root
+        queue.append(current.left)
+
+        if current.right is None:
+            current.right = new_node
+            return root
+        queue.append(current.right)
+
+    return root</code></pre>
+<p>This method takes O(n) time in the worst case because nodes may need to be scanned to find the first empty position.</p>
+<h3>Deletion in Binary Trees</h3>
+<p>For a general binary tree, a common deletion method replaces the target node's value with the deepest, rightmost node's value, then removes that deepest, rightmost node. This approach preserves the level-order shape.</p>
+<ol>
+<li>Use level-order traversal to find the target node.</li>
+<li>Also record the deepest, rightmost node and its parent.</li>
+<li>Copy the deepest node's value into the target node.</li>
+<li>Remove the deepest node from its parent.</li>
+<li>If the deepest node is the root, set the root to empty.</li>
+</ol>
+<p>This is different from deletion in a Binary Search Tree, where ordering must also be preserved.</p>
+<h3>Searching in Binary Trees</h3>
+<p>A general binary tree does not necessarily follow a key ordering rule. Therefore, searching may require checking every node using DFS or BFS. Its worst-case time complexity is O(n).</p>
+<pre><code>def search_binary_tree(root, target):
+    if root is None:
+        return False
+    if root.value == target:
+        return True
+    return (search_binary_tree(root.left, target) or
+            search_binary_tree(root.right, target))
+
+root = Node(10)
+root.left = Node(5)
+root.right = Node(15)
+print(search_binary_tree(root, 15))
+print(search_binary_tree(root, 8))</code></pre>
+<pre><code>True
+False</code></pre>
+<h3>Advantages and Disadvantages</h3>
+<table border="1">
+<tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Represents hierarchical relationships naturally.</td><td>General binary trees do not guarantee fast searching.</td></tr>
+<tr><td>Supports several traversal strategies.</td><td>Linked representation requires reference memory.</td></tr>
+<tr><td>Forms the basis of BSTs, heaps, and expression trees.</td><td>Unbalanced shapes can have large height.</td></tr>
+<tr><td>Can be represented using arrays or linked nodes.</td><td>Insertion and deletion rules depend on the tree's purpose.</td></tr>
+</table>
+<h3>Applications of Binary Trees</h3>
+<ul>
+<li>Expression trees in compilers and calculators.</li>
+<li>Binary Search Trees for ordered searching.</li>
+<li>Heaps for priority queues.</li>
+<li>Decision trees for classification and decision-making.</li>
+<li>Huffman coding trees for compression.</li>
+</ul>
+
+<h2>Tree Traversals</h2>
+<h3>Definition and Importance of Tree Traversal</h3>
+<p><strong>Tree Traversal</strong> is the process of visiting every node in a tree in a defined order. Traversal is required to display tree data, search for values, evaluate expressions, copy structures, and process hierarchical information.</p>
+<h3>Depth-First Search (DFS)</h3>
+<p><strong>Depth-First Search</strong> explores a path as far as possible before returning to explore another path. The three standard depth-first traversals for a binary tree are Preorder, Inorder, and Postorder.</p>
+<h4>Preorder Traversal</h4>
+<p>Preorder visits nodes in the order <strong>Root → Left → Right</strong>. It processes the current node before its subtrees.</p>
+<ol><li>Visit the root node.</li><li>Traverse the left subtree in preorder.</li><li>Traverse the right subtree in preorder.</li></ol>
+<h4>Inorder Traversal</h4>
+<p>Inorder visits nodes in the order <strong>Left → Root → Right</strong>. In a Binary Search Tree, inorder traversal visits keys in sorted ascending order.</p>
+<ol><li>Traverse the left subtree in inorder.</li><li>Visit the root node.</li><li>Traverse the right subtree in inorder.</li></ol>
+<h4>Postorder Traversal</h4>
+<p>Postorder visits nodes in the order <strong>Left → Right → Root</strong>. It processes the children before the parent, which is useful when deleting a tree or evaluating expression trees.</p>
+<ol><li>Traverse the left subtree in postorder.</li><li>Traverse the right subtree in postorder.</li><li>Visit the root node.</li></ol>
+<h3>Breadth-First Search (BFS)</h3>
+<p><strong>Breadth-First Search</strong> visits nodes level by level, from left to right when the tree is treated as an ordered binary tree. A queue is used to process nodes in the order they are discovered.</p>
+<h4>Level Order Traversal</h4>
+<p>Level Order Traversal is the common BFS traversal for trees.</p>
+<ol><li>Insert the root into a queue.</li><li>Remove the front node and visit it.</li><li>Insert its non-empty left child, then its non-empty right child.</li><li>Repeat until the queue is empty.</li></ol>
+<h3>Recursive Tree Traversal</h3>
+<p>Recursive traversal uses a function that calls itself for the left and right subtrees. The empty-tree base case stops recursion.</p>
+<pre><code>def preorder(root):
+    if root is None:
+        return
+    print(root.value, end=" ")
+    preorder(root.left)
+    preorder(root.right)
+
+def inorder(root):
+    if root is None:
+        return
+    inorder(root.left)
+    print(root.value, end=" ")
+    inorder(root.right)
+
+def postorder(root):
+    if root is None:
+        return
+    postorder(root.left)
+    postorder(root.right)
+    print(root.value, end=" ")</code></pre>
+<h3>Iterative Tree Traversal</h3>
+<p>Iterative traversal uses an explicit data structure such as a stack or queue instead of relying on recursive function calls. It can be useful when tree height is large or recursion depth is limited.</p>
+<h3>Traversal Using Stack</h3>
+<p>A stack supports DFS because the most recently discovered node is processed first. The following iterative algorithm performs preorder traversal.</p>
+<pre><code>def preorder_iterative(root):
+    if root is None:
+        return
+
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        print(node.value, end=" ")
+
+        if node.right is not None:
+            stack.append(node.right)
+        if node.left is not None:
+            stack.append(node.left)</code></pre>
+<p>The right child is pushed first so that the left child is popped and processed first.</p>
+<h3>Traversal Using Queue</h3>
+<p>A queue follows First In, First Out (FIFO) order and is therefore suitable for level order traversal.</p>
+<pre><code>from collections import deque
+
+def level_order(root):
+    if root is None:
+        return
+
+    queue = deque([root])
+    while queue:
+        node = queue.popleft()
+        print(node.value, end=" ")
+
+        if node.left is not None:
+            queue.append(node.left)
+        if node.right is not None:
+            queue.append(node.right)</code></pre>
+<h3>Step-by-Step Traversal Examples</h3>
+<p>Consider the following binary tree:</p>
+<pre><code>        A
+       / \
+      B   C
+     / \   \
+    D   E   F</code></pre>
+<table border="1">
+<tr><th>Traversal</th><th>Visiting Order</th><th>Explanation</th></tr>
+<tr><td>Preorder</td><td>A, B, D, E, C, F</td><td>Visit each node before its children.</td></tr>
+<tr><td>Inorder</td><td>D, B, E, A, C, F</td><td>Visit left subtree, root, then right subtree.</td></tr>
+<tr><td>Postorder</td><td>D, E, B, F, C, A</td><td>Visit children before their parent.</td></tr>
+<tr><td>Level Order</td><td>A, B, C, D, E, F</td><td>Visit one level at a time.</td></tr>
+</table>
+<p>For the same tree, recursive and iterative traversals should produce the same visiting order when they implement the same traversal rule.</p>
+<h3>Applications of Tree Traversals</h3>
+<ul>
+<li>Preorder: copying a tree, prefix expression generation, and serialization.</li>
+<li>Inorder: retrieving sorted values from a Binary Search Tree.</li>
+<li>Postorder: deleting a tree and evaluating expression trees.</li>
+<li>Level order: printing a tree by levels and finding the shortest-depth node in an unweighted tree.</li>
+</ul>
+
+<h2>Binary Search Trees (BST)</h2>
+<h3>Definition and Introduction to BST</h3>
+<p>A <strong>Binary Search Tree (BST)</strong> is a binary tree that stores keys according to an ordering rule. For each node, keys in its left subtree are smaller than the node's key, and keys in its right subtree are greater than the node's key, assuming a unique-key implementation.</p>
+<h3>Characteristics of Binary Search Trees</h3>
+<ul>
+<li>Each node has at most two children.</li>
+<li>All keys in the left subtree follow the chosen smaller-key rule.</li>
+<li>All keys in the right subtree follow the chosen greater-key rule.</li>
+<li>Both left and right subtrees must also satisfy the BST property.</li>
+<li>Inorder traversal produces keys in sorted order.</li>
+<li>Performance depends on tree height.</li>
+</ul>
+<h3>BST Ordering Property</h3>
+<p>For a node with key K, every key in its left subtree must be less than K, and every key in its right subtree must be greater than K. Duplicate keys require a consistent policy, such as storing a count in the node or always placing duplicates on one specified side. The examples in this chapter use unique keys.</p>
+<pre><code>          50
+         /  \
+        30   70
+       / \   / \
+      20 40 60 80</code></pre>
+<h3>Structure of BST Nodes</h3>
+<p>A BST node stores a key or value and references to its left and right children. Some implementations also store a parent reference or additional metadata, such as subtree size or height.</p>
+<h3>Creating a Binary Search Tree</h3>
+<p>To create a BST, insert values one at a time while following the ordering property. The first value becomes the root. Each later value is compared with the current node and moves left or right until an empty position is found.</p>
+<pre><code>class BSTNode:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+def bst_insert(root, key):
+    if root is None:
+        return BSTNode(key)
+
+    if key &lt; root.key:
+        root.left = bst_insert(root.left, key)
+    elif key &gt; root.key:
+        root.right = bst_insert(root.right, key)
+
+    return root
+
+root = None
+for value in [50, 30, 70, 20, 40, 60, 80]:
+    root = bst_insert(root, value)</code></pre>
+<h3>Searching in BST</h3>
+<p>Compare the target key with the current node. If equal, the key is found. If smaller, search the left subtree; if greater, search the right subtree. Each comparison eliminates one subtree from consideration.</p>
+<pre><code>def bst_search(root, key):
+    if root is None or root.key == key:
+        return root
+
+    if key &lt; root.key:
+        return bst_search(root.left, key)
+    return bst_search(root.right, key)
+
+result = bst_search(root, 60)
+print(result.key if result else "Not found")</code></pre>
+<pre><code>60</code></pre>
+<h3>Insertion in BST</h3>
+<ol>
+<li>If the tree is empty, create a root node.</li>
+<li>Compare the new key with the current node.</li>
+<li>Move to the left child if the key is smaller.</li>
+<li>Move to the right child if the key is greater.</li>
+<li>Repeat until the required child position is empty.</li>
+<li>Insert the new node at that position.</li>
+<li>Handle an equal key according to the implementation's duplicate-key policy.</li>
+</ol>
+<p>The recursive <code>bst_insert()</code> function shown above implements this process.</p>
+<h3>Deletion in BST</h3>
+<p>Deletion has three cases. The correct case depends on the number of children of the node being deleted.</p>
+<h4>Deleting a Leaf Node</h4>
+<p>A leaf has no children. It can be removed by setting the corresponding parent reference to <code>None</code>. For example, deleting 20 from the sample BST simply removes the left child of node 30.</p>
+<h4>Deleting a Node with One Child</h4>
+<p>If the node has exactly one child, connect its parent directly to that child. The child takes the deleted node's place. For example, if node 30 has only child 40, deleting 30 links its parent directly to 40.</p>
+<h4>Deleting a Node with Two Children</h4>
+<p>If the node has two children, replace its key with either its <strong>inorder successor</strong> (the smallest key in its right subtree) or its <strong>inorder predecessor</strong> (the largest key in its left subtree). Then delete that successor or predecessor from its original position. It has at most one child, so the remaining deletion is simpler.</p>
+<pre><code>def bst_min_node(node):
+    while node.left is not None:
+        node = node.left
+    return node
+
+def bst_delete(root, key):
+    if root is None:
+        return None
+
+    if key &lt; root.key:
+        root.left = bst_delete(root.left, key)
+    elif key &gt; root.key:
+        root.right = bst_delete(root.right, key)
+    else:
+        if root.left is None:
+            return root.right
+        if root.right is None:
+            return root.left
+
+        successor = bst_min_node(root.right)
+        root.key = successor.key
+        root.right = bst_delete(root.right, successor.key)
+
+    return root</code></pre>
+<h3>Minimum and Maximum Values</h3>
+<p>The minimum key is found by following left child references until no left child remains. The maximum key is found by following right child references until no right child remains.</p>
+<pre><code>def bst_min_node(root):
+    if root is None:
+        return None
+    while root.left is not None:
+        root = root.left
+    return root
+
+def bst_max_node(root):
+    if root is None:
+        return None
+    while root.right is not None:
+        root = root.right
+    return root</code></pre>
+<h3>Finding Inorder Predecessor</h3>
+<p>The <strong>Inorder Predecessor</strong> of a node is the node that appears immediately before it in inorder traversal. If the node has a left subtree, its predecessor is the maximum node in that left subtree. Otherwise, move upward until reaching an ancestor from whose right subtree the node was reached. The exact upward method requires parent references or an ancestor stack.</p>
+<h3>Finding Inorder Successor</h3>
+<p>The <strong>Inorder Successor</strong> is the node that appears immediately after a node in inorder traversal. If the node has a right subtree, its successor is the minimum node in that right subtree. Otherwise, move upward to the nearest ancestor for which the node lies in the ancestor's left subtree.</p>
+<h3>Finding the Height of BST</h3>
+<p>The height can be calculated recursively. Using the edge-based convention, an empty tree has height -1 and a leaf has height 0.</p>
+<pre><code>def bst_height(root):
+    if root is None:
+        return -1
+    return 1 + max(bst_height(root.left),
+                   bst_height(root.right))</code></pre>
+<h3>Recursive BST Operations</h3>
+<p>Recursive operations solve a problem at the current node and continue on one subtree. The search, insertion, deletion, and height functions above are recursive. Their call-stack space is O(h), where h is the tree height.</p>
+<h3>Iterative BST Operations</h3>
+<p>Iterative operations use loops instead of recursive calls. They can avoid recursion-depth limits and use constant auxiliary space for simple search and insertion when parent references are not needed.</p>
+<pre><code>def bst_search_iterative(root, key):
+    current = root
+    while current is not None:
+        if key == current.key:
+            return current
+        if key &lt; current.key:
+            current = current.left
+        else:
+            current = current.right
+    return None
+
+def bst_insert_iterative(root, key):
+    new_node = BSTNode(key)
+    if root is None:
+        return new_node
+
+    current = root
+    while True:
+        if key &lt; current.key:
+            if current.left is None:
+                current.left = new_node
+                break
+            current = current.left
+        elif key &gt; current.key:
+            if current.right is None:
+                current.right = new_node
+                break
+            current = current.right
+        else:
+            break
+    return root</code></pre>
+<h3>Advantages and Disadvantages</h3>
+<table border="1">
+<tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Average search, insertion, and deletion can be O(log n) for a reasonably balanced tree.</td><td>A plain BST can become skewed and degrade to O(n).</td></tr>
+<tr><td>Inorder traversal returns sorted keys.</td><td>Performance depends on insertion order and tree shape.</td></tr>
+<tr><td>Supports minimum, maximum, predecessor, and successor operations.</td><td>Balancing requires additional algorithms in advanced BSTs.</td></tr>
+</table>
+<h3>Applications of Binary Search Trees</h3>
+<ul>
+<li>Maintaining a dynamic collection of ordered keys.</li>
+<li>Finding minimum, maximum, predecessor, and successor values.</li>
+<li>Implementing ordered sets and maps.</li>
+<li>Range queries and sorted data processing.</li>
+<li>Building the foundation for self-balancing search trees.</li>
+</ul>
+
+<h2>Heaps</h2>
+<h3>Definition and Introduction to Heaps</h3>
+<p>A <strong>Heap</strong> is a specialized tree-based data structure that satisfies the complete binary tree property and a heap order property. It is commonly used to implement a priority queue, where the highest-priority or lowest-priority element can be accessed efficiently.</p>
+<h3>Characteristics of Heap Data Structure</h3>
+<ul>
+<li>A binary heap is a complete binary tree.</li>
+<li>It follows either the min-heap or max-heap order property.</li>
+<li>The root contains the minimum value in a min heap or maximum value in a max heap.</li>
+<li>It is commonly stored in an array.</li>
+<li>Insertion and removal of the root take O(log n) time.</li>
+<li>Accessing the root takes O(1) time.</li>
+</ul>
+<h3>Complete Binary Tree Property</h3>
+<p>A binary heap is complete: all levels except possibly the last are full, and the last level is filled from left to right. This shape allows compact array storage without explicit child pointers.</p>
+<h3>Heap Order Property</h3>
+<p>In a <strong>Min Heap</strong>, each parent is less than or equal to its children. In a <strong>Max Heap</strong>, each parent is greater than or equal to its children. The heap property does not mean that the entire array is sorted.</p>
+<h3>Types of Heaps</h3>
+<h4>Min Heap</h4>
+<p>A <strong>Min Heap</strong> places the smallest key at the root. Every parent value is less than or equal to its child values.</p>
+<pre><code>        2
+       / \
+      5   8
+     / \
+    9   7</code></pre>
+<h4>Max Heap</h4>
+<p>A <strong>Max Heap</strong> places the largest key at the root. Every parent value is greater than or equal to its child values.</p>
+<pre><code>        90
+       /  \
+      70   60
+     / \
+    20  40</code></pre>
+<h3>Heap Representation Using Arrays</h3>
+<p>A complete binary heap is normally represented using an array. With zero-based indexing, the relationships are calculated from the current node's index.</p>
+<h3>Parent and Child Index Relationships</h3>
+<ul>
+<li>Parent of index i (when i &gt; 0): <code>(i - 1) // 2</code>.</li>
+<li>Left child of index i: <code>2 * i + 1</code>.</li>
+<li>Right child of index i: <code>2 * i + 2</code>.</li>
+</ul>
+<p>For example, in the array <code>[2, 5, 8, 9, 7]</code>, the node at index 1 has value 5. Its left child is at index 3 (value 9) and its right child is at index 4 (value 7).</p>
+<h3>Insertion in Heap</h3>
+<p>To insert a value, append it at the end of the array to preserve the complete-tree shape. Then move it upward while it violates the heap order property. This process is called <strong>Up-Heap</strong> or sift-up.</p>
+<ol><li>Append the new value at the end.</li><li>Find its parent index.</li><li>Compare the new value with its parent.</li><li>Swap them if the heap property is violated.</li><li>Continue until the root is reached or the property is satisfied.</li></ol>
+<h3>Deletion from Heap</h3>
+<p>The common heap deletion operation removes the root. Replace the root with the last array element, remove the last position, and move the replacement downward until the heap property is restored.</p>
+<h3>Heapify Operation</h3>
+<p><strong>Heapify</strong> is the process of restoring the heap property in a subtree. In a min heap, compare a node with its children and swap it with the smaller child if needed. Continue downward until the node is in a valid position. The corresponding max-heap operation uses the larger child.</p>
+<h3>Building a Heap</h3>
+<p>A heap can be built by inserting values one at a time, which takes O(n log n) time for n values. A more efficient bottom-up method starts from the last non-leaf node and applies heapify toward the root. This builds a heap in O(n) time.</p>
+<h3>Up-Heap and Down-Heap Operations</h3>
+<p><strong>Up-Heap</strong> moves a newly inserted value toward the root until its parent relationship is valid. <strong>Down-Heap</strong> moves a replacement value toward the leaves by repeatedly swapping it with the appropriate child. Both operations take O(log n) time in a binary heap.</p>
+<h3>Heap Traversal</h3>
+<p>A heap can be traversed using preorder, inorder, postorder, or level order like other binary trees. However, heap array order is not a sorted traversal. To retrieve all values in priority order, repeatedly remove the root, which takes O(n log n) time for all n elements.</p>
+<h3>Heap Implementation in Python</h3>
+<p>The following implementation shows a min heap using a Python list. It includes insertion, root removal, and a down-heap helper.</p>
+<pre><code>class MinHeap:
+    def __init__(self):
+        self.data = []
+
+    def push(self, value):
+        self.data.append(value)
+        index = len(self.data) - 1
+
+        while index &gt; 0:
+            parent = (index - 1) // 2
+            if self.data[parent] &lt;= self.data[index]:
+                break
+            self.data[parent], self.data[index] = (
+                self.data[index], self.data[parent]
+            )
+            index = parent
+
+    def pop(self):
+        if not self.data:
+            raise IndexError("pop from empty heap")
+
+        minimum = self.data[0]
+        last = self.data.pop()
+
+        if self.data:
+            self.data[0] = last
+            self._down_heap(0)
+
+        return minimum
+
+    def _down_heap(self, index):
+        size = len(self.data)
+        while True:
+            left = 2 * index + 1
+            right = 2 * index + 2
+            smallest = index
+
+            if left &lt; size and self.data[left] &lt; self.data[smallest]:
+                smallest = left
+            if right &lt; size and self.data[right] &lt; self.data[smallest]:
+                smallest = right
+            if smallest == index:
+                break
+
+            self.data[index], self.data[smallest] = (
+                self.data[smallest], self.data[index]
+            )
+            index = smallest
+
+heap = MinHeap()
+for value in [8, 3, 5, 1]:
+    heap.push(value)
+
+print(heap.data)
+print(heap.pop())
+print(heap.data)</code></pre>
+<pre><code>[1, 3, 5, 8]
+1
+[3, 8, 5]</code></pre>
+<h3>Python <code>heapq</code> Module</h3>
+<p>Python provides the <code>heapq</code> module for heap operations. It implements a min heap using a regular list. The smallest element is at index 0.</p>
+<pre><code>import heapq
+
+numbers = [8, 3, 5, 1]
+heapq.heapify(numbers)
+print(numbers)
+
+heapq.heappush(numbers, 2)
+print(heapq.heappop(numbers))
+print(numbers)</code></pre>
+<pre><code>[1, 3, 5, 8]
+1
+[2, 3, 5, 8]</code></pre>
+<p>The exact internal array after heap operations follows the heap property but is not necessarily fully sorted. To simulate a max heap with numeric values, a common technique is to store their negatives.</p>
+<h3>Applications of Heaps</h3>
+<ul>
+<li>Priority queues and task scheduling.</li>
+<li>Heap Sort.</li>
+<li>Finding the smallest or largest k elements.</li>
+<li>Dijkstra's shortest-path algorithm and Prim's minimum spanning tree algorithm.</li>
+<li>Event simulation and resource management.</li>
+</ul>
+<h3>Advantages and Disadvantages</h3>
+<table border="1">
+<tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Root minimum or maximum is available in O(1) time.</td><td>Searching for an arbitrary value is generally O(n).</td></tr>
+<tr><td>Insertion and root deletion take O(log n).</td><td>Heap order does not keep all values sorted.</td></tr>
+<tr><td>Array representation is compact for complete binary trees.</td><td>Updating arbitrary elements requires locating them first unless an index map is maintained.</td></tr>
+<tr><td>Useful for priority queue operations.</td><td>Not suitable for efficient ordered range queries.</td></tr>
+</table>
+
+<h2>Self-Balancing Trees</h2>
+<h3>Definition and Introduction</h3>
+<p>A <strong>Self-Balancing Tree</strong> is a search tree that automatically adjusts its structure after insertion or deletion to keep its height within a controlled bound. It uses operations such as rotations and recoloring to prevent the tree from becoming excessively skewed.</p>
+<h3>Need for Self-Balancing Trees</h3>
+<p>A plain BST can become skewed when keys are inserted in sorted or nearly sorted order. Its height may become O(n), causing search, insertion, and deletion to take O(n) time. Self-balancing trees maintain logarithmic height, so these operations remain O(log n).</p>
+<h3>Balanced vs Unbalanced BST</h3>
+<table border="1">
+<tr><th>Basis</th><th>Balanced BST</th><th>Unbalanced BST</th></tr>
+<tr><td>Height</td><td>Kept within a logarithmic bound by a balancing rule.</td><td>May grow close to n - 1.</td></tr>
+<tr><td>Search</td><td>O(log n).</td><td>Worst case O(n).</td></tr>
+<tr><td>Insertion and Deletion</td><td>O(log n) in standard balanced BSTs.</td><td>Worst case O(n).</td></tr>
+<tr><td>Maintenance</td><td>Uses rotations or other restructuring.</td><td>No automatic balancing is required.</td></tr>
+</table>
+<h3>Height Balance Concept</h3>
+<p>Height balance means that a tree's subtrees are kept sufficiently similar in height according to the selected balancing rule. AVL trees use a strict local height-difference rule. Red-Black Trees use color properties that guarantee a logarithmic height without requiring every pair of sibling subtrees to have nearly equal heights.</p>
+<h3>Rotations in Trees</h3>
+<p>A <strong>Rotation</strong> is a local restructuring operation that changes parent-child relationships while preserving the inorder key sequence. Rotations help restore balance without changing the BST ordering property.</p>
+<h4>Left Rotation</h4>
+<p>A left rotation at node x moves its right child y up. The left subtree of y becomes the right subtree of x, and x becomes the left child of y.</p>
+<pre><code>Before:                 After:
+
+    x                       y
+     \                     /
+      y         ->        x
+     /                     \
+    T2                      T2</code></pre>
+<h4>Right Rotation</h4>
+<p>A right rotation at node y moves its left child x up. The right subtree of x becomes the left subtree of y, and y becomes the right child of x.</p>
+<pre><code>Before:                 After:
+
+      y                     x
+     /                       \
+    x          ->             y
+     \
+      T2                     T2</code></pre>
+<h4>Left-Right Rotation</h4>
+<p>A <strong>Left-Right (LR) Rotation</strong> is a double rotation used when a node is left-heavy and its left child is right-heavy. First perform a left rotation on the left child, then perform a right rotation on the unbalanced node.</p>
+<pre><code>Step 1: Left rotate child
+Step 2: Right rotate unbalanced node</code></pre>
+<h4>Right-Left Rotation</h4>
+<p>A <strong>Right-Left (RL) Rotation</strong> is used when a node is right-heavy and its right child is left-heavy. First perform a right rotation on the right child, then perform a left rotation on the unbalanced node.</p>
+<pre><code>Step 1: Right rotate child
+Step 2: Left rotate unbalanced node</code></pre>
+
+<h3>AVL Trees</h3>
+<h4>Definition and Characteristics</h4>
+<p>An <strong>AVL Tree</strong> is a self-balancing Binary Search Tree in which, for every node, the heights of the left and right subtrees differ by at most one. The name AVL comes from its inventors, Adelson-Velsky and Landis.</p>
+<ul><li>It follows the BST ordering property.</li><li>Each node maintains a balance factor.</li><li>Rotations restore balance after updates.</li><li>Its height is O(log n).</li><li>Search, insertion, and deletion take O(log n) time.</li></ul>
+<h4>Balance Factor</h4>
+<p>The <strong>Balance Factor</strong> of a node is commonly calculated as:</p>
+<p><code>Balance Factor = height(left subtree) - height(right subtree)</code></p>
+<p>In an AVL tree, the balance factor of every node must be -1, 0, or +1. A value outside this range indicates that rebalancing is required.</p>
+<h4>AVL Tree Insertion</h4>
+<ol>
+<li>Insert the new key using normal BST insertion.</li>
+<li>Update the height of each ancestor on the path back to the root.</li>
+<li>Calculate the balance factor of each affected node.</li>
+<li>If a node becomes unbalanced, identify the case: LL, RR, LR, or RL.</li>
+<li>Apply the required single or double rotation.</li>
+</ol>
+<p>The four cases are:</p>
+<table border="1">
+<tr><th>Case</th><th>Condition</th><th>Correction</th></tr>
+<tr><td>LL</td><td>Insertion in the left subtree of the left child.</td><td>Right rotation.</td></tr>
+<tr><td>RR</td><td>Insertion in the right subtree of the right child.</td><td>Left rotation.</td></tr>
+<tr><td>LR</td><td>Insertion in the right subtree of the left child.</td><td>Left rotation on child, then right rotation.</td></tr>
+<tr><td>RL</td><td>Insertion in the left subtree of the right child.</td><td>Right rotation on child, then left rotation.</td></tr>
+</table>
+<h4>AVL Tree Deletion</h4>
+<ol>
+<li>Delete the key using the standard BST deletion procedure.</li>
+<li>Update heights while moving back toward the root.</li>
+<li>Calculate balance factors at affected nodes.</li>
+<li>Apply the appropriate rotation whenever a node becomes unbalanced.</li>
+<li>Continue checking ancestors because deletion can affect balance at multiple levels.</li>
+</ol>
+<p>Unlike insertion, deletion may require rebalancing at more than one ancestor on the path to the root.</p>
+<h4>AVL Rotations</h4>
+<p>AVL trees use the four rotation cases: LL uses a right rotation, RR uses a left rotation, LR uses left then right, and RL uses right then left. Rotations preserve the inorder sequence, so the BST property remains valid.</p>
+<h4>Searching in AVL Trees</h4>
+<p>Searching follows the normal BST procedure: compare the target key with the current node and move left or right. Since AVL height is O(log n), search takes O(log n) time.</p>
+<h4>Time Complexity</h4>
+<table border="1"><tr><th>Operation</th><th>Time Complexity</th></tr>
+<tr><td>Search</td><td>O(log n)</td></tr>
+<tr><td>Insertion</td><td>O(log n)</td></tr>
+<tr><td>Deletion</td><td>O(log n)</td></tr>
+<tr><td>Traversal</td><td>O(n)</td></tr>
+</table>
+<h4>Applications</h4>
+<ul><li>In-memory dictionaries and ordered sets where fast lookup is important.</li><li>Applications with frequent searches and relatively fewer updates.</li><li>Systems requiring predictable logarithmic search performance.</li></ul>
+
+<h3>Red-Black Trees</h3>
+<h4>Definition and Characteristics</h4>
+<p>A <strong>Red-Black Tree</strong> is a self-balancing Binary Search Tree in which each node has a color, red or black. A set of color rules ensures that the longest root-to-leaf path is no more than twice the shortest such path, keeping the height O(log n).</p>
+<h4>Red and Black Node Properties</h4>
+<p>Each node is assigned either red or black. The color is used as balancing information; it does not affect the BST key ordering. Implementations commonly treat missing child references as black NIL leaves.</p>
+<h4>Rules of Red-Black Trees</h4>
+<ol>
+<li>Every node is either red or black.</li>
+<li>The root is black.</li>
+<li>Every NIL leaf (missing child position) is considered black.</li>
+<li>A red node cannot have a red child; therefore, no two red nodes can be adjacent on a path.</li>
+<li>Every path from a node to any descendant NIL leaf contains the same number of black nodes.</li>
+</ol>
+<h4>Insertion and Rebalancing</h4>
+<p>A new key is inserted using the normal BST procedure and the new node is initially colored red. Rebalancing then restores the color rules.</p>
+<ol>
+<li>If the new node is the root, color it black.</li>
+<li>If its parent is black, no color violation exists.</li>
+<li>If its parent is red and its uncle is red, recolor the parent and uncle black and the grandparent red, then continue upward.</li>
+<li>If its parent is red and its uncle is black, use rotations and recoloring according to the left-left, left-right, right-right, or right-left shape.</li>
+<li>Ensure the root is black.</li>
+</ol>
+<h4>Deletion and Rebalancing</h4>
+<p>Deletion first follows BST deletion. Removing a black node may reduce the black-node count on some paths, creating a temporary black-height violation often described as a double-black condition. Rebalancing uses the sibling's color and the colors of the sibling's children to choose recoloring and rotations. The process continues until the violation is resolved or reaches the root.</p>
+<h4>Rotations and Recoloring</h4>
+<p>Red-Black Trees use left and right rotations to change the local structure while preserving BST order. Recoloring changes node colors to restore the Red-Black properties. Many update cases combine rotations with recoloring.</p>
+<h4>Time Complexity</h4>
+<table border="1"><tr><th>Operation</th><th>Time Complexity</th></tr>
+<tr><td>Search</td><td>O(log n)</td></tr>
+<tr><td>Insertion</td><td>O(log n)</td></tr>
+<tr><td>Deletion</td><td>O(log n)</td></tr>
+<tr><td>Traversal</td><td>O(n)</td></tr>
+</table>
+<h4>Applications</h4>
+<ul><li>Ordered maps and sets in standard libraries.</li><li>Operating system and runtime data structures.</li><li>Applications requiring efficient search and frequent updates.</li><li>Maintaining sorted collections with guaranteed logarithmic operations.</li></ul>
+
+<h3>Other Self-Balancing Trees</h3>
+<h4>B-Trees (Introduction)</h4>
+<p>A <strong>B-Tree</strong> is a height-balanced multiway search tree in which a node can store multiple keys and have more than two children. Keys within each node are maintained in sorted order and divide the key ranges of its child subtrees. All leaves are at the same depth in the standard B-Tree structure.</p>
+<p>B-Trees reduce the height of the index by storing many keys in each node. This makes them especially useful for storage systems where reading a disk page or block is expensive. Insertions and deletions may split, merge, or redistribute nodes to preserve the tree rules.</p>
+<h4>B+ Trees (Introduction)</h4>
+<p>A <strong>B+ Tree</strong> is a balanced multiway search tree commonly used in database and file-system indexes. Internal nodes guide searches, while all records or record pointers are stored at the leaf level. Leaf nodes are commonly linked to support efficient sequential and range access.</p>
+<p>Because leaves are linked, a B+ Tree is particularly suitable for range queries, such as retrieving all keys between two values.</p>
+<h4>Comparison of Self-Balancing Trees</h4>
+<table border="1">
+<tr><th>Basis</th><th>AVL Tree</th><th>Red-Black Tree</th><th>B-Tree</th><th>B+ Tree</th></tr>
+<tr><td>Structure</td><td>Binary Search Tree.</td><td>Color-balanced Binary Search Tree.</td><td>Multiway search tree.</td><td>Multiway search tree with linked leaves in common designs.</td></tr>
+<tr><td>Balance Method</td><td>Strict height balance using rotations.</td><td>Color rules, rotations, and recoloring.</td><td>Node split, merge, and redistribution.</td><td>Node split, merge, and redistribution.</td></tr>
+<tr><td>Search Height</td><td>O(log n).</td><td>O(log n).</td><td>O(log n).</td><td>O(log n).</td></tr>
+<tr><td>Typical Strength</td><td>Very efficient lookups due to strict balance.</td><td>Efficient updates with less strict balancing.</td><td>Efficient block-oriented indexing.</td><td>Efficient indexing and range scans.</td></tr>
+<tr><td>Common Use</td><td>In-memory ordered data.</td><td>Ordered maps and sets.</td><td>Database and storage indexes.</td><td>Database indexes and range queries.</td></tr>
+</table>
+
+<h2>Efficiency of Tree Traversals and Common Tree Functions</h2>
+<h3>Introduction to Tree Efficiency</h3>
+<p>Tree efficiency depends mainly on the number of nodes, the height of the tree, the operation being performed, and whether the tree maintains balance. A traversal must visit every node, while a search in an ordered tree may visit only one root-to-leaf path.</p>
+<h3>Time Complexity and Space Complexity</h3>
+<p><strong>Time Complexity</strong> describes how the number of operations grows as the number of nodes increases. <strong>Space Complexity</strong> describes the additional memory required. Recursive functions use call-stack space; iterative traversals use explicit stacks or queues.</p>
+<h3>Tree Height and Its Effect on Performance</h3>
+<p>For operations that follow a single root-to-leaf path, time is generally O(h), where h is tree height. In a balanced search tree, h is O(log n). In a skewed tree, h can be O(n). Therefore, balancing has a direct effect on search and update performance.</p>
+<h3>Complexity of Tree Traversals</h3>
+<h4>Preorder</h4>
+<p>Preorder visits every node exactly once, so its time complexity is O(n). Recursive auxiliary space is O(h) for the call stack.</p>
+<h4>Inorder</h4>
+<p>Inorder also visits every node exactly once. Its time complexity is O(n), and recursive auxiliary space is O(h).</p>
+<h4>Postorder</h4>
+<p>Postorder visits every node exactly once, giving O(n) time and O(h) recursive stack space.</p>
+<h4>Level Order</h4>
+<p>Level order visits each node once, so its time complexity is O(n). The queue may hold up to O(w) nodes, where w is the maximum width of the tree; in the worst case this can be O(n).</p>
+<h3>Efficiency of Common Tree Functions</h3>
+<h4>Insertion</h4>
+<p>In a BST, insertion follows one root-to-leaf path, so it takes O(h) time. This is O(log n) in a balanced BST and O(n) in a skewed BST. In a general binary tree using level-order insertion, finding the first available position can take O(n).</p>
+<h4>Searching</h4>
+<p>Searching a general binary tree may require visiting all nodes, so its worst-case time is O(n). Searching a BST takes O(h), which is O(log n) when balanced and O(n) when skewed.</p>
+<h4>Deletion</h4>
+<p>BST deletion first searches for the key and then performs a constant amount of pointer changes plus, in the two-child case, a search for a successor or predecessor. Its time is O(h): O(log n) in a balanced BST and O(n) in the worst case for an unbalanced BST.</p>
+<h4>Finding Minimum and Maximum</h4>
+<p>In a BST, minimum and maximum are found by following left or right child references. The time is O(h), which is O(log n) in a balanced BST and O(n) in a skewed BST. In a min heap, the minimum is at the root in O(1); finding the maximum in a min heap may require O(n).</p>
+<h4>Finding Height</h4>
+<p>A straightforward recursive height function visits every node once, so it takes O(n) time and O(h) stack space. If height is stored and maintained as metadata, reading the stored height can take O(1), but maintaining it requires update work.</p>
+<h4>Counting Nodes</h4>
+<p>To count all nodes, recursively count the left subtree and right subtree and add one for the current node. Each node is visited once, giving O(n) time and O(h) recursive space.</p>
+<pre><code>def count_nodes(root):
+    if root is None:
+        return 0
+    return 1 + count_nodes(root.left) + count_nodes(root.right)</code></pre>
+<h4>Counting Leaf Nodes</h4>
+<p>A leaf node has no left or right child. A recursive function checks every node and increments the count when both child references are empty. Its time complexity is O(n).</p>
+<pre><code>def count_leaves(root):
+    if root is None:
+        return 0
+    if root.left is None and root.right is None:
+        return 1
+    return count_leaves(root.left) + count_leaves(root.right)</code></pre>
+<h4>Finding Tree Size</h4>
+<p>Tree size is the total number of nodes. It can be calculated using the same recursive counting method, in O(n) time and O(h) stack space.</p>
+<h4>Checking Whether a Tree is Balanced</h4>
+<p>A simple method calculates the height of each subtree separately at every node. This can take O(n²) time in a skewed tree because subtrees are measured repeatedly. A more efficient postorder method returns both height and balance status from each subtree, allowing the check to run in O(n) time.</p>
+<pre><code>def check_balanced(root):
+    # Returns (is_balanced, height); empty height is -1.
+    if root is None:
+        return True, -1
+
+    left_ok, left_height = check_balanced(root.left)
+    right_ok, right_height = check_balanced(root.right)
+
+    balanced = (left_ok and right_ok and
+                abs(left_height - right_height) &lt;= 1)
+    height = 1 + max(left_height, right_height)
+    return balanced, height</code></pre>
+<p>This function checks the common binary height-balance condition. Other tree types may use different balance definitions.</p>
+<h4>Copying a Tree</h4>
+<p>Copying a tree requires creating a new node for every original node and recursively copying its subtrees. The time complexity is O(n), and the recursive stack uses O(h) space, in addition to O(n) space for the copied tree.</p>
+<pre><code>def copy_tree(root):
+    if root is None:
+        return None
+
+    new_root = Node(root.value)
+    new_root.left = copy_tree(root.left)
+    new_root.right = copy_tree(root.right)
+    return new_root</code></pre>
+<h4>Comparing Two Trees</h4>
+<p>Two binary trees can be compared by checking whether both are empty, whether both corresponding nodes contain equal values, and whether their left and right subtrees are equal. In the worst case, every node is checked, so the time complexity is O(n) for trees of comparable size.</p>
+<pre><code>def same_tree(first, second):
+    if first is None or second is None:
+        return first is second
+
+    return (first.value == second.value and
+            same_tree(first.left, second.left) and
+            same_tree(first.right, second.right))</code></pre>
+<h3>Recursive vs Iterative Implementations</h3>
+<table border="1">
+<tr><th>Basis</th><th>Recursive Implementation</th><th>Iterative Implementation</th></tr>
+<tr><td>Method</td><td>Uses function calls to process subtrees.</td><td>Uses loops and explicit data structures where required.</td></tr>
+<tr><td>Code Style</td><td>Often shorter and closely matches the tree definition.</td><td>May require more bookkeeping.</td></tr>
+<tr><td>Memory</td><td>Uses the call stack, generally O(h).</td><td>Uses an explicit stack or queue; memory depends on the algorithm.</td></tr>
+<tr><td>Deep Trees</td><td>May encounter recursion-depth limits.</td><td>Can avoid language recursion limits.</td></tr>
+<tr><td>Typical Use</td><td>Recursive DFS, height, copying, and comparison.</td><td>Level order and iterative DFS or BST operations.</td></tr>
+</table>
+<h3>Best, Average and Worst Case Analysis</h3>
+<p><strong>Best Case</strong> describes the most favorable input or tree shape for an operation. <strong>Average Case</strong> describes expected performance under an assumed distribution of inputs. <strong>Worst Case</strong> describes the maximum work required for an input of a given size.</p>
+<p>For a plain BST, a balanced shape gives logarithmic search depth, while sorted insertion can produce a chain and linear search depth. A self-balancing BST prevents this worst-case height growth for its standard operations. Traversals still require O(n) time because every node must be visited.</p>
+<h3>Important: Time Complexity Comparison</h3>
+<table border="1">
+<tr><th>Operation</th><th>BST Average</th><th>BST Worst</th><th>Balanced BST</th></tr>
+<tr><td>Searching</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Insertion</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Deletion</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Minimum / Maximum</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Traversal</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+</table>
+<p><strong>Note:</strong> The average-case values for a plain BST assume reasonably distributed insertion orders. They are not guaranteed for every input. A balanced BST guarantees O(log n) height for search and update operations. Traversal remains O(n) because all nodes must be visited.</p>
+</body>
+</html>

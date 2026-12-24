@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Maps and Hashing</title>
+</head>
+<body>
+<h1>Introduction to Maps and Hashing</h1>
+
+<h2>Introduction to Maps and Hashing</h2>
+<h3>Definition of Maps and Hashing</h3>
+<p><strong>Map</strong> एक abstract data structure है, जो data को <strong>key-value pairs</strong> के form में store करता है। प्रत्येक key किसी एक value से associated होती है। Key की help से उस value को search, insert, update या delete किया जा सकता है। Python में <code>dict</code> map functionality provide करता है।</p>
+<p><strong>Hashing</strong> एक technique है, जिसमें किसी key को एक numeric value में convert किया जाता है। इस value को <strong>hash value</strong> कहते हैं। Hash function की help से hash table में key-value pair के लिए storage location calculate की जाती है।</p>
+<h3>Meaning of Key-Value Pairs</h3>
+<p>Key-value pair में दो parts होते हैं। <strong>Key</strong> किसी item की पहचान करती है और <strong>Value</strong> उस key से related information store करती है। उदाहरण के लिए, <code>{"name": "Aman", "age": 21}</code> में <code>"name"</code> और <code>"age"</code> keys हैं, जबकि <code>"Aman"</code> और <code>21</code> उनकी values हैं।</p>
+<h3>Need and Importance of Maps and Hashing</h3>
+<ul>
+<li>Meaningful keys की help से data को जल्दी access किया जा सकता है।</li>
+<li>यह identifiers और उनके related values के बीच relationship maintain करता है।</li>
+<li>Frequency counting, duplicate detection और membership testing को आसान बनाता है।</li>
+<li>बार-बार पूरी collection scan करने की जरूरत कम करता है।</li>
+<li>Repeated data lookup और update वाले programs में useful है।</li>
+</ul>
+<h3>Role of Maps in Data Structures</h3>
+<p>Maps unique keys और values के बीच association maintain करते हैं। List में किसी element को सामान्यतः उसके numeric index से access किया जाता है, जबकि Map में meaningful key जैसे username, roll number या product code से value प्राप्त की जा सकती है। Map एक abstract data type है। इसे Hash Table, Search Tree या किसी दूसरी suitable data structure की help से implement किया जा सकता है।</p>
+<h3>Applications in Computer Science</h3>
+<ul>
+<li>Database indexing और record lookup.</li>
+<li>Compiler में Symbol Tables.</li>
+<li>Caching और session management.</li>
+<li>Words या events की frequency count करना.</li>
+<li>Configuration settings store करना.</li>
+<li>Adjacency maps की help से Graph represent करना.</li>
+<li>यह check करना कि कोई item पहले process हुआ है या नहीं.</li>
+</ul>
+<h3>Overview of Sets, Maps and Hash Tables</h3>
+<p><strong>Set</strong> unique elements store करता है और प्रत्येक element के साथ अलग value associate नहीं करता। <strong>Map</strong> key-value pairs store करता है। <strong>Hash Table</strong> एक implementation technique है, जो hash function का use करके keys को storage slots में organize करती है। Python के <code>set</code> और <code>dict</code> hash-based collections हैं।</p>
+<table border="1">
+<tr><th>Structure</th><th>Stored Data</th><th>Main Purpose</th></tr>
+<tr><td>Set</td><td>Unique elements</td><td>Membership testing और set operations</td></tr>
+<tr><td>Map</td><td>Key-value pairs</td><td>Key की help से value retrieve करना</td></tr>
+<tr><td>Hash Table</td><td>Hash values के अनुसार arranged entries</td><td>Efficient insertion, lookup और deletion</td></tr>
+</table>
+<h3>Difference Between Linear and Hash-Based Data Structures</h3>
+<table border="1">
+<tr><th>Basis</th><th>Linear Structure</th><th>Hash-Based Structure</th></tr>
+<tr><td>Organization</td><td>Elements एक sequence में arranged होते हैं।</td><td>Keys को hashing की help से storage locations पर map किया जाता है।</td></tr>
+<tr><td>Lookup</td><td>Elements को एक-एक करके scan करना पड़ सकता है।</td><td>Hash location की help से सामान्यतः item जल्दी मिल जाता है।</td></tr>
+<tr><td>Order</td><td>अक्सर positional order follow करता है।</td><td>Storage position hashing पर depend करती है, sorted order पर नहीं।</td></tr>
+<tr><td>Typical Lookup Cost</td><td>Unsorted list में O(n).</td><td>Average O(1), worst case O(n).</td></tr>
+<tr><td>Examples</td><td>List, Array</td><td>Set, Dictionary, Hash Table</td></tr>
+</table>
+
+<h2>Sets in Python</h2>
+<h3>Definition and Introduction to Sets</h3>
+<p><strong>Set</strong> एक unordered collection है, जिसमें केवल unique और hashable elements store किए जाते हैं। यदि कोई value multiple times add की जाए, तो Set में उसकी एक ही copy रहती है। Python में Set बनाने के लिए built-in <code>set</code> type दिया गया है।</p>
+<h3>Characteristics of Sets</h3>
+<ul>
+<li>Set में प्रत्येक element unique होता है।</li>
+<li>Set mutable है, इसलिए इसमें elements add और remove किए जा सकते हैं।</li>
+<li>Set के elements hashable होने चाहिए; इसलिए list और dictionary को set element नहीं बनाया जा सकता।</li>
+<li>Set में indexing और slicing support नहीं होती।</li>
+<li>Membership testing की average time complexity O(1) होती है।</li>
+<li>Set के iteration order को sorted या fixed order नहीं मानना चाहिए।</li>
+</ul>
+<h3>Creating and Initializing Sets</h3>
+<p>Set को curly braces में comma-separated values लिखकर या <code>set()</code> function की help से create किया जा सकता है।</p>
+<pre><code>numbers = {10, 20, 30, 40}
+names = set(["Aman", "Riya", "Aman"])
+print(numbers)
+print(names)</code></pre>
+<p><strong>Output (illustrative order):</strong></p>
+<pre><code>{10, 20, 30, 40}
+{'Aman', 'Riya'}</code></pre>
+<p>यहाँ <code>"Aman"</code> दो बार दिया गया है, लेकिन Set duplicate value को automatically remove कर देता है।</p>
+<h3>Empty Set and Set Literals</h3>
+<p>Curly braces में values लिखने से Set बनता है, लेकिन केवल <code>{}</code> लिखने पर empty dictionary बनती है। Empty Set बनाने के लिए <code>set()</code> use करना जरूरी है।</p>
+<pre><code>empty_set = set()
+values = {1, 2, 3}
+print(type(empty_set))
+print(type(values))</code></pre>
+<pre><code>&lt;class 'set'&gt;
+&lt;class 'set'&gt;</code></pre>
+<h3>Accessing Set Elements</h3>
+<p>Set unordered होता है, इसलिए इसमें index की help से element access नहीं किया जा सकता। Elements को process करने के लिए <code>for</code> loop और किसी element की presence check करने के लिए <code>in</code> operator use किया जाता है।</p>
+<pre><code>colors = {"red", "green", "blue"}
+for color in colors:
+    print(color)
+
+print("red" in colors)</code></pre>
+<p>Loop सभी elements print करेगा, लेकिन उनका order बदल सकता है। Membership test का output <code>True</code> होगा।</p>
+<h3>Adding Elements</h3>
+<h4><code>add()</code></h4>
+<p><code>add()</code> method Set में एक element add करता है। यदि वही element पहले से मौजूद है, तो Set में कोई duplicate entry नहीं बनती।</p>
+<pre><code>items = {1, 2}
+items.add(3)
+items.add(2)
+print(items)</code></pre>
+<pre><code>{1, 2, 3}</code></pre>
+<h4><code>update()</code></h4>
+<p><code>update()</code> method किसी iterable जैसे List, Tuple या दूसरे Set से multiple elements add करता है।</p>
+<pre><code>items = {1, 2}
+items.update([2, 3, 4])
+print(items)</code></pre>
+<pre><code>{1, 2, 3, 4}</code></pre>
+<h3>Removing Elements</h3>
+<h4><code>remove()</code></h4>
+<p><code>remove(value)</code> specified element को Set से remove करता है। यदि element मौजूद नहीं है, तो यह <code>KeyError</code> raise करता है।</p>
+<pre><code>numbers = {10, 20, 30}
+numbers.remove(20)
+print(numbers)</code></pre>
+<pre><code>{10, 30}</code></pre>
+<h4><code>discard()</code></h4>
+<p><code>discard(value)</code> specified element मौजूद होने पर उसे remove करता है। Element absent होने पर यह कोई error raise नहीं करता।</p>
+<pre><code>numbers = {10, 20, 30}
+numbers.discard(50)
+print(numbers)</code></pre>
+<pre><code>{10, 20, 30}</code></pre>
+<h4><code>pop()</code></h4>
+<p><code>pop()</code> Set से कोई arbitrary element remove करके return करता है। Set में positional order नहीं होता, इसलिए पहले से यह assume नहीं कर सकते कि कौन-सा element remove होगा। Empty Set पर इसे call करने से <code>KeyError</code> आता है।</p>
+<pre><code>numbers = {10, 20, 30}
+removed = numbers.pop()
+print("Removed:", removed)
+print("Remaining:", numbers)</code></pre>
+<p>Removed value अलग-अलग run में अलग हो सकती है, क्योंकि Set का कोई defined positional order नहीं होता।</p>
+<h4><code>clear()</code></h4>
+<p><code>clear()</code> Set के सभी elements remove कर देता है, लेकिन Set object बना रहता है।</p>
+<pre><code>numbers = {1, 2, 3}
+numbers.clear()
+print(numbers)</code></pre>
+<pre><code>set()</code></pre>
+<h3>Set Operations</h3>
+<p>Set Operations mathematical Set Theory पर based हैं। इनकी help से दो या अधिक Sets के elements को compare और combine किया जा सकता है।</p>
+<h4>Union</h4>
+<p><strong>Union</strong> दोनों Sets के सभी unique elements return करता है। इसे <code>|</code> operator या <code>union()</code> method से perform कर सकते हैं।</p>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A | B)</code></pre><pre><code>{1, 2, 3, 4, 5}</code></pre>
+<h4>Intersection</h4>
+<p><strong>Intersection</strong> केवल उन elements को return करता है जो दोनों Sets में common हों। इसके लिए <code>&amp;</code> operator या <code>intersection()</code> method use होता है।</p>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A &amp; B)</code></pre><pre><code>{3}</code></pre>
+<h4>Difference</h4>
+<p><strong>Difference</strong> पहले Set के वे elements return करता है जो दूसरे Set में मौजूद नहीं हैं। यह operation directional होता है, इसलिए <code>A - B</code> और <code>B - A</code> का result अलग हो सकता है।</p>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A - B)</code></pre><pre><code>{1, 2}</code></pre>
+<h4>Symmetric Difference</h4>
+<p><strong>Symmetric Difference</strong> उन elements को return करता है जो किसी एक Set में हों, लेकिन दोनों में common न हों। इसके लिए <code>^</code> operator या <code>symmetric_difference()</code> method use होता है।</p>
+<pre><code>A = {1, 2, 3}
+B = {3, 4, 5}
+print(A ^ B)</code></pre><pre><code>{1, 2, 4, 5}</code></pre>
+<h3>Set Membership Testing</h3>
+<p><code>in</code> और <code>not in</code> operators check करते हैं कि कोई element Set में present है या नहीं। Hash-based implementation के कारण membership test की average time complexity O(1) होती है, जबकि worst case O(n) हो सकता है।</p>
+<pre><code>students = {"Aman", "Riya", "Neha"}
+print("Riya" in students)
+print("Karan" not in students)</code></pre><pre><code>True
+True</code></pre>
+<h3>Subsets and Supersets</h3>
+<p>यदि Set A का प्रत्येक element Set B में मौजूद है, तो A को B का <strong>Subset</strong> कहते हैं। इस स्थिति में B, A का <strong>Superset</strong> होता है। Python में <code>issubset()</code>, <code>issuperset()</code>, <code>&lt;=</code> और <code>&gt;=</code> use किए जा सकते हैं।</p>
+<pre><code>A = {1, 2}
+B = {1, 2, 3}
+print(A.issubset(B))
+print(B.issuperset(A))</code></pre><pre><code>True
+True</code></pre>
+<h3>Disjoint Sets</h3>
+<p>दो Sets <strong>Disjoint</strong> तब कहलाते हैं, जब उनमें कोई common element न हो। Python का <code>isdisjoint()</code> method check करता है कि दोनों Sets का Intersection empty है या नहीं।</p>
+<pre><code>A = {1, 2}
+B = {3, 4}
+print(A.isdisjoint(B))</code></pre><pre><code>True</code></pre>
+<h3>Frozen Sets (<code>frozenset</code>)</h3>
+<p><code>frozenset</code>, Set का immutable version है। Create होने के बाद इसमें elements add या remove नहीं किए जा सकते। यह hashable होता है, बशर्ते इसके सभी elements hashable हों। इसलिए इसे Dictionary key या किसी दूसरे Set के element के रूप में use किया जा सकता है।</p>
+<pre><code>fixed = frozenset([1, 2, 3])
+print(fixed)
+print(2 in fixed)</code></pre><pre><code>frozenset({1, 2, 3})
+True</code></pre>
+<h3>Set Comprehension</h3>
+<p><strong>Set Comprehension</strong> एक concise syntax है, जिससे किसी iterable के elements पर expression apply करके नया Set बनाया जाता है। Duplicate results automatically remove हो जाते हैं।</p>
+<pre><code>squares = {n * n for n in range(1, 6)}
+print(squares)</code></pre><pre><code>{1, 4, 9, 16, 25}</code></pre>
+<h3>Advantages and Disadvantages of Sets</h3>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Duplicate elements automatically remove हो जाते हैं।</td><td>Indexing और slicing support नहीं होती।</td></tr>
+<tr><td>Membership testing average case में fast होता है।</td><td>Elements hashable होने चाहिए।</td></tr>
+<tr><td>Mathematical Set Operations आसानी से perform होते हैं।</td><td>Sorted order की guarantee नहीं होती।</td></tr>
+<tr><td>Unique values maintain करने के लिए useful है।</td><td>Duplicate values store नहीं कर सकता।</td></tr></table>
+<h3>Applications of Sets</h3>
+<ul><li>List या records से duplicate values remove करना।</li><li>दो groups के common और different items find करना।</li><li>Check करना कि user, product या identifier मौजूद है या नहीं।</li><li>Graph traversal में visited nodes track करना।</li><li>Unique tags, categories और keywords filter करना।</li></ul>
+
+<h2>Maps and Dictionaries in Python</h2>
+<h3>Definition and Introduction to Maps</h3>
+<p><strong>Map</strong> एक collection है, जो प्रत्येक unique key को एक value के साथ associate करता है। Python में Map functionality built-in <code>dict</code> यानी Dictionary के द्वारा provide की जाती है।</p>
+<h3>Meaning of Key-Value Pairs</h3>
+<p>Key किसी entry को identify करती है, जबकि Value उससे related data store करती है। उदाहरण के लिए, Student का roll number key और उसका name value हो सकता है।</p>
+<h3>Dictionary Structure and Characteristics</h3>
+<ul><li>Dictionary data को key-value pairs में store करती है।</li><li>Keys unique और hashable होनी चाहिए।</li><li>Values किसी भी data type की हो सकती हैं और repeat भी हो सकती हैं।</li><li>Dictionary mutable होती है।</li><li>Modern Python में Dictionary insertion order preserve करती है।</li><li>Lookup, insertion और deletion की average complexity O(1), जबकि worst case O(n) होती है।</li></ul>
+<h3>Creating and Initializing Dictionaries</h3>
+<p>Dictionary को curly braces में key-value pairs लिखकर या <code>dict()</code> function की help से create किया जा सकता है।</p>
+<pre><code>student = {
+    "roll_no": 101,
+    "name": "Aman",
+    "course": "PGDCA"
+}
+print(student)</code></pre><pre><code>{'roll_no': 101, 'name': 'Aman', 'course': 'PGDCA'}</code></pre>
+<p><code>dict()</code> का एक simple example:</p>
+<pre><code>marks = dict(Math=85, English=78)
+print(marks)</code></pre><pre><code>{'Math': 85, 'English': 78}</code></pre>
+<h3>Accessing Dictionary Values</h3>
+<p>Square brackets में key देकर उसकी value access की जाती है। यदि key मौजूद नहीं है, तो <code>KeyError</code> raise होता है। जब key absent हो सकती है, तब <code>get()</code> method safer रहता है।</p>
+<pre><code>student = {"name": "Aman", "age": 21}
+print(student["name"])
+print(student.get("city", "Not available"))</code></pre><pre><code>Aman
+Not available</code></pre>
+<h3>Adding and Updating Key-Value Pairs</h3>
+<p>किसी new key को value assign करने पर नया pair add होता है। यदि key पहले से मौजूद है, तो उसकी पुरानी value update हो जाती है।</p>
+<pre><code>student = {"name": "Aman"}
+student["age"] = 21
+student["name"] = "Aman Kumar"
+print(student)</code></pre><pre><code>{'name': 'Aman Kumar', 'age': 21}</code></pre>
+<h3>Removing Dictionary Elements</h3>
+<h4><code>pop()</code></h4>
+<p><code>pop(key)</code> specified key को remove करके उसकी value return करता है। Key absent होने पर error से बचने के लिए default value भी दी जा सकती है।</p>
+<pre><code>data = {"a": 10, "b": 20}
+value = data.pop("a")
+print(value, data)</code></pre><pre><code>10 {'b': 20}</code></pre>
+<h4><code>popitem()</code></h4>
+<p><code>popitem()</code> Dictionary में सबसे last inserted key-value pair को remove करके return करता है। Empty Dictionary पर call करने से <code>KeyError</code> आता है।</p>
+<pre><code>data = {"a": 10, "b": 20}
+print(data.popitem())
+print(data)</code></pre><pre><code>('b', 20)
+{'a': 10}</code></pre>
+<h4><code>del</code></h4>
+<p><code>del</code> statement specified key की entry remove करता है। यदि key मौजूद नहीं है, तो <code>KeyError</code> आता है।</p>
+<pre><code>data = {"a": 10, "b": 20}
+del data["a"]
+print(data)</code></pre><pre><code>{'b': 20}</code></pre>
+<h4><code>clear()</code></h4>
+<p><code>clear()</code> Dictionary के सभी key-value pairs remove कर देता है।</p>
+<pre><code>data = {"a": 10, "b": 20}
+data.clear()
+print(data)</code></pre><pre><code>{}</code></pre>
+<h3>Dictionary Methods</h3>
+<h4><code>keys()</code></h4><p><code>keys()</code> Dictionary की सभी keys का dynamic view return करता है। Dictionary में changes होने पर यह view भी updated रहता है।</p>
+<pre><code>data = {"a": 1, "b": 2}
+print(data.keys())</code></pre><pre><code>dict_keys(['a', 'b'])</code></pre>
+<h4><code>values()</code></h4><p><code>values()</code> Dictionary की सभी values का dynamic view return करता है।</p>
+<pre><code>data = {"a": 1, "b": 2}
+print(data.values())</code></pre><pre><code>dict_values([1, 2])</code></pre>
+<h4><code>items()</code></h4><p><code>items()</code> key-value pairs का dynamic view return करता है। प्रत्येक pair एक Tuple के रूप में होता है।</p>
+<pre><code>data = {"a": 1, "b": 2}
+print(data.items())</code></pre><pre><code>dict_items([('a', 1), ('b', 2)])</code></pre>
+<h4><code>get()</code></h4><p><code>get()</code> specified key की value return करता है। Key absent होने पर यह <code>None</code> या दी गई default value return करता है, <code>KeyError</code> नहीं।</p>
+<pre><code>data = {"name": "Riya"}
+print(data.get("name"))
+print(data.get("age", 0))</code></pre><pre><code>Riya
+0</code></pre>
+<h4><code>update()</code></h4><p><code>update()</code> किसी दूसरी mapping या key-value pairs से entries add करता है। यदि key पहले से मौजूद है, तो उसकी value replace हो जाती है।</p>
+<pre><code>data = {"a": 1}
+data.update({"b": 2, "a": 5})
+print(data)</code></pre><pre><code>{'a': 5, 'b': 2}</code></pre>
+<h4><code>setdefault()</code></h4><p><code>setdefault()</code> key की existing value return करता है। यदि key मौजूद नहीं है, तो यह उस key को default value के साथ insert करके वही value return करता है।</p>
+<pre><code>data = {"name": "Aman"}
+result = data.setdefault("city", "Kanpur")
+print(result)
+print(data)</code></pre><pre><code>Kanpur
+{'name': 'Aman', 'city': 'Kanpur'}</code></pre>
+<h4><code>copy()</code></h4><p><code>copy()</code> Dictionary की <strong>shallow copy</strong> बनाता है। नई Dictionary अलग object होती है, लेकिन nested mutable objects की references दोनों में shared रह सकती हैं।</p>
+<pre><code>original = {"a": 1}
+duplicate = original.copy()
+duplicate["a"] = 9
+print(original)
+print(duplicate)</code></pre><pre><code>{'a': 1}
+{'a': 9}</code></pre>
+<h3>Iterating Through Dictionaries</h3>
+<p><code>for</code> loop से Dictionary iterate करने पर default रूप से keys मिलती हैं। Values के लिए <code>values()</code> और keys तथा values दोनों के लिए <code>items()</code> use करें।</p>
+<pre><code>marks = {"Math": 85, "English": 78}
+for subject, score in marks.items():
+    print(subject, score)</code></pre><pre><code>Math 85
+English 78</code></pre>
+<h3>Nested Dictionaries</h3>
+<p><strong>Nested Dictionary</strong> में किसी Dictionary की value के रूप में दूसरी Dictionary store होती है। इसका use multiple students या employees के detailed records represent करने के लिए किया जा सकता है।</p>
+<pre><code>students = {
+    101: {"name": "Aman", "marks": 85},
+    102: {"name": "Riya", "marks": 91}
+}
+print(students[102]["name"])</code></pre><pre><code>Riya</code></pre>
+<h3>Dictionary Comprehension</h3>
+<p><strong>Dictionary Comprehension</strong> एक compact syntax है, जिसकी help से iterable के elements से नई Dictionary create की जाती है। इसमें expression और optional condition use की जा सकती है।</p>
+<pre><code>squares = {n: n * n for n in range(1, 5)}
+print(squares)</code></pre><pre><code>{1: 1, 2: 4, 3: 9, 4: 16}</code></pre>
+<h3>Dictionary Keys and Hashability</h3>
+<p>Dictionary key <strong>hashable</strong> होनी चाहिए। इसका अर्थ है कि उसका hash value उसके lifetime में stable रहे और वह equality comparison support करे। Strings, integers और ऐसे Tuples जिनके सभी elements hashable हों, keys बन सकते हैं। Lists, Sets और Dictionaries mutable तथा unhashable होते हैं, इसलिए इन्हें keys नहीं बनाया जा सकता।</p>
+<pre><code>valid = {
+    "name": "Aman",
+    10: "ten",
+    (1, 2): "coordinate"
+}
+# invalid = {[1, 2]: "list key"}  # TypeError</code></pre>
+<h3>Advantages and Disadvantages of Dictionaries</h3>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Keys की help से average-case lookup fast होता है।</td><td>Keys का hashable होना जरूरी है।</td></tr>
+<tr><td>Related information को organized form में store करता है।</td><td>Hash-table management के लिए extra memory लगती है।</td></tr>
+<tr><td>Different data types और nested structures support करता है।</td><td>Worst-case operations O(n) तक जा सकते हैं।</td></tr>
+<tr><td>Modern Python में insertion order preserve करता है।</td><td>Keys को automatically sorted order में नहीं रखता।</td></tr></table>
+<h3>Applications of Dictionaries</h3>
+<ul><li>Student records और employee information maintain करना।</li><li>Configuration और application settings store करना।</li><li>Frequency counting और data grouping.</li><li>Username, ID या code से fast lookup.</li><li>JSON data और API responses represent करना।</li><li>Repeated calculations के results cache करना।</li></ul>
+
+<h2>Introduction to Hashing</h2>
+<h3>Definition of Hashing</h3>
+<p><strong>Hashing</strong> एक technique है, जिसमें Hash Function किसी key को fixed-size integer या hash code में convert करता है। Hash Table इस result की help से storage slot या index determine करती है।</p>
+<h3>Meaning and Purpose of Hashing</h3>
+<p>Hashing का मुख्य purpose searching, insertion और deletion जैसी operations को efficient बनाना है। हर बार पूरी collection के elements compare करने के बजाय Hash Table key से संभावित location calculate करती है और वहीं entry check करती है।</p>
+<h3>Working Principle of Hashing</h3>
+<ol>
+<li>एक key input के रूप में लें, जैसे Student ID.</li>
+<li>Key को Hash Function में pass करें।</li>
+<li>Hash value को valid table index में convert करें।</li>
+<li>Selected slot पर data store करें या search करें।</li>
+<li>यदि दूसरी key भी उसी slot पर map हो, तो Collision Resolution technique use करें।</li>
+</ol>
+<pre><code>        Key
+         |
+         v
+   Hash Function
+         |
+         v
+     Hash Value
+         |
+         v
+  Table Index / Slot
+         |
+         v
+    Store or Find Data</code></pre>
+<h3>Hash Functions</h3>
+<p><strong>Hash Function</strong> एक function है जो key को hash value में map करता है। इसके बाद table-specific calculation से hash value को <code>0</code> से <code>table_size - 1</code> के बीच valid index में बदला जा सकता है।</p>
+<h3>Hash Values and Hash Codes</h3>
+<p>Hash Value या Hash Code, Hash Function से प्राप्त integer होता है। अलग-अलग keys का hash value समान हो सकता है, इसलिए hash code unique होना जरूरी नहीं है। Hash code candidate location find करने में help करता है, लेकिन यह prove नहीं करता कि दो keys equal हैं।</p>
+<h3>Keys and Hash Addresses</h3>
+<p><strong>Key</strong> वह input है जिसका use किसी record को identify करने के लिए होता है। <strong>Hash Address</strong> वह table location है जो key के hash value से calculate की जाती है। उदाहरण के लिए, कोई function key <code>42</code> को slot <code>2</code> पर map कर सकता है।</p>
+<h3>Mapping Keys to Array Indexes</h3>
+<p>एक common method modulo operator का use करता है:</p>
+<p><code>index = hash(key) % table_size</code></p>
+<p>यदि table size positive है, तो यह calculation index को valid range में रखती है।</p>
+<pre><code>key = 42
+table_size = 10
+index = key % table_size
+print(index)</code></pre><pre><code>2</code></pre>
+<h3>Properties of a Good Hash Function</h3>
+<ul>
+<li><strong>Deterministic:</strong> समान key के लिए समान hashing context में समान hash value मिलनी चाहिए।</li>
+<li><strong>Uniform Distribution:</strong> Keys को table slots में जहाँ तक संभव हो evenly distribute करना चाहिए।</li>
+<li><strong>Efficient:</strong> Hash calculate करने में कम time लगना चाहिए।</li>
+<li><strong>Low Collision Tendency:</strong> अलग-अलग keys बार-बार same slot पर map नहीं होनी चाहिए।</li>
+<li><strong>Consistent with Equality:</strong> Equal keys का hash value समान होना चाहिए।</li>
+</ul>
+<h3>Deterministic Hashing</h3>
+<p>Deterministic Hash Function समान input key के लिए समान output देता है, जब hashing context समान हो। यह consistency जरूरी है, क्योंकि lookup के समय वही location calculate होनी चाहिए जहाँ entry store की गई थी। Python कुछ types, जैसे Strings, के hash values को अलग-अलग interpreter processes के बीच randomize कर सकता है; लेकिन एक process के दौरान hash consistent रहता है।</p>
+<h3>Uniform Distribution</h3>
+<p>Uniform Distribution का अर्थ है कि keys available table slots में लगभग evenly spread हों। यदि अधिकतर keys कुछ ही slots पर जमा हो जाएँ, तो collisions बढ़ेंगे। Better distribution average-case performance बनाए रखने में help करती है।</p>
+<h3>Efficiency of Hashing</h3>
+<p>यदि Hash Function keys को अच्छी तरह distribute करे और Load Factor controlled रहे, तो Hash Table operations की average time complexity O(1) हो सकती है। बहुत अधिक collisions या poor distribution होने पर worst-case complexity O(n) हो सकती है।</p>
+<h3>Applications of Hashing</h3>
+<ul><li>Dictionary, Map और Set implement करना।</li><li>Database indexes और in-memory lookup tables.</li><li>Caches और Symbol Tables.</li><li>Duplicate detection और data grouping.</li><li>Integrity checks और cryptographic applications में specialized cryptographic hash functions का use.</li></ul>
+
+<h2>Hash Functions</h2>
+<h3>Definition and Working of Hash Functions</h3>
+<p>Hash Function किसी key को input लेकर numeric hash value generate करता है। Hash Table इस value को valid index में map करती है। Function fast होना चाहिए और expected keys को table में evenly distribute करना चाहिए।</p>
+<h3>Characteristics of a Good Hash Function</h3>
+<ul><li>Same key और same hashing context के लिए deterministic होना चाहिए।</li><li>Compute करने में fast होना चाहिए।</li><li>Expected input keys को uniform तरीके से distribute करना चाहिए।</li><li>Key की useful information का use करना चाहिए।</li><li>Hashing और equality comparison के rules के साथ consistent होना चाहिए।</li></ul>
+<h3>Division Method</h3>
+<p>Division Method में key को table size से divide करके remainder लिया जाता है:</p>
+<p><code>h(k) = k mod m</code></p>
+<p>यहाँ <code>k</code> key और <code>m</code> table size है। उदाहरण के लिए, <code>k = 123</code> और <code>m = 10</code> होने पर index <code>3</code> होगा। Basic designs में suitable table size, अक्सर prime number, कुछ key patterns के लिए collisions कम करने में help कर सकता है।</p>
+<h3>Multiplication Method</h3>
+<p>Multiplication Method में key को एक constant fraction A से multiply किया जाता है। Result का fractional part लेकर उसे table size से multiply करते हैं:</p>
+<p><code>h(k) = floor(m × fractional_part(k × A))</code></p>
+<p>यहाँ <code>0 &lt; A &lt; 1</code> और <code>m</code> table slots की संख्या है। उदाहरण के लिए, <code>k = 25</code>, <code>A = 0.618</code> और <code>m = 10</code> लेने पर <code>k × A = 15.45</code> होगा। Fractional part <code>0.45</code> है, इसलिए index <code>floor(4.5) = 4</code> होगा।</p>
+<h3>Mid-Square Method</h3>
+<p>Mid-Square Method में key का square किया जाता है और उसके middle digits या bits को select करके hash address बनाया जाता है। उदाहरण के लिए, key <code>44</code> का square <code>1936</code> है। यदि बीच के दो digits <code>93</code> select करें, तो प्राप्त value को जरूरत के अनुसार valid table index में convert किया जा सकता है।</p>
+<h3>Folding Method</h3>
+<p>Folding Method में key को digits या bits के groups में divide किया जाता है। फिर इन groups को add करके result से table index निकाला जाता है। उदाहरण के लिए, <code>123456789</code> को <code>123</code>, <code>456</code> और <code>789</code> में divide करने पर sum <code>1368</code> होगा। Table size 100 हो, तो index <code>68</code> होगा।</p>
+<h3>Digit Extraction Method</h3>
+<p>Digit Extraction Method में key के कुछ selected digits को लेकर hash address बनाया जाता है। यह तब useful होता है जब selected positions की values अलग-अलग keys में पर्याप्त variation रखती हों। यदि अधिकतर keys में selected digits same हों, तो collisions बढ़ सकते हैं।</p>
+<h3>Choosing Hash Table Size</h3>
+<p>Table size का असर distribution, memory use और resizing frequency पर पड़ता है। बहुत छोटी table से Load Factor high हो जाता है और collisions बढ़ते हैं। कुछ traditional designs prime capacity use करते हैं, ताकि कुछ regular patterns कम हों। Modern implementations अपनी probing और resizing strategy के अनुसार दूसरी capacity भी choose कर सकती हैं।</p>
+<h3>Hash Function Examples</h3>
+<pre><code>def division_hash(key, table_size):
+    return key % table_size
+
+print(division_hash(123, 10))
+print(division_hash(42, 7))</code></pre><pre><code>3
+0</code></pre>
+<p>यह simple example non-negative integer keys के लिए है। Real Hash Table में different key types और collisions को भी properly handle करना पड़ता है।</p>
+<h3>Hash Function Performance</h3>
+<p>Hash Function की performance दो बातों पर depend करती है: computation cost और distribution quality. ऐसा function जो fast है लेकिन बहुत सारी keys को same slot पर भेजता है, Hash Table के लिए अच्छा नहीं है। Good design में कम computation time और expected input के लिए uniform distribution के बीच balance होना चाहिए।</p>
+
+<h2>Hash Tables</h2>
+<h3>Definition and Introduction to Hash Tables</h3>
+<p><strong>Hash Table</strong> एक data structure है, जो entries को array-like table में store करती है और key के लिए slot calculate करने हेतु Hash Function use करती है। इसका उद्देश्य key-based insertion, searching और deletion को efficient बनाना है।</p>
+<h3>Structure of a Hash Table</h3>
+<p>Hash Table में slots का collection और एक Hash Function होता है। प्रत्येक slot में entry directly store हो सकती है या Separate Chaining की स्थिति में Linked List जैसी structure रखी जा सकती है।</p>
+<h3>Hash Table Representation</h3>
+<pre><code>Key: 25
+   |
+   v
+h(25) = 25 % 7 = 4
+
+Index     Stored entry
+  0       -
+  1       -
+  2       -
+  3       -
+  4       (25, "Aman")
+  5       -
+  6       -</code></pre>
+<h3>Keys, Values and Slots</h3>
+<p><strong>Key</strong> किसी entry को identify करती है। <strong>Value</strong> उस key से associated data है। <strong>Slot</strong> Hash Table में एक storage position है। Slot में एक entry, entries की chain या slot की state बताने वाला marker हो सकता है।</p>
+<h3>Inserting Elements into Hash Tables</h3>
+<ol><li>Key-value pair input लें।</li><li>Key का hash value calculate करें।</li><li>Hash value से table index निकालें।</li><li>Slot empty हो, तो entry insert करें।</li><li>Slot occupied हो, तो selected Collision Resolution technique apply करें।</li></ol>
+<h3>Searching Elements in Hash Tables</h3>
+<ol><li>Search key input लें।</li><li>उसका hash value और table index calculate करें।</li><li>Selected slot या collision chain inspect करें।</li><li>Actual keys compare करके correct entry identify करें।</li><li>Key मिलने पर value return करें, अन्यथा key absent बताएं।</li></ol>
+<h3>Deleting Elements from Hash Tables</h3>
+<p>Deletion के लिए पहले key locate की जाती है। Separate Chaining में entry को उसकी chain से remove किया जाता है। Open Addressing में slot को सीधे never-used empty mark नहीं करना चाहिए, क्योंकि इससे आगे की search टूट सकती है। इसलिए deleted slot पर special marker <strong>Tombstone</strong> use किया जाता है।</p>
+<h3>Updating Elements</h3>
+<p>Entry update करने के लिए पहले उसकी key locate की जाती है और फिर associated value replace कर दी जाती है। कुछ Map interfaces में key मौजूद न होने पर नया entry भी insert किया जा सकता है।</p>
+<h3>Load Factor</h3>
+<p><strong>Load Factor</strong> बताता है कि Hash Table कितनी full है:</p>
+<p><code>Load Factor (α) = Number of stored entries / Number of table slots</code></p>
+<p>उदाहरण के लिए, 10 slots वाली table में 7 entries हों, तो Load Factor <code>0.7</code> होगा। High Load Factor सामान्यतः collisions बढ़ाता है, खासकर Open Addressing में।</p>
+<h3>Table Resizing</h3>
+<p>जब table बहुत full हो जाती है, तो implementation बड़ी table allocate कर सकती है और existing entries को उसमें redistribute कर सकती है। Resizing से Load Factor कम होता है और operations efficient बने रहते हैं, लेकिन इस process में extra memory और processing time लगता है।</p>
+<h3>Rehashing</h3>
+<p><strong>Rehashing</strong> का अर्थ है existing entries के लिए नई table positions calculate करना। यह सामान्यतः table resize होने या capacity बदलने पर किया जाता है। Index calculation table size पर depend करती है, इसलिए entries को नई table में दोबारा insert करना पड़ता है।</p>
+<h3>Hash Table Performance</h3>
+<table border="1"><tr><th>Operation</th><th>Average Case</th><th>Worst Case</th></tr>
+<tr><td>Search</td><td>O(1)</td><td>O(n)</td></tr><tr><td>Insert</td><td>O(1)</td><td>O(n)</td></tr><tr><td>Delete</td><td>O(1)</td><td>O(n)</td></tr></table>
+<p>ये general complexity bounds हैं। Resizing के समय एक individual insertion O(n) ले सकता है, हालांकि geometric growth policy के कारण कई insertions पर amortized average cost सामान्यतः O(1) रहती है।</p>
+<h3>Advantages and Disadvantages</h3>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Average case में key lookup बहुत fast होता है।</td><td>Collisions को handle करना पड़ता है।</td></tr><tr><td>Average case में insertion और deletion efficient होते हैं।</td><td>Worst-case operations O(n) हो सकते हैं।</td></tr><tr><td>Large key-value collections के लिए useful है।</td><td>Simple List की तुलना में extra memory लग सकती है।</td></tr><tr><td>Key-based access को support करती है।</td><td>Keys को naturally sorted order में maintain नहीं करती।</td></tr></table>
+<h3>Applications of Hash Tables</h3>
+<ul><li>Dictionary और Set implementations.</li><li>Compiler Symbol Tables.</li><li>Database indexes और caches.</li><li>Fast routing और lookup tables.</li><li>Counting और records grouping.</li></ul>
+
+<h2>Hash Collisions</h2>
+<h3>Definition of Hash Collision</h3>
+<p><strong>Hash Collision</strong> तब होता है जब दो अलग-अलग keys एक ही table index पर map हो जाती हैं। Possible keys की संख्या सामान्यतः table slots से बहुत अधिक होती है, इसलिए हर key को unique slot देना हमेशा संभव नहीं होता।</p>
+<h3>Causes of Collisions</h3>
+<ul><li>Key space का table capacity से बड़ा होना।</li><li>Hash Function द्वारा keys को unevenly distribute करना।</li><li>कई keys में similar patterns होना।</li><li>Load Factor का बहुत high हो जाना।</li></ul>
+<h3>Collision Examples</h3>
+<p>यदि Hash Function <code>h(k) = k % 10</code> है, तो key <code>25</code> और <code>35</code> दोनों का index <code>5</code> होगा। यह एक Collision है।</p>
+<h3>Impact of Collisions on Performance</h3>
+<p>Collision होने पर table को additional slots या entries inspect करनी पड़ती हैं। Collisions बढ़ने से searching, insertion और deletion slow हो सकते हैं। Worst case में किसी operation को O(n) time लग सकता है।</p>
+<h3>Collision Resolution Techniques</h3>
+<p>Collision handle करने की दो major techniques हैं: <strong>Separate Chaining</strong> और <strong>Open Addressing</strong>। Chaining में एक slot से associated multiple entries को secondary collection में रखा जाता है। Open Addressing में table के अंदर ही दूसरा available slot search किया जाता है।</p>
+<h3>Separate Chaining</h3>
+<h4>Concept and Working</h4>
+<p><strong>Separate Chaining</strong> में प्रत्येक table slot किसी collection को point करता है, जिसे सामान्यतः Linked List के रूप में implement किया जाता है। जिन keys का hash index same होता है, उन्हें उसी slot की chain में store किया जाता है।</p>
+<h4>Linked List-Based Chaining</h4>
+<pre><code>Index 0:  -
+Index 1:  (21, A) -> (31, B) -> (41, C) -> None
+Index 2:  -
+Index 3:  (13, D) -> None
+Index 4:  -</code></pre>
+<p>इस example में keys 21, 31 और 41 एक ही chain में हैं, क्योंकि selected modulo function से इनका index 1 आता है।</p>
+<h4>Insertion, Searching and Deletion</h4>
+<ul><li><strong>Insertion:</strong> पहले index calculate करें और उस slot की chain में नई entry add करें।</li><li><strong>Searching:</strong> index calculate करके उसी chain की entries में key compare करें।</li><li><strong>Deletion:</strong> chain में key locate करके उसकी entry unlink या remove करें।</li></ul>
+<h4>Advantages and Disadvantages</h4>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Table slots से अधिक entries store कर सकता है।</td><td>Links या chain structures के लिए extra memory चाहिए।</td></tr><tr><td>Deletion comparatively straightforward है।</td><td>Long chains operations को slow कर देती हैं।</td></tr><tr><td>Load Factor 1 से अधिक हो सकता है।</td><td>Linked structures में cache locality कम हो सकती है।</td></tr></table>
+<h3>Open Addressing</h3>
+<h4>Concept and Working</h4>
+<p><strong>Open Addressing</strong> में सभी entries directly Hash Table के slots में store होती हैं। यदि calculated slot occupied हो, तो <strong>Probing Sequence</strong> की help से दूसरे slots check किए जाते हैं, जब तक empty slot या required key न मिल जाए।</p>
+<h4>Linear Probing</h4>
+<p><strong>Linear Probing</strong> में collision होने पर अगला slot एक-एक करके check किया जाता है। इसका common formula है:</p>
+<p><code>h(k, i) = (h(k) + i) mod m</code></p>
+<p>यहाँ <code>i = 0, 1, 2, ...</code> और <code>m</code> table size है। यदि size 10 की table में index 5 occupied है, तो अगले checks 6, 7, 8 आदि होंगे। Table के end पर पहुँचने के बाद probing फिर index 0 से continue होती है।</p>
+<h4>Quadratic Probing</h4>
+<p><strong>Quadratic Probing</strong> में slots check करने के लिए quadratic offsets use होते हैं। इसका एक common formula है:</p>
+<p><code>h(k, i) = (h(k) + c1 × i + c2 × i²) mod m</code></p>
+<p>यह Linear Probing में बनने वाले लंबे consecutive clusters को कम करता है। लेकिन table size और constants carefully choose करने चाहिए, ताकि probe sequence पर्याप्त slots तक पहुँच सके।</p>
+<h4>Double Hashing</h4>
+<p><strong>Double Hashing</strong> में दूसरा Hash Function probing का step size determine करता है:</p>
+<p><code>h(k, i) = (h1(k) + i × h2(k)) mod m</code></p>
+<p>Second hash से non-zero step मिलना चाहिए। Step और table size relatively prime होने चाहिए, ताकि probe sequence सभी slots visit कर सके।</p>
+<h4>Advantages and Disadvantages</h4>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Linked-list nodes की जरूरत नहीं होती।</td><td>Table full होने पर performance तेजी से गिर सकती है।</td></tr><tr><td>Memory locality अच्छी हो सकती है।</td><td>Deletion के लिए special handling जरूरी है।</td></tr><tr><td>सभी entries table array में store होती हैं।</td><td>Probe sequence के कारण clustering हो सकती है।</td></tr></table>
+<h3>Other Collision Concepts</h3>
+<h4>Clustering</h4>
+<p><strong>Clustering</strong> Open Addressing Hash Table में occupied slots के groups बन जाने की स्थिति है। Clusters के कारण future probing sequences को अधिक slots check करने पड़ते हैं।</p>
+<h4>Primary Clustering</h4>
+<p><strong>Primary Clustering</strong> मुख्य रूप से Linear Probing में होती है। Consecutive occupied slots का एक block बन जाता है। नई colliding keys इसी block के आगे जुड़ सकती हैं, जिससे cluster और बड़ा होता जाता है।</p>
+<h4>Secondary Clustering</h4>
+<p><strong>Secondary Clustering</strong> तब होती है जब same initial hash value वाली keys same probe sequence follow करती हैं। Quadratic Probing primary clustering को कम करती है, लेकिन secondary clustering फिर भी हो सकती है।</p>
+<h4>Tombstones in Open Addressing</h4>
+<p><strong>Tombstone</strong> एक special marker है, जो बताता है कि किसी slot में पहले entry थी लेकिन उसे delete कर दिया गया है। Search करते समय Tombstone के आगे भी checking जारी रहती है। Insertion के समय implementation के rules के अनुसार Tombstone slot reuse किया जा सकता है। Deleted slot को completely empty मान लेने से probe sequence में आगे मौजूद key search में नहीं मिल पाएगी।</p>
+
+<h2>Hash Maps</h2>
+<h3>Definition and Introduction to Hash Maps</h3>
+<p><strong>Hash Map</strong> एक Map है जिसे Hash Table की help से implement किया जाता है। यह key-value pairs store करता है और Hash Function के द्वारा प्रत्येक key-value pair की storage location determine करता है।</p>
+<h3>Internal Working of Hash Maps</h3>
+<ol><li>Map को key और value receive होती है।</li><li>Key का hash code calculate किया जाता है।</li><li>Hash code को table index में convert किया जाता है।</li><li>Slot check करके collision होने पर उसे resolve किया जाता है।</li><li>Lookup के समय वही location calculate करके keys compare की जाती हैं और matching value find की जाती है।</li></ol>
+<h3>Hash Map Structure</h3>
+<p>Hash Map में सामान्यतः slots की table, Hash Function और collision management के लिए required information होती है। Exact internal design programming language और implementation पर depend करता है।</p>
+<h3>Key-Value Storage</h3>
+<p>प्रत्येक entry में एक key और उससे associated value store होती है। Key का use hashing और equality comparison के लिए होता है। Key मिलने पर उससे related value return की जाती है।</p>
+<h3>Insertion, Searching and Deletion</h3>
+<ul><li><strong>Insertion:</strong> Key का hash calculate करके pair को appropriate slot पर store करें और collision होने पर उसे resolve करें।</li><li><strong>Searching:</strong> Hash calculate करें, candidate entries inspect करें और keys compare करें।</li><li><strong>Deletion:</strong> Key locate करके table के search rules को preserve करते हुए entry remove करें।</li></ul>
+<h3>Handling Duplicate Keys</h3>
+<p>Map में keys unique होती हैं। यदि existing key को दोबारा insert किया जाए, तो सामान्यतः उसी key की पुरानी value replace हो जाती है; दूसरी duplicate entry नहीं बनती। अलग-अलग keys की values समान हो सकती हैं।</p>
+<h3>Handling Collisions</h3>
+<p>Hash Maps collisions handle करने के लिए Separate Chaining या Open Addressing जैसी technique use करते हैं। Actual strategy implementation पर depend करती है।</p>
+<h3>Hash Maps in Python</h3>
+<p>Python की Dictionary एक built-in hash-map-like mapping है। यह key-based access provide करती है और insertion order preserve करती है। इसके operations की average complexity O(1) तथा worst-case complexity O(n) होती है।</p>
+<h3>Dictionary as a Hash Map</h3>
+<pre><code>phone_book = {
+    "Aman": "9876543210",
+    "Riya": "9123456780"
+}
+phone_book["Neha"] = "9988776655"
+print(phone_book["Riya"])
+print("Aman" in phone_book)</code></pre><pre><code>9123456780
+True</code></pre>
+<h3>Hash Map vs Hash Table</h3>
+<table border="1"><tr><th>Basis</th><th>Hash Map</th><th>Hash Table</th></tr>
+<tr><td>Meaning</td><td>Hashing से implemented key-value mapping interface या structure.</td><td>Hash Function और slots use करने वाली hash-based storage structure.</td></tr>
+<tr><td>Focus</td><td>Keys को values के साथ associate करना।</td><td>Entries को organize करना और collisions resolve करना।</td></tr>
+<tr><td>Operations</td><td>Key के आधार पर put, get और remove.</td><td>Hash positions की help से insert, search और delete.</td></tr>
+<tr><td>Implementation</td><td>आमतौर पर Hash Table के ऊपर built होता है।</td><td>Underlying hashing structure है।</td></tr>
+</table>
+<h3>Applications of Hash Maps</h3>
+<ul><li>Phone books और contact directories.</li><li>Student और employee records.</li><li>Word-frequency counting.</li><li>Cache और session data.</li><li>Records की grouping और indexing.</li></ul>
+
+<h2>Common Problems and Approaches to Hashing</h2>
+<p>Hash-based collections उन problems में विशेष रूप से useful हैं जहाँ repeated membership checks, counting, grouping या matching करनी हो। नीचे common problems के approaches और Python examples दिए गए हैं।</p>
+<h3>Finding Duplicate Elements</h3>
+<p>Duplicate values find करने के लिए एक Set में पहले से देखे गए elements store करें। यदि कोई value पहले से Set में मिलती है, तो वह duplicate है।</p>
+<pre><code>numbers = [1, 2, 3, 2, 4, 1]
+seen = set()
+duplicates = set()
+
+for number in numbers:
+    if number in seen:
+        duplicates.add(number)
+    else:
+        seen.add(number)
+
+print(duplicates)</code></pre><pre><code>{1, 2}</code></pre>
+<h3>Counting Frequency of Elements</h3>
+<p>Frequency count करने के लिए Dictionary use करें। इसमें प्रत्येक distinct element key और उसकी frequency value होती है।</p>
+<pre><code>numbers = [2, 3, 2, 4, 3, 2]
+frequency = {}
+
+for number in numbers:
+    frequency[number] = frequency.get(number, 0) + 1
+
+print(frequency)</code></pre><pre><code>{2: 3, 3: 2, 4: 1}</code></pre>
+<h3>Finding the First Non-Repeating Element</h3>
+<p>पहले सभी elements की frequency count करें। फिर original list को order में scan करें। जिसकी frequency 1 हो, वही first non-repeating element है।</p>
+<pre><code>values = [4, 5, 1, 2, 1, 4, 5]
+count = {}
+
+for value in values:
+    count[value] = count.get(value, 0) + 1
+
+for value in values:
+    if count[value] == 1:
+        print(value)
+        break</code></pre><pre><code>2</code></pre>
+<h3>Finding the First Repeating Element</h3>
+<p>List को left to right scan करें और Set में visited values रखें। जो value पहली बार दोबारा मिले, वही first repeating element है।</p>
+<pre><code>values = [10, 5, 3, 4, 3, 5, 6]
+seen = set()
+
+for value in values:
+    if value in seen:
+        print(value)
+        break
+    seen.add(value)</code></pre><pre><code>3</code></pre>
+<h3>Checking Whether Two Lists Have Common Elements</h3>
+<p>एक List को Set में convert करें। दूसरी List के किसी भी element का उस Set में membership check करें। यदि कोई element मिल जाए, तो दोनों Lists में common element मौजूद है।</p>
+<pre><code>list_a = [1, 2, 3]
+list_b = [7, 8, 3]
+set_a = set(list_a)
+
+has_common = any(item in set_a for item in list_b)
+print(has_common)</code></pre><pre><code>True</code></pre>
+<h3>Finding Common Elements in Two Lists</h3>
+<p>दो Lists के unique common elements find करने के लिए दोनों को Set में convert करके Intersection perform करें।</p>
+<pre><code>list_a = [1, 2, 2, 3, 4]
+list_b = [2, 4, 4, 5]
+common = set(list_a) &amp; set(list_b)
+print(common)</code></pre><pre><code>{2, 4}</code></pre>
+<p>यह approach unique common values return करती है। यदि repeated occurrences भी preserve करनी हों, तो frequency-based approach use करनी होगी।</p>
+<h3>Two Sum Problem</h3>
+<p><strong>Two Sum Problem</strong> में ऐसी दो values find करनी होती हैं जिनका sum दिए गए target के बराबर हो। Dictionary में पहले से देखी गई values और उनके indexes store करके इसे efficiently solve किया जा सकता है।</p>
+<pre><code>numbers = [2, 7, 11, 15]
+target = 9
+seen = {}
+
+for index, number in enumerate(numbers):
+    needed = target - number
+    if needed in seen:
+        print(seen[needed], index)
+        break
+    seen[number] = index</code></pre><pre><code>0 1</code></pre>
+<p>इस algorithm की average time complexity O(n) और extra space complexity O(n) है।</p>
+<h3>Checking Anagrams</h3>
+<p>दो Strings Anagrams तब होती हैं जब उनमें same characters की frequency समान हो, भले ही characters का order अलग हो। Dictionary की help से character frequency count की जा सकती है।</p>
+<pre><code>def are_anagrams(first, second):
+    if len(first) != len(second):
+        return False
+
+    counts = {}
+    for char in first:
+        counts[char] = counts.get(char, 0) + 1
+
+    for char in second:
+        if char not in counts:
+            return False
+        counts[char] -= 1
+        if counts[char] &lt; 0:
+            return False
+
+    return True
+
+print(are_anagrams("listen", "silent"))</code></pre><pre><code>True</code></pre>
+<h3>Grouping Anagrams</h3>
+<p>Words को group करने के लिए common signature use किया जा सकता है, जैसे प्रत्येक word के sorted characters. जिन words का signature same होगा, वे एक ही group में store होंगे।</p>
+<pre><code>words = ["eat", "tea", "tan", "ate", "nat", "bat"]
+groups = {}
+
+for word in words:
+    key = "".join(sorted(word))
+    groups.setdefault(key, []).append(word)
+
+print(list(groups.values()))</code></pre><pre><code>[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]</code></pre>
+<h3>Finding Pair with a Given Sum</h3>
+<p>Set में पहले से देखी गई values store करें। प्रत्येक value के लिए check करें कि उसका complement यानी <code>target - value</code> पहले से Set में मौजूद है या नहीं।</p>
+<pre><code>values = [8, 4, 1, 6]
+target = 10
+seen = set()
+
+for value in values:
+    if target - value in seen:
+        print(target - value, value)
+        break
+    seen.add(value)</code></pre><pre><code>4 6</code></pre>
+<h3>Finding Missing Elements</h3>
+<p>यदि expected range पता हो, तो उस range का Set बनाकर उसमें से available values का Set subtract करें। बची हुई values missing elements होंगी।</p>
+<pre><code>values = [1, 2, 4, 6]
+expected = set(range(1, 7))
+missing = expected - set(values)
+print(sorted(missing))</code></pre><pre><code>[3, 5]</code></pre>
+<h3>Removing Duplicate Values</h3>
+<p>List को Set में convert करने से duplicate values remove हो जाती हैं। लेकिन यदि original insertion order preserve करना हो, तो <code>dict.fromkeys()</code> use कर सकते हैं।</p>
+<pre><code>values = [3, 1, 2, 1, 3]
+unique_values = list(dict.fromkeys(values))
+print(unique_values)</code></pre><pre><code>[3, 1, 2]</code></pre>
+<h3>Counting Word Frequencies</h3>
+<p>Text को words में split करके Dictionary में प्रत्येक word की frequency count की जा सकती है।</p>
+<pre><code>text = "python is easy and python is useful"
+frequency = {}
+
+for word in text.split():
+    frequency[word] = frequency.get(word, 0) + 1
+
+print(frequency)</code></pre><pre><code>{'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'useful': 1}</code></pre>
+<h3>Using Sets for Fast Membership Checking</h3>
+<p>यदि बार-बार membership checks करने हों, तो List को Set में convert करना performance improve कर सकता है। Set बनाने में average O(n) time लगता है, जबकि उसके बाद प्रत्येक membership check average O(1) time लेता है।</p>
+<pre><code>allowed_ids = {101, 102, 103, 104}
+user_id = 103
+
+if user_id in allowed_ids:
+    print("Access allowed")
+else:
+    print("Access denied")</code></pre><pre><code>Access allowed</code></pre>
+<h3>Using Dictionaries for Frequency Mapping</h3>
+<p>जब प्रत्येक distinct item के साथ उसका count या कोई calculated value associate करनी हो, तब Dictionary useful होती है। <code>get()</code> method frequency update करने का concise तरीका देता है।</p>
+<pre><code>items = ["pen", "book", "pen", "bag"]
+counts = {}
+
+for item in items:
+    counts[item] = counts.get(item, 0) + 1
+
+print(counts)</code></pre><pre><code>{'pen': 2, 'book': 1, 'bag': 1}</code></pre>
+
+<h2>Efficiency and Complexity Analysis</h2>
+<h3>Introduction to Hashing Efficiency</h3>
+<p>Hashing की efficiency को insert, search और delete operations में लगने वाले time और memory से measure किया जाता है। Good Hash Function और controlled Load Factor होने पर average-case operations O(1) होते हैं। यदि बहुत सारी keys collide करें, तो worst-case time O(n) हो सकता है।</p>
+<h3>Time Complexity of Hash Operations</h3>
+<p>Typical Hash Table में insertion, lookup और deletion की average time complexity O(1) होती है। Worst case में, यदि बहुत सारी entries inspect करनी पड़ें, तो इन operations में O(n) time लग सकता है।</p>
+<h3>Average Case and Worst Case</h3>
+<p><strong>Average-case complexity</strong> suitable key distribution और normal table behavior में expected performance बताती है। <strong>Worst-case complexity</strong> उस स्थिति का maximum work बताती है जब बहुत सारी keys एक ही chain या probe sequence में आ जाएँ।</p>
+<h3>Space Complexity</h3>
+<p>Hash Table को slots और stored entries के लिए memory चाहिए। यदि n entries store हैं, तो सामान्यतः space complexity O(n) होती है। Load Factor control करने के लिए कुछ extra capacity reserve की जाती है। Collision management structures के लिए भी additional memory लग सकती है।</p>
+<h3>Load Factor and Performance</h3>
+<p>Load Factor, stored entries और table capacity का ratio है। Separate Chaining में Load Factor बढ़ने से chains सामान्यतः लंबी होती जाती हैं। Open Addressing में high Load Factor के कारण अधिक probes करने पड़ते हैं। इसलिए performance maintain करने के लिए resizing की जाती है।</p>
+<h3>Impact of Collisions</h3>
+<p>Collisions के कारण same slot पर map हुई keys को अलग-अलग identify करने के लिए additional work करना पड़ता है। Good Hash Function, suitable table capacity और proper Collision Resolution technique इस effect को कम करने में help करते हैं।</p>
+<h3>Rehashing and Resizing Cost</h3>
+<p>Resizing के समय नई table allocate करके existing entries को दोबारा insert करना पड़ता है। n entries के लिए इस process में O(n) time लग सकता है। हालांकि geometric growth policy में एक resize महँगा हो सकता है, लेकिन लंबे sequence के insertions पर amortized insertion cost O(1) रहती है।</p>
+<h3>Hashing vs Linear Searching</h3>
+<p>Linear Search में target मिलने तक या collection खत्म होने तक elements को एक-एक करके check किया जाता है। Hashing key से possible storage location calculate करती है। Linear Search को अलग hash structure नहीं चाहिए, जबकि Hashing extra memory और setup work use करके repeated lookup को fast बनाती है।</p>
+<h3>Hash-Based Lookup vs List-Based Lookup</h3>
+<table border="1">
+<tr><th>Basis</th><th>Hash-Based Lookup</th><th>List-Based Lookup</th></tr>
+<tr><td>Method</td><td>Hash Function से candidate slot calculate करता है।</td><td>Elements को sequentially या position के आधार पर check करता है।</td></tr>
+<tr><td>Average Lookup Time</td><td>Well-designed Hash Table में O(1).</td><td>Unsorted List में O(n).</td></tr>
+<tr><td>Worst-Case Lookup Time</td><td>O(n).</td><td>Linear Search में O(n).</td></tr>
+<tr><td>Memory</td><td>Table capacity और hash management के लिए extra space चाहिए।</td><td>Elements sequence में store होते हैं और overhead comparatively कम होता है।</td></tr>
+<tr><td>Order</td><td>Keys को naturally sorted order में नहीं रखता।</td><td>Sequence का order preserve करता है।</td></tr>
+<tr><td>Best Use</td><td>Repeated key-based lookup और membership checks.</td><td>Small collections, positional access और ordered traversal.</td></tr>
+</table>
+<h3>Important: Time Complexity Comparison</h3>
+<table border="1">
+<tr><th>Operation</th><th>Average Case</th><th>Worst Case</th></tr>
+<tr><td>Set Add</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Set Search</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Set Remove</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Dictionary Insert</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Dictionary Search</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Dictionary Delete</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Hash Table Lookup</td><td>O(1)</td><td>O(n)</td></tr>
+</table>
+<p><strong>Note:</strong> ये general Hash Table complexity bounds हैं। Actual performance implementation, Hash Function, Collision Resolution strategy, key behavior और Load Factor पर depend करती है।</p>
+</body>
+</html>

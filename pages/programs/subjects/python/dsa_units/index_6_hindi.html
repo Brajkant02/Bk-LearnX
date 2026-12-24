@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Trees - Hindi-English Mixed</title>
+</head>
+<body>
+<h1>Introduction to Trees</h1>
+
+<h2>Introduction to Trees</h2>
+<h3>Definition of Tree Data Structure</h3>
+<p><strong>Tree</strong> एक non-linear, hierarchical data structure है, जो connected nodes और edges से मिलकर बनता है। इसमें data को parent-child relationship के रूप में organize किया जाता है। एक non-empty tree में एक special node होता है जिसे <strong>Root Node</strong> कहते हैं। Root के अलावा प्रत्येक node का exactly one parent होता है। Tree में कोई cycle नहीं होती।</p>
+<h3>Meaning and Importance of Trees</h3>
+<p>Tree data structure का उपयोग ऐसे data को represent करने के लिए किया जाता है जिसमें hierarchical relationship मौजूद हो। Linear data structures जैसे Array और Linked List में elements sequential order में रखे जाते हैं, जबकि Tree में information अलग-अलग levels पर arrange होती है। इससे complex relationships को समझना और manage करना आसान होता है।</p>
+<p>Trees important हैं क्योंकि इनकी सहायता से searching, sorting, indexing, priority management और hierarchical information का representation efficiently किया जा सकता है।</p>
+<h3>Characteristics of Tree Data Structures</h3>
+<ul>
+<li>Tree में nodes और edges होते हैं।</li>
+<li>एक non-empty tree में exactly one root node होता है।</li>
+<li>Root node का कोई parent नहीं होता।</li>
+<li>Root के अलावा प्रत्येक node का exactly one parent होता है।</li>
+<li>एक node के zero या अधिक child nodes हो सकते हैं।</li>
+<li>Tree में cycle नहीं होती।</li>
+<li>किसी भी दो nodes के बीच एक unique path होता है।</li>
+<li>यदि tree में n nodes हैं, तो उसमें exactly n − 1 edges होती हैं।</li>
+<li>Tree को छोटे subtrees में divide किया जा सकता है।</li>
+</ul>
+<h3>Hierarchical Data Representation</h3>
+<p>Hierarchical representation में data को parent और child levels में arrange किया जाता है। सबसे ऊपर Root होता है और उसके नीचे child nodes होते हैं। प्रत्येक child आगे अपने children रख सकता है। इस प्रकार tree एक top-to-bottom structure बनाता है।</p>
+<pre><code>             College
+            /       \
+        Science    Commerce
+        /    \        |
+      BCA    BSc     BCom</code></pre>
+<p>इस example में College root है। Science और Commerce उसके children हैं। BCA, BSc और BCom नीचे के levels पर मौजूद nodes हैं।</p>
+<h3>Linear vs Non-Linear Data Structures</h3>
+<table border="1">
+<tr><th>Basis</th><th>Linear Data Structure</th><th>Non-Linear Data Structure</th></tr>
+<tr><td>Arrangement</td><td>Elements sequential order में arrange होते हैं।</td><td>Elements hierarchical या network form में arrange होते हैं।</td></tr>
+<tr><td>Relationship</td><td>आमतौर पर एक element का अगला और पिछला element होता है।</td><td>एक node कई nodes से related हो सकता है।</td></tr>
+<tr><td>Traversal</td><td>अक्सर एक sequence में traversal होता है।</td><td>Traversal के कई possible paths हो सकते हैं।</td></tr>
+<tr><td>Examples</td><td>Array, Linked List, Stack, Queue</td><td>Tree, Graph</td></tr>
+<tr><td>Usage</td><td>Sequential data के लिए suitable।</td><td>Hierarchical और interconnected data के लिए suitable।</td></tr>
+</table>
+<h3>Applications of Trees</h3>
+<ul>
+<li><strong>File Systems:</strong> Folders और files को hierarchical structure में organize किया जाता है।</li>
+<li><strong>Database Indexing:</strong> B-Tree और B+ Tree जैसे structures records को efficiently search करने में help करते हैं।</li>
+<li><strong>Searching:</strong> Binary Search Tree में ordered data को search किया जा सकता है।</li>
+<li><strong>Priority Queues:</strong> Heap का उपयोग priority-based processing में होता है।</li>
+<li><strong>Compilers:</strong> Syntax Tree और Expression Tree programming language expressions को represent करते हैं।</li>
+<li><strong>Artificial Intelligence:</strong> Decision trees possible decisions और outcomes को represent करते हैं।</li>
+<li><strong>Networking:</strong> कुछ routing और hierarchical network structures में tree concepts उपयोग होते हैं।</li>
+</ul>
+<h3>Tree Representation in Python</h3>
+<p>Python में tree को सामान्यतः class और object की help से represent किया जाता है। Binary Tree के प्रत्येक node में data, left child और right child references होते हैं।</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+root = Node(10)
+root.left = Node(5)
+root.right = Node(15)
+
+print(root.data)
+print(root.left.data)
+print(root.right.data)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>10
+5
+15</code></pre>
+<p>यहाँ <code>root</code> एक Node object है। उसके <code>left</code> और <code>right</code> attributes दूसरे Node objects को refer करते हैं।</p>
+<h3>Real-Life Examples of Trees</h3>
+<ul>
+<li>Computer में directory और subdirectory structure।</li>
+<li>Organization chart में CEO, managers और employees।</li>
+<li>Family tree में ancestors और descendants।</li>
+<li>Website का Document Object Model (DOM)।</li>
+<li>Book की chapters और subtopics की hierarchy।</li>
+</ul>
+
+<h2>Tree Terminology and Concepts</h2>
+<p>Tree को सही तरह समझने के लिए इसके basic terms जानना आवश्यक है। नीचे दिए गए terms tree की structure, position और size को describe करते हैं।</p>
+<pre><code>                 A
+              /  |  \
+             B   C   D
+            / \      |
+           E   F     G</code></pre>
+<h3>Node</h3><p>Tree में प्रत्येक individual element को <strong>Node</strong> कहते हैं। Node में data और दूसरे nodes के references हो सकते हैं। ऊपर दिए गए tree में A, B, C, D, E, F और G सभी nodes हैं।</p>
+<h3>Root Node</h3><p>Tree का सबसे ऊपर वाला node Root Node कहलाता है। इसका कोई parent नहीं होता। Example में A root है।</p>
+<h3>Parent Node</h3><p>जिस node के नीचे एक या अधिक child nodes जुड़े होते हैं, उसे उन nodes का Parent Node कहते हैं। A, B का parent है और D, G का parent है।</p>
+<h3>Child Node</h3><p>जो node किसी दूसरे node के directly नीचे जुड़ा होता है, वह उसका Child Node कहलाता है। B, C और D, A के children हैं।</p>
+<h3>Sibling Nodes</h3><p>जिन nodes का parent same होता है, वे Sibling Nodes कहलाते हैं। B, C और D siblings हैं। E और F भी siblings हैं।</p>
+<h3>Leaf Node (External Node)</h3><p>जिस node का कोई child नहीं होता, उसे Leaf Node या External Node कहते हैं। Example में C, E, F और G leaf nodes हैं।</p>
+<h3>Internal Node</h3><p>जिस node के कम-से-कम एक child हो, उसे Internal Node कहते हैं। इस example में A, B और D internal nodes हैं। कुछ definitions में root को भी internal node माना जाता है, यदि उसका child मौजूद हो।</p>
+<h3>Edge</h3><p>दो directly connected nodes के बीच connection को Edge कहते हैं। Tree में n nodes होने पर edges की संख्या n − 1 होती है।</p>
+<h3>Path</h3><p>एक node से दूसरे node तक जाने के लिए follow किए गए connected edges के sequence को Path कहते हैं। A से F तक path A → B → F है। Path length सामान्यतः उसमें मौजूद edges की संख्या होती है, इसलिए इस path की length 2 है।</p>
+<h3>Ancestor and Descendant</h3><p>किसी node से ऊपर की direction में उसके parent, grandparent आदि सभी nodes उसके Ancestors होते हैं। उस node के नीचे आने वाले सभी nodes उसके Descendants कहलाते हैं। B के ancestor में A शामिल है; B के descendants E और F हैं।</p>
+<h3>Degree of a Node</h3><p>किसी node के direct children की संख्या उसकी Degree कहलाती है। A की degree 3, B की degree 2 और C की degree 0 है।</p>
+<h3>Degree of a Tree</h3><p>Tree में किसी भी node की maximum degree को Degree of Tree कहते हैं। दिए गए example में maximum degree 3 है।</p>
+<h3>Level of a Node</h3><p>Level node की position को root से count करता है। इस chapter में root का level 0 माना गया है और प्रत्येक child का level उसके parent से एक अधिक होता है। कुछ textbooks root का level 1 भी मानती हैं; प्रश्न हल करते समय दी गई convention follow करें।</p>
+<h3>Depth of a Node</h3><p>Root से उस node तक के path में edges की संख्या node की Depth कहलाती है। इसलिए root की depth 0 होती है।</p>
+<h3>Height of a Node</h3><p>किसी node से उसके deepest leaf descendant तक जाने वाले longest downward path में edges की संख्या उस node की Height कहलाती है। Leaf node की height 0 होती है।</p>
+<h3>Height of a Tree</h3><p>Root node की height को Height of Tree कहते हैं। इसे root से किसी deepest leaf तक की maximum number of edges के रूप में भी समझ सकते हैं।</p>
+<h3>Subtree</h3><p>किसी node और उसके सभी descendants से बना छोटा tree, उस node का Subtree कहलाता है। यदि B को root मानें, तो B, E और F मिलकर एक subtree बनाते हैं।</p>
+<h3>Forest</h3><p>एक या अधिक अलग-अलग trees के collection को Forest कहते हैं। किसी tree के root को remove करने पर उसके child subtrees एक forest बनाते हैं।</p>
+<h3>Width of a Tree</h3><p>Tree के किसी भी एक level पर मौजूद nodes की maximum संख्या को Width of Tree कहते हैं।</p>
+<h3>Tree Size</h3><p>Tree में मौजूद total nodes की संख्या उसका Size कहलाती है। ऊपर दिए गए example का size 7 है।</p>
+<h3>Balanced and Unbalanced Trees</h3><p>Balanced tree में nodes की height ऐसी maintain होती है कि operations के लिए path बहुत अधिक लंबा न हो। Unbalanced tree में एक side अधिक लंबी हो सकती है, जिससे searching और insertion धीमे हो सकते हैं। Balance की exact condition tree के प्रकार पर depend करती है।</p>
+
+<h2>Types of Trees</h2>
+<h3>General Tree</h3><p>General Tree में एक node के children की संख्या पर कोई fixed limit नहीं होती। एक node के zero, one या कई children हो सकते हैं। File directory structure इसका common example है।</p>
+<h3>Binary Tree</h3><p>Binary Tree ऐसा tree है जिसमें प्रत्येक node के maximum two children होते हैं। इन्हें Left Child और Right Child कहा जाता है। किसी node के zero, one या two children हो सकते हैं।</p>
+<h3>Full Binary Tree</h3><p>Full Binary Tree में प्रत्येक node के या तो exactly zero children होते हैं या exactly two children होते हैं। किसी node का केवल एक child नहीं होता।</p>
+<pre><code>        1
+       / \
+      2   3
+     / \
+    4   5</code></pre>
+<h3>Complete Binary Tree</h3><p>Complete Binary Tree में last level को छोड़कर सभी levels completely filled होते हैं और last level के nodes left to right fill किए जाते हैं। Heap सामान्यतः complete binary tree होता है।</p>
+<h3>Perfect Binary Tree</h3><p>Perfect Binary Tree में सभी internal nodes के exactly two children होते हैं और सभी leaf nodes same level पर होते हैं। Height h (root height 0) वाले perfect binary tree में total nodes की संख्या \(2^{h+1}-1\) होती है।</p>
+<h3>Balanced Binary Tree</h3><p>Balanced Binary Tree में left और right subtrees की heights के बीच difference नियंत्रित रहता है। AVL Tree में प्रत्येक node के लिए यह difference अधिकतम 1 होता है।</p>
+<h3>Degenerate Tree</h3><p>Degenerate Tree में प्रत्येक parent के केवल one child होता है। इसकी shape लगभग Linked List जैसी हो जाती है और height nodes की संख्या के करीब पहुँच सकती है।</p>
+<h3>Skewed Binary Tree</h3><p>Skewed Binary Tree एक ऐसा degenerate binary tree है जिसमें सभी nodes एक ही direction में जुड़े होते हैं।</p>
+<h4>Left-Skewed Tree</h4><pre><code>       10
+       /
+      8
+     /
+    6
+   /
+  4</code></pre><p>इसमें प्रत्येक node का केवल left child होता है।</p>
+<h4>Right-Skewed Tree</h4><pre><code>  10
+    \
+     12
+       \
+        14
+          \
+           16</code></pre><p>इसमें प्रत्येक node का केवल right child होता है।</p>
+<h3>N-ary Tree</h3><p>N-ary Tree में प्रत्येक node के maximum N children हो सकते हैं। उदाहरण के लिए, 3-ary tree में प्रत्येक node के अधिकतम तीन children हो सकते हैं।</p>
+<h3>Ordered and Unordered Trees</h3><p><strong>Ordered Tree</strong> में किसी node के children का क्रम महत्वपूर्ण होता है। <strong>Unordered Tree</strong> में children का relative order महत्वपूर्ण नहीं माना जाता। Binary Tree सामान्यतः ordered होता है क्योंकि left और right child अलग positions हैं।</p>
+<h3>Applications of Different Tree Types</h3>
+<table border="1">
+<tr><th>Tree Type</th><th>Common Applications</th></tr>
+<tr><td>General Tree</td><td>File systems, organization hierarchy</td></tr>
+<tr><td>Binary Tree</td><td>Expression representation, hierarchical processing</td></tr>
+<tr><td>Full / Perfect Binary Tree</td><td>Specialized mathematical structures, efficient representation</td></tr>
+<tr><td>Complete Binary Tree</td><td>Heap and priority queue</td></tr>
+<tr><td>BST</td><td>Searching and maintaining ordered data</td></tr>
+<tr><td>N-ary Tree</td><td>DOM, game trees, multi-branch hierarchy</td></tr>
+<tr><td>B-Tree / B+ Tree</td><td>Database and file-system indexing</td></tr>
+</table>
+
+<h2>Binary Trees</h2>
+<h3>Definition and Introduction</h3><p>Binary Tree एक hierarchical data structure है जिसमें प्रत्येक node के maximum two children होते हैं। इन children को left child और right child कहा जाता है। Binary Tree में एक node के एक भी child न हों, केवल एक child हो या दोनों children हों सकते हैं।</p>
+<h3>Characteristics of Binary Trees</h3>
+<ul><li>हर node के maximum two children होते हैं।</li><li>Left और right child अलग-अलग positions हैं।</li><li>Tree empty भी हो सकता है।</li><li>हर subtree स्वयं एक binary tree होता है।</li><li>Binary Tree जरूरी नहीं कि sorted हो।</li></ul>
+<h3>Structure of Binary Tree Nodes</h3>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None</code></pre>
+<p>हर node में तीन मुख्य parts होते हैं: data store करने के लिए field, left child का reference और right child का reference।</p>
+<h3>Maximum Number of Nodes</h3>
+<p>यदि root का level 0 माना जाए, तो level i पर maximum nodes \(2^i\) हो सकते हैं। Height h वाले binary tree में maximum total nodes:</p>
+<p><strong>Maximum Nodes = 2<sup>h+1</sup> − 1</strong></p>
+<p>उदाहरण: height 2 के लिए maximum nodes = 2³ − 1 = 7। Height h तक maximum nodes की यह संख्या perfect binary tree में मिलती है।</p>
+<h3>Binary Tree Representation</h3>
+<h4>Array Representation</h4>
+<p>Complete Binary Tree को array में efficiently store किया जा सकता है। यदि indexing 0 से शुरू हो और किसी node का index i हो, तो:</p>
+<ul><li>Left child index = 2i + 1</li><li>Right child index = 2i + 2</li><li>Parent index = (i − 1) // 2, यदि i &gt; 0</li></ul>
+<pre><code>Tree:          10
+              /  \
+             20   30
+            / \
+           40  50
+
+Array: [10, 20, 30, 40, 50]</code></pre>
+<p>Array representation complete trees के लिए memory-efficient है, लेकिन sparse tree में खाली positions के कारण memory waste हो सकती है।</p>
+<h4>Linked Representation</h4>
+<p>Linked representation में प्रत्येक node एक object होता है जिसमें data, left reference और right reference होते हैं। यह representation sparse और irregular binary trees के लिए flexible है।</p>
+<h3>Creating a Binary Tree</h3>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+root = Node(10)
+root.left = Node(20)
+root.right = Node(30)
+root.left.left = Node(40)
+root.left.right = Node(50)</code></pre>
+<p>इस code से 10 root वाला binary tree बनता है। 20 और 30 उसके children हैं, जबकि 40 और 50 node 20 के children हैं।</p>
+<h3>Insertion in Binary Trees</h3>
+<p>सामान्य binary tree में insertion का कोई एक universal ordering rule नहीं होता। एक common method है level-order insertion: नए node को level by level search करके पहली available left या right position पर insert किया जाता है।</p>
+<ol><li>यदि tree empty है, तो नया node root बनेगा।</li><li>Queue में root को insert करें।</li><li>Queue से एक node निकालें।</li><li>यदि उसका left child खाली है, तो वहाँ नया node insert करें; अन्यथा left child को queue में डालें।</li><li>इसी तरह right child check करें।</li><li>पहली available position मिलने पर insertion complete करें।</li></ol>
+<pre><code>from collections import deque
+
+def insert_level_order(root, value):
+    new_node = Node(value)
+    if root is None:
+        return new_node
+
+    q = deque([root])
+    while q:
+        current = q.popleft()
+        if current.left is None:
+            current.left = new_node
+            return root
+        q.append(current.left)
+
+        if current.right is None:
+            current.right = new_node
+            return root
+        q.append(current.right)</code></pre>
+<h3>Deletion in Binary Trees</h3>
+<p>General Binary Tree में deletion का एक common तरीका है: delete किए जाने वाले node को locate करें, फिर deepest rightmost node को उस position पर copy करें और deepest rightmost node को remove कर दें।</p>
+<ol><li>Target node और deepest rightmost node खोजें।</li><li>Deepest rightmost node का data target node में copy करें।</li><li>Deepest rightmost node को उसके parent से disconnect करें।</li><li>यदि root ही अकेला node है, तो root को None कर दें।</li></ol>
+<p>यह तरीका tree की complete-like shape बनाए रखने में help करता है। BST deletion के rules अलग होते हैं, जिन्हें आगे समझाया गया है।</p>
+<h3>Searching in Binary Trees</h3>
+<p>सामान्य Binary Tree में ordering property नहीं होती, इसलिए किसी value को खोजने के लिए traversal करना पड़ सकता है। Worst case में सभी n nodes check करने पड़ते हैं।</p>
+<pre><code>def search_binary_tree(root, key):
+    if root is None:
+        return False
+    if root.data == key:
+        return True
+    return (search_binary_tree(root.left, key) or
+            search_binary_tree(root.right, key))
+
+root = Node(10)
+root.left = Node(20)
+root.right = Node(30)
+print(search_binary_tree(root, 30))
+print(search_binary_tree(root, 99))</code></pre>
+<p><strong>Output:</strong></p><pre><code>True
+False</code></pre>
+<h3>Advantages and Disadvantages</h3>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Hierarchical data को naturally represent करता है।</td><td>Pointer/reference management की आवश्यकता होती है।</td></tr><tr><td>Subtrees पर recursive processing आसान होती है।</td><td>General Binary Tree में searching के लिए पूरा tree scan करना पड़ सकता है।</td></tr><tr><td>कई specialized structures जैसे BST और Heap का आधार है।</td><td>Unbalanced structure में operations inefficient हो सकते हैं।</td></tr></table>
+<h3>Applications of Binary Trees</h3><ul><li>Expression और syntax trees।</li><li>Binary Search Trees और Heaps।</li><li>Decision-making systems।</li><li>Data compression algorithms के कुछ structures।</li><li>Hierarchical data processing।</li></ul>
+
+<h2>Tree Traversals</h2>
+<h3>Definition and Importance of Tree Traversal</h3>
+<p>Tree Traversal वह process है जिसमें tree के प्रत्येक node को किसी निश्चित order में visit किया जाता है। Traversal का उपयोग data display, searching, copying, deleting और expression evaluation में होता है। सामान्य traversal में प्रत्येक node को एक बार visit किया जाता है, इसलिए time complexity O(n) होती है।</p>
+<h3>Depth-First Search (DFS)</h3>
+<p>DFS में किसी branch पर गहराई तक जाया जाता है, फिर वापस आकर दूसरी branch visit की जाती है। Binary Tree के तीन standard DFS orders Preorder, Inorder और Postorder हैं।</p>
+<h4>Preorder Traversal</h4><p>Preorder का order है: <strong>Root → Left → Right</strong>। पहले root visit होता है, फिर left subtree और अंत में right subtree।</p>
+<h4>Inorder Traversal</h4><p>Inorder का order है: <strong>Left → Root → Right</strong>। Binary Search Tree का inorder traversal values को sorted ascending order में देता है।</p>
+<h4>Postorder Traversal</h4><p>Postorder का order है: <strong>Left → Right → Root</strong>। इसमें root को दोनों subtrees visit करने के बाद process किया जाता है।</p>
+<h3>Breadth-First Search (BFS)</h3>
+<p>BFS tree को level by level visit करता है। पहले root, फिर उसके सभी children, फिर अगले level के nodes visit होते हैं। BFS में Queue का उपयोग किया जाता है।</p>
+<h4>Level Order Traversal</h4><p>Level Order Traversal, Binary Tree का BFS traversal है। यह nodes को ऊपर से नीचे और प्रत्येक level पर left से right visit करता है।</p>
+<h3>Recursive Tree Traversal</h3>
+<p>Recursive traversal में function स्वयं को left और right subtree के लिए call करता है। Base case में यदि node None हो, तो function return कर जाता है।</p>
+<pre><code>def preorder(root):
+    if root is not None:
+        print(root.data, end=" ")
+        preorder(root.left)
+        preorder(root.right)
+
+def inorder(root):
+    if root is not None:
+        inorder(root.left)
+        print(root.data, end=" ")
+        inorder(root.right)
+
+def postorder(root):
+    if root is not None:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.data, end=" ")</code></pre>
+<h3>Iterative Tree Traversal</h3>
+<p>Iterative traversal में recursion की जगह explicit Stack या Queue का उपयोग किया जाता है। इससे function call stack पर निर्भरता कम होती है और traversal का control स्पष्ट रहता है।</p>
+<h3>Traversal Using Stack</h3>
+<p>Preorder का iterative version Stack से किया जा सकता है। Stack LIFO (Last In, First Out) principle follow करता है। Right child को पहले push किया जाता है ताकि left child पहले process हो।</p>
+<pre><code>def preorder_iterative(root):
+    if root is None:
+        return
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        print(node.data, end=" ")
+        if node.right is not None:
+            stack.append(node.right)
+        if node.left is not None:
+            stack.append(node.left)</code></pre>
+<h3>Traversal Using Queue</h3>
+<p>Level order traversal के लिए Queue का उपयोग होता है। Queue FIFO (First In, First Out) principle follow करती है।</p>
+<pre><code>from collections import deque
+
+def level_order(root):
+    if root is None:
+        return
+    q = deque([root])
+    while q:
+        node = q.popleft()
+        print(node.data, end=" ")
+        if node.left is not None:
+            q.append(node.left)
+        if node.right is not None:
+            q.append(node.right)</code></pre>
+<h3>Step-by-Step Traversal Examples</h3>
+<p>इस tree को consider करें:</p>
+<pre><code>          1
+         / \
+        2   3
+       / \   \
+      4   5   6</code></pre>
+<table border="1"><tr><th>Traversal</th><th>Visit Order</th><th>Explanation</th></tr>
+<tr><td>Preorder</td><td>1, 2, 4, 5, 3, 6</td><td>Root, फिर left subtree, फिर right subtree।</td></tr>
+<tr><td>Inorder</td><td>4, 2, 5, 1, 3, 6</td><td>Left subtree, root, फिर right subtree।</td></tr>
+<tr><td>Postorder</td><td>4, 5, 2, 6, 3, 1</td><td>Left subtree, right subtree, फिर root।</td></tr>
+<tr><td>Level Order</td><td>1, 2, 3, 4, 5, 6</td><td>Level by level, left to right।</td></tr></table>
+<p>यदि ऊपर दिए गए recursive functions को इस tree पर चलाया जाए, तो वे table में दिए गए respective sequences produce करेंगे।</p>
+<h3>Applications of Tree Traversals</h3><ul><li>Preorder: tree की copy या prefix expression generation।</li><li>Inorder: BST values को sorted order में प्राप्त करना।</li><li>Postorder: tree delete करना और postfix expression evaluation।</li><li>Level Order: level-wise printing और shortest-level exploration।</li></ul>
+
+<h2>Binary Search Trees (BST)</h2>
+<h3>Definition and Introduction to BST</h3>
+<p><strong>Binary Search Tree (BST)</strong> एक binary tree है जिसमें प्रत्येक node के लिए ordering rule follow होता है। सामान्य convention के अनुसार node की left subtree में उससे छोटी values और right subtree में उससे बड़ी values रखी जाती हैं। Duplicate values को handle करने की policy implementation में separately define की जाती है।</p>
+<h3>Characteristics of Binary Search Trees</h3><ul><li>हर node के maximum two children होते हैं।</li><li>Left subtree की values node से छोटी होती हैं।</li><li>Right subtree की values node से बड़ी होती हैं।</li><li>Left और right subtrees स्वयं BST होते हैं।</li><li>Inorder traversal sorted order देता है।</li></ul>
+<h3>BST Ordering Property</h3>
+<pre><code>             50
+           /    \
+         30      70
+        /  \    /  \
+       20  40  60  80</code></pre>
+<p>इस tree में 50 से छोटी values left side और 50 से बड़ी values right side में हैं। यही rule प्रत्येक subtree पर भी लागू होता है।</p>
+<h3>Structure of BST Nodes</h3><pre><code>class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None</code></pre>
+<h3>Creating a Binary Search Tree</h3>
+<p>Values 50, 30, 70, 20, 40, 60 और 80 को इसी क्रम में insert करने पर ऊपर दिखाया गया BST बनता है। पहली value root बनती है और अगली values comparison के आधार पर left या right जाती हैं।</p>
+<h3>Searching in BST</h3>
+<ol><li>Root से start करें।</li><li>यदि current node की key, search key के बराबर है, तो value मिल गई।</li><li>यदि search key छोटी है, तो left subtree में जाएँ।</li><li>यदि search key बड़ी है, तो right subtree में जाएँ।</li><li>यदि None तक पहुँच जाएँ, तो key मौजूद नहीं है।</li></ol>
+<pre><code>def search(root, key):
+    current = root
+    while current is not None:
+        if key == current.key:
+            return True
+        elif key &lt; current.key:
+            current = current.left
+        else:
+            current = current.right
+    return False</code></pre>
+<h3>Insertion in BST</h3>
+<p>BST insertion में नए key को comparisons के आधार पर उस खाली position तक ले जाया जाता है जहाँ ordering property बनी रहे।</p>
+<pre><code>def insert(root, key):
+    if root is None:
+        return Node(key)
+    if key &lt; root.key:
+        root.left = insert(root.left, key)
+    elif key &gt; root.key:
+        root.right = insert(root.right, key)
+    return root
+
+root = None
+for value in [50, 30, 70, 20, 40, 60, 80]:
+    root = insert(root, value)</code></pre>
+<p>यह implementation duplicate keys को insert नहीं करती।</p>
+<h3>Deletion in BST</h3>
+<p>BST deletion में तीन cases होते हैं। Deletion के बाद भी BST ordering property maintain रहनी चाहिए।</p>
+<h4>Deleting a Leaf Node</h4><p>Leaf node का कोई child नहीं होता। उसे सीधे उसके parent के संबंधित reference को None करके remove किया जा सकता है।</p>
+<h4>Deleting a Node with One Child</h4><p>यदि node का केवल एक child है, तो उस node को उसके child से replace कर दिया जाता है। इससे child अपने grandparent के साथ जुड़ जाता है।</p>
+<h4>Deleting a Node with Two Children</h4><p>यदि node के दो children हैं, तो उसे उसके inorder successor (right subtree की minimum value) या inorder predecessor (left subtree की maximum value) से replace किया जा सकता है। फिर successor/predecessor को उसकी original position से delete किया जाता है।</p>
+<pre><code>def find_min(node):
+    while node.left is not None:
+        node = node.left
+    return node
+
+def delete(root, key):
+    if root is None:
+        return None
+
+    if key &lt; root.key:
+        root.left = delete(root.left, key)
+    elif key &gt; root.key:
+        root.right = delete(root.right, key)
+    else:
+        if root.left is None:
+            return root.right
+        if root.right is None:
+            return root.left
+
+        successor = find_min(root.right)
+        root.key = successor.key
+        root.right = delete(root.right, successor.key)
+
+    return root</code></pre>
+<h3>Minimum and Maximum Values</h3><p>BST में minimum value पाने के लिए root से लगातार left child की ओर जाते हैं। Maximum value पाने के लिए लगातार right child की ओर जाते हैं।</p>
+<pre><code>def minimum(root):
+    if root is None:
+        return None
+    while root.left is not None:
+        root = root.left
+    return root.key
+
+def maximum(root):
+    if root is None:
+        return None
+    while root.right is not None:
+        root = root.right
+    return root.key</code></pre>
+<h3>Finding Inorder Predecessor</h3><p>किसी node का Inorder Predecessor वह सबसे बड़ी value है जो उस node से छोटी हो। यदि left subtree मौजूद है, तो predecessor left subtree का maximum node होता है। अन्यथा parent chain में ऐसा पहला ancestor खोजते हैं जहाँ current node right side से आया हो।</p>
+<h3>Finding Inorder Successor</h3><p>Inorder Successor वह सबसे छोटी value है जो current node से बड़ी हो। यदि right subtree मौजूद है, तो successor right subtree का minimum node होता है। अन्यथा parent chain में ऐसा पहला ancestor खोजते हैं जहाँ current node left side से आया हो।</p>
+<h3>Finding the Height of BST</h3><p>BST की height निकालने के लिए left और right subtree की heights निकालकर उनमें से maximum में 1 add किया जाता है। यहाँ empty tree की height −1 और leaf की height 0 मानी गई है।</p>
+<pre><code>def height(root):
+    if root is None:
+        return -1
+    return 1 + max(height(root.left), height(root.right))</code></pre>
+<h3>Recursive BST Operations</h3><p>Recursive operations में function current node पर काम करता है और आवश्यकतानुसार left या right subtree पर स्वयं को call करता है। Insertion और deletion के code ऊपर दिए गए हैं। Recursive approach concise होती है, लेकिन बहुत skewed tree में recursion depth बढ़ सकती है।</p>
+<h3>Iterative BST Operations</h3><p>Iterative searching और insertion loop से किए जा सकते हैं। ऊपर दिया गया <code>search()</code> function iterative है। Iterative insertion का example:</p>
+<pre><code>def insert_iterative(root, key):
+    new_node = Node(key)
+    if root is None:
+        return new_node
+
+    current = root
+    parent = None
+    while current is not None:
+        parent = current
+        if key &lt; current.key:
+            current = current.left
+        elif key &gt; current.key:
+            current = current.right
+        else:
+            return root
+
+    if key &lt; parent.key:
+        parent.left = new_node
+    else:
+        parent.right = new_node
+    return root</code></pre>
+<h3>Advantages and Disadvantages</h3>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Average case में searching, insertion और deletion O(log n) हो सकते हैं।</td><td>Unbalanced BST में operations O(n) तक धीमे हो सकते हैं।</td></tr><tr><td>Inorder traversal sorted values देता है।</td><td>Balancing maintain न हो तो performance गिरती है।</td></tr><tr><td>Minimum और maximum efficiently मिल सकते हैं।</td><td>Array की तुलना में references के लिए extra memory चाहिए।</td></tr></table>
+<h3>Applications of Binary Search Trees</h3><ul><li>Dynamic sorted data maintain करना।</li><li>Dictionary और set जैसी data structures implement करना।</li><li>Range queries और ordered traversal।</li><li>ऐसे applications जहाँ data insert और search दोनों होता है।</li></ul>
+
+<h2>Heaps</h2>
+<h3>Definition and Introduction to Heaps</h3><p><strong>Heap</strong> एक specialized tree-based data structure है जो सामान्यतः complete binary tree होता है और heap order property follow करता है। Heap का मुख्य उपयोग highest-priority या lowest-priority element को efficiently access करने में होता है।</p>
+<h3>Characteristics of Heap Data Structure</h3><ul><li>Heap complete binary tree होता है।</li><li>यह heap order property follow करता है।</li><li>Root पर minimum या maximum element होता है।</li><li>Heap पूर्ण रूप से sorted नहीं होता।</li><li>Array representation इसके लिए efficient होती है।</li></ul>
+<h3>Complete Binary Tree Property</h3><p>Heap के सभी levels, last level को छोड़कर, completely filled होते हैं। Last level के nodes left to right fill होते हैं। इस property से array में nodes store करना आसान होता है।</p>
+<h3>Heap Order Property</h3><p>Min Heap में parent की value उसके children से छोटी या बराबर होती है। Max Heap में parent की value उसके children से बड़ी या बराबर होती है। यह property प्रत्येक parent-child relationship पर लागू होती है।</p>
+<h3>Types of Heaps</h3>
+<h4>Min Heap</h4><p>Min Heap में smallest element root पर होता है। प्रत्येक parent की value उसके children से कम या बराबर होती है।</p>
+<pre><code>        5
+       / \
+      9   8
+     / \
+    15  12</code></pre>
+<h4>Max Heap</h4><p>Max Heap में largest element root पर होता है। प्रत्येक parent की value उसके children से अधिक या बराबर होती है।</p>
+<pre><code>        50
+       /  \
+      30   40
+     / \
+    10  20</code></pre>
+<h3>Heap Representation Using Arrays</h3><p>Complete Binary Tree होने के कारण heap को array में store किया जाता है। 0-based indexing के लिए node index i पर हो तो उसके parent और children के formulas हैं:</p>
+<ul><li>Parent: (i − 1) // 2</li><li>Left child: 2i + 1</li><li>Right child: 2i + 2</li></ul>
+<h3>Parent and Child Index Relationships</h3><p>उदाहरण के लिए array <code>[5, 9, 8, 15, 12]</code> में index 0 पर 5 है। उसके children indices 1 और 2 पर 9 और 8 हैं। Index 1 के children indices 3 और 4 पर 15 और 12 हैं।</p>
+<h3>Insertion in Heap</h3><ol><li>नए element को array के अंत में insert करें।</li><li>उसकी तुलना parent से करें।</li><li>Min Heap में यदि child, parent से छोटा हो तो दोनों swap करें।</li><li>यह process तब तक repeat करें जब तक heap order property restore न हो जाए या root तक न पहुँच जाएँ।</li></ol>
+<h3>Deletion from Heap</h3><p>Heap में सामान्यतः root element delete किया जाता है। Root को last element से replace करें, last position remove करें और फिर down-heap करके heap order property restore करें।</p>
+<h3>Heapify Operation</h3><p>Heapify वह process है जिसमें किसी node और उसके subtrees के बीच heap order property restore की जाती है। Min Heap में parent को smallest child के साथ swap किया जाता है, यदि parent बड़ा हो।</p>
+<h3>Building a Heap</h3><p>Array के सभी elements से heap बनाने के लिए bottom-up heap construction किया जा सकता है। Last non-leaf node से शुरू करके root तक reverse order में heapify किया जाता है। इस method की time complexity O(n) होती है।</p>
+<h3>Up-Heap and Down-Heap Operations</h3><p><strong>Up-Heap (Sift-Up):</strong> Insertion के बाद नए element को parent के साथ ऊपर move किया जाता है जब तक order property सही न हो जाए। <strong>Down-Heap (Sift-Down):</strong> Root replacement या heapify के बाद element को appropriate child के साथ नीचे move किया जाता है।</p>
+<h3>Heap Traversal</h3><p>Heap को array order में read किया जा सकता है। Tree traversal जैसे level order, preorder, inorder और postorder भी लागू किए जा सकते हैं, लेकिन इन traversals से sorted order जरूरी नहीं मिलता।</p>
+<h3>Heap Implementation in Python</h3>
+<pre><code>class MinHeap:
+    def __init__(self):
+        self.data = []
+
+    def insert(self, value):
+        self.data.append(value)
+        i = len(self.data) - 1
+        while i &gt; 0:
+            parent = (i - 1) // 2
+            if self.data[parent] &lt;= self.data[i]:
+                break
+            self.data[parent], self.data[i] = self.data[i], self.data[parent]
+            i = parent
+
+    def remove_min(self):
+        if not self.data:
+            return None
+        if len(self.data) == 1:
+            return self.data.pop()
+
+        result = self.data[0]
+        self.data[0] = self.data.pop()
+        i = 0
+        n = len(self.data)
+
+        while True:
+            left = 2 * i + 1
+            right = 2 * i + 2
+            smallest = i
+            if left &lt; n and self.data[left] &lt; self.data[smallest]:
+                smallest = left
+            if right &lt; n and self.data[right] &lt; self.data[smallest]:
+                smallest = right
+            if smallest == i:
+                break
+            self.data[i], self.data[smallest] = self.data[smallest], self.data[i]
+            i = smallest
+        return result
+
+heap = MinHeap()
+for x in [20, 5, 15, 2]:
+    heap.insert(x)
+print(heap.data)
+print(heap.remove_min())
+print(heap.data)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[2, 5, 15, 20]
+2
+[5, 20, 15]</code></pre>
+<h3>Python heapq Module</h3><p>Python का built-in <code>heapq</code> module min-heap operations provide करता है। इसमें heap को सामान्य Python list के रूप में represent किया जाता है।</p>
+<pre><code>import heapq
+
+numbers = [20, 5, 15, 2]
+heapq.heapify(numbers)
+print(numbers)
+heapq.heappush(numbers, 1)
+print(heapq.heappop(numbers))
+print(numbers[0])</code></pre>
+<p><strong>Output (heap list का internal arrangement implementation के अनुसार heap property maintain करता है):</strong></p><pre><code>[2, 5, 15, 20]
+1
+2</code></pre>
+<p><code>heapq</code> में <code>heappush()</code> insertion और <code>heappop()</code> minimum removal करता है। Maximum priority queue के लिए values को negative form में store करने की common technique उपयोग की जा सकती है।</p>
+<h3>Applications of Heaps</h3><ul><li>Priority Queue implementation।</li><li>Heap Sort algorithm।</li><li>Dijkstra और Prim जैसे graph algorithms में priority handling।</li><li>Task scheduling और event simulation।</li><li>Top-K largest या smallest elements निकालना।</li></ul>
+<h3>Advantages and Disadvantages</h3><table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Root पर minimum/maximum O(1) में मिलता है।</td><td>Arbitrary element search सामान्यतः O(n) होता है।</td></tr><tr><td>Insertion और root deletion O(log n) होते हैं।</td><td>पूरी तरह sorted order maintain नहीं करता।</td></tr><tr><td>Array representation memory-efficient है।</td><td>किसी arbitrary node को update करना extra index management मांग सकता है।</td></tr></table>
+
+<h2>Self-Balancing Trees</h2>
+<h3>Definition and Introduction</h3><p>Self-Balancing Tree ऐसा search tree है जो insertion और deletion के बाद अपनी height को नियंत्रित रखने के लिए automatic adjustments करता है। इन adjustments में rotations और कभी-कभी recoloring शामिल होते हैं। AVL Tree और Red-Black Tree इसके प्रमुख examples हैं।</p>
+<h3>Need for Self-Balancing Trees</h3><p>सामान्य BST में यदि values sorted order में insert हों, तो tree skewed बन सकता है। ऐसी स्थिति में searching, insertion और deletion O(n) तक पहुँच सकते हैं। Self-balancing trees height को O(log n) के आसपास रखते हैं, जिससे operations efficient रहते हैं।</p>
+<h3>Balanced vs Unbalanced BST</h3>
+<table border="1"><tr><th>Balanced BST</th><th>Unbalanced BST</th></tr><tr><td>Height सामान्यतः O(log n) होती है।</td><td>Height O(n) तक हो सकती है।</td></tr><tr><td>Search, insert और delete efficient रहते हैं।</td><td>Operations linked list जैसे slow हो सकते हैं।</td></tr><tr><td>Balancing rules और rotations लागू हो सकते हैं।</td><td>कोई automatic balancing आवश्यक नहीं।</td></tr></table>
+<h3>Height Balance Concept</h3><p>Height balance का अर्थ है कि किसी node के left और right subtrees की heights के बीच difference निर्धारित सीमा में रहे। AVL में यह difference −1, 0 या +1 होना चाहिए। Red-Black Tree balance को अलग color और black-height rules से maintain करता है।</p>
+<h3>Rotations in Trees</h3><p>Rotation एक local restructuring operation है जो BST ordering property को preserve करते हुए tree की shape बदलता है। Rotation के बाद inorder sequence समान रहती है।</p>
+<h4>Left Rotation</h4><p>Left Rotation तब होती है जब किसी node का right side भारी हो। Right child ऊपर आता है और original node उसके left child के रूप में नीचे जाता है।</p>
+<pre><code>      x                 y
+       \               / \
+        y     →       x   C
+       / \             \
+      B   C             B</code></pre>
+<h4>Right Rotation</h4><p>Right Rotation में left child ऊपर आता है और original node उसके right child के रूप में नीचे जाता है।</p>
+<pre><code>          y             x
+         /             / \
+        x      →      A   y
+       / \               /
+      A   B             B</code></pre>
+<h4>Left-Right Rotation</h4><p>Left-Right (LR) case में node का left subtree right-heavy होता है। पहले left child पर Left Rotation और फिर unbalanced node पर Right Rotation की जाती है।</p>
+<h4>Right-Left Rotation</h4><p>Right-Left (RL) case में node का right subtree left-heavy होता है। पहले right child पर Right Rotation और फिर unbalanced node पर Left Rotation की जाती है।</p>
+
+<h3>AVL Trees</h3>
+<h4>Definition and Characteristics</h4><p>AVL Tree एक self-balancing Binary Search Tree है। इसका नाम inventors Adelson-Velsky और Landis के नाम पर रखा गया है। AVL Tree प्रत्येक node पर height difference को अधिकतम 1 रखता है।</p>
+<ul><li>यह BST ordering property follow करता है।</li><li>हर node का balance factor −1, 0 या +1 होना चाहिए।</li><li>Insertion और deletion के बाद आवश्यकता पड़ने पर rotations होती हैं।</li><li>Search, insertion और deletion O(log n) time में किए जा सकते हैं।</li></ul>
+<h4>Balance Factor</h4><p>Balance Factor किसी node के left और right subtree heights का difference है। इस chapter में:</p>
+<p><strong>Balance Factor = Height(Left Subtree) − Height(Right Subtree)</strong></p>
+<p>AVL node balanced है यदि उसका balance factor −1, 0 या +1 हो। यदि factor +1 से अधिक या −1 से कम हो, तो rebalancing आवश्यक है।</p>
+<h4>AVL Tree Insertion</h4><ol><li>नए key को normal BST insertion की तरह insert करें।</li><li>Inserted node से root की ओर वापस आते हुए heights update करें।</li><li>हर ancestor का balance factor calculate करें।</li><li>यदि कोई node unbalanced हो, तो LL, RR, LR या RL case identify करें।</li><li>Required rotation apply करें और updated root return करें।</li></ol>
+<h4>AVL Tree Deletion</h4><ol><li>Key को normal BST deletion rules से delete करें।</li><li>Ancestors की heights update करें।</li><li>Balance factor check करें।</li><li>Unbalanced nodes पर appropriate rotation करें।</li><li>Root तक balance check जारी रखें, क्योंकि deletion के बाद कई ancestors unbalanced हो सकते हैं।</li></ol>
+<h4>AVL Rotations</h4>
+<table border="1"><tr><th>Case</th><th>Condition</th><th>Correction</th></tr>
+<tr><td>LL</td><td>Left child का left subtree heavy।</td><td>Unbalanced node पर Right Rotation।</td></tr>
+<tr><td>RR</td><td>Right child का right subtree heavy।</td><td>Unbalanced node पर Left Rotation।</td></tr>
+<tr><td>LR</td><td>Left child का right subtree heavy।</td><td>Left child पर Left Rotation, फिर node पर Right Rotation।</td></tr>
+<tr><td>RL</td><td>Right child का left subtree heavy।</td><td>Right child पर Right Rotation, फिर node पर Left Rotation।</td></tr></table>
+<h4>Searching in AVL Trees</h4><p>AVL Tree में searching normal BST की तरह होती है। Key छोटी हो तो left और बड़ी हो तो right subtree में जाते हैं। AVL की controlled height के कारण search O(log n) होता है।</p>
+<h4>Time Complexity</h4><table border="1"><tr><th>Operation</th><th>Time Complexity</th></tr><tr><td>Search</td><td>O(log n)</td></tr><tr><td>Insertion</td><td>O(log n)</td></tr><tr><td>Deletion</td><td>O(log n)</td></tr><tr><td>Traversal</td><td>O(n)</td></tr></table>
+<h4>Applications</h4><ul><li>ऐसे in-memory applications जहाँ frequent searching होती है।</li><li>Ordered dictionaries और lookup systems।</li><li>ऐसे systems जहाँ search performance को बहुत consistent रखना आवश्यक हो।</li></ul>
+
+<h3>Red-Black Trees</h3>
+<h4>Definition and Characteristics</h4><p>Red-Black Tree एक self-balancing BST है जिसमें प्रत्येक node को Red या Black color दिया जाता है। Color rules tree की height को नियंत्रित करते हैं। यह AVL की तुलना में कुछ कम strict balance रखता है, इसलिए updates के दौरान rotations की संख्या अक्सर कम हो सकती है।</p>
+<h4>Red and Black Node Properties</h4><ul><li>हर node या तो Red होती है या Black।</li><li>Root हमेशा Black होता है।</li><li>सभी NIL/NULL leaves को Black माना जाता है।</li><li>Red node का child Red नहीं हो सकता।</li><li>किसी node से उसके descendant NIL leaves तक हर path में Black nodes की संख्या समान होती है।</li></ul>
+<h4>Rules of Red-Black Trees</h4><p>ऊपर दिए गए color rules के कारण tree की longest root-to-leaf path, shortest path की तुलना में अधिकतम लगभग दोगुनी हो सकती है। इसी bound से height O(log n) रहती है। BST ordering property भी हमेशा maintain रहती है।</p>
+<h4>Insertion and Rebalancing</h4><ol><li>नए key को BST की तरह insert करें।</li><li>नए node को सामान्यतः Red color दें।</li><li>यदि parent Black है, तो properties valid रहती हैं।</li><li>यदि parent Red है, तो Red-Red violation होता है। Uncle के color के अनुसार recoloring या rotations करें।</li><li>अंत में root को Black रखें।</li></ol>
+<h4>Deletion and Rebalancing</h4><p>Deletion में BST deletion की तरह node remove या replace किया जाता है। यदि Black node remove होने से किसी path की black-height कम हो जाए, तो double-black जैसी conceptual स्थिति बनती है। Sibling और उसके children के colors के आधार पर recoloring तथा rotations करके properties restore की जाती हैं।</p>
+<h4>Rotations and Recoloring</h4><p>Rotations tree की shape बदलती हैं और Recoloring nodes के colors बदलती है। Red-Black insertion और deletion में इन दोनों operations का combination उपयोग होता है। Rotations BST order को preserve करती हैं, जबकि recoloring black-height और red-parent rules को restore करने में help करती है।</p>
+<h4>Time Complexity</h4><table border="1"><tr><th>Operation</th><th>Time Complexity</th></tr><tr><td>Search</td><td>O(log n)</td></tr><tr><td>Insertion</td><td>O(log n)</td></tr><tr><td>Deletion</td><td>O(log n)</td></tr><tr><td>Traversal</td><td>O(n)</td></tr></table>
+<h4>Applications</h4><ul><li>Ordered maps और sets के implementations।</li><li>Operating systems और standard libraries में ordered data management।</li><li>ऐसे applications जहाँ search और update दोनों frequent हों।</li></ul>
+
+<h3>Other Self-Balancing Trees</h3>
+<h4>B-Trees (Introduction)</h4><p>B-Tree एक balanced multiway search tree है जिसमें एक node में multiple keys और multiple children हो सकते हैं। सभी leaf nodes समान depth पर होते हैं। B-Tree disk-based storage और database indexing के लिए उपयोगी है क्योंकि एक node में कई keys रखने से tree की height कम रहती है और disk access कम हो सकते हैं।</p>
+<h4>B+ Trees (Introduction)</h4><p>B+ Tree, B-Tree का variation है। इसमें actual records या record pointers सामान्यतः leaf nodes में रखे जाते हैं, जबकि internal nodes search keys रखते हैं। Leaf nodes अक्सर linked होते हैं, जिससे range queries और sequential access efficient बनते हैं।</p>
+<h4>Comparison of Self-Balancing Trees</h4>
+<table border="1"><tr><th>Tree</th><th>Structure / Balance Rule</th><th>Typical Use</th></tr>
+<tr><td>AVL Tree</td><td>हर node का balance factor −1, 0 या +1।</td><td>Search-heavy in-memory data।</td></tr>
+<tr><td>Red-Black Tree</td><td>Color और black-height rules से balance।</td><td>Frequent search, insertion और deletion।</td></tr>
+<tr><td>B-Tree</td><td>Multiway balanced search tree।</td><td>Database और storage indexing।</td></tr>
+<tr><td>B+ Tree</td><td>Records leaf nodes पर; linked leaves।</td><td>Database range queries और sequential access।</td></tr></table>
+
+<h2>Efficiency of Tree Traversals and Common Tree Functions</h2>
+<h3>Introduction to Tree Efficiency</h3><p>Tree efficiency का अर्थ है किसी operation को complete करने में लगने वाला time और extra memory। Complexity मुख्यतः nodes की संख्या n और tree की height h पर depend करती है। Balanced tree में h लगभग log n होती है, जबकि skewed tree में h लगभग n हो सकती है।</p>
+<h3>Time Complexity and Space Complexity</h3><p><strong>Time Complexity</strong> बताती है कि input size बढ़ने पर operation का running time किस rate से बढ़ता है। <strong>Space Complexity</strong> बताती है कि algorithm को कितनी memory चाहिए। Recursive traversal में recursion call stack के कारण O(h) auxiliary space लग सकती है।</p>
+<h3>Tree Height and Its Effect on Performance</h3><p>BST में search, insertion और deletion का time tree की height के proportional होता है। यदि tree balanced है, तो height O(log n) और operations efficient होते हैं। यदि tree skewed है, तो height O(n) हो सकती है और operations O(n) time ले सकते हैं।</p>
+<h3>Complexity of Tree Traversals</h3>
+<table border="1"><tr><th>Traversal</th><th>Time</th><th>Auxiliary Space</th><th>Reason</th></tr>
+<tr><td>Preorder</td><td>O(n)</td><td>O(h) recursive stack</td><td>हर node एक बार visit होता है।</td></tr>
+<tr><td>Inorder</td><td>O(n)</td><td>O(h) recursive stack</td><td>हर node एक बार visit होता है।</td></tr>
+<tr><td>Postorder</td><td>O(n)</td><td>O(h) recursive stack</td><td>हर node एक बार visit होता है।</td></tr>
+<tr><td>Level Order</td><td>O(n)</td><td>O(w) queue, worst O(n)</td><td>हर node queue में अधिकतम एक बार आती है।</td></tr></table>
+<h4>Preorder</h4><p>Preorder में root पहले visit होता है, फिर left और right subtree। प्रत्येक node एक बार visit होती है, इसलिए time O(n) है। Recursive auxiliary space O(h) होती है।</p>
+<h4>Inorder</h4><p>Inorder में left subtree, root और right subtree process होते हैं। Time O(n) और recursive auxiliary space O(h) होती है।</p>
+<h4>Postorder</h4><p>Postorder में दोनों subtrees process करने के बाद root visit होता है। Time O(n) और recursive auxiliary space O(h) होती है।</p>
+<h4>Level Order</h4><p>Level order में Queue का उपयोग होता है। सभी nodes एक बार enqueue और dequeue होते हैं, इसलिए time O(n) है। Queue में एक समय पर maximum nodes tree की width के बराबर हो सकते हैं; worst case space O(n) है।</p>
+<h3>Efficiency of Common Tree Functions</h3>
+<h4>Insertion</h4><p>BST insertion में root से insertion position तक path follow किया जाता है, इसलिए time O(h) है। Balanced BST में O(log n), जबकि worst-case unbalanced BST में O(n) होता है। Heap insertion O(log n) होता है क्योंकि up-heap में height तक move किया जा सकता है।</p>
+<h4>Searching</h4><p>BST search की complexity O(h) है। Balanced BST में O(log n) और skewed BST में O(n) है। General Binary Tree में ordering नहीं होने पर search worst case O(n) है।</p>
+<h4>Deletion</h4><p>BST deletion में node search और फिर restructuring होती है। इसकी time complexity O(h) है, अर्थात balanced BST में O(log n) और worst case में O(n)।</p>
+<h4>Finding Minimum and Maximum</h4><p>BST minimum के लिए leftmost और maximum के लिए rightmost node तक जाता है। Complexity O(h) है। Balanced BST में O(log n), worst case में O(n)। Min Heap में minimum root पर O(1) और Max Heap में maximum root पर O(1) होता है।</p>
+<h4>Finding Height</h4><p>यदि प्रत्येक node की height calculate करनी हो, तो सामान्य recursive algorithm सभी nodes visit करता है। Time O(n) और recursion stack O(h) होता है।</p>
+<pre><code>def tree_height(root):
+    if root is None:
+        return -1
+    left_h = tree_height(root.left)
+    right_h = tree_height(root.right)
+    return 1 + max(left_h, right_h)</code></pre>
+<h4>Counting Nodes</h4><p>सभी nodes count करने के लिए left और right subtree के counts जोड़कर current node के लिए 1 add करते हैं। Time O(n) है।</p>
+<pre><code>def count_nodes(root):
+    if root is None:
+        return 0
+    return 1 + count_nodes(root.left) + count_nodes(root.right)</code></pre>
+<h4>Counting Leaf Nodes</h4><p>Leaf node वह है जिसके left और right दोनों children None हों। प्रत्येक node check करने के कारण time O(n) है।</p>
+<pre><code>def count_leaves(root):
+    if root is None:
+        return 0
+    if root.left is None and root.right is None:
+        return 1
+    return count_leaves(root.left) + count_leaves(root.right)</code></pre>
+<h4>Finding Tree Size</h4><p>Tree size total nodes की संख्या है। इसे <code>count_nodes()</code> function से calculate किया जा सकता है। Time O(n) और recursion space O(h) है।</p>
+<h4>Checking Whether a Tree is Balanced</h4><p>Naive method प्रत्येक node पर left और right subtree की height अलग-अलग calculate करता है; इससे worst-case time O(n²) हो सकता है। Efficient method height के साथ balance status भी return करता है और प्रत्येक node को एक बार process करता है, जिससे time O(n) होता है।</p>
+<pre><code>def is_balanced(root):
+    def check(node):
+        if node is None:
+            return 0
+        left_h = check(node.left)
+        if left_h == -2:
+            return -2
+        right_h = check(node.right)
+        if right_h == -2:
+            return -2
+        if abs(left_h - right_h) &gt; 1:
+            return -2
+        return 1 + max(left_h, right_h)
+
+    return check(root) != -2</code></pre>
+<p>यह function height difference अधिकतम 1 होने की condition check करता है, जो common height-balanced binary tree definition है।</p>
+<h4>Copying a Tree</h4><p>Tree copy करने के लिए प्रत्येक node का नया object बनाया जाता है और उसके left तथा right subtrees की recursive copies बनाई जाती हैं। सभी n nodes copy होते हैं, इसलिए time O(n) और recursion space O(h) है।</p>
+<pre><code>def copy_tree(root):
+    if root is None:
+        return None
+    new_root = Node(root.data)
+    new_root.left = copy_tree(root.left)
+    new_root.right = copy_tree(root.right)
+    return new_root</code></pre>
+<h4>Comparing Two Trees</h4><p>दो trees समान हैं या नहीं, यह check करने के लिए उनके corresponding nodes के data और structure compare किए जाते हैं। दोनों empty हों तो equal हैं; एक empty और दूसरा non-empty हो तो unequal हैं। Worst-case time O(n) है।</p>
+<pre><code>def same_tree(a, b):
+    if a is None and b is None:
+        return True
+    if a is None or b is None:
+        return False
+    return (a.data == b.data and
+            same_tree(a.left, b.left) and
+            same_tree(a.right, b.right))</code></pre>
+<h3>Recursive vs Iterative Implementations</h3>
+<table border="1"><tr><th>Basis</th><th>Recursive</th><th>Iterative</th></tr>
+<tr><td>Approach</td><td>Function स्वयं को call करता है।</td><td>Loops और explicit data structures उपयोग होते हैं।</td></tr>
+<tr><td>Code</td><td>अक्सर छोटा और readable।</td><td>कभी-कभी अधिक code लिखना पड़ता है।</td></tr>
+<tr><td>Memory</td><td>Call stack पर निर्भर; O(h) stack space।</td><td>Explicit stack/queue की memory उपयोग होती है।</td></tr>
+<tr><td>Risk</td><td>बहुत deep tree में recursion limit या stack overflow हो सकता है।</td><td>Recursion depth की समस्या नहीं होती।</td></tr>
+<tr><td>Use</td><td>Tree की recursive nature के लिए natural।</td><td>Large/deep trees और controlled traversal के लिए उपयोगी।</td></tr></table>
+<h3>Best, Average and Worst Case Analysis</h3><p>Best Case वह स्थिति है जिसमें operation सबसे कम work करता है। Average Case सामान्य input distribution पर expected performance बताता है। Worst Case maximum work की upper bound बताता है। BST में इन cases का मुख्य कारण tree की height है। Balanced BST में तीनों basic operations logarithmic रहते हैं; सामान्य BST में insertion order के कारण worst case linear हो सकता है।</p>
+<h3>Important Time Complexity Comparison</h3>
+<table border="1">
+<tr><th>Operation</th><th>BST Average</th><th>BST Worst</th><th>Balanced BST</th></tr>
+<tr><td>Searching</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Insertion</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Deletion</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Minimum / Maximum</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+<tr><td>Traversal</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+</table>
+<p><strong>Note:</strong> BST Average column की O(log n) complexity सामान्य balanced-like/random insertion assumptions के अंतर्गत है; यह हर input sequence की guarantee नहीं है। Balanced BST में logarithmic height balancing rules से guaranteed होती है। Traversal में हर node visit होती है, इसलिए tree balanced हो या unbalanced, time O(n) रहता है।</p>
+
+</body>
+</html>

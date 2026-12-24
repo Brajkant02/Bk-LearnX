@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+
+<html lang="hi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>अध्याय 03 – List-Based Collections</title></head><body>
+<h1>अध्याय 03 – LIST-BASED COLLECTIONS</h1>
+<h2>1. List-Based Collections का Introduction (Introduction to List-Based Collections)</h2>
+<h3>1.1 List-Based Collections की Definition</h3>
+<p><strong>List-Based Collections</strong> ऐसे Data Structures हैं जिनका उपयोग अनेक Elements को एक Sequence में Store और Organize करने के लिए किया जाता है। इनकी सहायता से संबंधित Values को एक साथ रखा जा सकता है और Elements को Access, Traverse, Insert, Delete, Search तथा Update किया जा सकता है। अलग-अलग Structures में Elements Contiguous Memory Locations में या Links की help से Store होते हैं।</p>
+<p>Arrays, Python Lists, Linked Lists, Stacks और Queues इसके प्रमुख उदाहरण हैं। जब Program में अनेक Values को अलग-अलग Variables में रखने के बजाय एक साथ Manage करना हो, तब इन Collections का उपयोग किया जाता है।</p>
+<h3>1.2 Collection और Data Structure का Meaning</h3>
+<p><strong>Collection</strong> Objects या Values का ऐसा समूह है जिसे एक इकाई के रूप में माना जाता है। For example विद्यार्थियों के नाम, परीक्षा के अंक या Products की कीमतें एक Collection हो सकती हैं।</p>
+<p><strong>Data Structure</strong> Computer में Data को Organize और Store करने का विशेष तरीका है, जिससे Data को आसानी से उपयोग और Process किया जा सके। यह define करता है कि Elements किस प्रकार Organize होंगे और उन पर कौन-कौन से Operations किए जा सकेंगे।</p>
+<table border="1" cellpadding="6"><tr><th>Term</th><th>अर्थ</th><th>उदाहरण</th></tr><tr><td>Collection</td><td>संबंधित Elements का समूह।</td><td>विद्यार्थियों के अंकों का समूह।</td></tr><tr><td>Data Structure</td><td>Data को Organize और Store करने की विधि।</td><td>Array, Linked List, Stack।</td></tr><tr><td>Element</td><td>Collection में Store की गई एक Value।</td><td>Marks Collection में 85।</td></tr></table>
+<h3>1.3 List-Based Collections की Characteristics</h3>
+<ul><li><strong>Multiple Elements:</strong> एक Structure में अनेक Values Store की जा सकती हैं।</li><li><strong>Organization:</strong> Elements एक निश्चित Arrangement में रखे जाते हैं।</li><li><strong>Traversal:</strong> Elements को एक-एक करके Visit किया जा सकता है।</li><li><strong>Modification:</strong> कई Collections में Elements Insert, Delete और Update किए जा सकते हैं।</li><li><strong>Searching:</strong> आवश्यक Element खोजा जा सकता है।</li><li><strong>Different Access Methods:</strong> कुछ Structures में Index द्वारा Direct Access मिलता है, जबकि कुछ में Sequential Traversal करना पड़ता है।</li><li><strong>Different Performance:</strong> हर Structure की Time और Memory Requirements अलग होती हैं।</li></ul>
+<h3>1.4 List-Based Collections की Need and Importance</h3>
+<p>वास्तविक Applications में अक्सर संबंधित Data के समूहों पर कार्य करना पड़ता है। List-Based Collections अलग-अलग Variables बनाने की Need कम करते हैं और Data को Organize रूप से Process करने की सुविधा देते हैं।</p>
+<ul><li>बड़ी मात्रा में Data Store और Manage करना आसान होता है।</li><li>Loops और Algorithms की help से बार-बार किए जाने वाले Operations सरल होते हैं।</li><li>Playlist, Queue और Records जैसी वास्तविक स्थितियों को Represent किया जा सकता है।</li><li>Data को Search, Sort और Modify किया जा सकता है।</li><li>सही Data Structure चुनने से Program की Speed और Memory Usage बेहतर हो सकती है।</li></ul>
+<h3>1.5 List-Based Data Structures के Types</h3>
+<ul><li><strong>Array:</strong> Elements को Indexed Positions पर Store करता है। सामान्य Array में Elements अक्सर Contiguous Memory में होते हैं।</li><li><strong>Python List:</strong> Dynamic Sequence है, जिसमें अलग-अलग Data Types के Elements रखे जा सकते हैं।</li><li><strong>Linked List:</strong> Elements Nodes के रूप में Store होते हैं और References द्वारा जुड़े रहते हैं।</li><li><strong>Stack:</strong> Last In, First Out (LIFO) Principle का पालन करता है।</li><li><strong>Queue:</strong> First In, First Out (FIFO) Principle का पालन करती है।</li></ul>
+<h3>1.6 Linear और Non-Linear Data Structures</h3>
+<p><strong>Linear Data Structure</strong> में Elements एक Sequence में Organize होते हैं। पहले और अंतिम Element को छोड़कर Generally हर Element का Previous और Next Element होता है। Array, Linked List, Stack और Queue इसके उदाहरण हैं।</p>
+<p><strong>Non-Linear Data Structure</strong> में Elements केवल एक सीधी Sequence में नहीं होते। इनके बीच Hierarchical या Network जैसी Relationships हो सकती हैं। Tree और Graph इसके उदाहरण हैं।</p>
+<table border="1" cellpadding="6"><tr><th>आधार</th><th>Linear Structure</th><th>Non-Linear Structure</th></tr><tr><td>Arrangement</td><td>Elements क्रम में होते हैं।</td><td>Elements Hierarchical या Network रूप में होते हैं।</td></tr><tr><td>Relationship</td><td>Generally एक Logical Previous और Next Element।</td><td>एक Element के अनेक Connections हो सकते हैं।</td></tr><tr><td>Traversal</td><td>अक्सर एक निश्चित Sequence में।</td><td>कई संभावित Paths हो सकते हैं।</td></tr><tr><td>Examples</td><td>Array, Linked List, Stack, Queue।</td><td>Tree, Graph।</td></tr></table>
+<pre><code>Linear Structure:
+[10] → [20] → [30] → [40]
+
+Non-Linear Structure (Tree):
+          [A]
+         /   \\
+       [B]   [C]
+       / \\
+     [D] [E]</code></pre>
+<h3>1.7 Real-Life Applications</h3>
+<ul><li><strong>Arrays और Lists:</strong> Marks, Prices, Names और Product Records Store करना।</li><li><strong>Linked Lists:</strong> ऐसी Sequences Manage करना जिनमें Elements बार-बार बढ़ते या घटते हैं।</li><li><strong>Stacks:</strong> Undo Operations, Function Calls और Expression Evaluation।</li><li><strong>Queues:</strong> Printer Jobs, Customer-Service Systems और Task Scheduling।</li></ul>
+<h3>1.8 Python में List-Based Collections के उदाहरण</h3>
+<pre><code># Python list
+marks = [78, 85, 91, 66]
+print(marks[0])
+marks.append(88)
+for mark in marks:
+    print(mark)</code></pre>
+<p><strong>Output:</strong></p><pre><code>78
+78
+85
+91
+66
+88</code></pre>
+<h2>2. Arrays</h2>
+<h3>2.1 Arrays की Definition एवं परिचय</h3>
+<p><strong>Array</strong> एक Linear Data Structure है, जिसमें अनेक Elements को Generally एक ही Data Type के रूप में एक नाम के अंतर्गत Store किया जाता है। हर Element की पहचान उसके Index से होती है। Traditional Array में Elements Contiguous Memory Locations में Store होते हैं, इसलिए Index द्वारा Access तेज होता है।</p>
+<p>Python में Traditional Fixed-Size Array मुख्य Sequence Type नहीं है। Python Lists Dynamic होती हैं और अलग-अलग Data Types रख सकती हैं। Typed Arrays के लिए Python में <code>array</code> Module उपलब्ध है। Numerical Applications में NumPy जैसी Libraries भी उपयोग की जाती हैं।</p>
+<h3>2.2 Arrays की Characteristics</h3>
+<ul><li>Elements को Index की help से Access किया जाता है।</li><li>Traditional Arrays में Generally एक ही Data Type के Elements Store होते हैं।</li><li>Indexed Access की Time Complexity Generally O(1) होती है।</li><li>Contiguous Memory Storage से Memory Address की गणना करके Element तक पहुँचा जा सकता है।</li><li>बीच में Insertion या Deletion करने पर Elements Shift करने पड़ सकते हैं।</li><li>Traditional Arrays की Capacity Generally Fixed होती है, हालांकि कुछ Libraries Resizable Array देती हैं।</li></ul>
+<h3>2.3 Array की संरचना एवं Memory Representation</h3>
+<p>Traditional Array में Elements Contiguous Memory Locations में रखे जाते हैं। यदि हर Element समान Bytes लेता है, तो Base Address और Index से किसी Element का Address निकाला जा सकता है।</p>
+<pre><code>Array:       15       25       35       45
+Index:        0        1        2        3
+           +------+ +------+ +------+ +------+
+Memory:    |  15  | |  25  | |  35  | |  45  |
+           +------+ +------+ +------+ +------+
+             लगातार Memory Locations</code></pre>
+<p><strong>Address of A[i] = Base Address + (i × Size of Each Element)</strong></p>
+<p>यह Formula Traditional Contiguous Array और Fixed Element Size मानकर चलता है।</p>
+<h3>2.4 Array Elements और Indexing</h3>
+<p>Array में Store की गई हर Value को <strong>Element</strong> कहते हैं। Element की Position को Index द्वारा दर्शाया जाता है। Python में Indexing शून्य (0) से शुरू होती है।</p>
+<pre><code>numbers = [10, 20, 30, 40]
+print(numbers[0])
+print(numbers[2])</code></pre>
+<p><strong>Output:</strong></p><pre><code>10
+30</code></pre>
+<h3>2.5 Array Declaration और Initialization</h3>
+<p><strong>Declaration</strong> का Meaning Array Variable या Structure को Define करना है। <strong>Initialization</strong> का Meaning उसमें शुरुआती Values देना है। Python में Array-जैसे कार्यों के लिए List का उपयोग किया जा सकता है।</p>
+<pre><code>numbers = [10, 20, 30, 40]
+values = []
+zeros = [0] * 5
+print(numbers)
+print(zeros)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[10, 20, 30, 40]
+[0, 0, 0, 0, 0]</code></pre>
+<h3>2.6 Array Elements को Access और Update करना</h3>
+<p>Square Brackets में Index लिखकर Element Access किया जाता है। उसी Index पर नई Value Assign करके Element Update भी किया जा सकता है।</p>
+<pre><code>numbers = [10, 20, 30, 40]
+print(numbers[1])
+numbers[1] = 25
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p><pre><code>20
+[10, 25, 30, 40]</code></pre>
+<h3>2.7 Array Traversing</h3>
+<p><strong>Traversing</strong> का Meaning Array के हर Element को एक-एक करके Visit करना है। इसके लिए Generally <code>for</code> Loop का उपयोग होता है।</p>
+<p><strong>Algorithm: Traverse an Array</strong></p>
+<ol><li>Start करें।</li><li>Index को <code>i = 0</code> से Initialize करें।</li><li>जब तक <code>i</code>, Elements की संख्या से कम है, प्रक्रिया दोहराएँ।</li><li>Index <code>i</code> पर Element Display करें।</li><li><code>i</code> में 1 जोड़ें।</li><li>सभी Elements Visit होने पर Stop करें।</li></ol>
+<pre><code>numbers = [12, 24, 36, 48]
+for i in range(len(numbers)):
+    print(numbers[i])</code></pre>
+<p><strong>Output:</strong></p><pre><code>12
+24
+36
+48</code></pre>
+<p><strong>Time Complexity:</strong> O(n), क्योंकि n Elements में से हर को एक बार Visit किया जाता है।</p>
+<h3>2.8 Arrays में Insertion और Deletion</h3>
+<p><strong>Insertion</strong> का Meaning निश्चित Position पर नया Element Add करना है। Traditional Array में उस Position के बाद आने वाले Elements को एक स्थान दाईं ओर Shift करना पड़ सकता है।</p>
+<p><strong>Algorithm: Position p पर Element Insert करना</strong></p>
+<ol><li>जाँचें कि Position Valid है और Capacity उपलब्ध है।</li><li>अंतिम भरे हुए Position से शुरुआत करें।</li><li>Elements को दाईं ओर Shift करें, जब तक Position p खाली न हो जाए।</li><li>Position p पर नई Value रखें।</li><li>Elements की Count बढ़ाएँ।</li></ol>
+<pre><code>numbers = [10, 20, 30, 40]
+numbers.insert(2, 25)
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 20, 25, 30, 40]</code></p>
+<p><strong>Deletion</strong> का Meaning किसी Element को Delete करना है। खाली स्थान भरने के लिए बाद के Elements को एक स्थान बाईं ओर Shift किया जा सकता है।</p>
+<p><strong>Algorithm: Position p से Element Delete करना</strong></p>
+<ol><li>जाँचें कि Position Valid है।</li><li>Position p पर मौजूद Element हटाएँ।</li><li>बाद के Elements को एक स्थान बाईं ओर Shift करें।</li><li>Elements की Count घटाएँ।</li><li>Stop करें।</li></ol>
+<pre><code>numbers = [10, 20, 30, 40]
+del numbers[1]
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 30, 40]</code></p>
+<p>Beginning या Middle में Insertion अथवा Deletion करने में Generally O(n) Time लगता है, क्योंकि Elements Shift करने पड़ते हैं।</p>
+<h3>2.9 Arrays में Searching और Sorting</h3>
+<p><strong>Searching</strong> का Meaning आवश्यक Value की Position Search करना है। Linear Search में Elements को एक-एक करके Check किया जाता है।</p>
+<p><strong>Algorithm: Linear Search</strong></p>
+<ol><li>पहले Element से शुरुआत करें।</li><li>Current Element की Comparison Target से करें।</li><li>यदि दोनों समान हैं, तो Index Return करें।</li><li>अन्यथा अगले Element पर जाएँ।</li><li>अंत तक Value न मिले तो Not Found बताएं।</li></ol>
+<pre><code>numbers = [14, 28, 35, 49]
+target = 35
+found_index = -1
+for i in range(len(numbers)):
+    if numbers[i] == target:
+        found_index = i
+        break
+if found_index != -1:
+    print("Found at index:", found_index)
+else:
+    print("Not found")</code></pre>
+<p><strong>Output:</strong> <code>Found at index: 2</code></p>
+<p>Linear Search की Worst-Case Time Complexity O(n) होती है। Sorted Data पर Binary Search द्वारा O(log n) Time में Element खोजा जा सकता है, यदि Efficient Indexed Access उपलब्ध हो।</p>
+<p><strong>Sorting</strong> का Meaning Elements को Ascending या Descending Order में Organize करना है।</p>
+<pre><code>numbers = [40, 10, 30, 20]
+numbers.sort()
+print(numbers)
+numbers.sort(reverse=True)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[10, 20, 30, 40]
+[40, 30, 20, 10]</code></pre>
+<h3>2.10 One-Dimensional Arrays</h3>
+<p><strong>One-Dimensional Array</strong> में Elements एक ही Sequence में Store होते हैं और हर Element को Access करने के लिए एक Index उपयोग होता है।</p>
+<pre><code>marks = [72, 81, 90, 68, 85]
+print(marks[3])</code></pre>
+<p><strong>Output:</strong> <code>68</code></p>
+<pre><code>Index:    0    1    2    3    4
+        +----+----+----+----+----+
+Value:  | 72 | 81 | 90 | 68 | 85 |
+        +----+----+----+----+----+</code></pre>
+<h3>2.11 Multi-Dimensional Arrays</h3>
+<p><strong>Multi-Dimensional Array</strong> ऐसा Array है जिसके Elements को Access करने के लिए एक से अधिक Index की Need होती है। Two-Dimensional Array को Rows और Columns के रूप में दर्शाया जाता है, जैसे Table या Matrix।</p>
+<pre><code>matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+print(matrix[1][2])</code></pre>
+<p><strong>Output:</strong> <code>6</code></p>
+<pre><code>          Column
+           0  1  2
+         +--------+
+Row  0   | 1  2  3 |
+Row  1   | 4  5  6 |
+Row  2   | 7  8  9 |
+         +--------+</code></pre>
+<p>इस Python Example में Matrix, Lists की List है। Python यह Guarantee नहीं करता कि Inner Lists Memory के एक ही Contiguous Block में होंगी।</p>
+<h3>2.12 Arrays के Advantages एवं Disadvantages</h3>
+<table border="1" cellpadding="6"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Index द्वारा तेज Access।</td><td>Middle में Insertion और Deletion के लिए Shifting करनी पड़ सकती है।</td></tr><tr><td>Structure सरल और Traversal आसान।</td><td>Traditional Arrays की Capacity Fixed हो सकती है।</td></tr><tr><td>Contiguous Storage से Cache Performance बेहतर हो सकती है।</td><td>Typed Arrays Generally एक Data Type Store करते हैं।</td></tr><tr><td>Tables, Matrices और Numerical Data के लिए उपयोगी।</td><td>Low-Level Array Resize करने के लिए नया Storage लेना पड़ सकता है।</td></tr></table>
+<h3>2.13 Arrays के Applications</h3>
+<ul><li>Marks, Salaries और Temperatures Store करना।</li><li>Matrices और Tables Represent करना।</li><li>Images और Numerical Data Process करना।</li><li>Searching और Sorting Algorithms लागू करना।</li><li>Heap और Hash Table जैसी Data Structures बनाना।</li></ul>
+<h3>2.14 Python में Arrays का Implementation</h3>
+<h4>Python Lists का उपयोग</h4>
+<p>Python Lists का Internal Implementation Dynamic Array पर आधारित होता है। इनमें Indexed Access किया जा सकता है और Elements जोड़ने या हटाने पर List का आकार बदल सकता है। Python Lists में अलग-अलग Data Types भी रखे जा सकते हैं।</p>
+<pre><code>items = [10, 20, 30]
+items.append(40)
+items[1] = 25
+print(items)</code></pre>
+<p><strong>Output:</strong> <code>[10, 25, 30, 40]</code></p>
+<h4><code>array</code> Module का उपयोग</h4>
+<p>Python का Built-in <code>array</code> Module ऐसे Arrays देता है जिनके Elements एक निर्धारित Type के होते हैं। Type Code <code>'i'</code> Platform द्वारा Supported Signed Integer Type को दर्शाता है।</p>
+<pre><code>from array import array
+numbers = array('i', [10, 20, 30, 40])
+numbers.append(50)
+numbers[1] = 25
+print(numbers)
+print(numbers[2])</code></pre>
+<p><strong>Output:</strong></p><pre><code>array('i', [10, 25, 30, 40, 50])
+30</code></pre>
+<p>सामान्य Python List के विपरीत, <code>array</code> Object अपने Declared Element Type को Enforce करता है।</p>
+<h4>Basic Array Operations</h4>
+<pre><code>from array import array
+data = array('i', [5, 10, 15])
+print(data[0])
+data[1] = 12
+data.insert(1, 8)
+data.append(20)
+data.remove(15)
+for value in data:
+    print(value)</code></pre>
+<p>इस Program में Access, Update, Insertion, Append, Removal और Traversal Operations दिखाए गए हैं। इनकी Exact Performance Operation और Position पर निर्भर करती है।</p>
+<h2>3. Python Lists</h2>
+<h3>3.1 Python Lists की Definition एवं परिचय</h3>
+<p><strong>Python List</strong> एक Ordered और Mutable Collection है, जिसका उपयोग एक Variable में अनेक Elements Store करने के लिए किया जाता है। Lists को Square Brackets <code>[]</code> में लिखा जाता है और Elements Commas से अलग होते हैं। एक List में Duplicate Values तथा अलग-अलग Data Types के Elements हो सकते हैं।</p>
+<pre><code>student = ["Aman", 20, 85.5, True]
+print(student)</code></pre>
+<p><strong>Output:</strong> <code>['Aman', 20, 85.5, True]</code></p>
+<h3>3.2 Lists की Characteristics</h3>
+<ul><li><strong>Ordered:</strong> Elements अपना क्रम बनाए रखते हैं।</li><li><strong>Mutable:</strong> List बनने के बाद भी Elements बदले जा सकते हैं।</li><li><strong>Dynamic:</strong> List का आकार बढ़ाया या घटाया जा सकता है।</li><li><strong>Heterogeneous:</strong> अलग-अलग Data Types Store किए जा सकते हैं।</li><li><strong>Duplicates Allowed:</strong> एक Value एक से अधिक बार आ सकती है।</li><li><strong>Indexed:</strong> Positive और Negative Index से Elements Access किए जा सकते हैं।</li><li><strong>Nested:</strong> एक List के अंदर दूसरी Lists रखी जा सकती हैं।</li></ul>
+<h3>3.3 Lists बनाना एवं Initialize करना</h3>
+<pre><code>numbers = [10, 20, 30]
+names = ["Aman", "Riya", "Karan"]
+details = ["Riya", 19, 88.5]
+empty_list = []
+letters = list("PYTHON")
+print(numbers)
+print(names)
+print(details)
+print(letters)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[10, 20, 30]
+['Aman', 'Riya', 'Karan']
+['Riya', 19, 88.5]
+['P', 'Y', 'T', 'H', 'O', 'N']</code></pre>
+<h3>3.4 List Elements को Access करना</h3>
+<p>Square Brackets के अंदर Index लिखकर List का Element Access किया जाता है। पहले Element का Index 0 होता है।</p>
+<pre><code>colors = ["Red", "Green", "Blue"]
+print(colors[0])
+print(colors[2])</code></pre>
+<p><strong>Output:</strong></p><pre><code>Red
+Blue</code></pre>
+<h3>3.5 Positive और Negative Indexing</h3>
+<p><strong>Positive Indexing</strong> में शुरुआत से Index 0 से गिने जाते हैं। <strong>Negative Indexing</strong> में अंत से Index -1 से शुरू होते हैं।</p>
+<pre><code>items = ["A", "B", "C", "D"]
+print(items[0])
+print(items[-1])
+print(items[-2])</code></pre>
+<p><strong>Output:</strong></p><pre><code>A
+D
+C</code></pre>
+<pre><code>Element:       A      B      C      D
+Positive:      0      1      2      3
+Negative:     -4     -3     -2     -1</code></pre>
+<h3>3.6 List Slicing</h3>
+<p><strong>Slicing</strong> का उपयोग List के किसी भाग को निकालने के लिए होता है। इसका Syntax <code>list[start:stop:step]</code> है। Start Index शामिल होता है, जबकि Stop Index शामिल नहीं होता।</p>
+<pre><code>numbers = [10, 20, 30, 40, 50, 60]
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[3:])
+print(numbers[::2])
+print(numbers[::-1])</code></pre>
+<p><strong>Output:</strong></p><pre><code>[20, 30, 40]
+[10, 20, 30]
+[40, 50, 60]
+[10, 30, 50]
+[60, 50, 40, 30, 20, 10]</code></pre>
+<h3>3.7 Lists को Traverse करना</h3>
+<p>Traversal का Meaning List के हर Element को एक-एक करके Process करना है। Values को सीधे प्राप्त करने के लिए <code>for</code> Loop का उपयोग किया जा सकता है।</p>
+<pre><code>fruits = ["Apple", "Mango", "Orange"]
+for fruit in fruits:
+    print(fruit)</code></pre>
+<p><strong>Output:</strong></p><pre><code>Apple
+Mango
+Orange</code></pre>
+<h3>3.8 List Elements को Update करना</h3>
+<p>Python Lists Mutable होती हैं। इसलिए किसी Index पर नई Value Assign करके Element Update किया जा सकता है।</p>
+<pre><code>marks = [70, 80, 90]
+marks[1] = 85
+print(marks)</code></pre>
+<p><strong>Output:</strong> <code>[70, 85, 90]</code></p>
+<h3>3.9 Elements Add करना (Adding Elements)</h3>
+<h4><code>append()</code></h4>
+<p><code>append()</code> Method List के अंत में एक Element जोड़ता है।</p>
+<pre><code>numbers = [10, 20]
+numbers.append(30)
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 20, 30]</code></p>
+<h4><code>insert()</code></h4>
+<p><code>insert()</code> Method किसी निर्धारित Index पर Element जोड़ता है। उस Index और उसके बाद के Elements दाईं ओर Shift होते हैं।</p>
+<pre><code>numbers = [10, 30, 40]
+numbers.insert(1, 20)
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 20, 30, 40]</code></p>
+<h4><code>extend()</code></h4>
+<p><code>extend()</code> Method किसी Iterable के हर Element को List के अंत में जोड़ता है।</p>
+<pre><code>numbers = [10, 20]
+numbers.extend([30, 40])
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 20, 30, 40]</code></p>
+<table border="1" cellpadding="6"><tr><th>Method</th><th>कार्य</th><th>Example</th></tr><tr><td><code>append(x)</code></td><td>x को एक Element के रूप में जोड़ता है।</td><td><code>a.append([3, 4])</code></td></tr><tr><td><code>insert(i, x)</code></td><td>Index i पर x जोड़ता है।</td><td><code>a.insert(1, 8)</code></td></tr><tr><td><code>extend(iterable)</code></td><td>Iterable के Elements अलग-अलग जोड़ता है।</td><td><code>a.extend([3, 4])</code></td></tr></table>
+<p><code>append([3, 4])</code> पूरी Nested List को एक Element के रूप में जोड़ता है, जबकि <code>extend([3, 4])</code> में 3 और 4 अलग-अलग Elements के रूप में जुड़ते हैं।</p>
+<h3>3.10 Elements Delete करना (Removing Elements)</h3>
+<h4><code>remove()</code></h4>
+<p><code>remove(value)</code> Method दी गई Value की पहली Occurrence हटाता है। Value मौजूद न हो, तो यह <code>ValueError</code> देता है।</p>
+<pre><code>numbers = [10, 20, 30, 20]
+numbers.remove(20)
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 30, 20]</code></p>
+<h4><code>pop()</code></h4>
+<p><code>pop()</code> Method Element को हटाकर उसकी Value Return करता है। बिना Index दिए यह अंतिम Element हटाता है। Index देने पर उसी Position का Element हटाया जाता है।</p>
+<pre><code>numbers = [10, 20, 30]
+last = numbers.pop()
+print(last)
+print(numbers)
+first = numbers.pop(0)
+print(first)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p><pre><code>30
+[10, 20]
+10
+[20]</code></pre>
+<h4><code>clear()</code></h4>
+<p><code>clear()</code> Method List के सभी Elements हटा देता है, लेकिन List Object बना रहता है।</p>
+<pre><code>numbers = [10, 20, 30]
+numbers.clear()
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[]</code></p>
+<h4><code>del</code> Statement</h4>
+<p><code>del</code> Statement का उपयोग किसी Element, Slice या पूरे Variable को Delete करने के लिए किया जाता है।</p>
+<pre><code>numbers = [10, 20, 30, 40]
+del numbers[1]
+print(numbers)
+del numbers[1:3]
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[10, 30, 40]
+[10]</code></pre>
+<h3>3.11 Elements को Search करना</h3>
+<h4><code>index()</code></h4>
+<p><code>index()</code> Method किसी Value की पहली Occurrence का Index Return करता है। Value मौजूद न हो, तो <code>ValueError</code> देता है।</p>
+<pre><code>names = ["Aman", "Riya", "Karan"]
+print(names.index("Riya"))</code></pre>
+<p><strong>Output:</strong> <code>1</code></p>
+<h4><code>in</code> Operator</h4>
+<p><code>in</code> Operator जाँचता है कि Value List में मौजूद है या नहीं। इसका Result <code>True</code> या <code>False</code> होता है।</p>
+<pre><code>numbers = [10, 20, 30]
+print(20 in numbers)
+print(50 in numbers)</code></pre>
+<p><strong>Output:</strong></p><pre><code>True
+False</code></pre>
+<h4><code>count()</code></h4>
+<p><code>count()</code> Method किसी Value की List में कुल Occurrences की संख्या Return करता है।</p>
+<pre><code>numbers = [10, 20, 10, 30, 10]
+print(numbers.count(10))</code></pre>
+<p><strong>Output:</strong> <code>3</code></p>
+<h3>3.12 Sorting और Reversing</h3>
+<h4><code>sort()</code></h4>
+<p><code>sort()</code> Method उसी List को Sort करता है। Default रूप से यह Ascending Order में Sorting करता है।</p>
+<pre><code>numbers = [40, 10, 30, 20]
+numbers.sort()
+print(numbers)
+numbers.sort(reverse=True)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[10, 20, 30, 40]
+[40, 30, 20, 10]</code></pre>
+<h4><code>sorted()</code></h4>
+<p><code>sorted()</code> Function नई Sorted List Return करता है और Original Iterable में बदलाव नहीं करता।</p>
+<pre><code>numbers = [30, 10, 20]
+result = sorted(numbers)
+print(result)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[10, 20, 30]
+[30, 10, 20]</code></pre>
+<h4><code>reverse()</code></h4>
+<p><code>reverse()</code> Method उसी List में Elements का क्रम उलट देता है। यह Values को Sort नहीं करता, केवल उनका वर्तमान क्रम Reverse करता है।</p>
+<pre><code>numbers = [10, 30, 20]
+numbers.reverse()
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[20, 30, 10]</code></p>
+<h3>3.13 Lists की Copy बनाना</h3>
+<h4><code>copy()</code></h4>
+<p><code>copy()</code> Method List की <strong>Shallow Copy</strong> बनाता है। नई Outer List अलग होती है, लेकिन Nested Mutable Objects के References साझा रहते हैं।</p>
+<pre><code>original = [10, 20, 30]
+duplicate = original.copy()
+duplicate.append(40)
+print(original)
+print(duplicate)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[10, 20, 30]
+[10, 20, 30, 40]</code></pre>
+<h4>Shallow Copy</h4>
+<p><strong>Shallow Copy</strong> नया Outer Collection बनाती है, लेकिन अंदर मौजूद Objects की Recursive Copy नहीं बनाती। इसलिए Nested Mutable Object में बदलाव दोनों Lists के through दिखाई दे सकता है।</p>
+<pre><code>original = [[1, 2], [3, 4]]
+shallow = original.copy()
+shallow[0].append(99)
+print(original)
+print(shallow)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[[1, 2, 99], [3, 4]]
+[[1, 2, 99], [3, 4]]</code></pre>
+<h4>Deep Copy (Basic Concept)</h4>
+<p><strong>Deep Copy</strong> Collection के अंदर मौजूद Objects की भी Recursive Copy बनाती है। जब Nested Mutable Data को Independent रखना हो, तब इसका उपयोग किया जाता है।</p>
+<pre><code>import copy
+original = [[1, 2], [3, 4]]
+deep = copy.deepcopy(original)
+deep[0].append(99)
+print(original)
+print(deep)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[[1, 2], [3, 4]]
+[[1, 2, 99], [3, 4]]</code></pre>
+<h3>3.14 Nested Lists</h3>
+<p><strong>Nested List</strong> ऐसी List है जिसके Elements में एक या अधिक Lists होती हैं। इसका उपयोग Tables, Matrices और Grouped Information को Represent करने में किया जाता है।</p>
+<pre><code>students = [
+    ["Aman", 80],
+    ["Riya", 92],
+    ["Karan", 75]
+]
+print(students[1][0])
+print(students[1][1])</code></pre>
+<p><strong>Output:</strong></p><pre><code>Riya
+92</code></pre>
+<p>पहला Index Inner List Select करता है और दूसरा Index उस Inner List का Element Select करता है।</p>
+<h3>3.15 List Comprehension</h3>
+<p><strong>List Comprehension</strong> किसी Iterable से नई List बनाने का संक्षिप्त तरीका है। इसमें Expression, Loop और Need होने पर Condition का उपयोग किया जा सकता है।</p>
+<p><strong>General Syntax:</strong></p><pre><code>new_list = [expression for item in iterable if condition]</code></pre>
+<pre><code>squares = [x * x for x in range(1, 6)]
+print(squares)
+evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens)</code></pre>
+<p><strong>Output:</strong></p><pre><code>[1, 4, 9, 16, 25]
+[2, 4, 6, 8, 10]</code></pre>
+<h3>3.16 Lists के Advantages एवं Disadvantages</h3>
+<table border="1" cellpadding="6"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>बनाना और उपयोग करना आसान।</td><td>Compact Typed Array की Comparison में अधिक Memory ले सकती हैं।</td></tr><tr><td>अलग-अलग Data Types Store कर सकती हैं।</td><td>Value द्वारा Searching में Generally O(n) Time लगता है।</td></tr><tr><td>Dynamic रूप से Grow और Shrink हो सकती हैं।</td><td>Beginning या Middle में Insertion और Deletion के लिए Shifting करनी पड़ती है।</td></tr><tr><td>कई Built-in Methods उपलब्ध हैं।</td><td>Elements Python Objects के References होते हैं, जिससे अतिरिक्त Overhead होता है।</td></tr><tr><td>Indexing, Slicing और Nesting Support करती हैं।</td><td>हर Specialized Data Access के लिए उपयुक्त नहीं होतीं।</td></tr></table>
+<h2>4. Linked Lists</h2>
+<h3>4.1 Linked Lists की Definition एवं परिचय</h3>
+<p><strong>Linked List</strong> एक Linear Data Structure है जो अलग-अलग Elements से मिलकर बनती है। इन Elements को <strong>Nodes</strong> कहते हैं। हर Node में Data और एक या अधिक Links (References) होते हैं, जो उसे दूसरे Nodes से जोड़ते हैं। Conventional Array के विपरीत, Linked List के Nodes का Memory में Contiguous स्थानों पर होना आवश्यक नहीं है।</p>
+<p>जब Elements को बार-बार Insert या Delete करना हो और Links बदलकर कार्य किया जा सके, तब Linked List उपयोगी हो सकती है।</p>
+<h3>4.2 Linked Lists की Characteristics</h3>
+<ul><li>Elements अलग-अलग Nodes में Store होते हैं।</li><li>हर Node में Data और Link Information होती है।</li><li>Nodes Memory में अलग-अलग Locations पर हो सकते हैं।</li><li>पहले Node तक पहुँचने के लिए Head Reference उपयोग होता है।</li><li>Nodes Visit करने के लिए Sequential Traversal किया जाता है।</li><li>आवश्यक Node या उसका Previous Node ज्ञात हो, तो Insertion और Deletion Efficient हो सकते हैं।</li><li>Generally Direct Index-Based Access उपलब्ध नहीं होता।</li></ul>
+<h3>4.3 Node और Pointer की अवधारणा</h3>
+<p><strong>Node</strong> Linked List की Individual Unit है। <strong>Pointer</strong> ऐसा Variable है जो Memory Address Store करता है। Python में References समान भूमिका निभाते हैं: एक Node Object अपने अंदर दूसरे Node का Reference रख सकता है।</p>
+<h3>4.4 Node की संरचना</h3>
+<pre><code>+-----------+------------+
+|   Data    |    Next    |
++-----------+------------+</code></pre>
+<p>Data Field में Value Store होती है। Next Field में अगले Node का Reference Store होता है। अंतिम Node के Next Field में <code>None</code> होता है।</p>
+<h3>4.5 Head और Tail Pointers</h3>
+<p><strong>Head</strong> पहले Node का Reference है। Linked List तक पहुँचने के लिए इसी Entry Point का उपयोग होता है। <strong>Tail</strong> अंतिम Node का Reference है। Tail Reference रखने से अंत में नया Node Add करना तेज हो सकता है।</p>
+<pre><code>Head                               Tail
+  |                                  |
+  v                                  v
++------+-----+   +------+-----+   +------+------+
+|  10  |  o------&gt;|  20  |  o------&gt;|  30  | None |
++------+-----+   +------+-----+   +------+------+</code></pre>
+<h3>4.6 Linked Lists का Memory Representation</h3>
+<p>Linked List के Nodes References द्वारा जुड़े होते हैं, न कि Memory में उनकी Physical Position द्वारा। नीचे का Diagram Logical Links show करता है; Addresses उदाहरण मात्र हैं।</p>
+<pre><code>Head
+ |
+ v
+Address 500: [10 | 820] → Address 820: [20 | 240]
+                                      |
+                                      v
+Address 240: [30 | None]
+Logical Order: 10 → 20 → 30 → None</code></pre>
+<h3>4.7 Linked List बनाना</h3>
+<p>Python में Built-in Linked List Type उपलब्ध नहीं है। Node Class बनाकर और Node Objects को Connect करके Linked List बनाई जा सकती है।</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+first = Node(10)
+second = Node(20)
+third = Node(30)
+first.next = second
+second.next = third
+head = first</code></pre>
+<h3>4.8 Linked List Traversing</h3>
+<p>Traversal Head से शुरू होता है और Next Reference को Follow करते हुए आगे बढ़ता है, जब तक <code>None</code> न मिल जाए।</p>
+<p><strong>Algorithm: Traverse a Singly Linked List</strong></p>
+<ol><li>Temporary Reference को Head पर Set करें।</li><li>जाँचें कि Temporary Reference <code>None</code> नहीं है।</li><li>Current Node का Data Display करें।</li><li>Temporary Reference को अगले Node पर Move करें।</li><li>अंत तक पहुँचने तक प्रक्रिया दोहराएँ।</li></ol>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+head = Node(10)
+head.next = Node(20)
+head.next.next = Node(30)
+current = head
+while current is not None:
+    print(current.data)
+    current = current.next</code></pre>
+<p><strong>Output:</strong></p><pre><code>10
+20
+30</code></pre>
+<p><strong>Time Complexity:</strong> O(n)।</p>
+<h3>4.9 Linked Lists में Insertion</h3>
+<h4>Beginning में Insertion</h4>
+<p>नया Node बनाएँ, उसके Next Reference को वर्तमान Head पर Set करें और Head को नए Node पर Update कर दें।</p>
+<p><strong>Algorithm:</strong></p><ol><li>आवश्यक Value के साथ नया Node बनाएँ।</li><li>नए Node का Next Reference, Head पर Set करें।</li><li>Head को नए Node पर Update करें।</li></ol>
+<pre><code>new_node = Node(5)
+new_node.next = head
+head = new_node</code></pre>
+<pre><code>Before: Head → 10 → 20 → 30 → None
+After:  Head →  5 → 10 → 20 → 30 → None</code></pre>
+<p>Time Complexity: O(1)।</p>
+<h4>End में Insertion</h4>
+<p>यदि Tail Reference Maintained है, तो नया Node वर्तमान Tail के बाद जोड़ा जा सकता है। Tail Reference न हो, तो अंतिम Node खोजने के लिए पूरी List Traverse करनी पड़ती है।</p>
+<p><strong>Algorithm:</strong></p><ol><li>नया Node बनाएँ।</li><li>List Empty हो, तो Head और Tail दोनों को नए Node पर Set करें।</li><li>अन्यथा Tail.next को नए Node पर Set करें।</li><li>Tail को नए Node पर Update करें।</li></ol>
+<pre><code>new_node = Node(40)
+if head is None:
+    head = new_node
+    tail = new_node
+else:
+    tail.next = new_node
+    tail = new_node</code></pre>
+<p>Tail Reference Maintained होने पर Time Complexity O(1) होती है। Traversal करके अंतिम Node Search करना पड़े, तो O(n) Time लगता है।</p>
+<h4>Specific Position पर Insertion</h4>
+<p>Singly Linked List में किसी Position पर Insert करने के लिए उस Position से ठीक पहले वाले Node तक पहुँचना होता है। इसके बाद References Adjust किए जाते हैं।</p>
+<ol><li>जाँचें कि Position Valid है।</li><li>Beginning में Insert करना हो, तो Beginning Insertion प्रक्रिया अपनाएँ।</li><li>Required Position से पहले वाले Node तक Traverse करें।</li><li>नए Node के Next Reference को अगले Node पर Set करें।</li><li>Previous Node के Next Reference को नए Node पर Set करें।</li></ol>
+<pre><code>new_node = Node(25)
+previous = head.next
+new_node.next = previous.next
+previous.next = new_node</code></pre>
+<pre><code>Before: 10 → 20 → 30 → None
+After:  10 → 20 → 25 → 30 → None</code></pre>
+<p>सामान्य स्थिति में Position खोजने में O(n) Time लगता है। References बदलने में O(1) Time लगता है।</p>
+<h3>4.10 Linked Lists में Deletion</h3>
+<h4>Beginning से Deletion</h4>
+<p>Head को दूसरे Node पर Move कर दें। पुराना पहला Node अब List का हिस्सा नहीं रहता।</p>
+<ol><li>जाँचें कि List Empty तो नहीं है।</li><li>Need हो तो वर्तमान Head Store करें।</li><li>Head को <code>head.next</code> पर Set करें।</li><li>List Empty हो जाए, तो Tail को भी <code>None</code> Set करें।</li></ol>
+<pre><code>if head is not None:
+    head = head.next</code></pre>
+<p>Time Complexity: O(1)।</p>
+<h4>End से Deletion</h4>
+<p>Singly Linked List में अंतिम Node हटाने के लिए Second-Last Node Search करना पड़ता है, ताकि उसके Next Reference को <code>None</code> किया जा सके।</p>
+<ol><li>जाँचें कि List Empty तो नहीं है।</li><li>केवल एक Node हो, तो Head और Tail को <code>None</code> Set करें।</li><li>अन्यथा Second-Last Node तक Traverse करें।</li><li>उसके Next Reference को <code>None</code> Set करें और Tail Update करें।</li></ol>
+<p>Singly Linked List में इसकी Time Complexity O(n) होती है। Tail Reference होने पर भी Previous Node खोजने के लिए Traversal आवश्यक है।</p>
+<h4>Specific Node को Delete करना</h4>
+<p>किसी Value वाले Node को Delete करने के लिए उस Node और उसके Previous Node को खोजें। Previous Node को Deleted Node के अगले Node से जोड़ दिया जाता है।</p>
+<pre><code>target = 20
+current = head
+previous = None
+while current is not None and current.data != target:
+    previous = current
+    current = current.next
+if current is not None:
+    if previous is None:
+        head = current.next
+    else:
+        previous.next = current.next</code></pre>
+<p>यह Program Target Value की पहली Occurrence Delete करता है। Node खोजने में O(n) Time लगता है।</p>
+<h3>4.11 Linked Lists में Searching</h3>
+<p>Searching में हर Node को तब तक Check किया जाता है, जब तक Target मिल न जाए या List समाप्त न हो जाए।</p>
+<p><strong>Algorithm: Search a Linked List</strong></p>
+<ol><li>Head से शुरुआत करें।</li><li>Current Node के Data की Comparison Target से करें।</li><li>समान होने पर Success बताएं।</li><li>अन्यथा अगले Node पर जाएँ।</li><li><code>None</code> तक पहुँचने पर Not Found बताएं।</li></ol>
+<pre><code>target = 30
+current = head
+found = False
+while current is not None:
+    if current.data == target:
+        found = True
+        break
+    current = current.next
+print("Found" if found else "Not found")</code></pre>
+<p>Worst Case Time Complexity: O(n)।</p>
+<h3>4.12 Linked Lists के Types</h3>
+<h4>Singly Linked List</h4>
+<p>हर Node में Data और अगले Node का Reference होता है। इसमें केवल Forward Direction में Traversal किया जा सकता है।</p>
+<pre><code>Head → [10|next] → [20|next] → [30|None]</code></pre>
+<h4>Doubly Linked List</h4>
+<p>हर Node में Data, Previous Node का Reference और Next Node का Reference होता है। इसमें दोनों दिशाओं में Traversal किया जा सकता है।</p>
+<pre><code>None ← [prev|10|next] ⇄ [prev|20|next] ⇄ [prev|30|next] → None</code></pre>
+<h4>Circular Linked List</h4>
+<p><strong>Circular Linked List</strong> में अंतिम Node का Link वापस पहले Node की ओर होता है। इसलिए अंतिम Node में <code>None</code> नहीं होता।</p>
+<pre><code>       ┌──────────────────────┐
+       v                      |
+Head → [10] → [20] → [30] ────┘</code></pre>
+<h4>Circular Doubly Linked List</h4>
+<p>इसमें हर Node के Previous और Next References होते हैं। अंतिम Node का Next पहले Node को और पहले Node का Previous अंतिम Node को Point करता है।</p>
+<pre><code>       ┌────────────────────────────┐
+       v                            |
+     [10] ⇄ [20] ⇄ [30]
+       ^                            |
+       └────────────────────────────┘</code></pre>
+<h3>4.13 Linked Lists के Advantages एवं Disadvantages</h3>
+<table border="1" cellpadding="6"><tr><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Dynamic रूप से Grow और Shrink हो सकती हैं।</td><td>Direct O(1) Indexed Access उपलब्ध नहीं होता।</td></tr><tr><td>Head पर Insertion O(1) होता है।</td><td>Links के लिए अतिरिक्त Memory चाहिए।</td></tr><tr><td>Contiguous Memory Block आवश्यक नहीं।</td><td>Traversal Sequential होता है।</td></tr><tr><td>Known Node पर Link Changes Efficient हो सकते हैं।</td><td>Implementation Array या Basic List से अधिक Complex है।</td></tr></table>
+<h3>4.14 Linked Lists के Applications</h3>
+<ul><li>Stacks और Queues Implement करना।</li><li>Playlists और Sequential Navigation Represent करना।</li><li>कुछ Systems में Free Memory Blocks Manage करना।</li><li>Adjacency Lists द्वारा Graphs Represent करना।</li><li>Applications में Forward और Backward Navigation देना।</li></ul>
+<h3>4.15 Python में Linked Lists का Implementation</h3>
+<p>इस Program में Simple Singly Linked List बनाई गई है, जिसमें End पर Insertion और Traversal की सुविधा है।</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def append(self, data):
+        new_node = Node(data)
+        if self.head is None:
+            self.head = new_node
+            return
+        current = self.head
+        while current.next is not None:
+            current = current.next
+        current.next = new_node
+
+    def display(self):
+        current = self.head
+        while current is not None:
+            print(current.data, end=" → ")
+            current = current.next
+        print("None")
+
+linked = LinkedList()
+linked.append(10)
+linked.append(20)
+linked.append(30)
+linked.display()</code></pre>
+<p><strong>Output:</strong></p><pre><code>10 → 20 → 30 → None</code></pre>
+<h2>5. Stacks</h2>
+<h3>5.1 Stacks की Definition एवं परिचय</h3>
+<p><strong>Stack</strong> एक Linear Data Structure है, जिसमें Insertion और Deletion एक ही छोर से किए जाते हैं। इस छोर को <strong>Top</strong> कहते हैं। Stack, Last In, First Out (LIFO) Principle का पालन करता है। अर्थात जो Element सबसे अंत में Insert होता है, वही सबसे पहले Remove होता है।</p>
+<h3>5.2 LIFO (Last In, First Out) Principle</h3>
+<p>LIFO का Meaning है कि सबसे बाद में जोड़ा गया Element सबसे पहले हटाया जाएगा। Plates के ढेर का उदाहरण समझ सकते हैं: ऊपर रखी गई Plate Generally सबसे पहले हटाई जाती है।</p>
+<pre><code>       TOP
+        |
+      +----+
+      | 30 | ← सबसे अंत में Insert; सबसे पहले Remove
+      +----+
+      | 20 |
+      +----+
+      | 10 | ← सबसे पहले Insert
+      +----+</code></pre>
+<h3>5.3 Stack की संरचना एवं कार्यप्रणाली</h3>
+<p>Stack का एक Active End होता है जिसे Top कहते हैं। नए Elements Top पर Add होते हैं और Deletion भी Top से होता है। Push और Pop Operations के बाद Top Position बदल जाती है।</p>
+<h3>5.4 Stack Operations</h3>
+<ul><li><strong>Push:</strong> Stack के Top पर नया Element जोड़ता है।</li><li><strong>Pop:</strong> Top Element को Remove करके Return करता है।</li><li><strong>Peek / Top:</strong> Top Element को Remove किए बिना Return करता है।</li><li><strong>isEmpty():</strong> जाँचता है कि Stack में कोई Element नहीं है।</li><li><strong>isFull():</strong> जाँचता है कि Fixed-Size Stack की Capacity पूरी हुई है या नहीं।</li></ul>
+<h4>Push Operation</h4>
+<p><strong>Algorithm:</strong> Fixed-Capacity Stack में पहले जाँचें कि Stack Full तो नहीं है। यदि Space उपलब्ध है, तो नया Item Top पर जोड़ें और Top Update करें।</p>
+<pre><code>Stack before push(40):       Stack after push(40):
+
+       TOP                           TOP
+        |                              |
+      +----+                         +----+
+      | 30 |                         | 40 |
+      +----+                         +----+
+      | 20 |                         | 30 |
+      +----+                         +----+
+      | 10 |                         | 20 |
+      +----+                         +----+
+                                     | 10 |
+                                     +----+</code></pre>
+<h4>Pop Operation</h4>
+<p><strong>Algorithm:</strong> Stack Empty हो, तो Underflow बताएं। अन्यथा Top Element प्राप्त करके Remove करें और Top Update करें।</p>
+<pre><code>Stack before pop():          Stack after pop():
+
+       TOP                           TOP
+        |                              |
+      +----+                         +----+
+      | 30 |                         | 20 |
+      +----+                         +----+
+      | 20 |                         | 10 |
+      +----+                         +----+
+      | 10 |                         +----+</code></pre>
+<h4>Peek / Top Operation</h4>
+<p>Peek Operation Stack के Top पर मौजूद Element Return करता है, लेकिन Stack में कोई बदलाव नहीं करता।</p>
+<h4><code>isEmpty()</code> और <code>isFull()</code></h4>
+<p><code>isEmpty()</code> तब True होता है जब Stack में कोई Element नहीं होता। <code>isFull()</code> Fixed-Capacity Implementation के लिए उपयोगी है। सामान्य Python List Dynamic होती है और Program द्वारा निर्धारित Fixed Capacity नहीं रखती।</p>
+<h3>5.5 Stack Overflow</h3>
+<p><strong>Stack Overflow</strong> तब होता है जब Fixed-Size Stack में Space उपलब्ध न होने के बावजूद नया Element Push करने का प्रयास किया जाता है। नया Element Insert करने से पहले Capacity Check करनी चाहिए।</p>
+<h3>5.6 Stack Underflow</h3>
+<p><strong>Stack Underflow</strong> तब होता है जब Empty Stack पर Pop या Peek Operation करने का प्रयास किया जाता है। ऐसे Operations से पहले Stack के Empty होने की जाँच करनी चाहिए।</p>
+<h3>5.7 Stack Implementation</h3>
+<h4>Python Lists का उपयोग</h4>
+<p>Python Lists की help से Stack Implement किया जा सकता है। <code>append()</code> का उपयोग Push और बिना Index वाले <code>pop()</code> का उपयोग Pop के लिए होता है।</p>
+<pre><code>stack = []
+stack.append(10)
+stack.append(20)
+stack.append(30)
+print("Stack:", stack)
+print("Top:", stack[-1])
+removed = stack.pop()
+print("Removed:", removed)
+print("Stack:", stack)</code></pre>
+<p><strong>Output:</strong></p><pre><code>Stack: [10, 20, 30]
+Top: 30
+Removed: 30
+Stack: [10, 20]</code></pre>
+<h4>Linked Lists का उपयोग</h4>
+<p>Linked List आधारित Stack में Head को Top बनाया जा सकता है। Head पर Push और Pop दोनों Operations O(1) Time में किए जा सकते हैं।</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class Stack:
+    def __init__(self):
+        self.top = None
+
+    def is_empty(self):
+        return self.top is None
+
+    def push(self, data):
+        node = Node(data)
+        node.next = self.top
+        self.top = node
+
+    def pop(self):
+        if self.is_empty():
+            return "Stack Underflow"
+        value = self.top.data
+        self.top = self.top.next
+        return value
+
+    def peek(self):
+        if self.is_empty():
+            return "Stack is Empty"
+        return self.top.data
+
+s = Stack()
+s.push(10)
+s.push(20)
+s.push(30)
+print(s.peek())
+print(s.pop())
+print(s.peek())</code></pre>
+<p><strong>Output:</strong></p><pre><code>30
+30
+20</code></pre>
+<h3>5.8 Stack Operations की Time Complexity</h3>
+<table border="1" cellpadding="6"><tr><th>Operation</th><th>सामान्य Time Complexity</th></tr><tr><td>Push</td><td>Python List Append के लिए O(1) Amortized; Linked List के Head Insertion के लिए O(1)।</td></tr><tr><td>Pop</td><td>Python List के End से Pop के लिए O(1); Linked List के Head Removal के लिए O(1)।</td></tr><tr><td>Peek</td><td>O(1)</td></tr><tr><td>isEmpty</td><td>O(1)</td></tr></table>
+<h3>5.9 Stacks के Applications</h3>
+<ul><li><strong>Function Calls और Recursion:</strong> Call Stack Active Function Calls की Information Store करता है।</li><li><strong>Undo और Redo Operations:</strong> पिछले Actions Store करके Reverse Order में प्राप्त किए जा सकते हैं।</li><li><strong>Expression Evaluation:</strong> Postfix और Prefix Expressions Evaluate करने में Stack उपयोगी है।</li><li><strong>Parentheses Matching:</strong> Opening और Closing Brackets सही Pair हुए हैं या नहीं, यह जाँचने में Stack उपयोग होता है।</li><li><strong>Browser History:</strong> Stack-जैसा History Model Back Navigation में सहायता कर सकता है।</li></ul>
+<p><strong>Example: Parentheses Matching</strong></p>
+<pre><code>def is_balanced(expression):
+    stack = []
+    pairs = {')': '(', ']': '[', '}': '{'}
+    for char in expression:
+        if char in "([{":
+            stack.append(char)
+        elif char in ")]}":
+            if not stack or stack.pop() != pairs[char]:
+                return False
+    return len(stack) == 0
+
+print(is_balanced("(a + b) * [c - d]"))
+print(is_balanced("(a + b]"))</code></pre>
+<p><strong>Output:</strong></p><pre><code>True
+False</code></pre>
+<h2>6. Queues</h2>
+<h3>6.1 Queues की Definition एवं परिचय</h3>
+<p><strong>Queue</strong> एक Linear Data Structure है, जिसमें Elements एक छोर से Add होते हैं, जिसे <strong>Rear</strong> कहते हैं, और दूसरे छोर से Remove होते हैं, जिसे <strong>Front</strong> कहते हैं। Queue, First In, First Out (FIFO) Principle का पालन करती है।</p>
+<h3>6.2 FIFO (First In, First Out) Principle</h3>
+<p>FIFO का Meaning है कि जो Element सबसे पहले Insert हुआ है, वही सबसे पहले Remove होगा। Service Counter पर अपनी बारी की प्रतीक्षा कर रहे लोगों की Line इसका सामान्य उदाहरण है।</p>
+<pre><code>Removal                                      Insertion
+  FRONT                                        REAR
+    |                                            |
+    v                                            v
+  +------+       +------+       +------+
+  |  10  |  →    |  20  |  →    |  30  |
+  +------+       +------+       +------+
+ सबसे पहले Insert                    सबसे अंत में Insert</code></pre>
+<h3>6.3 Queue की संरचना एवं कार्यप्रणाली</h3>
+<p>Queue में दो महत्वपूर्ण Positions होती हैं: <strong>Front</strong>, जहाँ से Element Remove होता है, और <strong>Rear</strong>, जहाँ नया Element Insert होता है। Enqueue नया Element जोड़ता है और Dequeue Element हटाता है।</p>
+<h3>6.4 Queue Operations</h3>
+<ul><li><strong>Enqueue:</strong> Rear पर नया Element जोड़ता है।</li><li><strong>Dequeue:</strong> Front से Element Remove करके Return करता है।</li><li><strong>Front:</strong> पहला Element बिना Remove किए पढ़ता है।</li><li><strong>Rear:</strong> अंतिम Element बिना Remove किए पढ़ता है।</li><li><strong>isEmpty():</strong> जाँचता है कि Queue में कोई Element नहीं है।</li><li><strong>isFull():</strong> जाँचता है कि Fixed-Size Queue की Capacity पूरी हुई है या नहीं।</li></ul>
+<h4>Enqueue Operation</h4>
+<p>Fixed-Size Queue में पहले जाँचें कि Queue Full तो नहीं है। Space उपलब्ध हो, तो नया Element Rear पर Insert करें और Rear Update करें।</p>
+<pre><code>Before enqueue(40):     After enqueue(40):
+
+FRONT       REAR       FRONT              REAR
+  |           |          |                  |
+  v           v          v                  v
+[10] → [20] → [30]     [10] → [20] → [30] → [40]</code></pre>
+<h4>Dequeue Operation</h4>
+<p>जाँचें कि Queue Empty तो नहीं है। यदि Empty नहीं है, तो Front Element Remove करें और Front को अगले Element पर आगे बढ़ाएँ।</p>
+<pre><code>Before dequeue():       After dequeue():
+
+FRONT              REAR  FRONT       REAR
+  |                  |     |           |
+  v                  v     v           v
+[10] → [20] → [30]       [20] → [30]</code></pre>
+<h4>Front, Rear, <code>isEmpty()</code> और <code>isFull()</code></h4>
+<p>Front अगला Remove होने वाला Element show करता है, जबकि Rear सबसे अंत में Insert किए गए Element को दिखाता है। <code>isEmpty()</code> जाँचता है कि Queue में कोई Element नहीं है। <code>isFull()</code> Fixed-Capacity Queue Implementation में उपयोग होता है।</p>
+<h3>6.5 Queue Overflow और Underflow</h3>
+<p><strong>Queue Overflow</strong> तब होता है जब Fixed-Size Queue Full होने पर भी नया Element Insert करने का प्रयास किया जाता है। <strong>Queue Underflow</strong> तब होता है जब Empty Queue से Element Delete करने का प्रयास किया जाता है। Invalid Operations से बचने के लिए इन Conditions को Check करना चाहिए।</p>
+<h3>6.6 Queues के Types</h3>
+<h4>Simple Queue</h4>
+<p>Simple Queue FIFO Principle का पालन करती है। Insertion Rear पर और Deletion Front पर होता है।</p>
+<pre><code>FRONT → [10] → [20] → [30] ← REAR</code></pre>
+<h4>Circular Queue</h4>
+<p><strong>Circular Queue</strong> में Storage Structure की अंतिम Position को पहली Position से जोड़ा जाता है। Front से Deletion के कारण खाली हुई Positions का दोबारा उपयोग किया जा सकता है। इससे Simple Array-Based Queue में खाली Positions की समस्या कम होती है।</p>
+<pre><code>       +-----+     +-----+
+       |  0  | →   |  1  |
+       +-----+     +-----+
+          ↑           |
+          |           v
+       +-----+ ←   +-----+
+       |  3  |     |  2  |
+       +-----+     +-----+
+          Circular Connection</code></pre>
+<h4>Priority Queue</h4>
+<p><strong>Priority Queue</strong> में Elements को केवल आने के क्रम से नहीं, बल्कि उनकी Priority के आधार पर Remove किया जाता है। समान Priority वाले Elements का Relative Order Implementation पर निर्भर करता है।</p>
+<pre><code>Items:  Task A (priority 3)
+        Task B (priority 1)
+        Task C (priority 2)
+
+सबसे छोटी संख्या को पहले लेने पर Removal Order:
+Task B → Task C → Task A</code></pre>
+<h4>Double-Ended Queue (Deque)</h4>
+<p><strong>Deque</strong> (Double-Ended Queue) ऐसी Queue है जिसमें Front और Rear दोनों ओर Insertion तथा Deletion किया जा सकता है।</p>
+<pre><code>          Insert / Remove
+             ↕       ↕
+          FRONT     REAR
+            |         |
+          [10] ⇄ [20] ⇄ [30]</code></pre>
+<h3>6.7 Queue Implementation</h3>
+<h4>Python Lists का उपयोग</h4>
+<p>Python List में <code>append()</code> द्वारा Enqueue और <code>pop(0)</code> द्वारा Dequeue किया जा सकता है। लेकिन <code>pop(0)</code> में O(n) Time लगता है, क्योंकि बाकी Elements Shift होते हैं। बार-बार Queue Operations के लिए <code>collections.deque</code> अधिक उपयुक्त है।</p>
+<pre><code>queue = []
+queue.append(10)
+queue.append(20)
+queue.append(30)
+print("Queue:", queue)
+removed = queue.pop(0)
+print("Removed:", removed)
+print("Queue:", queue)</code></pre>
+<p><strong>Output:</strong></p><pre><code>Queue: [10, 20, 30]
+Removed: 10
+Queue: [20, 30]</code></pre>
+<h4><code>collections.deque</code> का उपयोग</h4>
+<p><code>deque</code>, Python के <code>collections</code> Module द्वारा उपलब्ध कराया गया Double-Ended Queue है। इसके दोनों छोरों पर Append और Remove Operations लगभग O(1) Time में होते हैं।</p>
+<pre><code>from collections import deque
+queue = deque()
+queue.append(10)
+queue.append(20)
+queue.append(30)
+print(queue)
+print(queue.popleft())
+print(queue)
+print("Front:", queue[0])
+print("Rear:", queue[-1])</code></pre>
+<p><strong>Output:</strong></p><pre><code>deque([10, 20, 30])
+10
+deque([20, 30])
+Front: 20
+Rear: 30</code></pre>
+<h4>Linked Lists का उपयोग</h4>
+<p>Linked List-Based Queue में Front और Rear References Maintained होते हैं। Enqueue में Rear पर Node जोड़ा जाता है और Dequeue में Front से Node हटाया जाता है। दोनों Operations O(1) Time में किए जा सकते हैं।</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class Queue:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+
+    def is_empty(self):
+        return self.front is None
+
+    def enqueue(self, data):
+        node = Node(data)
+        if self.rear is None:
+            self.front = self.rear = node
+            return
+        self.rear.next = node
+        self.rear = node
+
+    def dequeue(self):
+        if self.is_empty():
+            return "Queue Underflow"
+        value = self.front.data
+        self.front = self.front.next
+        if self.front is None:
+            self.rear = None
+        return value
+
+q = Queue()
+q.enqueue(10)
+q.enqueue(20)
+q.enqueue(30)
+print(q.dequeue())
+print(q.dequeue())</code></pre>
+<p><strong>Output:</strong></p><pre><code>10
+20</code></pre>
+<h3>6.8 Queue Operations की Time Complexity</h3>
+<table border="1" cellpadding="6"><tr><th>Operation</th><th>Python List</th><th><code>collections.deque</code></th><th>Front और Rear वाली Linked List</th></tr><tr><td>Rear पर Enqueue</td><td>O(1) Amortized</td><td>O(1)</td><td>O(1)</td></tr><tr><td>Front से Dequeue</td><td><code>pop(0)</code> के साथ O(n)</td><td>O(1)</td><td>O(1)</td></tr><tr><td>Front पढ़ना</td><td>Index 0 पर O(1)</td><td>O(1)</td><td>O(1)</td></tr><tr><td>Rear पढ़ना</td><td>Index -1 पर O(1)</td><td>O(1)</td><td>O(1)</td></tr></table>
+<h3>6.9 Queues के Applications</h3>
+<ul><li><strong>CPU Scheduling:</strong> Processes या Tasks Scheduling Queues में प्रतीक्षा कर सकते हैं।</li><li><strong>Printer Queue:</strong> Print Jobs Printer उपलब्ध होने की प्रतीक्षा करते हैं।</li><li><strong>Customer Service Systems:</strong> Requests को आने के क्रम में Handle किया जा सकता है।</li><li><strong>Network Data Handling:</strong> Packets और Messages Process होने से पहले Buffers में प्रतीक्षा कर सकते हैं।</li></ul>
+<h2>7. Common List Methods की Efficiency</h2>
+<h3>7.1 Algorithm Efficiency का Introduction</h3>
+<p><strong>Algorithm Efficiency</strong> बताती है कि Input Size बढ़ने पर किसी Algorithm को कितना Time और Memory चाहिए। दो Algorithms समान Result दे सकते हैं, लेकिन Processing Time और Memory की Need अलग हो सकती है। Efficiency Analysis से उपयुक्त Algorithm और Data Structure चुनने में सहायता मिलती है।</p>
+<h3>7.2 Time Complexity का Meaning</h3>
+<p><strong>Time Complexity</strong> बताती है कि Input Size बढ़ने पर Algorithm द्वारा किए जाने वाले Basic Operations की संख्या किस प्रकार बढ़ती है। इसे O(1), O(n) और O(n log n) जैसी Asymptotic Notation में व्यक्त किया जाता है। यह Generally Seconds में Exact Execution Time नहीं बताती।</p>
+<h3>7.3 Space Complexity का Meaning</h3>
+<p><strong>Space Complexity</strong> बताती है कि Input Size बढ़ने पर Algorithm को कितनी Memory चाहिए। इसमें Input Data, अतिरिक्त Data Structures और Temporary Variables की Memory शामिल हो सकती है। <strong>Auxiliary Space</strong> विशेष रूप से Input के अतिरिक्त Algorithm द्वारा उपयोग की गई Memory को दर्शाता है।</p>
+<h3>7.4 Best Case, Average Case और Worst Case</h3>
+<ul><li><strong>Best Case:</strong> किसी निश्चित Input Size के लिए आवश्यक न्यूनतम कार्य।</li><li><strong>Average Case:</strong> मान्य Input Distribution के आधार पर अलग-अलग Inputs पर अपेक्षित कार्य।</li><li><strong>Worst Case:</strong> किसी निश्चित Input Size के लिए आवश्यक अधिकतम कार्य।</li></ul>
+<p>Linear Search में पहला Element Match हो जाए, तो Best Case O(1) होता है। Target अंतिम स्थान पर हो या मौजूद न हो, तो Worst Case O(n) होता है।</p>
+<h3>7.5 Big O Notation को समझना</h3>
+<p><strong>Big O Notation</strong> Algorithm की Growth Rate की Upper Bound दर्शाती है। इसका उपयोग Generally Worst-Case Performance समझाने में होता है। Input Size बड़ा होने पर कार्य किस गति से बढ़ता है, इस पर ध्यान दिया जाता है। Constant Factors और छोटे Order के Terms को Generally अनदेखा किया जाता है।</p>
+<table border="1" cellpadding="6"><tr><th>Notation</th><th>नाम</th><th>अर्थ / उदाहरण</th></tr><tr><td>O(1)</td><td>Constant</td><td>लगभग स्थिर कार्य; List को Index द्वारा Access करना।</td></tr><tr><td>O(log n)</td><td>Logarithmic</td><td>धीमी Growth; उपयुक्त Sorted Indexed Data पर Binary Search।</td></tr><tr><td>O(n)</td><td>Linear</td><td>Elements की संख्या के अनुपात में कार्य; Linear Search।</td></tr><tr><td>O(n log n)</td><td>Linearithmic</td><td>Efficient Comparison Sorting में सामान्य Growth; Python List Sorting।</td></tr><tr><td>O(n²)</td><td>Quadratic</td><td>एक Input पर दो Nested Loops में अक्सर दिखाई देता है।</td></tr></table>
+<pre><code>Input Size n बढ़ने पर:
+O(1)       — Constant Work
+O(log n)   — धीरे बढ़ता है
+O(n)       — Input के अनुपात में बढ़ता है
+O(n log n) — Linear से थोड़ा तेज बढ़ता है
+O(n²)      — बड़े Input पर तेजी से बढ़ता है</code></pre>
+<h3>7.6 Common Python List Methods की Efficiency</h3>
+<p>नीचे दी गई Complexities Python List के सामान्य व्यवहार को दर्शाती हैं। Python List एक Dynamic Array है, इसलिए Length बदलने वाले Operations में Resizing या Elements Shifting की Need हो सकती है।</p>
+<table border="1" cellpadding="6"><tr><th>Operation</th><th>Average / Typical Time Complexity</th><th>कारण</th></tr>
+<tr><td>Index द्वारा Access</td><td>O(1)</td><td>Direct Indexed Access।</td></tr><tr><td>Index द्वारा Update</td><td>O(1)</td><td>मौजूदा Index पर Reference Replace होता है।</td></tr><tr><td><code>append()</code></td><td>O(1) Amortized</td><td>Generally अंत में जोड़ता है; कभी-कभी Resizing होती है।</td></tr><tr><td><code>insert(0, x)</code></td><td>O(n)</td><td>मौजूदा Elements दाईं ओर Shift होते हैं।</td></tr><tr><td>अंत से <code>pop()</code></td><td>O(1)</td><td>अंतिम Element Remove होता है।</td></tr><tr><td><code>pop(0)</code></td><td>O(n)</td><td>बाकी Elements बाईं ओर Shift होते हैं।</td></tr><tr><td><code>remove(x)</code></td><td>O(n)</td><td>Value Search और बाद के Elements Shift होते हैं।</td></tr><tr><td><code>index(x)</code></td><td>O(n)</td><td>पहली Matching Value के लिए Sequential Search।</td></tr><tr><td><code>count(x)</code></td><td>O(n)</td><td>हर Element Check होता है।</td></tr><tr><td><code>x in list</code></td><td>O(n)</td><td>पूरी List Scan करनी पड़ सकती है।</td></tr><tr><td><code>extend(iterable)</code></td><td>O(k) Amortized</td><td>k Elements जोड़ता है; Resizing हो सकती है।</td></tr><tr><td><code>reverse()</code></td><td>O(n)</td><td>List को उसी स्थान पर Reverse करता है।</td></tr><tr><td><code>sort()</code></td><td>O(n log n) Typical Worst-Case Bound</td><td>Python Timsort use करता है; पहले से Organize Data पर तेज हो सकता है।</td></tr><tr><td>List Copy करना</td><td>O(n)</td><td>n References वाली नई Outer List बनती है।</td></tr></table>
+<p><strong>Note:</strong> <code>extend(iterable)</code> में k उन Elements की संख्या है जिन्हें जोड़ा जा रहा है। Sorting की Complexity Generally O(n log n) होती है; वास्तविक Performance Input पर निर्भर करती है।</p>
+<h3>7.7 Amortized Time Complexity</h3>
+<p><strong>Amortized Time Complexity</strong> कई Operations की पूरी Series में प्रति Operation औसत Cost बताती है, भले ही कुछ Individual Operations महँगे हों। Python List के अधिकतर <code>append()</code> Operations O(1) होते हैं, लेकिन कभी-कभी बड़ा Internal Array Allocate करके References Copy करने पड़ते हैं। बहुत सारे Append Operations को साथ देखने पर प्रति Append Amortized Cost O(1) होती है।</p>
+<h3>7.8 List Performance को प्रभावित करने वाले Factors</h3>
+<ul><li><strong>Input Size:</strong> बड़ी Lists में अधिक Comparisons या Shifting की Need हो सकती है।</li><li><strong>Operation की Position:</strong> Beginning में Insert करना, End में Append करने से अधिक महँगा होता है।</li><li><strong>Memory Allocation:</strong> Resizing के लिए अतिरिक्त Memory और Copying की Need हो सकती है।</li><li><strong>Data Arrangement:</strong> Data का क्रम Searching और Sorting Performance को प्रभावित कर सकता है।</li><li><strong>Selected Data Structure:</strong> List, Deque और Linked List की Operation Costs अलग होती हैं।</li><li><strong>Element Processing:</strong> Elements की Comparison या Processing की Cost भी महत्त्वपूर्ण हो सकती है।</li></ul>
+<h3>7.9 सही Data Structure चुनना</h3>
+<table border="1" cellpadding="6"><tr><th>Requirement</th><th>उपयुक्त Structure</th><th>कारण</th></tr><tr><td>बार-बार Indexed Access</td><td>Array / Python List</td><td>O(1) Indexed Access।</td></tr><tr><td>बार-बार Append और End से Removal</td><td>Python List</td><td>अंत में Operations Efficient होते हैं।</td></tr><tr><td>दोनों छोरों पर Insertion और Deletion</td><td><code>collections.deque</code></td><td>दोनों Ends पर Efficient Operations।</td></tr><tr><td>Last-In-First-Out Processing</td><td>Stack</td><td>LIFO का पालन करता है।</td></tr><tr><td>First-In-First-Out Processing</td><td>Queue</td><td>FIFO का पालन करती है।</td></tr><tr><td>Known Insertion Point वाली Link-Based Sequence</td><td>Linked List</td><td>पूरे Array को Shift किए बिना Links बदले जा सकते हैं।</td></tr></table>
+<h2>8. Arrays vs Lists</h2>
+<h3>8.1 Arrays और Lists की Definition</h3>
+<p><strong>Array</strong> एक Sequence Structure है, जिसे Generally एक ही Data Type के Elements Store करने के लिए बनाया जाता है। इसके Elements अक्सर Contiguous Memory Locations में Store होते हैं। <strong>Python List</strong> एक Dynamic, Ordered और Mutable Collection है, जो Python Objects के References Store करती है और अलग-अलग Data Types रख सकती है।</p>
+<h3>8.2 Fundamental Differences</h3>
+<table border="1" cellpadding="6"><tr><th>आधार</th><th>Array</th><th>Python List</th></tr>
+<tr><td>Definition</td><td>ऐसा Sequence Structure जिसमें Generally समान Type के Elements होते हैं।</td><td>Object References का Dynamic Collection।</td></tr><tr><td>Data Types</td><td>Typed Arrays Generally एक Declared Type रखते हैं।</td><td>अलग-अलग Data Types Store कर सकती है।</td></tr><tr><td>Size</td><td>Traditional Arrays अक्सर Fixed-Size होते हैं; Library Arrays Resizable हो सकते हैं।</td><td>Dynamic; Grow और Shrink हो सकती है।</td></tr><tr><td>Memory</td><td>Typed Arrays Values को Compact रूप में Store कर सकते हैं।</td><td>Python Objects के References Store करती है, जिससे Overhead अधिक हो सकता है।</td></tr><tr><td>Indexing</td><td>Generally O(1)।</td><td>O(1)।</td></tr><tr><td>Insertion / Deletion</td><td>Elements Shift करने पड़ सकते हैं।</td><td>Elements Shift करने पड़ सकते हैं।</td></tr><tr><td>Flexibility</td><td>Element Type के कारण अधिक Restricted।</td><td>अधिक Flexible।</td></tr><tr><td>Python Support</td><td><code>array</code> Module और अन्य Libraries से उपलब्ध।</td><td>Python में Built-in।</td></tr></table>
+<h3>8.3 Memory Allocation और Storage</h3>
+<p>Conventional Typed Array में समान Type की Values Generally Compact और Contiguous Memory Locations में Store होती हैं। इससे Memory Overhead कम हो सकता है और Cache Locality बेहतर हो सकती है।</p>
+<p>Python List, Python Objects के References का Dynamic Array होती है। List अपने Internal Array में References Store करती है, जबकि Objects स्वयं अलग Python Objects होते हैं। इससे Lists Flexible बनती हैं, लेकिन अतिरिक्त Memory की Need हो सकती है।</p>
+<h3>8.4 Homogeneous और Heterogeneous Elements</h3>
+<p><strong>Homogeneous</strong> का Meaning है कि सभी Elements का Data Type समान हो। Typed Arrays Generally Homogeneous Elements रखते हैं। <strong>Heterogeneous</strong> का Meaning है कि Elements के Data Types अलग-अलग हो सकते हैं। Python Lists Heterogeneous Elements Support करती हैं।</p>
+<pre><code>from array import array
+numbers = array('i', [10, 20, 30])
+details = ["Aman", 20, 85.5, True]
+print(numbers)
+print(details)</code></pre>
+<h3>8.5 Fixed Size और Dynamic Size</h3>
+<p>Traditional Low-Level Array अक्सर Fixed Capacity के साथ बनाया जाता है। Python List Dynamic होती है: Elements Append करने पर इसका आकार बढ़ सकता है और Elements Remove करने पर घट सकता है। Python का <code>array</code> Module भी Elements की संख्या बदलने वाले Methods देता है, इसलिए यह कहना सही नहीं कि सभी Arrays हमेशा Fixed-Size होते हैं।</p>
+<h3>8.6 Indexing और Element Access</h3>
+<p>Arrays और Python Lists दोनों में Generally O(1) Indexed Access मिलता है। पहला Element Index 0 पर, दूसरा Index 1 पर होता है।</p>
+<pre><code>values = [10, 20, 30, 40]
+print(values[2])</code></pre>
+<p><strong>Output:</strong> <code>30</code></p>
+<h3>8.7 Insertion और Deletion</h3>
+<p>Array-जैसी Sequence के Beginning या Middle में Element Insert या Delete करने पर बाद के Elements Shift करने पड़ सकते हैं। इसलिए इन Operations में Generally O(n) Time लगता है। Dynamic Array के अंत में Append करने की Amortized Time Complexity Generally O(1) होती है।</p>
+<h3>8.8 Memory Efficiency</h3>
+<p>Typed Arrays एक Supported Type की बहुत सारी Values Store करने पर अधिक Memory-Efficient हो सकते हैं, क्योंकि Values Compact Representation में Store होती हैं। Python Lists अधिक Flexible होती हैं, लेकिन Python Objects के References Store करती हैं, इसलिए इनमें अतिरिक्त Memory Overhead होता है।</p>
+<h3>8.9 Performance Comparison</h3>
+<table border="1" cellpadding="6"><tr><th>Operation</th><th>Python List</th><th>Python <code>array</code> Module</th></tr><tr><td>Index द्वारा Access</td><td>O(1)</td><td>O(1)</td></tr><tr><td>Index द्वारा Update</td><td>O(1)</td><td>O(1)</td></tr><tr><td>Append</td><td>O(1) Amortized</td><td>O(1) Amortized</td></tr><tr><td>Beginning के पास Insert</td><td>O(n)</td><td>O(n)</td></tr><tr><td>Value द्वारा Remove</td><td>O(n)</td><td>O(n)</td></tr><tr><td>Value द्वारा Search</td><td>O(n)</td><td>O(n)</td></tr></table>
+<p>इन Basic Operations की Asymptotic Time Complexities समान होती हैं। मुख्य Difference Data-Type Restrictions, Memory Representation और उपयोग की सुविधा में होता है।</p>
+<h3>8.10 Advantages और Disadvantages</h3>
+<table border="1" cellpadding="6"><tr><th>Structure</th><th>Advantages</th><th>Disadvantages</th></tr><tr><td>Typed Array</td><td>Supported Values के लिए Compact Storage; Efficient Indexed Access।</td><td>Element Type Restricted; कुछ Operations में Shifting आवश्यक।</td></tr><tr><td>Python List</td><td>Flexible, Dynamic, उपयोग में आसान और Mixed Data Types Support करती है।</td><td>अधिक Memory Overhead; Beginning और Middle में Insertion या Deletion महँगा हो सकता है।</td></tr></table>
+<h3>8.11 Arrays और Lists के Applications</h3>
+<p><strong>Arrays</strong> Numerical Values, Matrices, Sensor Readings और समान Type के Data के Compact Collections के लिए उपयोगी हैं। <strong>Python Lists</strong> Student Records, Names, Mixed Information, Task Collections और General-Purpose Sequence Processing के लिए उपयोगी हैं।</p>
+<h3>8.12 Python List vs Python <code>array</code> Module</h3>
+<table border="1" cellpadding="6"><tr><th>Feature</th><th><code>list</code></th><th><code>array.array</code></th></tr><tr><td>Built-in Availability</td><td>Python में Built-in।</td><td><code>array</code> Module से Import करना पड़ता है।</td></tr><tr><td>Element Type</td><td>Mixed Types रख सकती है।</td><td>निर्धारित Type Code उपयोग करता है।</td></tr><tr><td>Memory Use</td><td>Simple Numeric Values के बड़े Collection में Generally अधिक Memory लेती है।</td><td>Supported Typed Values के लिए Generally अधिक Compact।</td></tr><tr><td>Methods</td><td>General-Purpose Sequence के लिए कई Methods।</td><td>Array Operations और Sequence Behavior उपलब्ध।</td></tr><tr><td>Best Suited For</td><td>General-Purpose Collections।</td><td>एक Supported Type की Compact Values।</td></tr></table>
+<pre><code>from array import array
+list_data = [10, 20, 30]
+array_data = array('i', [10, 20, 30])
+print(list_data[1])
+print(array_data[1])</code></pre>
+<p><strong>Output:</strong></p><pre><code>20
+20</code></pre>
+<h3>8.13 Arrays और Lists का उपयोग कब करें</h3>
+<ul><li>Flexibility आवश्यक हो, Collection में अलग-अलग Data Types हों या General-Purpose List Methods चाहिए हों, तब <strong>Python List</strong> का उपयोग करें।</li><li>एक Supported Basic Type की बहुत सारी Values Store करनी हों और Compact Storage उपयोगी हो, तब <strong>array Module</strong> का उपयोग करें।</li><li>बड़ी Numerical Matrices, Vectorized Calculations या Scientific Computing के लिए NumPy जैसी Specialized Numerical Library का उपयोग करें।</li><li>Data Structure का चुनाव वास्तविक Operations, Memory Requirements और Data के Types के आधार पर करें, केवल नाम के आधार पर नहीं।</li></ul>
+</body></html>

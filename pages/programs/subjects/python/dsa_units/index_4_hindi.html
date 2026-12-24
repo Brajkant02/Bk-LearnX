@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 – Introduction to Searching and Sorting (Hindi-English)</title>
+</head>
+<body>
+
+<h1>Chapter 4: Introduction to Searching and Sorting</h1>
+
+<h2>Introduction to Searching and Sorting</h2>
+
+<h3>Definition of Searching</h3>
+<p>Searching एक process है जिसमें किसी collection of data में किसी particular element को find किया जाता है। जिस value को search करना होता है, उसे <strong>search key</strong> कहते हैं। उदाहरण के लिए, यदि किसी student list में Roll Number 25 को find करना है, तो 25 search key होगी।</p>
+
+<h3>Definition of Sorting</h3>
+<p>Sorting एक process है जिसमें data elements को किसी निश्चित order में arrange किया जाता है। Data को सामान्यतः <strong>Ascending Order</strong> (छोटे से बड़े) या <strong>Descending Order</strong> (बड़े से छोटे) में arrange किया जाता है। उदाहरण: 8, 3, 6, 1 को ascending order में 1, 3, 6, 8 लिखा जाएगा।</p>
+
+<h3>Need and Importance of Searching and Sorting</h3>
+<p>Large amount of data में required information को जल्दी find करना और data को व्यवस्थित रखना जरूरी होता है। Searching किसी record या value को locate करने में help करती है, जबकि Sorting data को एक meaningful order में रखती है। Sorted data पर कुछ searching techniques, जैसे Binary Search, अधिक efficient तरीके से काम कर सकती हैं।</p>
+<ul>
+<li>Required records को जल्दी locate करना।</li>
+<li>Data को व्यवस्थित और readable बनाना।</li>
+<li>Duplicate values और गलत entries पहचानने में सहायता करना।</li>
+<li>Reports, rankings और result lists तैयार करना।</li>
+<li>Further data processing को आसान बनाना।</li>
+</ul>
+
+<h3>Applications in Computer Science</h3>
+<ul>
+<li><strong>Database Systems:</strong> Records को search करना और query results को sort करना।</li>
+<li><strong>File Systems:</strong> File name या extension के आधार पर files find और arrange करना।</li>
+<li><strong>E-commerce:</strong> Products को price, rating या name के अनुसार sort करना।</li>
+<li><strong>Education:</strong> Student records, roll numbers और marks को manage करना।</li>
+<li><strong>Search Engines:</strong> Matching pages find करके relevance के आधार पर results दिखाना।</li>
+<li><strong>Operating Systems:</strong> कई system tasks में process और resource records को manage करना।</li>
+</ul>
+
+<h3>Searching and Sorting in List-Based Data Structures</h3>
+<p>List और Array जैसे list-based data structures में कई elements एक collection के रूप में store होते हैं। Searching में इन elements को check करके target value find की जाती है। Sorting में elements की positions बदलकर उन्हें required order में arrange किया जाता है। Python में list पर <code>in</code>, <code>index()</code> और <code>sort()</code> जैसे operations उपलब्ध हैं, जबकि algorithms को समझने के लिए हम इन्हें स्वयं भी implement कर सकते हैं।</p>
+
+<h3>Types of Searching Algorithms</h3>
+<ul>
+<li><strong>Linear Search:</strong> Elements को एक-एक करके check करता है।</li>
+<li><strong>Binary Search:</strong> Sorted data में search space को बार-बार आधा करता है।</li>
+</ul>
+
+<h3>Types of Sorting Algorithms</h3>
+<ul>
+<li><strong>Bubble Sort:</strong> Adjacent elements compare करके जरूरत पड़ने पर swap करता है।</li>
+<li><strong>Insertion Sort:</strong> हर नए element को sorted portion में सही position पर insert करता है।</li>
+<li><strong>Merge Sort:</strong> List को छोटे parts में divide करके sorted parts merge करता है।</li>
+<li><strong>Quick Sort:</strong> Pivot के आधार पर elements को partition करके recursively sort करता है।</li>
+</ul>
+
+<h3>Comparison of Searching and Sorting</h3>
+<table border="1">
+<tr><th>Basis</th><th>Searching</th><th>Sorting</th></tr>
+<tr><td>Meaning</td><td>किसी particular element को find करना।</td><td>Elements को निश्चित order में arrange करना।</td></tr>
+<tr><td>Purpose</td><td>Target की location या existence पता करना।</td><td>Data को व्यवस्थित करना।</td></tr>
+<tr><td>Input</td><td>Data collection और search key।</td><td>Unsorted या partially sorted data।</td></tr>
+<tr><td>Output</td><td>Element की position, value या not found result।</td><td>Ordered collection।</td></tr>
+<tr><td>Examples</td><td>Linear Search, Binary Search।</td><td>Bubble Sort, Merge Sort।</td></tr>
+</table>
+
+<h3>Role of Algorithms in Data Processing</h3>
+<p>Algorithm किसी problem को solve करने के लिए दिए गए finite और ordered steps का set होता है। Searching और Sorting algorithms data processing को systematic बनाते हैं। एक suitable algorithm चुनने से execution time और extra memory की जरूरत कम हो सकती है। Algorithm का selection data size, data arrangement और required performance पर depend करता है।</p>
+
+<h2>Searching Algorithms</h2>
+
+<h3>Introduction to Searching</h3>
+<h4>Meaning of Search Operation</h4>
+<p>Search Operation में collection के elements को check किया जाता है ताकि पता चल सके कि required value मौजूद है या नहीं। यदि value मिल जाती है, तो उसका index या location return किया जा सकता है; अन्यथा not found result मिलता है।</p>
+
+<h4>Search Key and Target Element</h4>
+<p><strong>Search Key</strong> वह value है जिसे collection में find करना होता है। जिस element का value search key के बराबर होता है, वह <strong>Target Element</strong> कहलाता है। उदाहरण के लिए, <code>[12, 25, 31, 48]</code> में 31 search करना है, तो 31 search key और matching element target है।</p>
+
+<h4>Searching in Lists and Arrays</h4>
+<p>List या Array में elements index के आधार पर रखे जा सकते हैं। Linear Search में elements को क्रम से check किया जाता है। Binary Search में middle element check करके sorted collection के एक half को आगे search के लिए चुना जाता है।</p>
+
+<h4>Successful and Unsuccessful Searching</h4>
+<ul>
+<li><strong>Successful Searching:</strong> जब search key collection में मिल जाती है। उदाहरण: <code>[10, 20, 30]</code> में 20 search करना।</li>
+<li><strong>Unsuccessful Searching:</strong> जब पूरी search के बाद भी search key नहीं मिलती। उदाहरण: <code>[10, 20, 30]</code> में 50 search करना।</li>
+</ul>
+
+<h4>Search Space</h4>
+<p>Search Space उन elements या positions का group है जिनमें algorithm अभी target को खोज रहा होता है। Linear Search में हर comparison के बाद checked element search से बाहर हो जाता है। Binary Search में हर step पर search space लगभग आधा हो जाता है।</p>
+
+<h4>Linear Search vs Binary Search</h4>
+<table border="1">
+<tr><th>Basis</th><th>Linear Search</th><th>Binary Search</th></tr>
+<tr><td>Method</td><td>एक-एक element check करता है।</td><td>Middle element से search space आधा करता है।</td></tr>
+<tr><td>Data order</td><td>Sorted और unsorted दोनों पर काम करता है।</td><td>Data sorted होना जरूरी है।</td></tr>
+<tr><td>Time complexity</td><td>Worst case O(n)।</td><td>Worst case O(log n)।</td></tr>
+<tr><td>Suitable for</td><td>Small या unsorted collections।</td><td>Large और sorted collections।</td></tr>
+</table>
+
+<h3>Linear Search (Sequential Search)</h3>
+<h4>Definition and Introduction</h4>
+<p>Linear Search, जिसे Sequential Search भी कहते हैं, एक simple searching algorithm है। इसमें collection के पहले element से शुरू करके हर element को search key से compare किया जाता है। Matching element मिलने पर उसका index return कर दिया जाता है।</p>
+
+<h4>Working Principle</h4>
+<p>Algorithm left to right elements को check करता है। यदि current element search key के बराबर है, तो search successful हो जाती है। यदि सभी elements check हो जाएँ और match न मिले, तो algorithm not found return करता है।</p>
+
+<h4>Step-by-Step Searching Process</h4>
+<p>मान लीजिए list <code>[14, 27, 35, 42, 56]</code> में 42 search करना है:</p>
+<ol>
+<li>Index 0 पर 14 को 42 से compare करें। Match नहीं है।</li>
+<li>Index 1 पर 27 को 42 से compare करें। Match नहीं है।</li>
+<li>Index 2 पर 35 को 42 से compare करें। Match नहीं है।</li>
+<li>Index 3 पर 42 को compare करें। Match मिल गया।</li>
+<li>Index 3 return करें और search stop कर दें।</li>
+</ol>
+<pre><code>List:       [14, 27, 35, 42, 56]
+Index:        0   1   2   3   4
+Search Key: 42
+
+14 → 27 → 35 → 42
+                  ↑
+             Element Found</code></pre>
+
+<h4>Algorithm and Pseudocode</h4>
+<ol>
+<li>Start करें।</li>
+<li>List और search key input लें।</li>
+<li>Index को 0 से शुरू करें।</li>
+<li>जब तक index list की length से छोटा है, current element compare करें।</li>
+<li>यदि current element search key के बराबर है, index return करें।</li>
+<li>अन्यथा index को 1 बढ़ाएँ।</li>
+<li>सभी elements check होने पर -1 return करें।</li>
+</ol>
+<pre><code>LINEAR_SEARCH(A, key)
+    FOR i = 0 TO length(A) - 1
+        IF A[i] == key
+            RETURN i
+    RETURN -1</code></pre>
+
+<h4>Python Implementation</h4>
+<pre><code>def linear_search(data, key):
+    for i in range(len(data)):
+        if data[i] == key:
+            return i
+    return -1
+
+numbers = [14, 27, 35, 42, 56]
+result = linear_search(numbers, 42)
+
+if result != -1:
+    print("Element found at index:", result)
+else:
+    print("Element not found")</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Element found at index: 3</code></pre>
+
+<h4>Searching in Sorted and Unsorted Lists</h4>
+<p>Linear Search sorted और unsorted दोनों lists पर काम करता है। Unsorted list में target मिलने तक या पूरी list check होने तक search जारी रहती है। Sorted list में यदि current element target से बड़ा हो जाए (ascending order में), तो search रोकी जा सकती है क्योंकि आगे target मिलने की संभावना नहीं है। Basic Linear Search में यह early stopping optimization जरूरी नहीं है।</p>
+
+<h4>Best, Average and Worst Cases</h4>
+<ul>
+<li><strong>Best Case:</strong> Target पहले index पर हो। केवल एक comparison, इसलिए O(1)।</li>
+<li><strong>Average Case:</strong> सामान्य स्थिति में लगभग आधे elements check होते हैं। Complexity O(n)।</li>
+<li><strong>Worst Case:</strong> Target last position पर हो या मौजूद न हो। n comparisons, इसलिए O(n)।</li>
+</ul>
+
+<h4>Time and Space Complexity</h4>
+<table border="1">
+<tr><th>Complexity</th><th>Value</th><th>Explanation</th></tr>
+<tr><td>Best Time</td><td>O(1)</td><td>पहले element पर match।</td></tr>
+<tr><td>Average Time</td><td>O(n)</td><td>औसतन कई elements check होते हैं।</td></tr>
+<tr><td>Worst Time</td><td>O(n)</td><td>पूरी list check करनी पड़ सकती है।</td></tr>
+<tr><td>Auxiliary Space</td><td>O(1)</td><td>केवल कुछ variables उपयोग होते हैं।</td></tr>
+</table>
+
+<h4>Advantages and Disadvantages</h4>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Implement करना बहुत आसान है।</li>
+<li>Sorted data की requirement नहीं होती।</li>
+<li>Extra memory बहुत कम उपयोग करता है।</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li>Large lists पर slow हो सकता है।</li>
+<li>Worst case में सभी elements check करने पड़ते हैं।</li>
+<li>Repeated searches के लिए sorted data पर Binary Search अधिक efficient हो सकती है।</li>
+</ul>
+
+<h4>Applications</h4>
+<ul>
+<li>छोटी lists में value find करना।</li>
+<li>Unsorted student या employee records में search करना।</li>
+<li>ऐसे collections में search करना जहाँ sorting का खर्च उचित न हो।</li>
+<li>Simple lookup operations और basic programming exercises।</li>
+</ul>
+
+<h3>Binary Search</h3>
+<h4>Definition and Introduction</h4>
+<p>Binary Search एक efficient searching algorithm है जो हर step में search space को लगभग दो बराबर parts में divide करता है। यह केवल sorted data पर सही तरीके से काम करता है। हर comparison के बाद वह half हिस्सा discard कर दिया जाता है जिसमें target मौजूद नहीं हो सकता।</p>
+
+<h4>Working Principle</h4>
+<p>Binary Search सबसे पहले middle element check करता है। यदि middle element target के बराबर है, तो search complete हो जाती है। यदि target छोटा है, तो left half में search होती है; यदि target बड़ा है, तो right half में search होती है। यह process target मिलने या search space empty होने तक चलती है।</p>
+
+<h4>Requirement of Sorted Data</h4>
+<p>Binary Search के लिए data का sorted होना आवश्यक है। Sorted order की मदद से algorithm यह decide कर पाता है कि target left half में हो सकता है या right half में। Unsorted data पर यह decision reliable नहीं होगा और algorithm गलत result दे सकता है।</p>
+
+<h4>Low, High and Mid Variables</h4>
+<ul>
+<li><strong>low:</strong> Current search range का starting index।</li>
+<li><strong>high:</strong> Current search range का ending index।</li>
+<li><strong>mid:</strong> Current range का middle index, जिसे सामान्यतः <code>(low + high) // 2</code> से calculate करते हैं।</li>
+</ul>
+
+<h4>Dividing Search Space into Halves</h4>
+<p>यदि <code>A[mid] &gt; key</code> है, तो target left side में हो सकता है, इसलिए <code>high = mid - 1</code> किया जाता है। यदि <code>A[mid] &lt; key</code> है, तो right side चुनी जाती है और <code>low = mid + 1</code> किया जाता है। इस तरह हर step में लगभग आधा search space हट जाता है।</p>
+
+<h4>Step-by-Step Searching Process</h4>
+<p>Sorted list <code>[10, 20, 30, 40, 50, 60, 70]</code> में 60 search करें:</p>
+<ol>
+<li>low = 0, high = 6; mid = 3. Middle value 40 है।</li>
+<li>60, 40 से बड़ा है, इसलिए left half हटाएँ। low = 4 करें।</li>
+<li>अब low = 4, high = 6; mid = 5. Middle value 60 है।</li>
+<li>Target मिल गया। Index 5 return करें।</li>
+</ol>
+<pre><code>Initial: [10, 20, 30, 40, 50, 60, 70]
+                         ↑
+                       mid=3
+
+Right half:              [50, 60, 70]
+                                  ↑
+                                mid=5
+
+60 Found at index 5</code></pre>
+
+<h4>Algorithm and Pseudocode</h4>
+<ol>
+<li>low को 0 और high को list के last index पर set करें।</li>
+<li>जब तक low, high से छोटा या बराबर हो, loop चलाएँ।</li>
+<li>mid calculate करें।</li>
+<li>यदि middle element key के बराबर है, mid return करें।</li>
+<li>यदि middle element key से बड़ा है, high को mid - 1 करें।</li>
+<li>अन्यथा low को mid + 1 करें।</li>
+<li>Search space खत्म होने पर -1 return करें।</li>
+</ol>
+<pre><code>BINARY_SEARCH(A, key)
+    low = 0
+    high = length(A) - 1
+    WHILE low &lt;= high
+        mid = (low + high) // 2
+        IF A[mid] == key
+            RETURN mid
+        ELSE IF A[mid] &gt; key
+            high = mid - 1
+        ELSE
+            low = mid + 1
+    RETURN -1</code></pre>
+
+<h4>Iterative Binary Search</h4>
+<p>Iterative Binary Search में <code>while</code> loop का उपयोग करके search process repeat की जाती है। इसमें recursive function calls नहीं होते, इसलिए recursion stack का extra space नहीं लगता।</p>
+<pre><code>def binary_search(data, key):
+    low = 0
+    high = len(data) - 1
+
+    while low &lt;= high:
+        mid = (low + high) // 2
+
+        if data[mid] == key:
+            return mid
+        elif data[mid] &gt; key:
+            high = mid - 1
+        else:
+            low = mid + 1
+
+    return -1
+
+numbers = [10, 20, 30, 40, 50, 60, 70]
+print(binary_search(numbers, 60))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>5</code></pre>
+
+<h4>Recursive Binary Search</h4>
+<p>Recursive Binary Search में function स्वयं को smaller search range के साथ call करता है। जब target मिल जाता है या <code>low &gt; high</code> हो जाता है, तब recursion stop होती है।</p>
+<pre><code>def binary_search_recursive(data, key, low, high):
+    if low &gt; high:
+        return -1
+
+    mid = (low + high) // 2
+
+    if data[mid] == key:
+        return mid
+    elif data[mid] &gt; key:
+        return binary_search_recursive(data, key, low, mid - 1)
+    else:
+        return binary_search_recursive(data, key, mid + 1, high)
+
+numbers = [10, 20, 30, 40, 50, 60, 70]
+result = binary_search_recursive(numbers, 60, 0, len(numbers) - 1)
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>5</code></pre>
+
+<h4>Python Implementation</h4>
+<p>ऊपर दिए गए iterative और recursive दोनों implementations Binary Search के Python examples हैं। Iterative version में loop और recursive version में function calls का उपयोग होता है। दोनों के लिए input list sorted होनी चाहिए।</p>
+
+<h4>Best, Average and Worst Cases</h4>
+<ul>
+<li><strong>Best Case:</strong> First middle element ही target हो। Complexity O(1)।</li>
+<li><strong>Average Case:</strong> Search space बार-बार half होता है। Complexity O(log n)।</li>
+<li><strong>Worst Case:</strong> Target न मिले या अंतिम possible step पर मिले। Complexity O(log n)।</li>
+</ul>
+
+<h4>Time and Space Complexity</h4>
+<table border="1">
+<tr><th>Version</th><th>Best Time</th><th>Average Time</th><th>Worst Time</th><th>Auxiliary Space</th></tr>
+<tr><td>Iterative</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+<tr><td>Recursive</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n) call stack</td></tr>
+</table>
+
+<h4>Advantages and Disadvantages</h4>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Large sorted collections में बहुत efficient है।</li>
+<li>हर step में search space लगभग आधा हो जाता है।</li>
+<li>Iterative version constant auxiliary space उपयोग करता है।</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li>Data का sorted होना जरूरी है।</li>
+<li>Unsorted data को पहले sort करना पड़ सकता है।</li>
+<li>Linked List जैसे structures में middle element तक पहुँचना efficient नहीं होता।</li>
+</ul>
+
+<h4>Applications</h4>
+<ul>
+<li>Sorted arrays में values search करना।</li>
+<li>Dictionary या phone directory जैसे ordered data में lookup।</li>
+<li>Large sorted datasets में searching।</li>
+<li>ऐसी problems जहाँ monotonic या ordered search space उपलब्ध हो।</li>
+</ul>
+
+<h2>Sorting Algorithms</h2>
+
+<h3>Introduction to Sorting</h3>
+<h4>Meaning of Sorting</h4>
+<p>Sorting वह process है जिसमें data elements को किसी specified order में arrange किया जाता है। उदाहरण के लिए, marks को lowest to highest या highest to lowest arrange करना sorting है।</p>
+
+<h4>Need for Sorting</h4>
+<ul>
+<li>Data को पढ़ना और समझना आसान होता है।</li>
+<li>Searching कुछ परिस्थितियों में तेज हो सकती है।</li>
+<li>Ranking और reports तैयार करना आसान होता है।</li>
+<li>Minimum, maximum और duplicate values identify करना आसान होता है।</li>
+<li>Data analysis और processing में सुविधा होती है।</li>
+</ul>
+
+<h4>Ascending and Descending Order</h4>
+<ul>
+<li><strong>Ascending Order:</strong> छोटे से बड़े क्रम में arrangement, जैसे <code>2, 4, 6, 8</code>।</li>
+<li><strong>Descending Order:</strong> बड़े से छोटे क्रम में arrangement, जैसे <code>8, 6, 4, 2</code>।</li>
+</ul>
+
+<h4>Stable and Unstable Sorting</h4>
+<p><strong>Stable Sorting</strong> में equal keys वाले elements का original relative order sorting के बाद भी same रहता है। <strong>Unstable Sorting</strong> में equal keys वाले elements का relative order बदल सकता है। उदाहरण के लिए, दो students के marks समान हैं; stable sort उनके पहले वाला order बनाए रखता है।</p>
+
+<h4>In-Place and Out-of-Place Sorting</h4>
+<p><strong>In-Place Sorting</strong> algorithm मुख्यतः उसी collection के अंदर elements rearrange करता है और बहुत कम extra memory लेता है। Bubble Sort और Insertion Sort इसके सामान्य examples हैं। <strong>Out-of-Place Sorting</strong> में result बनाने के लिए additional memory की जरूरत हो सकती है; Merge Sort सामान्यतः auxiliary array या list का उपयोग करता है।</p>
+
+<h4>Internal and External Sorting</h4>
+<p><strong>Internal Sorting</strong> तब होती है जब पूरा data main memory (RAM) में fit हो जाता है और वहीं sort किया जाता है। <strong>External Sorting</strong> तब उपयोग होती है जब data इतना बड़ा हो कि पूरा RAM में fit न हो; data के parts को secondary storage से read और write करके sort किया जाता है।</p>
+
+<h4>Comparison-Based Sorting</h4>
+<p>Comparison-Based Sorting algorithms elements की तुलना करके उनका order तय करते हैं। Bubble Sort, Insertion Sort, Merge Sort और Quick Sort इसके examples हैं। इन algorithms में decisions जैसे <code>a &lt; b</code> या <code>a &gt; b</code> के आधार पर लिए जाते हैं।</p>
+
+<h4>Sorting Lists and Arrays</h4>
+<p>Python में list को <code>list.sort()</code> method से in-place sort किया जा सकता है। <code>sorted()</code> function एक नई sorted list return करता है और original collection को unchanged रखता है। Arrays में भी sorting algorithm elements की positions बदलकर order बनाता है।</p>
+<pre><code>numbers = [5, 2, 8, 1]
+numbers.sort()
+print(numbers)
+
+values = [7, 3, 9]
+new_values = sorted(values)
+print(new_values)
+print(values)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[1, 2, 5, 8]
+[3, 7, 9]
+[7, 3, 9]</code></pre>
+
+<h3>Bubble Sort</h3>
+<h4>Definition and Introduction</h4>
+<p>Bubble Sort एक simple comparison-based sorting algorithm है। यह adjacent elements की तुलना करता है और यदि वे गलत order में हों, तो उन्हें swap कर देता है। हर pass के बाद एक बड़ा element (ascending sorting में) list के right end पर अपनी सही position पर पहुँच जाता है।</p>
+
+<h4>Working Principle</h4>
+<p>Algorithm list के left side से शुरू होता है और adjacent pairs compare करता हुआ right side की ओर बढ़ता है। गलत order मिलने पर swap किया जाता है। यह passes तब तक repeat होते हैं जब तक list sort न हो जाए या किसी pass में कोई swap न करना पड़े।</p>
+
+<h4>Adjacent Element Comparison</h4>
+<p>Adjacent elements वे दो elements हैं जो list में एक-दूसरे के ठीक पास होते हैं। उदाहरण के लिए <code>[5, 2, 7]</code> में पहले 5 और 2 compare होंगे, फिर अगले pair में 5 और 7 compare होंगे।</p>
+
+<h4>Swapping Elements</h4>
+<p>यदि ascending order में left element, right element से बड़ा है, तो दोनों की positions exchange कर दी जाती हैं। उदाहरण: 5 और 2 को swap करने के बाद pair <code>[2, 5]</code> बनता है।</p>
+<pre><code>Before swap: [5, 2]
+After swap:  [2, 5]</code></pre>
+
+<h4>Passes in Bubble Sort</h4>
+<p>एक <strong>Pass</strong> में algorithm list को left to right scan करता है और adjacent comparisons करता है। हर complete pass के बाद सबसे बड़ा unsorted element अपने सही स्थान पर पहुँचता है। इसलिए अगले pass में right side के sorted elements को compare करने की जरूरत नहीं रहती। n elements के लिए अधिकतम n - 1 passes हो सकते हैं।</p>
+
+<h4>Step-by-Step Example</h4>
+<p>List को ascending order में sort करें: <code>[5, 2, 7, 1]</code></p>
+<p><strong>Pass 1:</strong></p>
+<ol>
+<li>5 और 2 compare करें: swap → <code>[2, 5, 7, 1]</code></li>
+<li>5 और 7 compare करें: swap नहीं → <code>[2, 5, 7, 1]</code></li>
+<li>7 और 1 compare करें: swap → <code>[2, 5, 1, 7]</code></li>
+</ol>
+<p><strong>Pass 2:</strong></p>
+<ol>
+<li>2 और 5 compare करें: swap नहीं।</li>
+<li>5 और 1 compare करें: swap → <code>[2, 1, 5, 7]</code></li>
+</ol>
+<p><strong>Pass 3:</strong> 2 और 1 swap होंगे। Final list <code>[1, 2, 5, 7]</code> होगी।</p>
+<pre><code>Initial: [5, 2, 7, 1]
+Pass 1:  [2, 5, 1, 7]
+Pass 2:  [2, 1, 5, 7]
+Pass 3:  [1, 2, 5, 7]
+Sorted:  [1, 2, 5, 7]</code></pre>
+
+<h4>Algorithm and Pseudocode</h4>
+<ol>
+<li>List के प्रत्येक pass के लिए loop चलाएँ।</li>
+<li>Unsorted portion के adjacent elements compare करें।</li>
+<li>यदि left element बड़ा है, तो swap करें।</li>
+<li>हर pass के बाद last sorted element को आगे के comparisons से exclude करें।</li>
+<li>सभी passes के बाद sorted list प्राप्त होगी।</li>
+</ol>
+<pre><code>BUBBLE_SORT(A)
+    n = length(A)
+    FOR i = 0 TO n - 2
+        FOR j = 0 TO n - i - 2
+            IF A[j] &gt; A[j + 1]
+                SWAP A[j], A[j + 1]
+    RETURN A</code></pre>
+
+<h4>Python Implementation</h4>
+<pre><code>def bubble_sort(data):
+    n = len(data)
+
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if data[j] &gt; data[j + 1]:
+                data[j], data[j + 1] = data[j + 1], data[j]
+
+    return data
+
+numbers = [5, 2, 7, 1, 6, 3, 4]
+print(bubble_sort(numbers))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[1, 2, 3, 4, 5, 6, 7]</code></pre>
+
+<h4>Optimized Bubble Sort</h4>
+<p>Optimized Bubble Sort में प्रत्येक pass के दौरान एक flag, जैसे <code>swapped</code>, रखा जाता है। यदि पूरे pass में कोई swapping नहीं होती, तो इसका अर्थ है कि list पहले से sorted है। ऐसी स्थिति में algorithm आगे के passes चलाए बिना stop हो जाता है।</p>
+<pre><code>def optimized_bubble_sort(data):
+    n = len(data)
+
+    for i in range(n - 1):
+        swapped = False
+
+        for j in range(n - i - 1):
+            if data[j] &gt; data[j + 1]:
+                data[j], data[j + 1] = data[j + 1], data[j]
+                swapped = True
+
+        if not swapped:
+            break
+
+    return data
+
+numbers = [1, 2, 3, 4, 5]
+print(optimized_bubble_sort(numbers))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[1, 2, 3, 4, 5]</code></pre>
+
+<h4>Best, Average and Worst Cases</h4>
+<ul>
+<li><strong>Best Case:</strong> Optimized version में list पहले से sorted हो। एक pass में कोई swap न होने पर O(n)।</li>
+<li><strong>Average Case:</strong> कई comparisons और swaps की जरूरत होती है। O(n²)।</li>
+<li><strong>Worst Case:</strong> List reverse order में हो। O(n²)।</li>
+</ul>
+
+<h4>Time and Space Complexity</h4>
+<table border="1">
+<tr><th>Case</th><th>Time Complexity</th></tr>
+<tr><td>Best (optimized)</td><td>O(n)</td></tr>
+<tr><td>Average</td><td>O(n²)</td></tr>
+<tr><td>Worst</td><td>O(n²)</td></tr>
+<tr><td>Auxiliary Space</td><td>O(1)</td></tr>
+</table>
+
+<h4>Advantages and Disadvantages</h4>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Algorithm समझना और implement करना आसान है।</li>
+<li>In-place sorting करता है और O(1) auxiliary space लेता है।</li>
+<li>Stable sorting algorithm है, यदि swapping केवल strictly out-of-order pairs पर हो।</li>
+<li>Optimized version nearly sorted या already sorted list पर जल्दी stop कर सकता है।</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li>Large datasets के लिए inefficient है।</li>
+<li>Average और worst case में O(n²) time लगता है।</li>
+<li>Merge Sort और Quick Sort जैसे algorithms सामान्यतः बड़े data पर बेहतर performance देते हैं।</li>
+</ul>
+
+<h3>Insertion Sort</h3>
+<h4>Definition and Introduction</h4>
+<p>Insertion Sort एक comparison-based sorting algorithm है जो list को धीरे-धीरे sort करता है। यह हर iteration में unsorted portion से एक element चुनता है और उसे sorted portion में उसकी सही position पर insert करता है। यह तरीका playing cards को हाथ में arrange करने जैसा है।</p>
+
+<h4>Working Principle</h4>
+<p>List का पहला element शुरुआत में sorted माना जाता है। इसके बाद अगला element <strong>Key</strong> के रूप में लिया जाता है। Sorted portion में key से बड़े elements को एक position right shift किया जाता है और खाली हुई सही position पर key insert कर दी जाती है।</p>
+
+<h4>Sorted and Unsorted Portions</h4>
+<p>हर iteration में list के left side पर sorted portion और right side पर unsorted portion होता है। हर pass के बाद sorted portion एक element बड़ा हो जाता है।</p>
+<pre><code>Sorted Portion | Unsorted Portion
+[5]            | [2, 7, 1, 6]
+[2, 5]         | [7, 1, 6]
+[2, 5, 7]      | [1, 6]</code></pre>
+
+<h4>Key Element</h4>
+<p><strong>Key</strong> वह current element है जिसे sorted portion में सही जगह insert करना होता है। हर pass में unsorted portion का पहला element key बनता है।</p>
+
+<h4>Shifting Elements</h4>
+<p>यदि sorted portion में कोई element key से बड़ा है, तो उसे एक position right shift किया जाता है। इससे key के लिए सही position खाली हो जाती है। Shifting में element को delete नहीं किया जाता; उसकी value को अगली position पर move किया जाता है।</p>
+
+<h4>Inserting Elements at Correct Position</h4>
+<p>जब key से बड़े सभी elements shift हो जाते हैं, तब key को खाली position पर रख दिया जाता है। इस तरह sorted portion का order बना रहता है।</p>
+
+<h4>Step-by-Step Example</h4>
+<p>List <code>[5, 2, 4, 1]</code> को ascending order में sort करें:</p>
+<ol>
+<li>पहला element 5 sorted माना जाएगा।</li>
+<li>Key = 2. 5 को right shift करें और 2 insert करें → <code>[2, 5, 4, 1]</code>।</li>
+<li>Key = 4. 5 को shift करें और 4 insert करें → <code>[2, 4, 5, 1]</code>।</li>
+<li>Key = 1. 5, 4 और 2 को shift करें और 1 insert करें → <code>[1, 2, 4, 5]</code>।</li>
+</ol>
+<pre><code>Initial: [5, 2, 4, 1]
+Pass 1:  [2, 5, 4, 1]
+Pass 2:  [2, 4, 5, 1]
+Pass 3:  [1, 2, 4, 5]
+Sorted:  [1, 2, 4, 5]</code></pre>
+
+<h4>Algorithm and Pseudocode</h4>
+<ol>
+<li>Index 1 से iteration शुरू करें।</li>
+<li>Current element को key में store करें।</li>
+<li>Sorted portion में key से बड़े elements को right shift करें।</li>
+<li>Key को सही खाली position पर insert करें।</li>
+<li>सभी elements process होने तक repeat करें।</li>
+</ol>
+<pre><code>INSERTION_SORT(A)
+    FOR i = 1 TO length(A) - 1
+        key = A[i]
+        j = i - 1
+        WHILE j &gt;= 0 AND A[j] &gt; key
+            A[j + 1] = A[j]
+            j = j - 1
+        A[j + 1] = key
+    RETURN A</code></pre>
+
+<h4>Python Implementation</h4>
+<pre><code>def insertion_sort(data):
+    for i in range(1, len(data)):
+        key = data[i]
+        j = i - 1
+
+        while j &gt;= 0 and data[j] &gt; key:
+            data[j + 1] = data[j]
+            j -= 1
+
+        data[j + 1] = key
+
+    return data
+
+numbers = [5, 2, 4, 1]
+print(insertion_sort(numbers))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[1, 2, 4, 5]</code></pre>
+
+<h4>Best, Average and Worst Cases</h4>
+<ul>
+<li><strong>Best Case:</strong> List पहले से sorted हो। प्रत्येक key के लिए केवल एक मुख्य comparison होता है, इसलिए O(n)।</li>
+<li><strong>Average Case:</strong> कई elements shift करने पड़ते हैं। O(n²)।</li>
+<li><strong>Worst Case:</strong> List reverse sorted हो; हर नए key को शुरुआत तक shift करना पड़ सकता है। O(n²)।</li>
+</ul>
+
+<h4>Time and Space Complexity</h4>
+<table border="1">
+<tr><th>Case</th><th>Time Complexity</th></tr>
+<tr><td>Best</td><td>O(n)</td></tr>
+<tr><td>Average</td><td>O(n²)</td></tr>
+<tr><td>Worst</td><td>O(n²)</td></tr>
+<tr><td>Auxiliary Space</td><td>O(1)</td></tr>
+</table>
+
+<h4>Advantages and Disadvantages</h4>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Simple और easy to implement है।</li>
+<li>In-place sorting करता है।</li>
+<li>Stable algorithm है।</li>
+<li>Small और nearly sorted data पर अच्छा काम करता है।</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li>Large unsorted lists पर O(n²) time ले सकता है।</li>
+<li>Reverse sorted data में बहुत shifting करनी पड़ती है।</li>
+</ul>
+
+<h4>Applications</h4>
+<ul>
+<li>Small datasets को sort करना।</li>
+<li>Nearly sorted data को maintain करना।</li>
+<li>ऐसे systems में जहाँ नए records को existing sorted list में insert करना हो।</li>
+<li>कुछ hybrid sorting algorithms में छोटे sub-arrays को sort करना।</li>
+</ul>
+
+<h3>Merge Sort</h3>
+<h4>Definition and Introduction</h4>
+<p>Merge Sort एक efficient comparison-based sorting algorithm है जो <strong>Divide and Conquer</strong> technique का उपयोग करता है। यह list को छोटे sub-lists में divide करता है, उन्हें recursively sort करता है और फिर sorted sub-lists को merge करके final sorted list बनाता है।</p>
+
+<h4>Divide and Conquer Approach</h4>
+<p>Divide and Conquer approach में problem को छोटे sub-problems में divide किया जाता है। प्रत्येक sub-problem solve किया जाता है और उनके results को combine करके original problem का solution बनाया जाता है। Merge Sort में ये तीन मुख्य stages हैं: Divide, Conquer और Combine (Merge)।</p>
+
+<h4>Working Principle</h4>
+<ol>
+<li><strong>Divide:</strong> List को लगभग दो equal halves में बाँटें।</li>
+<li><strong>Conquer:</strong> दोनों halves को recursively sort करें।</li>
+<li><strong>Combine:</strong> दोनों sorted halves को merge करके एक sorted list बनाएँ।</li>
+</ol>
+
+<h4>Dividing the List into Sub-Lists</h4>
+<p>List को बार-बार two halves में divide किया जाता है। यह process तब तक चलती है जब तक प्रत्येक sub-list में केवल एक element न रह जाए। Single-element list अपने आप sorted होती है।</p>
+
+<h4>Recursive Division</h4>
+<p>Merge Sort हर half पर फिर से वही process apply करता है। इसे recursive division कहते हैं। उदाहरण के लिए, <code>[8, 3, 6, 2]</code> पहले <code>[8, 3]</code> और <code>[6, 2]</code> में divide होगी; फिर ये parts single elements में divide होंगे।</p>
+<pre><code>             [8, 3, 6, 2]
+              /        \
+          [8, 3]      [6, 2]
+          /   \        /   \
+        [8]   [3]    [6]   [2]</code></pre>
+
+<h4>Merging Sorted Sub-Lists</h4>
+<p>Single-element lists को compare करके sorted pairs बनाए जाते हैं। फिर उन pairs को compare करके बड़ी sorted lists बनाई जाती हैं। Merge करते समय दोनों sub-lists के current first unused elements compare होते हैं और छोटा element result में add होता है।</p>
+<pre><code>[8] + [3]  → [3, 8]
+[6] + [2]  → [2, 6]
+[3, 8] + [2, 6] → [2, 3, 6, 8]</code></pre>
+
+<h4>Base Case</h4>
+<p>Recursion का <strong>Base Case</strong> वह condition है जहाँ function आगे recursive call नहीं करता। Merge Sort में जब sub-list की length 0 या 1 होती है, तो वह पहले से sorted मानी जाती है और वापस return कर दी जाती है।</p>
+
+<h4>Step-by-Step Example</h4>
+<p>List <code>[8, 3, 6, 2]</code> को sort करें:</p>
+<ol>
+<li>Divide: <code>[8, 3]</code> और <code>[6, 2]</code>।</li>
+<li>Further divide: <code>[8]</code>, <code>[3]</code>, <code>[6]</code>, <code>[2]</code>।</li>
+<li>Merge: <code>[8]</code> और <code>[3]</code> से <code>[3, 8]</code>।</li>
+<li>Merge: <code>[6]</code> और <code>[2]</code> से <code>[2, 6]</code>।</li>
+<li>Final merge: <code>[3, 8]</code> और <code>[2, 6]</code> से <code>[2, 3, 6, 8]</code>।</li>
+</ol>
+<pre><code>Divide:
+[8, 3, 6, 2]
+[8, 3]       [6, 2]
+[8] [3]      [6] [2]
+
+Merge:
+[3, 8]       [2, 6]
+       [2, 3, 6, 8]</code></pre>
+
+<h4>Algorithm and Pseudocode</h4>
+<pre><code>MERGE_SORT(A)
+    IF length(A) &lt;= 1
+        RETURN A
+
+    mid = length(A) // 2
+    left = MERGE_SORT(A[0 : mid])
+    right = MERGE_SORT(A[mid : end])
+
+    RETURN MERGE(left, right)
+
+MERGE(left, right)
+    result = empty list
+    WHILE left and right are not empty
+        IF first(left) &lt;= first(right)
+            append first(left) to result
+            remove first(left)
+        ELSE
+            append first(right) to result
+            remove first(right)
+
+    append remaining elements of left and right
+    RETURN result</code></pre>
+
+<h4>Recursive Python Implementation</h4>
+<pre><code>def merge_sort(data):
+    if len(data) &lt;= 1:
+        return data
+
+    mid = len(data) // 2
+    left = merge_sort(data[:mid])
+    right = merge_sort(data[mid:])
+
+    return merge(left, right)
+
+
+def merge(left, right):
+    result = []
+    i = 0
+    j = 0
+
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+
+numbers = [8, 3, 6, 2, 7, 1]
+print(merge_sort(numbers))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[1, 2, 3, 6, 7, 8]</code></pre>
+
+<h4>Best, Average and Worst Cases</h4>
+<ul>
+<li><strong>Best Case:</strong> List को divide और merge करने की process फिर भी करनी पड़ती है। O(n log n)।</li>
+<li><strong>Average Case:</strong> O(n log n)।</li>
+<li><strong>Worst Case:</strong> O(n log n)।</li>
+</ul>
+
+<h4>Time and Space Complexity</h4>
+<table border="1">
+<tr><th>Complexity</th><th>Value</th></tr>
+<tr><td>Best Time</td><td>O(n log n)</td></tr>
+<tr><td>Average Time</td><td>O(n log n)</td></tr>
+<tr><td>Worst Time</td><td>O(n log n)</td></tr>
+<tr><td>Auxiliary Space</td><td>O(n)</td></tr>
+</table>
+<p>Merge Sort की recursion depth O(log n) होती है। Standard array/list implementation में merging के लिए O(n) additional storage चाहिए; इसलिए total auxiliary space O(n) रहता है।</p>
+
+<h4>Advantages and Disadvantages</h4>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Best, average और worst cases में O(n log n) performance देता है।</li>
+<li>Stable sorting algorithm के रूप में implement किया जा सकता है।</li>
+<li>Large datasets के लिए उपयोगी है।</li>
+<li>Linked Lists और external sorting में भी उपयोगी हो सकता है।</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li>Standard implementation में O(n) extra memory चाहिए।</li>
+<li>छोटी lists पर simple algorithms की तुलना में overhead अधिक हो सकता है।</li>
+<li>Recursive implementation में function call overhead होता है।</li>
+</ul>
+
+<h4>Applications</h4>
+<ul>
+<li>Large datasets को reliably sort करना।</li>
+<li>Linked List sorting।</li>
+<li>External Sorting, जब data RAM में fit न हो।</li>
+<li>Stable sorting की जरूरत वाले applications।</li>
+</ul>
+
+<h3>Quick Sort</h3>
+<h4>Definition and Introduction</h4>
+<p>Quick Sort एक popular comparison-based sorting algorithm है जो Divide and Conquer approach का उपयोग करता है। यह एक element को <strong>Pivot</strong> चुनता है और बाकी elements को pivot के मुकाबले partition करता है। इसके बाद left और right partitions को recursively sort किया जाता है।</p>
+
+<h4>Working Principle</h4>
+<ol>
+<li>List से एक pivot element चुनें।</li>
+<li>Elements को pivot से छोटे और बड़े groups में partition करें।</li>
+<li>Left और right partitions को recursively sort करें।</li>
+<li>Partitions sorted होने पर पूरी list sorted हो जाती है।</li>
+</ol>
+
+<h4>Divide and Conquer Approach</h4>
+<p>Quick Sort में pivot partitioning के बाद problem छोटे sub-problems में divide हो जाती है। हर partition को अलग से sort किया जाता है। Merge Sort की तरह final merge step आवश्यक नहीं होता, क्योंकि partitioning के बाद pivot अपनी final sorted position पर होता है।</p>
+
+<h4>Pivot Element</h4>
+<p><strong>Pivot</strong> वह selected element है जिसके आधार पर बाकी elements की partitioning होती है। Pivot first, last, middle या random position से चुना जा सकता है। Pivot चुनने का तरीका performance को प्रभावित करता है।</p>
+
+<h4>Partitioning Process</h4>
+<p>Partitioning में elements को pivot के अनुसार rearrange किया जाता है। एक common partition scheme में pivot से छोटे या बराबर elements एक side पर और बड़े elements दूसरी side पर रखे जाते हैं। Partition के बाद pivot अपनी final position पर आ जाता है।</p>
+
+<h4>Elements Smaller and Greater than Pivot</h4>
+<p>Ascending order sorting में pivot से छोटे elements उसके left side और बड़े elements उसके right side में रखे जाते हैं। Equal elements की placement partition scheme पर depend कर सकती है।</p>
+
+<h4>Recursive Sorting of Partitions</h4>
+<p>Pivot की final position तय होने के बाद उसके left और right partitions पर Quick Sort फिर से apply किया जाता है। जब partition में 0 या 1 element बचता है, तब उसे sorted माना जाता है और recursion stop हो जाती है।</p>
+
+<h4>Choosing a Pivot</h4>
+<ul>
+<li><strong>First Element:</strong> Simple choice, लेकिन already sorted data पर खराब partitions बन सकते हैं।</li>
+<li><strong>Last Element:</strong> कई basic implementations में उपयोग होता है।</li>
+<li><strong>Middle Element:</strong> Middle position का element pivot लिया जाता है।</li>
+<li><strong>Random Element:</strong> Random pivot कई input patterns पर consistently poor partition की संभावना कम कर सकता है।</li>
+<li><strong>Median-of-Three:</strong> First, middle और last elements में से median को pivot चुनना एक practical strategy है।</li>
+</ul>
+
+<h4>Step-by-Step Example</h4>
+<p>List <code>[6, 3, 8, 2, 7]</code> में last element 7 को pivot मानें:</p>
+<ol>
+<li>Pivot = 7।</li>
+<li>7 से छोटे elements left partition में होंगे: <code>[6, 3, 2]</code>।</li>
+<li>7 से बड़े elements right partition में होंगे: <code>[8]</code>।</li>
+<li>Left partition को sort करें: <code>[2, 3, 6]</code>।</li>
+<li>Right partition <code>[8]</code> पहले से sorted है।</li>
+<li>Combine करने पर final list <code>[2, 3, 6, 7, 8]</code> होगी।</li>
+</ol>
+<pre><code>Original:       [6, 3, 8, 2, 7]
+Pivot: 7
+Partition:      [6, 3, 2]  7  [8]
+Sort left:      [2, 3, 6]  7  [8]
+Final:          [2, 3, 6, 7, 8]</code></pre>
+
+<h4>Algorithm and Pseudocode</h4>
+<pre><code>QUICK_SORT(A, low, high)
+    IF low &lt; high
+        p = PARTITION(A, low, high)
+        QUICK_SORT(A, low, p - 1)
+        QUICK_SORT(A, p + 1, high)
+
+PARTITION(A, low, high)
+    pivot = A[high]
+    i = low - 1
+
+    FOR j = low TO high - 1
+        IF A[j] &lt;= pivot
+            i = i + 1
+            SWAP A[i], A[j]
+
+    SWAP A[i + 1], A[high]
+    RETURN i + 1</code></pre>
+
+<h4>Python Implementation</h4>
+<pre><code>def partition(data, low, high):
+    pivot = data[high]
+    i = low - 1
+
+    for j in range(low, high):
+        if data[j] &lt;= pivot:
+            i += 1
+            data[i], data[j] = data[j], data[i]
+
+    data[i + 1], data[high] = data[high], data[i + 1]
+    return i + 1
+
+
+def quick_sort(data, low, high):
+    if low &lt; high:
+        pivot_index = partition(data, low, high)
+        quick_sort(data, low, pivot_index - 1)
+        quick_sort(data, pivot_index + 1, high)
+
+
+numbers = [6, 3, 8, 2, 7]
+quick_sort(numbers, 0, len(numbers) - 1)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[2, 3, 6, 7, 8]</code></pre>
+
+<h4>Best, Average and Worst Cases</h4>
+<ul>
+<li><strong>Best Case:</strong> हर partition लगभग equal halves में divide हो। O(n log n)।</li>
+<li><strong>Average Case:</strong> सामान्य input और अच्छे pivot distribution में O(n log n)।</li>
+<li><strong>Worst Case:</strong> हर बार बहुत unbalanced partition बने, जैसे एक side में n - 1 elements और दूसरी में 0। O(n²)।</li>
+</ul>
+
+<h4>Time and Space Complexity</h4>
+<table border="1">
+<tr><th>Case</th><th>Time Complexity</th><th>Typical Recursion Stack</th></tr>
+<tr><td>Best</td><td>O(n log n)</td><td>O(log n)</td></tr>
+<tr><td>Average</td><td>O(n log n)</td><td>O(log n)</td></tr>
+<tr><td>Worst</td><td>O(n²)</td><td>O(n)</td></tr>
+</table>
+<p>Partitioning in-place किया जाता है, लेकिन recursive calls stack memory लेती हैं। इसलिए Quick Sort का auxiliary space pivot balance और implementation पर depend करता है।</p>
+
+<h4>Advantages and Disadvantages</h4>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Average case में बहुत fast performance देता है।</li>
+<li>In-place partitioning के कारण अतिरिक्त array की जरूरत नहीं होती।</li>
+<li>Practical applications में widely used है।</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li>Worst-case time complexity O(n²) है।</li>
+<li>Standard Quick Sort stable नहीं होता।</li>
+<li>खराब pivot selection से recursion बहुत deep हो सकती है।</li>
+</ul>
+
+<h4>Applications</h4>
+<ul>
+<li>General-purpose in-memory sorting।</li>
+<li>ऐसे datasets जहाँ average performance महत्वपूर्ण हो।</li>
+<li>Systems और libraries में sorting implementations (अक्सर optimized variants या hybrid methods के साथ)।</li>
+</ul>
+
+<h2>Recursion in Searching and Sorting</h2>
+
+<h3>Definition of Recursion</h3>
+<p>Recursion एक programming technique है जिसमें function किसी problem को solve करने के लिए स्वयं को call करता है। हर recursive call problem के छोटे version पर काम करती है। Recursion का उपयोग Binary Search, Merge Sort और Quick Sort जैसे algorithms में किया जाता है।</p>
+
+<h3>Recursive Functions</h3>
+<p>ऐसा function जो अपने अंदर स्वयं को call करता है, <strong>Recursive Function</strong> कहलाता है। Recursive function में problem को smaller sub-problems में break किया जाता है। प्रत्येक call के साथ input ऐसी direction में जाना चाहिए जहाँ termination condition प्राप्त हो सके।</p>
+<pre><code>def countdown(n):
+    if n == 0:
+        print("Done")
+        return
+
+    print(n)
+    countdown(n - 1)
+
+countdown(3)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>3
+2
+1
+Done</code></pre>
+
+<h3>Base Case and Recursive Case</h3>
+<ul>
+<li><strong>Base Case:</strong> वह condition जहाँ function आगे call नहीं करता और recursion समाप्त हो जाती है।</li>
+<li><strong>Recursive Case:</strong> वह part जहाँ function smaller input के साथ स्वयं को call करता है।</li>
+</ul>
+<p>Base Case न होने पर function लगातार call हो सकता है और RecursionError उत्पन्न हो सकती है। Recursive Case में input को base case की ओर progress करना चाहिए।</p>
+
+<h3>How Recursion Works</h3>
+<p>जब कोई function स्वयं को call करता है, तो current function का execution temporarily pause हो जाता है और नई function call शुरू होती है। जब inner call return करती है, तो previous call वहीं से execution continue करती है। यह process call stack के माध्यम से manage होती है।</p>
+
+<h3>Call Stack and Recursive Function Calls</h3>
+<p><strong>Call Stack</strong> memory का वह हिस्सा है जहाँ active function calls की information रखी जाती है। प्रत्येक call के लिए एक stack frame बनता है, जिसमें local variables और return location जैसी information होती है। Function return होने पर उसका frame stack से remove हो जाता है।</p>
+<pre><code>countdown(3)
+   |
+countdown(2)
+   |
+countdown(1)
+   |
+countdown(0)  ← Base Case
+
+Return order:
+countdown(0) → countdown(1) → countdown(2) → countdown(3)</code></pre>
+
+<h3>Recursion vs Iteration</h3>
+<table border="1">
+<tr><th>Basis</th><th>Recursion</th><th>Iteration</th></tr>
+<tr><td>Meaning</td><td>Function स्वयं को call करता है।</td><td>Loop statements repeat होते हैं।</td></tr>
+<tr><td>Control</td><td>Function calls और base case से control होता है।</td><td>Loop condition से control होता है।</td></tr>
+<tr><td>Memory</td><td>Call stack memory उपयोग होती है।</td><td>अक्सर कम auxiliary memory चाहिए।</td></tr>
+<tr><td>Code</td><td>कुछ divide-and-conquer problems में concise हो सकता है।</td><td>कई repetitive tasks में सरल हो सकता है।</td></tr>
+<tr><td>Risk</td><td>बहुत deep calls पर stack limit पार हो सकती है।</td><td>गलत condition से infinite loop हो सकता है।</td></tr>
+</table>
+
+<h3>Advantages and Disadvantages of Recursion</h3>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Divide and Conquer problems को express करना आसान बनाता है।</li>
+<li>Tree और nested structures पर काम करने में natural approach है।</li>
+<li>कुछ algorithms का code छोटा और readable हो सकता है।</li>
+</ul>
+<p><strong>Disadvantages:</strong></p>
+<ul>
+<li>हर recursive call के लिए stack frame बनता है।</li>
+<li>Function call overhead के कारण iteration से slower हो सकता है।</li>
+<li>गलत या missing Base Case से infinite recursion या RecursionError हो सकती है।</li>
+</ul>
+
+<h3>Recursion in Binary Search</h3>
+<p>Recursive Binary Search में हर function call current search range का middle element check करती है। Target छोटा होने पर left half और बड़ा होने पर right half में recursive call होती है। Base Case तब मिलता है जब target मिल जाए या <code>low &gt; high</code> हो जाए।</p>
+
+<h3>Recursion in Merge Sort</h3>
+<p>Merge Sort में list को halves में divide करने के लिए recursive calls होती हैं। जब sub-list की length 1 या उससे कम हो जाती है, Base Case return होता है। इसके बाद function calls return होते समय sorted sub-lists को merge करती हैं।</p>
+
+<h3>Recursion in Quick Sort</h3>
+<p>Quick Sort में partitioning के बाद pivot के left और right portions को recursively sort किया जाता है। जब partition में 0 या 1 element बचता है, तो Base Case के कारण आगे recursive call नहीं होती।</p>
+
+<h3>Recursive vs Iterative Binary Search</h3>
+<table border="1">
+<tr><th>Basis</th><th>Recursive Binary Search</th><th>Iterative Binary Search</th></tr>
+<tr><td>Technique</td><td>Function calls का उपयोग।</td><td>While loop का उपयोग।</td></tr>
+<tr><td>Time Complexity</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td>Auxiliary Space</td><td>O(log n) call stack।</td><td>O(1)।</td></tr>
+<tr><td>Implementation</td><td>Recursive logic और Base Case जरूरी।</td><td>Loop condition और index updates जरूरी।</td></tr>
+<tr><td>Practical use</td><td>Recursive concepts समझने के लिए उपयोगी।</td><td>Memory efficiency के लिए सामान्यतः बेहतर।</td></tr>
+</table>
+
+<h3>Stack Memory and Recursion Depth</h3>
+<p>हर recursive call Call Stack में एक नया frame add करती है। एक समय पर मौजूद active recursive calls की संख्या को recursion depth कहते हैं। Binary Search की depth O(log n) होती है, जबकि unbalanced Quick Sort की worst-case depth O(n) हो सकती है। Python में बहुत अधिक recursion depth होने पर <code>RecursionError</code> आ सकती है।</p>
+
+<h3>Common Recursion Errors</h3>
+<ul>
+<li><strong>Missing Base Case:</strong> Function को stop करने की condition नहीं दी गई।</li>
+<li><strong>No Progress Toward Base Case:</strong> Recursive call में input छोटा या अलग नहीं किया गया।</li>
+<li><strong>Incorrect Base Case:</strong> Stop condition गलत होने से result गलत या recursion endless हो सकती है।</li>
+<li><strong>Excessive Recursion Depth:</strong> बहुत अधिक nested calls stack limit तक पहुँच सकती हैं।</li>
+<li><strong>Incorrect Return:</strong> Recursive call का result return न करने पर expected value नहीं मिलती।</li>
+</ul>
+
+<h2>Time and Space Complexity Analysis</h2>
+
+<h3>Introduction to Algorithm Analysis</h3>
+<p>Algorithm Analysis का उपयोग यह समझने के लिए किया जाता है कि input size बढ़ने पर algorithm का execution time और memory usage किस प्रकार बदलता है। इससे अलग-अलग algorithms की efficiency compare की जा सकती है। Analysis सामान्यतः machine-independent growth rate पर focus करता है, न कि केवल किसी एक computer पर लगे actual seconds पर।</p>
+
+<h3>Best Case Complexity</h3>
+<p>Best Case वह situation है जिसमें algorithm किसी input size के लिए सबसे कम work करता है। उदाहरण के लिए, Linear Search में target पहले element पर मिल जाए, तो केवल एक comparison होता है और time complexity O(1) होती है।</p>
+
+<h3>Average Case Complexity</h3>
+<p>Average Case expected या typical input conditions में algorithm द्वारा किए जाने वाले work को दर्शाता है। Linear Search में यदि target किसी भी position पर समान संभावना से हो, तो औसतन लगभग n/2 comparisons हो सकते हैं; asymptotic complexity O(n) रहती है।</p>
+
+<h3>Worst Case Complexity</h3>
+<p>Worst Case वह situation है जिसमें algorithm को सबसे अधिक work करना पड़ता है। Linear Search में target last position पर हो या मौजूद न हो, तो सभी n elements check करने पड़ते हैं। इसकी worst-case time complexity O(n) है।</p>
+
+<h3>Time Complexity</h3>
+<p>Time Complexity input size <strong>n</strong> बढ़ने पर algorithm के operations की growth को describe करती है। यह exact clock time नहीं बताती, बल्कि input size के साथ work कितनी तेजी से बढ़ता है, यह बताती है। उदाहरण के लिए, O(n) algorithm का work लगभग input के proportional बढ़ता है।</p>
+
+<h3>Space Complexity</h3>
+<p>Space Complexity input size के संबंध में algorithm द्वारा उपयोग की जाने वाली memory को describe करती है। इसमें input storage और algorithm द्वारा उपयोग की जाने वाली additional memory के बीच distinction करना महत्वपूर्ण है। जब केवल algorithm की अतिरिक्त memory की बात होती है, तो उसे auxiliary space कहते हैं।</p>
+
+<h3>Big O Notation</h3>
+<p><strong>Big O Notation</strong> algorithm की upper-bound growth rate को represent करने के लिए उपयोग होती है। यह बताती है कि input size बढ़ने पर algorithm का work asymptotically किस rate से बढ़ सकता है। Common examples:</p>
+<table border="1">
+<tr><th>Notation</th><th>Name</th><th>Meaning / Example</th></tr>
+<tr><td>O(1)</td><td>Constant</td><td>Input size से work लगभग प्रभावित नहीं होता।</td></tr>
+<tr><td>O(log n)</td><td>Logarithmic</td><td>हर step में search space आधा होता है; Binary Search।</td></tr>
+<tr><td>O(n)</td><td>Linear</td><td>Elements के proportional work; Linear Search।</td></tr>
+<tr><td>O(n log n)</td><td>Linearithmic</td><td>Merge Sort और Quick Sort average case।</td></tr>
+<tr><td>O(n²)</td><td>Quadratic</td><td>Nested passes या comparisons; Bubble Sort।</td></tr>
+</table>
+
+<h3>Auxiliary Space</h3>
+<p>Auxiliary Space वह extra memory है जो algorithm को input data के अलावा execution के दौरान चाहिए होती है। उदाहरण के लिए, iterative Linear Search केवल index और कुछ variables उपयोग करता है, इसलिए इसकी auxiliary space O(1) है। Merge Sort को merging के लिए सामान्यतः O(n) additional storage चाहिए।</p>
+
+<h3>Recursion Stack Space</h3>
+<p>Recursive algorithms में active function calls की information Call Stack में store होती है। इस memory को recursion stack space कहते हैं। Recursive Binary Search की stack space O(log n) होती है। Balanced Quick Sort में typical stack space O(log n), जबकि worst case में O(n) हो सकती है।</p>
+
+<h3>Comparing Searching Algorithms</h3>
+<table border="1">
+<tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th><th>Auxiliary Space</th></tr>
+<tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Binary Search (Iterative)</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+<tr><td>Binary Search (Recursive)</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+</table>
+
+<h3>Comparing Sorting Algorithms</h3>
+<table border="1">
+<tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th><th>Auxiliary Space</th><th>Stable?</th></tr>
+<tr><td>Bubble Sort (optimized)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+<tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+<tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes (standard merge)</td></tr>
+<tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n) average stack; O(n) worst stack</td><td>No (standard version)</td></tr>
+</table>
+
+<h3>Important: Algorithm Complexity Comparison</h3>
+<table border="1">
+<tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th></tr>
+<tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td>Bubble Sort (optimized)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td></tr>
+<tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td></tr>
+<tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td></tr>
+<tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td></tr>
+</table>
+
+</body>
+</html>

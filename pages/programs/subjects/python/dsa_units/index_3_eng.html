@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 03 – List-Based Collections</title>
+</head>
+<body>
+
+<h1>CHAPTER 03 – LIST-BASED COLLECTIONS</h1>
+
+<h2>1. Introduction to List-Based Collections</h2>
+
+<h3>1.1 Definition of List-Based Collections</h3>
+<p>List-based collections are data structures used to store and organize multiple elements in a sequence. They allow a program to keep related values together and perform operations such as accessing, traversing, inserting, deleting, searching and updating elements. Depending on the structure, elements may be stored in continuous memory locations or connected through links.</p>
+<p>Examples include arrays, Python lists, linked lists, stacks and queues. These structures are useful when a program needs to manage a group of values instead of handling each value separately.</p>
+
+<h3>1.2 Meaning of Collection and Data Structure</h3>
+<p>A <strong>collection</strong> is a group of objects or values treated as a single unit. For example, a collection may contain student names, examination marks or product prices.</p>
+<p>A <strong>data structure</strong> is a particular way of organizing and storing data in a computer so that it can be used efficiently. It defines how data elements are arranged and what operations can be performed on them.</p>
+<table border="1" cellpadding="6">
+<tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Collection</td><td>A group of related elements.</td><td>A group of student marks.</td></tr>
+<tr><td>Data Structure</td><td>A method of organizing and storing data.</td><td>Array, linked list, stack.</td></tr>
+<tr><td>Element</td><td>A single value stored in a collection.</td><td>85 in a marks collection.</td></tr>
+</table>
+
+<h3>1.3 Characteristics of List-Based Collections</h3>
+<ul>
+<li><strong>Multiple Elements:</strong> They store many values in one structure.</li>
+<li><strong>Organization:</strong> Elements follow a defined arrangement, often a sequence.</li>
+<li><strong>Traversal:</strong> Elements can be visited one by one.</li>
+<li><strong>Modification:</strong> Many collections support insertion, deletion and updating.</li>
+<li><strong>Searching:</strong> A required element can be located.</li>
+<li><strong>Different Access Methods:</strong> Some structures support direct indexing, while others require sequential traversal.</li>
+<li><strong>Different Performance:</strong> The time and memory required depend on the selected data structure.</li>
+</ul>
+
+<h3>1.4 Need and Importance of List-Based Collections</h3>
+<p>List-based collections are important because real applications frequently work with groups of related data. They reduce the need for separate variables and provide organized ways to process information.</p>
+<ul>
+<li>They make it easier to store and manage large groups of values.</li>
+<li>They support repeated operations through loops and algorithms.</li>
+<li>They help represent real-world sequences such as queues, playlists and records.</li>
+<li>They allow data to be searched, sorted and modified systematically.</li>
+<li>Choosing a suitable structure can improve program speed and memory usage.</li>
+</ul>
+
+<h3>1.5 Types of List-Based Data Structures</h3>
+<ul>
+<li><strong>Array:</strong> Stores elements in indexed positions, commonly in contiguous memory.</li>
+<li><strong>Python List:</strong> A dynamic sequence that can store elements of different data types.</li>
+<li><strong>Linked List:</strong> Stores elements in nodes connected by references.</li>
+<li><strong>Stack:</strong> Follows the Last In, First Out (LIFO) principle.</li>
+<li><strong>Queue:</strong> Follows the First In, First Out (FIFO) principle.</li>
+</ul>
+
+<h3>1.6 Linear and Non-Linear Data Structures</h3>
+<p>In a <strong>linear data structure</strong>, elements are arranged in a sequence. Except for the first and last elements, each element generally has a previous and a next element. Arrays, linked lists, stacks and queues are linear data structures.</p>
+<p>In a <strong>non-linear data structure</strong>, elements are not arranged in one simple sequence. They may form hierarchical or network relationships. Trees and graphs are common examples.</p>
+<table border="1" cellpadding="6">
+<tr><th>Basis</th><th>Linear Structure</th><th>Non-Linear Structure</th></tr>
+<tr><td>Arrangement</td><td>Sequential</td><td>Hierarchical or network-based</td></tr>
+<tr><td>Relationship</td><td>Usually one logical predecessor and successor</td><td>May have multiple connections</td></tr>
+<tr><td>Traversal</td><td>Often follows a sequence</td><td>May follow several possible paths</td></tr>
+<tr><td>Examples</td><td>Array, linked list, stack, queue</td><td>Tree, graph</td></tr>
+</table>
+<pre><code>Linear structure:
+[10] → [20] → [30] → [40]
+
+Non-linear structure (tree):
+          [A]
+         /   \
+       [B]   [C]
+       / \
+     [D] [E]</code></pre>
+
+<h3>1.7 Real-Life Applications</h3>
+<ul>
+<li><strong>Arrays and Lists:</strong> Storing marks, prices, names and product records.</li>
+<li><strong>Linked Lists:</strong> Managing sequences that frequently grow or shrink.</li>
+<li><strong>Stacks:</strong> Undo operations, function calls and expression evaluation.</li>
+<li><strong>Queues:</strong> Printer jobs, customer-service systems and task scheduling.</li>
+</ul>
+
+<h3>1.8 Examples of List-Based Collections in Python</h3>
+<pre><code># Python list
+marks = [78, 85, 91, 66]
+
+# Accessing an element
+print(marks[0])
+
+# Adding an element
+marks.append(88)
+
+# Traversing the collection
+for mark in marks:
+    print(mark)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>78
+78
+85
+91
+66
+88</code></pre>
+
+<h2>2. Arrays</h2>
+
+<h3>2.1 Definition and Introduction to Arrays</h3>
+<p>An <strong>array</strong> is a linear data structure that stores a group of elements, usually of the same data type, under one name. Each element is identified by an index. In a conventional array, elements are stored in consecutive memory locations, which makes indexed access efficient.</p>
+<p>Python does not use a traditional fixed-size array as its main sequence type. Python lists are dynamic and can store mixed data types. For typed arrays, Python provides the <code>array</code> module, and numerical applications commonly use libraries such as NumPy.</p>
+
+<h3>2.2 Characteristics of Arrays</h3>
+<ul>
+<li>Elements are accessed using an index.</li>
+<li>Traditional arrays generally store elements of the same data type.</li>
+<li>Indexed access is typically O(1).</li>
+<li>Contiguous storage supports efficient access by calculated memory address.</li>
+<li>Inserting or deleting in the middle may require shifting elements.</li>
+<li>Traditional arrays commonly have a fixed capacity, although some language libraries provide resizable array abstractions.</li>
+</ul>
+
+<h3>2.3 Structure and Memory Representation</h3>
+<p>In a conventional array, elements are placed in consecutive memory locations. If each element occupies the same number of bytes, the address of an element can be calculated from the base address and its index.</p>
+<pre><code>Array:       15       25       35       45
+Index:        0        1        2        3
+           +------+ +------+ +------+ +------+
+Memory:    |  15  | |  25  | |  35  | |  45  |
+           +------+ +------+ +------+ +------+
+             Consecutive memory locations</code></pre>
+<p>For a zero-based one-dimensional array, the address calculation is:</p>
+<p><strong>Address of A[i] = Base Address + (i × Size of Each Element)</strong></p>
+<p>This formula assumes a conventional contiguous array and a fixed element size.</p>
+
+<h3>2.4 Array Elements and Indexing</h3>
+<p>Each individual value in an array is called an <strong>element</strong>. Its position is represented by an index. In Python, indexing starts at zero.</p>
+<pre><code>numbers = [10, 20, 30, 40]
+
+print(numbers[0])  # First element
+print(numbers[2])  # Third element</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>10
+30</code></pre>
+
+<h3>2.5 Array Declaration and Initialization</h3>
+<p>Declaration means defining an array variable or structure. Initialization means assigning its initial values. In Python, a list can be used for simple array-like work:</p>
+<pre><code># Creating an array-like list
+numbers = [10, 20, 30, 40]
+
+# Creating an empty list
+values = []
+
+# Creating a list with repeated initial values
+zeros = [0] * 5
+
+print(numbers)
+print(zeros)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 20, 30, 40]
+[0, 0, 0, 0, 0]</code></pre>
+
+<h3>2.6 Accessing and Updating Array Elements</h3>
+<p>An element is accessed by writing its index inside square brackets. The same indexing syntax can update an existing element.</p>
+<pre><code>numbers = [10, 20, 30, 40]
+
+# Access
+print(numbers[1])
+
+# Update
+numbers[1] = 25
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>20
+[10, 25, 30, 40]</code></pre>
+
+<h3>2.7 Traversing an Array</h3>
+<p><strong>Traversing</strong> means visiting every element of an array one by one. Traversal is commonly performed using a <code>for</code> loop.</p>
+<p><strong>Algorithm: Traverse an Array</strong></p>
+<ol>
+<li>Start.</li>
+<li>Initialize the index <code>i = 0</code>.</li>
+<li>Repeat while <code>i</code> is less than the number of elements.</li>
+<li>Display the element at index <code>i</code>.</li>
+<li>Increase <code>i</code> by one.</li>
+<li>Stop when all elements have been visited.</li>
+</ol>
+<pre><code>numbers = [12, 24, 36, 48]
+
+for i in range(len(numbers)):
+    print(numbers[i])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>12
+24
+36
+48</code></pre>
+<p><strong>Time Complexity:</strong> O(n), because each of the n elements is visited once.</p>
+
+<h3>2.8 Insertion and Deletion in Arrays</h3>
+<p><strong>Insertion</strong> adds a new element at a specified position. In a conventional array, elements after that position may need to shift one place to the right.</p>
+<p><strong>Algorithm: Insert an Element at Position p</strong></p>
+<ol>
+<li>Check whether the position is valid and capacity is available.</li>
+<li>Start from the last occupied position.</li>
+<li>Shift elements one position to the right until position p is free.</li>
+<li>Place the new value at position p.</li>
+<li>Increase the element count.</li>
+</ol>
+<pre><code>numbers = [10, 20, 30, 40]
+numbers.insert(2, 25)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 20, 25, 30, 40]</code></pre>
+<p><strong>Deletion</strong> removes an element. In a conventional array, later elements may shift one place to the left to fill the gap.</p>
+<p><strong>Algorithm: Delete an Element at Position p</strong></p>
+<ol>
+<li>Check whether the position is valid.</li>
+<li>Remove the element at position p.</li>
+<li>Shift all later elements one position to the left.</li>
+<li>Decrease the element count.</li>
+<li>Stop.</li>
+</ol>
+<pre><code>numbers = [10, 20, 30, 40]
+del numbers[1]
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 30, 40]</code></pre>
+<p>Insertion or deletion near the beginning or middle generally takes O(n) time because elements must be shifted.</p>
+
+<h3>2.9 Searching and Sorting Arrays</h3>
+<p><strong>Searching</strong> finds the position of a required value. Linear search checks elements one by one.</p>
+<p><strong>Algorithm: Linear Search</strong></p>
+<ol>
+<li>Start from the first element.</li>
+<li>Compare the current element with the target.</li>
+<li>If they match, return the index.</li>
+<li>Otherwise, move to the next element.</li>
+<li>If the end is reached, report that the value was not found.</li>
+</ol>
+<pre><code>numbers = [14, 28, 35, 49]
+target = 35
+found_index = -1
+
+for i in range(len(numbers)):
+    if numbers[i] == target:
+        found_index = i
+        break
+
+if found_index != -1:
+    print("Found at index:", found_index)
+else:
+    print("Not found")</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Found at index: 2</code></pre>
+<p>Linear search has O(n) worst-case time complexity. For sorted data, binary search can find an element in O(log n) time, provided the data supports efficient indexed access.</p>
+<p><strong>Sorting</strong> arranges elements in a particular order, such as ascending or descending order.</p>
+<pre><code>numbers = [40, 10, 30, 20]
+
+numbers.sort()
+print(numbers)
+
+numbers.sort(reverse=True)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 20, 30, 40]
+[40, 30, 20, 10]</code></pre>
+
+<h3>2.10 One-Dimensional Arrays</h3>
+<p>A <strong>one-dimensional array</strong> stores elements in a single sequence and uses one index to access each element.</p>
+<pre><code>marks = [72, 81, 90, 68, 85]
+
+print(marks[3])</code></pre>
+<p><strong>Output:</strong> <code>68</code></p>
+<pre><code>Index:    0    1    2    3    4
+        +----+----+----+----+----+
+Value:  | 72 | 81 | 90 | 68 | 85 |
+        +----+----+----+----+----+</code></pre>
+
+<h3>2.11 Multi-Dimensional Arrays</h3>
+<p>A <strong>multi-dimensional array</strong> is an array whose elements are arranged using more than one index. A two-dimensional array is commonly represented as rows and columns, like a table or matrix.</p>
+<pre><code>matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+print(matrix[1][2])</code></pre>
+<p><strong>Output:</strong> <code>6</code></p>
+<pre><code>          Column
+           0  1  2
+         +--------+
+Row  0   | 1  2  3 |
+Row  1   | 4  5  6 |
+Row  2   | 7  8  9 |
+         +--------+</code></pre>
+<p>In this Python example, the matrix is a list of lists. Python does not guarantee that these inner lists occupy one contiguous block of memory.</p>
+
+<h3>2.12 Advantages and Disadvantages of Arrays</h3>
+<table border="1" cellpadding="6">
+<tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Fast access using an index.</td><td>Insertion and deletion in the middle may require shifting.</td></tr>
+<tr><td>Simple structure and easy traversal.</td><td>Traditional arrays generally have a fixed capacity.</td></tr>
+<tr><td>Contiguous storage can improve cache performance.</td><td>Traditional typed arrays usually store one data type.</td></tr>
+<tr><td>Useful for tables, matrices and numerical data.</td><td>Resizing a low-level array may require allocating new storage.</td></tr>
+</table>
+
+<h3>2.13 Applications of Arrays</h3>
+<ul>
+<li>Storing marks, salaries and temperatures.</li>
+<li>Representing matrices and tables.</li>
+<li>Processing images and numerical data.</li>
+<li>Implementing searching and sorting algorithms.</li>
+<li>Building other data structures such as heaps and hash-table buckets.</li>
+</ul>
+
+<h3>2.14 Implementing Arrays in Python</h3>
+<h4>Using Python Lists</h4>
+<p>Python lists are dynamic arrays in their implementation. They support indexed access and can grow or shrink as elements are added or removed. They can also contain values of different data types.</p>
+<pre><code>items = [10, 20, 30]
+items.append(40)
+items[1] = 25
+
+print(items)</code></pre>
+<p><strong>Output:</strong> <code>[10, 25, 30, 40]</code></p>
+
+<h4>Using the <code>array</code> Module</h4>
+<p>The built-in <code>array</code> module provides space-efficient arrays whose elements have a specified type. The type code <code>'i'</code> represents a signed integer type supported by the platform.</p>
+<pre><code>from array import array
+
+numbers = array('i', [10, 20, 30, 40])
+
+numbers.append(50)
+numbers[1] = 25
+
+print(numbers)
+print(numbers[2])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>array('i', [10, 25, 30, 40, 50])
+30</code></pre>
+<p>Unlike a normal Python list, an <code>array</code> object enforces its declared element type.</p>
+
+<h4>Basic Array Operations</h4>
+<pre><code>from array import array
+
+data = array('i', [5, 10, 15])
+
+# Access
+print(data[0])
+
+# Update
+data[1] = 12
+
+# Insert
+data.insert(1, 8)
+
+# Append
+data.append(20)
+
+# Remove a value
+data.remove(15)
+
+# Traverse
+for value in data:
+    print(value)</code></pre>
+<p>These operations demonstrate access, update, insertion, appending, removal and traversal. Their exact performance depends on the operation and the position involved.</p>
+
+<h2>3. Python Lists</h2>
+
+<h3>3.1 Definition and Introduction to Python Lists</h3>
+<p>A <strong>Python list</strong> is an ordered, mutable collection used to store multiple elements in a single variable. Lists are written using square brackets, and elements are separated by commas. A list can contain duplicate values and elements of different data types.</p>
+<pre><code>student = ["Aman", 20, 85.5, True]
+print(student)</code></pre>
+<p><strong>Output:</strong> <code>['Aman', 20, 85.5, True]</code></p>
+
+<h3>3.2 Characteristics of Lists</h3>
+<ul>
+<li><strong>Ordered:</strong> Elements maintain their sequence.</li>
+<li><strong>Mutable:</strong> Elements can be changed after creation.</li>
+<li><strong>Dynamic:</strong> The list can grow or shrink.</li>
+<li><strong>Heterogeneous:</strong> Different data types can be stored together.</li>
+<li><strong>Duplicates Allowed:</strong> The same value may appear more than once.</li>
+<li><strong>Indexed:</strong> Elements can be accessed by positive or negative indexes.</li>
+<li><strong>Nested:</strong> A list can contain other lists.</li>
+</ul>
+
+<h3>3.3 Creating and Initializing Lists</h3>
+<pre><code># List of integers
+numbers = [10, 20, 30]
+
+# List of strings
+names = ["Aman", "Riya", "Karan"]
+
+# Mixed list
+details = ["Riya", 19, 88.5]
+
+# Empty list
+empty_list = []
+
+# Using list() constructor
+letters = list("PYTHON")
+
+print(numbers)
+print(names)
+print(details)
+print(letters)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 20, 30]
+['Aman', 'Riya', 'Karan']
+['Riya', 19, 88.5]
+['P', 'Y', 'T', 'H', 'O', 'N']</code></pre>
+
+<h3>3.4 Accessing List Elements</h3>
+<p>Elements are accessed by placing an index inside square brackets. The first element has index 0.</p>
+<pre><code>colors = ["Red", "Green", "Blue"]
+
+print(colors[0])
+print(colors[2])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Red
+Blue</code></pre>
+
+<h3>3.5 Positive and Negative Indexing</h3>
+<p><strong>Positive indexing</strong> starts at 0 from the beginning. <strong>Negative indexing</strong> starts at -1 from the end.</p>
+<pre><code>items = ["A", "B", "C", "D"]
+
+print(items[0])    # First element
+print(items[-1])   # Last element
+print(items[-2])   # Second-last element</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>A
+D
+C</code></pre>
+<pre><code>Element:       A      B      C      D
+Positive:      0      1      2      3
+Negative:     -4     -3     -2     -1</code></pre>
+
+<h3>3.6 List Slicing</h3>
+<p><strong>Slicing</strong> extracts a portion of a list. Its general syntax is <code>list[start:stop:step]</code>. The start index is included, while the stop index is excluded.</p>
+<pre><code>numbers = [10, 20, 30, 40, 50, 60]
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[3:])
+print(numbers[::2])
+print(numbers[::-1])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[20, 30, 40]
+[10, 20, 30]
+[40, 50, 60]
+[10, 30, 50]
+[60, 50, 40, 30, 20, 10]</code></pre>
+
+<h3>3.7 Traversing Lists</h3>
+<p>Traversal means processing each element of a list. A <code>for</code> loop can visit values directly, or indexes can be used when positions are also required.</p>
+<pre><code>fruits = ["Apple", "Mango", "Orange"]
+
+for fruit in fruits:
+    print(fruit)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Apple
+Mango
+Orange</code></pre>
+
+<h3>3.8 Updating List Elements</h3>
+<p>Because lists are mutable, an element can be updated by assigning a new value to its index.</p>
+<pre><code>marks = [70, 80, 90]
+marks[1] = 85
+print(marks)</code></pre>
+<p><strong>Output:</strong> <code>[70, 85, 90]</code></p>
+
+<h3>3.9 Adding Elements</h3>
+<h4><code>append()</code></h4>
+<p>The <code>append()</code> method adds one element at the end of a list.</p>
+<pre><code>numbers = [10, 20]
+numbers.append(30)
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 20, 30]</code></p>
+
+<h4><code>insert()</code></h4>
+<p>The <code>insert()</code> method adds an element at a specified index. Elements at and after that index shift to the right.</p>
+<pre><code>numbers = [10, 30, 40]
+numbers.insert(1, 20)
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 20, 30, 40]</code></p>
+
+<h4><code>extend()</code></h4>
+<p>The <code>extend()</code> method adds each element from an iterable to the end of the list.</p>
+<pre><code>numbers = [10, 20]
+numbers.extend([30, 40])
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 20, 30, 40]</code></p>
+<table border="1" cellpadding="6">
+<tr><th>Method</th><th>Purpose</th><th>Example</th></tr>
+<tr><td><code>append(x)</code></td><td>Adds x as one element.</td><td><code>a.append([3, 4])</code></td></tr>
+<tr><td><code>insert(i, x)</code></td><td>Inserts x at index i.</td><td><code>a.insert(1, 8)</code></td></tr>
+<tr><td><code>extend(iterable)</code></td><td>Adds iterable elements individually.</td><td><code>a.extend([3, 4])</code></td></tr>
+</table>
+<p>For example, <code>append([3, 4])</code> adds a nested list as one element, while <code>extend([3, 4])</code> adds 3 and 4 as separate elements.</p>
+
+<h3>3.10 Removing Elements</h3>
+<h4><code>remove()</code></h4>
+<p><code>remove(value)</code> removes the first occurrence of the specified value. It raises <code>ValueError</code> if the value is not present.</p>
+<pre><code>numbers = [10, 20, 30, 20]
+numbers.remove(20)
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[10, 30, 20]</code></p>
+
+<h4><code>pop()</code></h4>
+<p><code>pop()</code> removes and returns an element. Without an index, it removes the last element. With an index, it removes the element at that position.</p>
+<pre><code>numbers = [10, 20, 30]
+
+last = numbers.pop()
+print(last)
+print(numbers)
+
+first = numbers.pop(0)
+print(first)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>30
+[10, 20]
+10
+[20]</code></pre>
+
+<h4><code>clear()</code></h4>
+<p>The <code>clear()</code> method removes all elements but keeps the list object.</p>
+<pre><code>numbers = [10, 20, 30]
+numbers.clear()
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[]</code></p>
+
+<h4><code>del</code> Statement</h4>
+<p>The <code>del</code> statement deletes an element, a slice or the entire variable.</p>
+<pre><code>numbers = [10, 20, 30, 40]
+
+del numbers[1]
+print(numbers)
+
+del numbers[1:3]
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 30, 40]
+[10]</code></pre>
+
+<h3>3.11 Searching Elements</h3>
+<h4><code>index()</code></h4>
+<p>The <code>index()</code> method returns the index of the first occurrence of a value. It raises <code>ValueError</code> if the value is absent.</p>
+<pre><code>names = ["Aman", "Riya", "Karan"]
+print(names.index("Riya"))</code></pre>
+<p><strong>Output:</strong> <code>1</code></p>
+
+<h4><code>in</code> Operator</h4>
+<p>The <code>in</code> operator checks whether a value exists in a list and returns <code>True</code> or <code>False</code>.</p>
+<pre><code>numbers = [10, 20, 30]
+print(20 in numbers)
+print(50 in numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>True
+False</code></pre>
+
+<h4><code>count()</code></h4>
+<p>The <code>count()</code> method returns the number of occurrences of a specified value.</p>
+<pre><code>numbers = [10, 20, 10, 30, 10]
+print(numbers.count(10))</code></pre>
+<p><strong>Output:</strong> <code>3</code></p>
+
+<h3>3.12 Sorting and Reversing</h3>
+<h4><code>sort()</code></h4>
+<p>The <code>sort()</code> method sorts the list in place. By default, it sorts in ascending order.</p>
+<pre><code>numbers = [40, 10, 30, 20]
+numbers.sort()
+print(numbers)
+
+numbers.sort(reverse=True)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 20, 30, 40]
+[40, 30, 20, 10]</code></pre>
+
+<h4><code>sorted()</code></h4>
+<p>The <code>sorted()</code> function returns a new sorted list and leaves the original iterable unchanged.</p>
+<pre><code>numbers = [30, 10, 20]
+result = sorted(numbers)
+
+print(result)
+print(numbers)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 20, 30]
+[30, 10, 20]</code></pre>
+
+<h4><code>reverse()</code></h4>
+<p>The <code>reverse()</code> method reverses the order of elements in the same list. It does not sort the values.</p>
+<pre><code>numbers = [10, 30, 20]
+numbers.reverse()
+print(numbers)</code></pre>
+<p><strong>Output:</strong> <code>[20, 30, 10]</code></p>
+
+<h3>3.13 Copying Lists</h3>
+<h4><code>copy()</code></h4>
+<p>The <code>copy()</code> method creates a shallow copy of a list. The new list is a different outer list, but nested mutable objects are still shared.</p>
+<pre><code>original = [10, 20, 30]
+duplicate = original.copy()
+
+duplicate.append(40)
+
+print(original)
+print(duplicate)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[10, 20, 30]
+[10, 20, 30, 40]</code></pre>
+
+<h4>Shallow Copy</h4>
+<p>A <strong>shallow copy</strong> creates a new outer collection but does not recursively copy objects inside it. Therefore, changes to a nested mutable object may be visible through both lists.</p>
+<pre><code>original = [[1, 2], [3, 4]]
+shallow = original.copy()
+
+shallow[0].append(99)
+
+print(original)
+print(shallow)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[[1, 2, 99], [3, 4]]
+[[1, 2, 99], [3, 4]]</code></pre>
+
+<h4>Deep Copy (Basic Concept)</h4>
+<p>A <strong>deep copy</strong> recursively copies the objects contained inside a collection. It is useful when nested mutable data should be independent.</p>
+<pre><code>import copy
+
+original = [[1, 2], [3, 4]]
+deep = copy.deepcopy(original)
+
+deep[0].append(99)
+
+print(original)
+print(deep)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[[1, 2], [3, 4]]
+[[1, 2, 99], [3, 4]]</code></pre>
+
+<h3>3.14 Nested Lists</h3>
+<p>A <strong>nested list</strong> is a list that contains one or more lists as its elements. It can represent tables, matrices and grouped information.</p>
+<pre><code>students = [
+    ["Aman", 80],
+    ["Riya", 92],
+    ["Karan", 75]
+]
+
+print(students[1][0])
+print(students[1][1])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Riya
+92</code></pre>
+<p>The first index selects an inner list, and the second index selects an element from that inner list.</p>
+
+<h3>3.15 List Comprehension</h3>
+<p><strong>List comprehension</strong> is a concise way to create a new list from an iterable. It can include an expression, a loop and an optional condition.</p>
+<p><strong>General Syntax:</strong></p>
+<pre><code>new_list = [expression for item in iterable if condition]</code></pre>
+<pre><code># Squares of numbers
+squares = [x * x for x in range(1, 6)]
+print(squares)
+
+# Even numbers only
+evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[1, 4, 9, 16, 25]
+[2, 4, 6, 8, 10]</code></pre>
+
+<h3>3.16 Advantages and Disadvantages of Lists</h3>
+<table border="1" cellpadding="6">
+<tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Easy to create and use.</td><td>Can use more memory than a compact typed array.</td></tr>
+<tr><td>Can store different data types.</td><td>Searching by value generally requires O(n) time.</td></tr>
+<tr><td>Can grow and shrink dynamically.</td><td>Insertion or deletion near the beginning requires shifting.</td></tr>
+<tr><td>Provide many built-in methods.</td><td>Elements are references to objects, which adds overhead.</td></tr>
+<tr><td>Support indexing, slicing and nesting.</td><td>Not ideal for every specialized data-access pattern.</td></tr>
+</table>
+
+<h2>4. Linked Lists</h2>
+
+<h3>4.1 Definition and Introduction to Linked Lists</h3>
+<p>A <strong>linked list</strong> is a linear data structure made up of individual elements called nodes. Each node stores data and one or more links (references) to other nodes. Unlike a conventional array, linked-list nodes do not need to occupy consecutive memory locations.</p>
+<p>A linked list is useful when elements need to be inserted or deleted by changing links rather than shifting a large sequence of elements.</p>
+
+<h3>4.2 Characteristics of Linked Lists</h3>
+<ul>
+<li>Elements are stored in separate nodes.</li>
+<li>Each node contains data and link information.</li>
+<li>Nodes may be located at different memory addresses.</li>
+<li>The first node is accessed through the head reference.</li>
+<li>Sequential traversal is used to visit nodes.</li>
+<li>Insertion and deletion can be efficient when the required node or its predecessor is already known.</li>
+<li>Direct index-based access is not normally available.</li>
+</ul>
+
+<h3>4.3 Node and Pointer Concepts</h3>
+<p>A <strong>node</strong> is an individual unit of a linked list. A <strong>pointer</strong> is a variable that stores a memory address. In Python, references play a similar role: a node can hold a reference to another node.</p>
+<p>In a singly linked list, each node usually contains two parts: data and a reference to the next node.</p>
+
+<h3>4.4 Structure of a Node</h3>
+<pre><code>+-----------+------------+
+|   Data    |    Next    |
++-----------+------------+</code></pre>
+<p>The data field stores the value. The next field stores a reference to the next node. The final node stores <code>None</code> in its next field.</p>
+
+<h3>4.5 Head and Tail Pointers</h3>
+<p><strong>Head</strong> is a reference to the first node. It is the entry point used to access the linked list. <strong>Tail</strong> is a reference to the last node. Keeping a tail reference can make insertion at the end efficient.</p>
+<pre><code>Head                               Tail
+  |                                  |
+  v                                  v
++------+-----+   +------+-----+   +------+------+
+|  10  |  o------>|  20  |  o------>|  30  | None |
++------+-----+   +------+-----+   +------+------+</code></pre>
+
+<h3>4.6 Memory Representation of Linked Lists</h3>
+<p>Linked-list nodes are connected by references, not by their physical positions in memory. The following diagram shows logical links; the memory locations are illustrative.</p>
+<pre><code>Head
+ |
+ v
+Address 500: [10 | 820]  →  Address 820: [20 | 240]
+                                      |
+                                      v
+Address 240: [30 | None]
+
+Logical order: 10 → 20 → 30 → None</code></pre>
+
+<h3>4.7 Creating a Linked List</h3>
+<p>Python does not provide a built-in linked-list type. A linked list can be created by defining a node class and connecting node objects.</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+# Create nodes
+first = Node(10)
+second = Node(20)
+third = Node(30)
+
+# Link nodes
+first.next = second
+second.next = third
+
+head = first</code></pre>
+
+<h3>4.8 Traversing a Linked List</h3>
+<p>Traversal begins at the head and follows the next reference until <code>None</code> is reached.</p>
+<p><strong>Algorithm: Traverse a Singly Linked List</strong></p>
+<ol>
+<li>Set a temporary reference to head.</li>
+<li>Check whether the temporary reference is not <code>None</code>.</li>
+<li>Display the data in the current node.</li>
+<li>Move the temporary reference to the next node.</li>
+<li>Repeat until the end is reached.</li>
+</ol>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+head = Node(10)
+head.next = Node(20)
+head.next.next = Node(30)
+
+current = head
+while current is not None:
+    print(current.data)
+    current = current.next</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>10
+20
+30</code></pre>
+<p><strong>Time Complexity:</strong> O(n).</p>
+
+<h3>4.9 Insertion in Linked Lists</h3>
+<h4>Insertion at Beginning</h4>
+<p>Create a new node, make its next reference point to the current head, and then update head to the new node.</p>
+<p><strong>Algorithm:</strong></p>
+<ol>
+<li>Create a new node with the required value.</li>
+<li>Set the new node's next reference to head.</li>
+<li>Update head to the new node.</li>
+</ol>
+<pre><code>new_node = Node(5)
+new_node.next = head
+head = new_node</code></pre>
+<pre><code>Before: Head → 10 → 20 → 30 → None
+After:  Head →  5 → 10 → 20 → 30 → None</code></pre>
+<p>Time complexity: O(1).</p>
+
+<h4>Insertion at End</h4>
+<p>When a tail reference is maintained, a new node can be attached directly after the current tail. Without a tail reference, the list must be traversed to find the last node.</p>
+<p><strong>Algorithm:</strong></p>
+<ol>
+<li>Create a new node.</li>
+<li>If the list is empty, set head and tail to the new node.</li>
+<li>Otherwise, set tail.next to the new node.</li>
+<li>Update tail to the new node.</li>
+</ol>
+<pre><code>new_node = Node(40)
+
+if head is None:
+    head = new_node
+    tail = new_node
+else:
+    tail.next = new_node
+    tail = new_node</code></pre>
+<p>Time complexity: O(1) when a tail reference is maintained; O(n) when the last node must be found by traversal.</p>
+
+<h4>Insertion at a Specific Position</h4>
+<p>To insert at a position in a singly linked list, move to the node immediately before that position, then adjust the references.</p>
+<ol>
+<li>Check that the position is valid.</li>
+<li>If inserting at the beginning, use the beginning-insertion procedure.</li>
+<li>Traverse to the node before the required position.</li>
+<li>Set the new node's next reference to the following node.</li>
+<li>Set the previous node's next reference to the new node.</li>
+</ol>
+<pre><code># Insert value 25 after the node containing 20
+new_node = Node(25)
+previous = head.next
+
+new_node.next = previous.next
+previous.next = new_node</code></pre>
+<pre><code>Before: 10 → 20 → 30 → None
+After:  10 → 20 → 25 → 30 → None</code></pre>
+<p>Finding the position takes O(n) in the general case. The link adjustment itself takes O(1).</p>
+
+<h3>4.10 Deletion in Linked Lists</h3>
+<h4>Deletion from Beginning</h4>
+<p>Move head to the second node. The old first node is no longer part of the list.</p>
+<ol>
+<li>Check whether the list is empty.</li>
+<li>Store or identify the current head if needed.</li>
+<li>Set head to head.next.</li>
+<li>If the list becomes empty, also set tail to <code>None</code>.</li>
+</ol>
+<pre><code>if head is not None:
+    head = head.next</code></pre>
+<p>Time complexity: O(1).</p>
+
+<h4>Deletion from End</h4>
+<p>In a singly linked list, the node before the last node must be found so its next reference can be set to <code>None</code>.</p>
+<ol>
+<li>Check whether the list is empty.</li>
+<li>If there is only one node, set head and tail to <code>None</code>.</li>
+<li>Otherwise, traverse to the second-last node.</li>
+<li>Set its next reference to <code>None</code> and update tail.</li>
+</ol>
+<p>Time complexity: O(n) for a singly linked list, even if a tail reference is maintained, because the previous node must be found.</p>
+
+<h4>Deletion of a Specific Node</h4>
+<p>To delete a node by value in a singly linked list, locate it and its previous node. The previous node is linked directly to the deleted node's successor.</p>
+<pre><code># Delete the node containing target
+target = 20
+current = head
+previous = None
+
+while current is not None and current.data != target:
+    previous = current
+    current = current.next
+
+if current is not None:
+    if previous is None:
+        head = current.next
+    else:
+        previous.next = current.next</code></pre>
+<p>This example handles deletion of the first matching value. Searching for the node takes O(n).</p>
+
+<h3>4.11 Searching in Linked Lists</h3>
+<p>Searching checks each node until the target is found or the end is reached.</p>
+<p><strong>Algorithm: Search a Linked List</strong></p>
+<ol>
+<li>Start at head.</li>
+<li>Compare the current node's data with the target.</li>
+<li>If equal, report success.</li>
+<li>Otherwise, move to the next node.</li>
+<li>If <code>None</code> is reached, report that the value is absent.</li>
+</ol>
+<pre><code>target = 30
+current = head
+found = False
+
+while current is not None:
+    if current.data == target:
+        found = True
+        break
+    current = current.next
+
+print("Found" if found else "Not found")</code></pre>
+<p>Time complexity: O(n) in the worst case.</p>
+
+<h3>4.12 Types of Linked Lists</h3>
+<h4>Singly Linked List</h4>
+<p>Each node contains data and a reference to the next node. Traversal is possible in the forward direction only.</p>
+<pre><code>Head → [10|next] → [20|next] → [30|None]</code></pre>
+
+<h4>Doubly Linked List</h4>
+<p>Each node contains data, a reference to the previous node and a reference to the next node. It supports traversal in both directions.</p>
+<pre><code>None ← [prev|10|next] ⇄ [prev|20|next] ⇄ [prev|30|next] → None</code></pre>
+
+<h4>Circular Linked List</h4>
+<p>In a circular linked list, the last node links back to the first node instead of storing <code>None</code>. A singly circular list can be traversed repeatedly around the circle.</p>
+<pre><code>       ┌──────────────────────┐
+       v                      |
+Head → [10] → [20] → [30] ────┘</code></pre>
+
+<h4>Circular Doubly Linked List</h4>
+<p>A circular doubly linked list has both previous and next references. The last node's next reference points to the first node, and the first node's previous reference points to the last node.</p>
+<pre><code>       ┌────────────────────────────┐
+       v                            |
+     [10] ⇄ [20] ⇄ [30]
+       ^                            |
+       └────────────────────────────┘</code></pre>
+
+<h3>4.13 Advantages and Disadvantages</h3>
+<table border="1" cellpadding="6">
+<tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Can grow or shrink dynamically.</td><td>No direct O(1) indexed access.</td></tr>
+<tr><td>Insertion at the head is O(1).</td><td>Extra memory is required for links.</td></tr>
+<tr><td>Does not require one contiguous memory block.</td><td>Traversal is sequential.</td></tr>
+<tr><td>Known-node link changes can be efficient.</td><td>Implementation is more complex than a basic array or list.</td></tr>
+</table>
+
+<h3>4.14 Applications of Linked Lists</h3>
+<ul>
+<li>Implementing stacks and queues.</li>
+<li>Representing playlists and sequential navigation.</li>
+<li>Managing free memory blocks in some systems.</li>
+<li>Representing graphs through adjacency lists.</li>
+<li>Supporting forward and backward navigation in applications.</li>
+</ul>
+
+<h3>4.15 Implementing Linked Lists in Python</h3>
+<p>The following program implements a simple singly linked list with insertion at the end and traversal.</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def append(self, data):
+        new_node = Node(data)
+
+        if self.head is None:
+            self.head = new_node
+            return
+
+        current = self.head
+        while current.next is not None:
+            current = current.next
+
+        current.next = new_node
+
+    def display(self):
+        current = self.head
+        while current is not None:
+            print(current.data, end=" → ")
+            current = current.next
+        print("None")
+
+
+linked = LinkedList()
+linked.append(10)
+linked.append(20)
+linked.append(30)
+linked.display()</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>10 → 20 → 30 → None</code></pre>
+
+<h2>5. Stacks</h2>
+
+<h3>5.1 Definition and Introduction to Stacks</h3>
+<p>A <strong>stack</strong> is a linear data structure in which insertion and deletion take place at one end, called the <strong>top</strong>. A stack follows the Last In, First Out (LIFO) principle. The element inserted last is the first element removed.</p>
+
+<h3>5.2 LIFO (Last In, First Out) Principle</h3>
+<p>LIFO means that the most recently added element is removed first. A stack of plates is a familiar example: the plate placed on top is normally removed first.</p>
+<pre><code>       TOP
+        |
+      +----+
+      | 30 |  ← Last inserted; removed first
+      +----+
+      | 20 |
+      +----+
+      | 10 |  ← First inserted
+      +----+</code></pre>
+
+<h3>5.3 Structure and Working of Stack</h3>
+<p>A stack has one active end called top. New elements are added at top, and removal also takes place from top. The top position changes after push and pop operations.</p>
+
+<h3>5.4 Stack Operations</h3>
+<ul>
+<li><strong>Push:</strong> Adds an element to the top of the stack.</li>
+<li><strong>Pop:</strong> Removes and returns the top element.</li>
+<li><strong>Peek / Top:</strong> Returns the top element without removing it.</li>
+<li><strong>isEmpty():</strong> Checks whether the stack contains no elements.</li>
+<li><strong>isFull():</strong> Checks whether a fixed-size stack has reached its capacity.</li>
+</ul>
+
+<h4>Push Operation</h4>
+<p><strong>Algorithm:</strong> Check whether the stack is full if it has a fixed capacity. If space is available, add the new item at the top and update top.</p>
+<pre><code>Stack before push(40):       Stack after push(40):
+
+       TOP                           TOP
+        |                              |
+      +----+                         +----+
+      | 30 |                         | 40 |
+      +----+                         +----+
+      | 20 |                         | 30 |
+      +----+                         +----+
+      | 10 |                         | 20 |
+      +----+                         +----+
+                                     | 10 |
+                                     +----+</code></pre>
+
+<h4>Pop Operation</h4>
+<p><strong>Algorithm:</strong> If the stack is empty, report underflow. Otherwise, read and remove the top element, then update top.</p>
+<pre><code>Stack before pop():          Stack after pop():
+
+       TOP                           TOP
+        |                              |
+      +----+                         +----+
+      | 30 |                         | 20 |
+      +----+                         +----+
+      | 20 |                         | 10 |
+      +----+                         +----+
+      | 10 |                         +----+</code></pre>
+
+<h4>Peek / Top Operation</h4>
+<p>Peek returns the element at the top without changing the stack.</p>
+
+<h4><code>isEmpty()</code> and <code>isFull()</code></h4>
+<p><code>isEmpty()</code> is true when the stack contains no elements. <code>isFull()</code> is relevant to a fixed-capacity implementation; a normal Python list grows dynamically and does not have a fixed capacity defined by the program.</p>
+
+<h3>5.5 Stack Overflow</h3>
+<p><strong>Stack overflow</strong> occurs when a push operation is attempted on a fixed-size stack that has no available space. A program should check capacity before inserting an element.</p>
+
+<h3>5.6 Stack Underflow</h3>
+<p><strong>Stack underflow</strong> occurs when a pop or peek operation is attempted on an empty stack. The program should check whether the stack is empty before performing these operations.</p>
+
+<h3>5.7 Stack Implementation</h3>
+<h4>Using Python Lists</h4>
+<p>Python lists provide convenient stack operations. <code>append()</code> performs push, and <code>pop()</code> without an index performs pop from the end.</p>
+<pre><code>stack = []
+
+# Push
+stack.append(10)
+stack.append(20)
+stack.append(30)
+print("Stack:", stack)
+
+# Peek
+print("Top:", stack[-1])
+
+# Pop
+removed = stack.pop()
+print("Removed:", removed)
+print("Stack:", stack)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Stack: [10, 20, 30]
+Top: 30
+Removed: 30
+Stack: [10, 20]</code></pre>
+
+<h4>Using Linked Lists</h4>
+<p>A linked-list stack can perform push and pop at the head. Both operations take O(1) time when the head is used as the top.</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class Stack:
+    def __init__(self):
+        self.top = None
+
+    def is_empty(self):
+        return self.top is None
+
+    def push(self, data):
+        node = Node(data)
+        node.next = self.top
+        self.top = node
+
+    def pop(self):
+        if self.is_empty():
+            return "Stack Underflow"
+        value = self.top.data
+        self.top = self.top.next
+        return value
+
+    def peek(self):
+        if self.is_empty():
+            return "Stack is Empty"
+        return self.top.data
+
+
+s = Stack()
+s.push(10)
+s.push(20)
+s.push(30)
+
+print(s.peek())
+print(s.pop())
+print(s.peek())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>30
+30
+20</code></pre>
+
+<h3>5.8 Time Complexity of Stack Operations</h3>
+<table border="1" cellpadding="6">
+<tr><th>Operation</th><th>Typical Time Complexity</th></tr>
+<tr><td>Push</td><td>O(1) amortized for Python list append; O(1) for linked-list head insertion</td></tr>
+<tr><td>Pop</td><td>O(1) for Python list pop from end; O(1) for linked-list head removal</td></tr>
+<tr><td>Peek</td><td>O(1)</td></tr>
+<tr><td>isEmpty</td><td>O(1)</td></tr>
+</table>
+
+<h3>5.9 Applications of Stacks</h3>
+<ul>
+<li><strong>Function Calls and Recursion:</strong> The call stack stores information about active function calls.</li>
+<li><strong>Undo and Redo Operations:</strong> Previous actions can be stored and retrieved in reverse order.</li>
+<li><strong>Expression Evaluation:</strong> Stacks help evaluate postfix and prefix expressions.</li>
+<li><strong>Parentheses Matching:</strong> Stacks help check whether opening and closing brackets are correctly paired.</li>
+<li><strong>Browser History:</strong> A stack-like history model can support back navigation.</li>
+</ul>
+<p><strong>Example: Parentheses Matching</strong></p>
+<pre><code>def is_balanced(expression):
+    stack = []
+    pairs = {')': '(', ']': '[', '}': '{'}
+
+    for char in expression:
+        if char in "([{":
+            stack.append(char)
+        elif char in ")]}":
+            if not stack or stack.pop() != pairs[char]:
+                return False
+
+    return len(stack) == 0
+
+
+print(is_balanced("(a + b) * [c - d]"))
+print(is_balanced("(a + b]"))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>True
+False</code></pre>
+
+<h2>6. Queues</h2>
+
+<h3>6.1 Definition and Introduction to Queues</h3>
+<p>A <strong>queue</strong> is a linear data structure in which elements are added at one end, called the rear, and removed from the other end, called the front. A queue follows the First In, First Out (FIFO) principle.</p>
+
+<h3>6.2 FIFO (First In, First Out) Principle</h3>
+<p>FIFO means that the element inserted first is removed first. A line of people waiting at a service counter is a common example.</p>
+<pre><code>Removal                                      Insertion
+  FRONT                                        REAR
+    |                                            |
+    v                                            v
+  +------+       +------+       +------+
+  |  10  |  →    |  20  |  →    |  30  |
+  +------+       +------+       +------+
+ First inserted                         Last inserted</code></pre>
+
+<h3>6.3 Structure and Working of Queue</h3>
+<p>A queue has two important positions: <strong>front</strong>, from which an element is removed, and <strong>rear</strong>, where a new element is inserted. Enqueue adds an element; dequeue removes an element.</p>
+
+<h3>6.4 Queue Operations</h3>
+<ul>
+<li><strong>Enqueue:</strong> Adds an element at the rear.</li>
+<li><strong>Dequeue:</strong> Removes and returns the element at the front.</li>
+<li><strong>Front:</strong> Reads the first element without removing it.</li>
+<li><strong>Rear:</strong> Reads the last element without removing it.</li>
+<li><strong>isEmpty():</strong> Checks whether the queue has no elements.</li>
+<li><strong>isFull():</strong> Checks whether a fixed-size queue has reached its capacity.</li>
+</ul>
+
+<h4>Enqueue Operation</h4>
+<p>Check whether a fixed-size queue is full. If space is available, insert the new element at the rear and update rear.</p>
+<pre><code>Before enqueue(40):     After enqueue(40):
+
+FRONT       REAR       FRONT              REAR
+  |           |          |                  |
+  v           v          v                  v
+[10] → [20] → [30]     [10] → [20] → [30] → [40]</code></pre>
+
+<h4>Dequeue Operation</h4>
+<p>Check whether the queue is empty. If it is not empty, remove the front element and advance front to the next element.</p>
+<pre><code>Before dequeue():       After dequeue():
+
+FRONT              REAR  FRONT       REAR
+  |                  |     |           |
+  v                  v     v           v
+[10] → [20] → [30]       [20] → [30]</code></pre>
+
+<h4>Front, Rear, <code>isEmpty()</code> and <code>isFull()</code></h4>
+<p>Front reads the next element to be removed, while rear reads the most recently inserted element. <code>isEmpty()</code> checks whether the queue contains no elements. <code>isFull()</code> is used by fixed-capacity queue implementations.</p>
+
+<h3>6.5 Queue Overflow and Underflow</h3>
+<p><strong>Queue overflow</strong> occurs when an insertion is attempted on a full fixed-size queue. <strong>Queue underflow</strong> occurs when a deletion is attempted on an empty queue. These conditions should be checked to avoid invalid operations.</p>
+
+<h3>6.6 Types of Queues</h3>
+<h4>Simple Queue</h4>
+<p>A simple queue follows FIFO. Insertion takes place at rear and deletion takes place at front.</p>
+<pre><code>FRONT → [10] → [20] → [30] ← REAR</code></pre>
+
+<h4>Circular Queue</h4>
+<p>A circular queue connects the last position of the storage structure back to the first position. It can reuse spaces created by deletions at the front, avoiding wasted positions in a simple array-based queue.</p>
+<pre><code>       +-----+     +-----+
+       |  0  | →   |  1  |
+       +-----+     +-----+
+          ↑           |
+          |           v
+       +-----+ ←   +-----+
+       |  3  |     |  2  |
+       +-----+     +-----+
+          Circular connection</code></pre>
+
+<h4>Priority Queue</h4>
+<p>A <strong>priority queue</strong> removes elements according to priority rather than simply according to arrival order. If two elements have the same priority, their relative order depends on the implementation.</p>
+<pre><code>Items:  Task A (priority 3)
+        Task B (priority 1)
+        Task C (priority 2)
+
+Removal order by lowest number first:
+Task B → Task C → Task A</code></pre>
+
+<h4>Double-Ended Queue (Deque)</h4>
+<p>A <strong>deque</strong> (double-ended queue) allows insertion and deletion at both the front and rear.</p>
+<pre><code>          Insert / Remove
+             ↕       ↕
+          FRONT     REAR
+            |         |
+          [10] ⇄ [20] ⇄ [30]</code></pre>
+
+<h3>6.7 Queue Implementation</h3>
+<h4>Using Python Lists</h4>
+<p>A list can represent a simple queue using <code>append()</code> for enqueue and <code>pop(0)</code> for dequeue. However, <code>pop(0)</code> takes O(n) time because remaining elements must shift. For frequent queue operations, <code>collections.deque</code> is usually more suitable.</p>
+<pre><code>queue = []
+
+# Enqueue
+queue.append(10)
+queue.append(20)
+queue.append(30)
+
+print("Queue:", queue)
+
+# Dequeue
+removed = queue.pop(0)
+print("Removed:", removed)
+print("Queue:", queue)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Queue: [10, 20, 30]
+Removed: 10
+Queue: [20, 30]</code></pre>
+
+<h4>Using <code>collections.deque</code></h4>
+<p><code>deque</code> is a double-ended queue provided by Python's <code>collections</code> module. Appending and removing at either end are approximately O(1) operations.</p>
+<pre><code>from collections import deque
+
+queue = deque()
+
+# Enqueue
+queue.append(10)
+queue.append(20)
+queue.append(30)
+
+print(queue)
+
+# Dequeue
+print(queue.popleft())
+print(queue)
+
+# Front and rear
+print("Front:", queue[0])
+print("Rear:", queue[-1])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>deque([10, 20, 30])
+10
+deque([20, 30])
+Front: 20
+Rear: 30</code></pre>
+
+<h4>Using Linked Lists</h4>
+<p>A linked-list queue maintains front and rear references. Enqueue adds a node at rear, and dequeue removes a node from front. Both operations can take O(1) time.</p>
+<pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class Queue:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+
+    def is_empty(self):
+        return self.front is None
+
+    def enqueue(self, data):
+        node = Node(data)
+
+        if self.rear is None:
+            self.front = self.rear = node
+            return
+
+        self.rear.next = node
+        self.rear = node
+
+    def dequeue(self):
+        if self.is_empty():
+            return "Queue Underflow"
+
+        value = self.front.data
+        self.front = self.front.next
+
+        if self.front is None:
+            self.rear = None
+
+        return value
+
+
+q = Queue()
+q.enqueue(10)
+q.enqueue(20)
+q.enqueue(30)
+
+print(q.dequeue())
+print(q.dequeue())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>10
+20</code></pre>
+
+<h3>6.8 Time Complexity of Queue Operations</h3>
+<table border="1" cellpadding="6">
+<tr><th>Operation</th><th>Python List at End / Front</th><th><code>collections.deque</code></th><th>Linked List with Front and Rear</th></tr>
+<tr><td>Enqueue at rear</td><td>O(1) amortized</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Dequeue at front</td><td>O(n) using <code>pop(0)</code></td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Read front</td><td>O(1) at index 0</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Read rear</td><td>O(1) at index -1</td><td>O(1)</td><td>O(1)</td></tr>
+</table>
+
+<h3>6.9 Applications of Queues</h3>
+<ul>
+<li><strong>CPU Scheduling:</strong> Processes or tasks may wait in scheduling queues.</li>
+<li><strong>Printer Queue:</strong> Print jobs wait for the printer to become available.</li>
+<li><strong>Customer Service Systems:</strong> Requests can be handled in arrival order.</li>
+<li><strong>Network Data Handling:</strong> Packets and messages may wait in buffers before processing.</li>
+</ul>
+
+<h2>7. Efficiency of Common List Methods</h2>
+
+<h3>7.1 Introduction to Algorithm Efficiency</h3>
+<p>Algorithm efficiency describes how much time and memory an algorithm requires as the input size grows. Two algorithms may produce the same result but require different amounts of processing time or memory. Efficiency analysis helps select a suitable algorithm and data structure.</p>
+
+<h3>7.2 Meaning of Time Complexity</h3>
+<p><strong>Time complexity</strong> describes how the number of basic operations performed by an algorithm grows with input size. It is commonly expressed using asymptotic notation such as O(1), O(n) and O(n log n). It does not normally represent an exact number of seconds.</p>
+
+<h3>7.3 Meaning of Space Complexity</h3>
+<p><strong>Space complexity</strong> describes how memory requirements grow with input size. It may include the memory used by the input, additional data structures and temporary variables. Auxiliary space specifically refers to the extra memory used by an algorithm apart from its input.</p>
+
+<h3>7.4 Best Case, Average Case and Worst Case</h3>
+<ul>
+<li><strong>Best Case:</strong> The minimum work required for an input of a given size.</li>
+<li><strong>Average Case:</strong> The expected work across inputs under an assumed input distribution.</li>
+<li><strong>Worst Case:</strong> The maximum work required for an input of a given size.</li>
+</ul>
+<p>For linear search, the best case is O(1) when the first element matches. The worst case is O(n) when the target is last or absent.</p>
+
+<h3>7.5 Understanding Big O Notation</h3>
+<p><strong>Big O notation</strong> describes an upper-bound growth rate for an algorithm, commonly used to discuss worst-case performance. It focuses on how the work grows as input size becomes large and ignores constant factors and lower-order terms.</p>
+<table border="1" cellpadding="6">
+<tr><th>Notation</th><th>Name</th><th>Meaning / Example</th></tr>
+<tr><td>O(1)</td><td>Constant</td><td>Work remains approximately constant; accessing a list element by index.</td></tr>
+<tr><td>O(log n)</td><td>Logarithmic</td><td>Work grows slowly; binary search on suitable sorted indexed data.</td></tr>
+<tr><td>O(n)</td><td>Linear</td><td>Work grows in proportion to the number of elements; linear search.</td></tr>
+<tr><td>O(n log n)</td><td>Linearithmic</td><td>Common efficient comparison-sorting growth; Python list sorting.</td></tr>
+<tr><td>O(n²)</td><td>Quadratic</td><td>Often occurs with two nested loops over the same input.</td></tr>
+</table>
+<pre><code>Input size n increases:
+
+O(1)       — constant work
+O(log n)   — slow growth
+O(n)       — proportional growth
+O(n log n) — slightly faster than linear growth
+O(n²)      — rapid growth for large n</code></pre>
+
+<h3>7.6 Efficiency of Common Python List Methods</h3>
+<p>The following complexities describe typical Python list behavior. A Python list is a dynamic array, so operations that change its length may require resizing or shifting elements.</p>
+<table border="1" cellpadding="6">
+<tr><th>Operation</th><th>Average / Typical Time Complexity</th><th>Explanation</th></tr>
+<tr><td>Access by index</td><td>O(1)</td><td>Direct indexed access.</td></tr>
+<tr><td>Update by index</td><td>O(1)</td><td>Replaces the reference at an existing index.</td></tr>
+<tr><td><code>append()</code></td><td>O(1) amortized</td><td>Usually adds at the end; occasional resizing costs more.</td></tr>
+<tr><td><code>insert(0, x)</code></td><td>O(n)</td><td>Existing elements must shift right.</td></tr>
+<tr><td><code>pop()</code> from end</td><td>O(1)</td><td>Removes the final element.</td></tr>
+<tr><td><code>pop(0)</code></td><td>O(n)</td><td>Remaining elements shift left.</td></tr>
+<tr><td><code>remove(x)</code></td><td>O(n)</td><td>Searches for the value and shifts later elements.</td></tr>
+<tr><td><code>index(x)</code></td><td>O(n)</td><td>Searches sequentially for the first match.</td></tr>
+<tr><td><code>count(x)</code></td><td>O(n)</td><td>Checks each element.</td></tr>
+<tr><td><code>x in list</code></td><td>O(n)</td><td>May need to scan the list.</td></tr>
+<tr><td><code>extend(iterable)</code></td><td>O(k) amortized</td><td>Adds k elements; occasional resizing may occur.</td></tr>
+<tr><td><code>reverse()</code></td><td>O(n)</td><td>Reverses the list in place.</td></tr>
+<tr><td><code>sort()</code></td><td>O(n log n) typical worst-case bound</td><td>Python uses Timsort; already ordered data may be processed faster.</td></tr>
+<tr><td>Copying a list</td><td>O(n)</td><td>Creates a new outer list containing n references.</td></tr>
+</table>
+<p><strong>Note:</strong> In the <code>extend(iterable)</code> row, k is the number of elements being added. Sorting complexity is typically O(n log n); exact performance depends on the input.</p>
+
+<h3>7.7 Amortized Time Complexity</h3>
+<p><strong>Amortized time complexity</strong> describes the average cost per operation over a sequence of operations, even when some individual operations are expensive. For example, most Python list <code>append()</code> operations are O(1), but an occasional append may trigger allocation of a larger internal array and copying of references. Across many appends, the amortized cost per append is O(1).</p>
+
+<h3>7.8 Factors Affecting List Performance</h3>
+<ul>
+<li><strong>Input Size:</strong> Larger lists may require more comparisons or shifts.</li>
+<li><strong>Position of Operation:</strong> Inserting at the beginning is more expensive than appending at the end.</li>
+<li><strong>Memory Allocation:</strong> Resizing may require additional memory and copying.</li>
+<li><strong>Data Arrangement:</strong> The order of data can affect searching and sorting performance.</li>
+<li><strong>Selected Data Structure:</strong> Lists, deques and linked lists have different operation costs.</li>
+<li><strong>Element Processing:</strong> The cost of comparing or processing elements can also matter.</li>
+</ul>
+
+<h3>7.9 Choosing the Right Data Structure</h3>
+<table border="1" cellpadding="6">
+<tr><th>Requirement</th><th>Suitable Structure</th><th>Reason</th></tr>
+<tr><td>Frequent indexed access</td><td>Array / Python list</td><td>O(1) indexed access.</td></tr>
+<tr><td>Frequent append and end removal</td><td>Python list</td><td>Efficient operations at the end.</td></tr>
+<tr><td>Frequent insertion and deletion at both ends</td><td><code>collections.deque</code></td><td>Efficient operations at both ends.</td></tr>
+<tr><td>Last-in-first-out processing</td><td>Stack</td><td>Follows LIFO.</td></tr>
+<tr><td>First-in-first-out processing</td><td>Queue</td><td>Follows FIFO.</td></tr>
+<tr><td>Link-based sequence with known insertion point</td><td>Linked list</td><td>Can change links without shifting a whole array.</td></tr>
+</table>
+
+<h2>8. Arrays vs Lists</h2>
+
+<h3>8.1 Definition of Arrays and Lists</h3>
+<p>An <strong>array</strong> is a sequence structure commonly designed to store elements of the same data type, often in contiguous memory locations. A <strong>Python list</strong> is a dynamic, ordered and mutable collection that stores references to Python objects and can contain different data types.</p>
+
+<h3>8.2 Fundamental Differences</h3>
+<table border="1" cellpadding="6">
+<tr><th>Basis</th><th>Array</th><th>Python List</th></tr>
+<tr><td>Definition</td><td>A sequence structure commonly storing same-type elements.</td><td>A dynamic collection of object references.</td></tr>
+<tr><td>Data Types</td><td>Typed arrays generally store one declared type.</td><td>Can store different data types.</td></tr>
+<tr><td>Size</td><td>Traditional arrays are often fixed-size; library arrays may be resizable.</td><td>Dynamic; can grow or shrink.</td></tr>
+<tr><td>Memory</td><td>Typed arrays can store values compactly.</td><td>Stores references to Python objects, usually with more overhead.</td></tr>
+<tr><td>Indexing</td><td>Usually O(1).</td><td>O(1).</td></tr>
+<tr><td>Insertion / Deletion</td><td>May require shifting elements.</td><td>May require shifting elements.</td></tr>
+<tr><td>Flexibility</td><td>More restricted by element type.</td><td>Highly flexible.</td></tr>
+<tr><td>Python Support</td><td>Available through the <code>array</code> module and other libraries.</td><td>Built into Python.</td></tr>
+</table>
+
+<h3>8.3 Memory Allocation and Storage</h3>
+<p>In a conventional typed array, values of the same type are commonly stored in a compact sequence of memory locations. This can reduce memory overhead and improve cache locality.</p>
+<p>A Python list is a dynamic array of references to Python objects. The list stores references in its internal array, while the objects themselves are separate Python objects. This design makes lists flexible but can require more memory.</p>
+
+<h3>8.4 Homogeneous vs Heterogeneous Elements</h3>
+<p><strong>Homogeneous</strong> means elements have the same data type. Typed arrays generally use homogeneous elements. <strong>Heterogeneous</strong> means elements can have different data types. Python lists support heterogeneous elements.</p>
+<pre><code># Homogeneous typed array
+from array import array
+numbers = array('i', [10, 20, 30])
+
+# Heterogeneous Python list
+details = ["Aman", 20, 85.5, True]
+
+print(numbers)
+print(details)</code></pre>
+
+<h3>8.5 Fixed Size vs Dynamic Size</h3>
+<p>A traditional low-level array is often created with a fixed capacity. A Python list is dynamic: it can expand when elements are appended and shrink when elements are removed. Python's <code>array</code> module also supports methods that change the number of elements, so it should not be described as universally fixed-size.</p>
+
+<h3>8.6 Indexing and Element Access</h3>
+<p>Both arrays and Python lists generally provide O(1) indexed access. The first element is at index 0, the second at index 1, and so on.</p>
+<pre><code>values = [10, 20, 30, 40]
+print(values[2])</code></pre>
+<p><strong>Output:</strong> <code>30</code></p>
+
+<h3>8.7 Insertion and Deletion</h3>
+<p>When an element is inserted or deleted near the beginning or middle of an array-like sequence, later elements generally need to shift. Therefore, these operations usually take O(n) time. Appending to a dynamic array is typically O(1) amortized.</p>
+
+<h3>8.8 Memory Efficiency</h3>
+<p>Typed arrays can be more memory-efficient when storing many values of one supported type because values are stored in a compact representation. Python lists are more flexible but store references to Python objects and therefore have additional memory overhead.</p>
+
+<h3>8.9 Performance Comparison</h3>
+<table border="1" cellpadding="6">
+<tr><th>Operation</th><th>Python List</th><th>Python <code>array</code> Module</th></tr>
+<tr><td>Access by index</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Update by index</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Append</td><td>O(1) amortized</td><td>O(1) amortized</td></tr>
+<tr><td>Insert near beginning</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Remove by value</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Search by value</td><td>O(n)</td><td>O(n)</td></tr>
+</table>
+<p>The asymptotic time complexities are similar for these basic operations. The main differences are data-type restrictions, memory representation and convenience.</p>
+
+<h3>8.10 Advantages and Disadvantages</h3>
+<table border="1" cellpadding="6">
+<tr><th>Structure</th><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Typed Array</td><td>Compact storage for supported values; efficient indexed access.</td><td>Restricts element type; some operations still require shifting.</td></tr>
+<tr><td>Python List</td><td>Flexible, dynamic, easy to use and supports mixed data types.</td><td>More memory overhead; front and middle insertions or deletions can be costly.</td></tr>
+</table>
+
+<h3>8.11 Applications of Arrays and Lists</h3>
+<p><strong>Arrays</strong> are useful for numerical values, matrices, sensor readings and compact collections of same-type data. <strong>Python lists</strong> are useful for student records, names, mixed information, task collections and general-purpose sequence processing.</p>
+
+<h3>8.12 Python List vs Python <code>array</code> Module</h3>
+<table border="1" cellpadding="6">
+<tr><th>Feature</th><th><code>list</code></th><th><code>array.array</code></th></tr>
+<tr><td>Built-in availability</td><td>Built into Python.</td><td>Imported from the <code>array</code> module.</td></tr>
+<tr><td>Element type</td><td>Can contain mixed types.</td><td>Uses a specified type code.</td></tr>
+<tr><td>Memory use</td><td>Generally higher for large collections of simple numeric values.</td><td>Generally more compact for supported typed values.</td></tr>
+<tr><td>Methods</td><td>Rich general-purpose sequence methods.</td><td>Provides array operations and sequence behavior.</td></tr>
+<tr><td>Best suited for</td><td>General-purpose collections.</td><td>Compact collections of values of one supported type.</td></tr>
+</table>
+<pre><code>from array import array
+
+# Python list
+list_data = [10, 20, 30]
+
+# Typed array
+array_data = array('i', [10, 20, 30])
+
+print(list_data[1])
+print(array_data[1])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>20
+20</code></pre>
+
+<h3>8.13 When to Use Arrays and When to Use Lists</h3>
+<ul>
+<li>Use a <strong>Python list</strong> when flexibility is important, the collection may contain different data types, or general-purpose list methods are required.</li>
+<li>Use the <strong>array module</strong> when storing many values of one supported basic type and compact storage is useful.</li>
+<li>Use a specialized numerical library such as NumPy when working with large numerical matrices, vectorized calculations or scientific computing.</li>
+<li>Choose based on the actual operations, memory requirements and type of data—not only on the name of the structure.</li>
+</ul>
+
+</body>
+</html>

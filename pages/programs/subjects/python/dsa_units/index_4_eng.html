@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Searching and Sorting</title>
+</head>
+<body>
+
+<h1>Introduction to Searching and Sorting</h1>
+
+<h2>1. Definition of Searching</h2>
+<p><strong>Searching</strong> is the process of finding a particular element or value in a collection of data. The value that we want to find is called the <strong>search key</strong> or <strong>target element</strong>. A searching algorithm checks the data and determines whether the required element is present. If it is present, the algorithm may return its position or index.</p>
+
+<h2>2. Definition of Sorting</h2>
+<p><strong>Sorting</strong> is the process of arranging data elements in a specific order, usually ascending or descending order. Sorting makes data easier to read, analyze, compare and search.</p>
+
+<h2>3. Need and Importance of Searching and Sorting</h2>
+<p>Searching and sorting are fundamental operations in computer science because computer programs frequently store and process large collections of data.</p>
+<ul>
+<li><strong>Quick data retrieval:</strong> Searching helps locate a required record or value.</li>
+<li><strong>Better organization:</strong> Sorting arranges data in a meaningful order.</li>
+<li><strong>Efficient processing:</strong> Sorted data can make some operations, such as Binary Search, much faster.</li>
+<li><strong>Easy analysis:</strong> Ordered data helps identify minimum values, maximum values, duplicates and trends.</li>
+<li><strong>Improved user experience:</strong> Applications can display names, products, marks or dates in a convenient order.</li>
+</ul>
+
+<h2>4. Applications in Computer Science</h2>
+<ul>
+<li>Searching for a student's record in a college database.</li>
+<li>Finding a contact in a mobile phone directory.</li>
+<li>Sorting products by price in an online shopping application.</li>
+<li>Arranging examination marks from highest to lowest.</li>
+<li>Searching files by name or type in a file system.</li>
+<li>Organizing records in databases and information systems.</li>
+</ul>
+
+<h2>5. Searching and Sorting in List-Based Data Structures</h2>
+<p>Lists and arrays store multiple elements in an ordered collection. Searching algorithms examine these elements to find a target value, while sorting algorithms rearrange the elements according to a selected order. For example, consider the list <code>[8, 3, 6, 1, 5]</code>. Searching can find the position of <code>6</code>, while sorting can rearrange the list as <code>[1, 3, 5, 6, 8]</code>.</p>
+
+<h2>6. Types of Searching Algorithms</h2>
+<ul>
+<li><strong>Linear Search:</strong> Checks elements one by one until the target is found or the list ends.</li>
+<li><strong>Binary Search:</strong> Repeatedly divides a sorted search range into two halves.</li>
+</ul>
+
+<h2>7. Types of Sorting Algorithms</h2>
+<ul>
+<li><strong>Bubble Sort:</strong> Repeatedly compares adjacent elements and swaps them when they are in the wrong order.</li>
+<li><strong>Insertion Sort:</strong> Builds a sorted portion by inserting each new element into its correct position.</li>
+<li><strong>Merge Sort:</strong> Divides a list into smaller parts, sorts them and merges the sorted parts.</li>
+<li><strong>Quick Sort:</strong> Selects a pivot, partitions the list around it and recursively sorts the partitions.</li>
+</ul>
+
+<h2>8. Comparison of Searching and Sorting</h2>
+<table border="1">
+<tr><th>Basis</th><th>Searching</th><th>Sorting</th></tr>
+<tr><td>Meaning</td><td>Finds a particular element in a collection.</td><td>Arranges elements in a specified order.</td></tr>
+<tr><td>Main purpose</td><td>To locate data.</td><td>To organize data.</td></tr>
+<tr><td>Input</td><td>A collection and a target value.</td><td>A collection of elements.</td></tr>
+<tr><td>Output</td><td>Usually an index, position or indication that the target is absent.</td><td>A collection arranged in ascending or descending order.</td></tr>
+<tr><td>Examples</td><td>Linear Search and Binary Search.</td><td>Bubble Sort, Insertion Sort, Merge Sort and Quick Sort.</td></tr>
+</table>
+
+<h2>9. Role of Algorithms in Data Processing</h2>
+<p>An <strong>algorithm</strong> is a finite sequence of clear steps used to solve a problem. Searching and sorting algorithms provide systematic methods for processing data. The choice of algorithm affects execution time and memory usage. For example, Linear Search may be suitable for a small or unsorted list, whereas Binary Search is more efficient for a large sorted list.</p>
+
+<h1>Searching Algorithms</h1>
+
+<h2>10. Introduction to Searching</h2>
+
+<h3>10.1 Meaning of Search Operation</h3>
+<p>A search operation checks a collection to determine whether a required value exists. Depending on the algorithm, it may return the index of the element, its position, or a special value such as <code>-1</code> when the element is not found.</p>
+
+<h3>10.2 Search Key and Target Element</h3>
+<p>The <strong>search key</strong> is the value supplied to a searching algorithm. It is also called the <strong>target element</strong>. For example, if the list is <code>[10, 20, 30, 40]</code> and we want to find <code>30</code>, then <code>30</code> is the search key.</p>
+
+<h3>10.3 Searching in Lists and Arrays</h3>
+<p>In an array or Python list, elements can be accessed using their indexes. A searching algorithm uses these indexes to examine elements. Python list indexing starts at <code>0</code>, so the element at index <code>2</code> is the third element.</p>
+
+<h3>10.4 Successful and Unsuccessful Searching</h3>
+<ul>
+<li><strong>Successful Search:</strong> The target element is present in the collection.</li>
+<li><strong>Unsuccessful Search:</strong> The target element is not present in the collection.</li>
+</ul>
+<p>For example, searching for <code>20</code> in <code>[10, 20, 30]</code> is successful. Searching for <code>50</code> in the same list is unsuccessful.</p>
+
+<h3>10.5 Search Space</h3>
+<p>The <strong>search space</strong> is the part of the collection in which the algorithm is currently looking for the target. Linear Search checks the search space sequentially. Binary Search reduces the search space by half after each comparison.</p>
+
+<h3>10.6 Linear Search vs Binary Search</h3>
+<table border="1">
+<tr><th>Basis</th><th>Linear Search</th><th>Binary Search</th></tr>
+<tr><td>Working method</td><td>Checks elements one by one.</td><td>Checks the middle element and eliminates half of the search range.</td></tr>
+<tr><td>Data requirement</td><td>Works with sorted and unsorted data.</td><td>Requires sorted data.</td></tr>
+<tr><td>Time complexity</td><td>Worst case O(n).</td><td>Worst case O(log n).</td></tr>
+<tr><td>Suitable for</td><td>Small or unsorted collections.</td><td>Large, sorted collections.</td></tr>
+</table>
+
+<h2>11. Linear Search (Sequential Search)</h2>
+
+<h3>11.1 Definition and Introduction</h3>
+<p><strong>Linear Search</strong>, also known as <strong>Sequential Search</strong>, is a simple searching algorithm that checks each element of a list one by one, starting from the first element. It stops when the target is found or when all elements have been checked.</p>
+
+<h3>11.2 Working Principle</h3>
+<p>Linear Search compares the search key with the current element. If both values are equal, the algorithm returns the current index. Otherwise, it moves to the next element and repeats the comparison.</p>
+
+<h3>11.3 Step-by-Step Searching Process</h3>
+<p>Suppose the list is <code>[12, 25, 8, 40, 17]</code> and the target is <code>40</code>.</p>
+<table border="1">
+<tr><th>Step</th><th>Current index</th><th>Current element</th><th>Comparison</th><th>Result</th></tr>
+<tr><td>1</td><td>0</td><td>12</td><td>12 == 40</td><td>Not equal; continue.</td></tr>
+<tr><td>2</td><td>1</td><td>25</td><td>25 == 40</td><td>Not equal; continue.</td></tr>
+<tr><td>3</td><td>2</td><td>8</td><td>8 == 40</td><td>Not equal; continue.</td></tr>
+<tr><td>4</td><td>3</td><td>40</td><td>40 == 40</td><td>Target found.</td></tr>
+</table>
+<pre>
+List:       [12, 25, 8, 40, 17]
+Index:        0   1  2   3   4
+                         ^
+                    Target found
+</pre>
+
+<h3>11.4 Algorithm and Pseudocode</h3>
+<ol>
+<li>Start from the first element of the list.</li>
+<li>Compare the current element with the target.</li>
+<li>If both are equal, return the current index.</li>
+<li>If they are not equal, move to the next element.</li>
+<li>Repeat until the target is found or the list ends.</li>
+<li>If the end is reached, return <code>-1</code>.</li>
+</ol>
+<pre>
+LINEAR_SEARCH(A, target)
+    for i = 0 to length(A) - 1
+        if A[i] == target
+            return i
+    return -1
+</pre>
+
+<h3>11.5 Python Implementation</h3>
+<pre>
+def linear_search(items, target):
+    for i in range(len(items)):
+        if items[i] == target:
+            return i
+    return -1
+
+numbers = [12, 25, 8, 40, 17]
+result = linear_search(numbers, 40)
+
+if result != -1:
+    print("Element found at index:", result)
+else:
+    print("Element not found")
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+Element found at index: 3
+</pre>
+
+<h3>11.6 Searching in Sorted and Unsorted Lists</h3>
+<p>Linear Search works with both sorted and unsorted lists because it does not depend on the order of elements. In a sorted list, it is possible to stop early when the current element becomes greater than the target (for ascending order), but the basic implementation usually checks elements until it finds the target or reaches the end.</p>
+
+<h3>11.7 Best, Average and Worst Cases</h3>
+<ul>
+<li><strong>Best Case:</strong> The target is at the first position. Only one comparison is required: O(1).</li>
+<li><strong>Average Case:</strong> The target is generally found after checking about half of the elements. The growth rate is O(n).</li>
+<li><strong>Worst Case:</strong> The target is at the last position or is absent. Up to n comparisons are required: O(n).</li>
+</ul>
+
+<h3>11.8 Time and Space Complexity</h3>
+<table border="1">
+<tr><th>Complexity</th><th>Value</th><th>Explanation</th></tr>
+<tr><td>Best-case time</td><td>O(1)</td><td>One comparison.</td></tr>
+<tr><td>Average-case time</td><td>O(n)</td><td>A number of comparisons proportional to the list size.</td></tr>
+<tr><td>Worst-case time</td><td>O(n)</td><td>All elements may be checked.</td></tr>
+<tr><td>Auxiliary space</td><td>O(1)</td><td>Only a fixed amount of extra memory is used.</td></tr>
+</table>
+
+<h3>11.9 Advantages and Disadvantages</h3>
+<p><strong>Advantages</strong></p>
+<ul>
+<li>Simple to understand and implement.</li>
+<li>Works on both sorted and unsorted data.</li>
+<li>Does not require extra memory for the search.</li>
+<li>Useful for small collections.</li>
+</ul>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li>Can be slow for large collections.</li>
+<li>May need to examine every element.</li>
+<li>Less efficient than Binary Search on large sorted data.</li>
+</ul>
+
+<h3>11.10 Applications</h3>
+<ul>
+<li>Searching a small list of names or marks.</li>
+<li>Finding an item in an unsorted collection.</li>
+<li>Checking whether a value exists in a short sequence.</li>
+<li>Searching data when sorting it first would not be worthwhile.</li>
+</ul>
+
+<h2>12. Binary Search</h2>
+
+<h3>12.1 Definition and Introduction</h3>
+<p><strong>Binary Search</strong> is an efficient searching algorithm that finds a target in a sorted collection by repeatedly dividing the search range into two halves. It compares the target with the middle element and decides which half may contain the target.</p>
+
+<h3>12.2 Working Principle</h3>
+<p>Binary Search uses the order of sorted data. If the target is smaller than the middle element, the right half can be ignored. If the target is greater, the left half can be ignored. The process continues until the target is found or the search range becomes empty.</p>
+
+<h3>12.3 Requirement of Sorted Data</h3>
+<p>Binary Search requires the list to be sorted in the same order assumed by the algorithm. The following explanation uses ascending order. Applying Binary Search to an unsorted list can produce an incorrect result because comparisons cannot reliably identify which half to discard.</p>
+
+<h3>12.4 Low, High and Mid Variables</h3>
+<ul>
+<li><strong>low:</strong> Index of the first element in the current search range.</li>
+<li><strong>high:</strong> Index of the last element in the current search range.</li>
+<li><strong>mid:</strong> Index of the middle element, calculated using <code>(low + high) // 2</code>.</li>
+</ul>
+
+<h3>12.5 Dividing Search Space into Halves</h3>
+<p>After comparing the target with the middle element, Binary Search discards the half that cannot contain the target. Therefore, the search space becomes approximately half its previous size after each unsuccessful comparison.</p>
+
+<h3>12.6 Step-by-Step Searching Process</h3>
+<p>Consider the sorted list <code>[5, 10, 15, 20, 25, 30, 35]</code>. Search for <code>25</code>.</p>
+<table border="1">
+<tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>Middle value</th><th>Action</th></tr>
+<tr><td>1</td><td>0</td><td>6</td><td>3</td><td>20</td><td>25 is greater; set low = 4.</td></tr>
+<tr><td>2</td><td>4</td><td>6</td><td>5</td><td>30</td><td>25 is smaller; set high = 4.</td></tr>
+<tr><td>3</td><td>4</td><td>4</td><td>4</td><td>25</td><td>Target found at index 4.</td></tr>
+</table>
+<pre>
+Initial: [5, 10, 15, 20, 25, 30, 35]
+                         ^
+                    Middle = 20
+
+Remaining:             [25, 30, 35]
+                              ^
+                         Middle = 30
+
+Remaining:              [25]
+                         ^
+                    Target found
+</pre>
+
+<h3>12.7 Algorithm and Pseudocode</h3>
+<ol>
+<li>Set <code>low = 0</code> and <code>high = length(A) - 1</code>.</li>
+<li>Repeat while <code>low &lt;= high</code>.</li>
+<li>Calculate <code>mid = (low + high) // 2</code>.</li>
+<li>If <code>A[mid]</code> equals the target, return <code>mid</code>.</li>
+<li>If the target is smaller, set <code>high = mid - 1</code>.</li>
+<li>Otherwise, set <code>low = mid + 1</code>.</li>
+<li>If the loop ends, return <code>-1</code>.</li>
+</ol>
+<pre>
+BINARY_SEARCH(A, target)
+    low = 0
+    high = length(A) - 1
+
+    while low <= high
+        mid = (low + high) // 2
+
+        if A[mid] == target
+            return mid
+        else if target < A[mid]
+            high = mid - 1
+        else
+            low = mid + 1
+
+    return -1
+</pre>
+
+<h3>12.8 Iterative Binary Search</h3>
+<p>The iterative version uses a <code>while</code> loop to repeatedly reduce the search range. It does not call itself.</p>
+<pre>
+def binary_search_iterative(items, target):
+    low = 0
+    high = len(items) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if items[mid] == target:
+            return mid
+        elif target < items[mid]:
+            high = mid - 1
+        else:
+            low = mid + 1
+
+    return -1
+
+numbers = [5, 10, 15, 20, 25, 30, 35]
+print(binary_search_iterative(numbers, 25))
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+4
+</pre>
+
+<h3>12.9 Recursive Binary Search</h3>
+<p>The recursive version solves the problem by calling the same function on a smaller search range. It stops when the target is found or when <code>low &gt; high</code>.</p>
+<pre>
+def binary_search_recursive(items, target, low, high):
+    if low > high:
+        return -1
+
+    mid = (low + high) // 2
+
+    if items[mid] == target:
+        return mid
+    elif target < items[mid]:
+        return binary_search_recursive(items, target, low, mid - 1)
+    else:
+        return binary_search_recursive(items, target, mid + 1, high)
+
+numbers = [5, 10, 15, 20, 25, 30, 35]
+result = binary_search_recursive(numbers, 25, 0, len(numbers) - 1)
+print(result)
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+4
+</pre>
+
+<h3>12.10 Python Implementation</h3>
+<p>The following complete example uses the iterative implementation. The list must be sorted before the search is performed.</p>
+<pre>
+def binary_search(items, target):
+    low = 0
+    high = len(items) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if items[mid] == target:
+            return mid
+        elif target < items[mid]:
+            high = mid - 1
+        else:
+            low = mid + 1
+
+    return -1
+
+numbers = [10, 20, 30, 40, 50, 60]
+target = 40
+position = binary_search(numbers, target)
+
+if position != -1:
+    print("Element found at index:", position)
+else:
+    print("Element not found")
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+Element found at index: 3
+</pre>
+
+<h3>12.11 Best, Average and Worst Cases</h3>
+<ul>
+<li><strong>Best Case:</strong> The target is the first middle element checked. The time complexity is O(1).</li>
+<li><strong>Average Case:</strong> The search range is repeatedly halved. The time complexity is O(log n).</li>
+<li><strong>Worst Case:</strong> The target is absent or found only after the maximum number of divisions. The time complexity is O(log n).</li>
+</ul>
+
+<h3>12.12 Time and Space Complexity</h3>
+<table border="1">
+<tr><th>Version</th><th>Best Time</th><th>Average Time</th><th>Worst Time</th><th>Auxiliary Space</th></tr>
+<tr><td>Iterative Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+<tr><td>Recursive Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n) due to the call stack</td></tr>
+</table>
+
+<h3>12.13 Advantages and Disadvantages</h3>
+<p><strong>Advantages</strong></p>
+<ul>
+<li>Very efficient for large sorted collections.</li>
+<li>Reduces the search space by half in each step.</li>
+<li>Iterative Binary Search uses constant auxiliary space.</li>
+</ul>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li>Requires sorted data.</li>
+<li>Sorting an unsorted collection first may add extra cost.</li>
+<li>It is not suitable for data structures that do not provide efficient middle-element access, such as a basic linked list.</li>
+</ul>
+
+<h3>12.14 Applications</h3>
+<ul>
+<li>Finding a value in a sorted array.</li>
+<li>Searching entries in an ordered directory.</li>
+<li>Finding boundaries or positions in sorted numerical data.</li>
+<li>Searching large, ordered collections where random access is available.</li>
+</ul>
+
+<h1>Sorting Algorithms</h1>
+
+<h2>13. Introduction to Sorting</h2>
+
+<h3>13.1 Meaning of Sorting</h3>
+<p>Sorting is the process of arranging elements in a collection according to a defined order. The most common orders are ascending and descending.</p>
+
+<h3>13.2 Need for Sorting</h3>
+<ul>
+<li>Makes information easier to read and understand.</li>
+<li>Helps locate data more efficiently using suitable searching algorithms.</li>
+<li>Supports ranking, reporting and data analysis.</li>
+<li>Helps identify duplicate, minimum and maximum values.</li>
+</ul>
+
+<h3>13.3 Ascending and Descending Order</h3>
+<ul>
+<li><strong>Ascending Order:</strong> Elements are arranged from smallest to largest. Example: <code>[2, 4, 6, 8, 10]</code>.</li>
+<li><strong>Descending Order:</strong> Elements are arranged from largest to smallest. Example: <code>[10, 8, 6, 4, 2]</code>.</li>
+</ul>
+
+<h3>13.4 Stable and Unstable Sorting</h3>
+<p>A <strong>stable sorting algorithm</strong> preserves the relative order of elements that have equal keys. An <strong>unstable sorting algorithm</strong> does not guarantee that their relative order will remain unchanged.</p>
+<p>For example, suppose two student records have the same marks. A stable sort keeps those two records in their original relative order. Stability is important when sorting records by multiple fields in stages.</p>
+
+<h3>13.5 In-Place and Out-of-Place Sorting</h3>
+<ul>
+<li><strong>In-Place Sorting:</strong> Sorts elements mainly within the original collection and uses a small amount of extra memory. Insertion Sort and typical in-place Quick Sort are examples, although Quick Sort uses recursion stack space.</li>
+<li><strong>Out-of-Place Sorting:</strong> Uses additional memory to perform sorting. Merge Sort commonly requires an auxiliary array or list.</li>
+</ul>
+
+<h3>13.6 Internal and External Sorting</h3>
+<ul>
+<li><strong>Internal Sorting:</strong> The data to be sorted fits in main memory (RAM), so sorting is performed in memory.</li>
+<li><strong>External Sorting:</strong> The data is too large to fit in main memory, so secondary storage such as disks is used during the sorting process.</li>
+</ul>
+
+<h3>13.7 Comparison-Based Sorting</h3>
+<p>Comparison-based sorting algorithms determine the order of elements by comparing pairs of values. Bubble Sort, Insertion Sort, Merge Sort and Quick Sort are comparison-based algorithms. Their performance is commonly analyzed by counting comparisons, swaps and memory usage.</p>
+
+<h3>13.8 Sorting Lists and Arrays</h3>
+<p>Sorting algorithms can arrange elements stored in arrays and lists. In Python, the <code>list.sort()</code> method sorts a list in place, while the <code>sorted()</code> function returns a new sorted list.</p>
+<pre>
+numbers = [5, 2, 8, 1]
+
+numbers.sort()
+print(numbers)
+
+values = [9, 4, 7]
+new_values = sorted(values)
+print(new_values)
+print(values)
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+[1, 2, 5, 8]
+[4, 7, 9]
+[9, 4, 7]
+</pre>
+
+<h2>14. Bubble Sort</h2>
+
+<h3>14.1 Definition and Introduction</h3>
+<p><strong>Bubble Sort</strong> is a simple comparison-based sorting algorithm. It repeatedly compares adjacent elements and swaps them when they are in the wrong order. After each complete pass in ascending order, the largest unsorted element moves to its correct position at the right side.</p>
+
+<h3>14.2 Working Principle</h3>
+<p>Bubble Sort scans the list from left to right. It compares each pair of adjacent elements. If the left element is greater than the right element, the two elements are swapped. The process is repeated until the list is sorted.</p>
+
+<h3>14.3 Adjacent Element Comparison</h3>
+<p>Adjacent elements are elements located next to each other. For example, in <code>[5, 2, 7]</code>, the first comparison is between <code>5</code> and <code>2</code>. Since <code>5 &gt; 2</code>, they are swapped.</p>
+
+<h3>14.4 Swapping Elements</h3>
+<p>Swapping means exchanging the positions of two elements. In Python, two variables can be swapped in one statement:</p>
+<pre>
+a = 5
+b = 2
+a, b = b, a
+print(a, b)
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+2 5
+</pre>
+
+<h3>14.5 Passes in Bubble Sort</h3>
+<p>A <strong>pass</strong> is one complete scan through the current unsorted portion of the list. After the first pass, the largest element is at the final position. After the next pass, the second-largest element is in its correct position. Therefore, the sorted suffix grows from the right side after every pass.</p>
+
+<h3>14.6 Step-by-Step Example</h3>
+<p>Sort the list <code>[5, 2, 7, 1, 6]</code> in ascending order.</p>
+<table border="1">
+<tr><th>Pass</th><th>Important comparisons and swaps</th><th>List after the pass</th></tr>
+<tr><td>Initial</td><td>Original list</td><td><code>[5, 2, 7, 1, 6]</code></td></tr>
+<tr><td>1</td><td>5 and 2 swap; 7 moves right past 1 and 6.</td><td><code>[2, 5, 1, 6, 7]</code></td></tr>
+<tr><td>2</td><td>5 and 1 swap; 5 and 6 are already in order.</td><td><code>[2, 1, 5, 6, 7]</code></td></tr>
+<tr><td>3</td><td>2 and 1 swap.</td><td><code>[1, 2, 5, 6, 7]</code></td></tr>
+<tr><td>4</td><td>No swap is needed.</td><td><code>[1, 2, 5, 6, 7]</code></td></tr>
+</table>
+<pre>
+Initial:  5  2  7  1  6
+Pass 1:   2  5  1  6  7
+Pass 2:   2  1  5  6  7
+Pass 3:   1  2  5  6  7
+Pass 4:   1  2  5  6  7
+
+Sorted:   1  2  5  6  7
+</pre>
+
+<h3>14.7 Algorithm and Pseudocode</h3>
+<ol>
+<li>Start with the first element.</li>
+<li>Compare each element with the next adjacent element.</li>
+<li>Swap them if they are in the wrong order.</li>
+<li>Continue to the end of the unsorted portion.</li>
+<li>Repeat the passes until the list is sorted.</li>
+</ol>
+<pre>
+BUBBLE_SORT(A)
+    n = length(A)
+    for i = 0 to n - 2
+        for j = 0 to n - i - 2
+            if A[j] > A[j + 1]
+                swap A[j], A[j + 1]
+</pre>
+
+<h3>14.8 Python Implementation</h3>
+<pre>
+def bubble_sort(items):
+    n = len(items)
+
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if items[j] > items[j + 1]:
+                items[j], items[j + 1] = items[j + 1], items[j]
+
+    return items
+
+numbers = [5, 2, 7, 1, 6]
+print(bubble_sort(numbers))
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+[1, 2, 5, 6, 7]
+</pre>
+
+<h3>14.9 Optimized Bubble Sort</h3>
+<p>The optimized version uses a flag to check whether any swap occurred during a pass. If no swap occurs, the list is already sorted, so the algorithm stops early. This improves the best-case performance for an already sorted list.</p>
+<pre>
+def optimized_bubble_sort(items):
+    n = len(items)
+
+    for i in range(n - 1):
+        swapped = False
+
+        for j in range(n - i - 1):
+            if items[j] > items[j + 1]:
+                items[j], items[j + 1] = items[j + 1], items[j]
+                swapped = True
+
+        if not swapped:
+            break
+
+    return items
+
+numbers = [1, 2, 3, 4, 5]
+print(optimized_bubble_sort(numbers))
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+[1, 2, 3, 4, 5]
+</pre>
+
+<h3>14.10 Best, Average and Worst Cases</h3>
+<ul>
+<li><strong>Best Case:</strong> The list is already sorted. With the swap flag, only one pass is required: O(n).</li>
+<li><strong>Average Case:</strong> Many comparisons and swaps are generally required: O(n²).</li>
+<li><strong>Worst Case:</strong> The list is in reverse order, causing the maximum number of comparisons and swaps: O(n²).</li>
+</ul>
+
+<h3>14.11 Time and Space Complexity</h3>
+<table border="1">
+<tr><th>Case</th><th>Time Complexity</th></tr>
+<tr><td>Best case (optimized)</td><td>O(n)</td></tr>
+<tr><td>Average case</td><td>O(n²)</td></tr>
+<tr><td>Worst case</td><td>O(n²)</td></tr>
+<tr><td>Auxiliary space</td><td>O(1)</td></tr>
+</table>
+
+<h3>14.12 Advantages and Disadvantages</h3>
+<p><strong>Advantages</strong></p>
+<ul>
+<li>Easy to understand and implement.</li>
+<li>Uses very little extra memory.</li>
+<li>Stable when equal elements are not swapped.</li>
+<li>Optimized Bubble Sort performs well on an already sorted list.</li>
+</ul>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li>Very slow for large collections.</li>
+<li>Average and worst-case time complexity is O(n²).</li>
+<li>Performs many comparisons and swaps.</li>
+</ul>
+
+<h2>15. Insertion Sort</h2>
+
+<h3>15.1 Definition and Introduction</h3>
+<p><strong>Insertion Sort</strong> is a comparison-based sorting algorithm that builds a sorted portion of the list one element at a time. It takes the next element, compares it with the elements already sorted, and inserts it into its correct position.</p>
+
+<h3>15.2 Working Principle</h3>
+<p>Insertion Sort begins by treating the first element as a sorted portion. It then selects the next element as the <strong>key</strong>, shifts larger elements one position to the right and inserts the key into the correct position.</p>
+
+<h3>15.3 Sorted and Unsorted Portions</h3>
+<p>During the algorithm, the list is conceptually divided into two parts:</p>
+<ul>
+<li><strong>Sorted Portion:</strong> The elements on the left that are already in the correct order.</li>
+<li><strong>Unsorted Portion:</strong> The remaining elements on the right that still need to be processed.</li>
+</ul>
+
+<h3>15.4 Key Element</h3>
+<p>The <strong>key</strong> is the current element selected from the unsorted portion. The algorithm compares this key with elements in the sorted portion to find the correct insertion position.</p>
+
+<h3>15.5 Shifting Elements</h3>
+<p>If an element in the sorted portion is greater than the key, it is shifted one position to the right. Shifting creates an empty position where the key can be inserted.</p>
+
+<h3>15.6 Inserting Elements at Correct Position</h3>
+<p>After all larger elements have been shifted, the key is placed in the empty position. The sorted portion then contains one additional element.</p>
+
+<h3>15.7 Step-by-Step Example</h3>
+<p>Sort <code>[5, 2, 4, 1]</code> in ascending order.</p>
+<table border="1">
+<tr><th>Step</th><th>Key</th><th>Action</th><th>List</th></tr>
+<tr><td>Initial</td><td>—</td><td>First element is treated as sorted.</td><td><code>[5, 2, 4, 1]</code></td></tr>
+<tr><td>1</td><td>2</td><td>Shift 5 right; insert 2.</td><td><code>[2, 5, 4, 1]</code></td></tr>
+<tr><td>2</td><td>4</td><td>Shift 5 right; insert 4.</td><td><code>[2, 4, 5, 1]</code></td></tr>
+<tr><td>3</td><td>1</td><td>Shift 5, 4 and 2 right; insert 1.</td><td><code>[1, 2, 4, 5]</code></td></tr>
+</table>
+<pre>
+Initial: [5 | 2, 4, 1]
+Step 1:  [2, 5 | 4, 1]
+Step 2:  [2, 4, 5 | 1]
+Step 3:  [1, 2, 4, 5]
+
+| = boundary between sorted and unsorted portions
+</pre>
+
+<h3>15.8 Algorithm and Pseudocode</h3>
+<ol>
+<li>Assume the first element is sorted.</li>
+<li>Select the next element as the key.</li>
+<li>Compare the key with elements in the sorted portion from right to left.</li>
+<li>Shift every element greater than the key one position to the right.</li>
+<li>Insert the key into the empty position.</li>
+<li>Repeat until all elements are sorted.</li>
+</ol>
+<pre>
+INSERTION_SORT(A)
+    for i = 1 to length(A) - 1
+        key = A[i]
+        j = i - 1
+
+        while j >= 0 and A[j] > key
+            A[j + 1] = A[j]
+            j = j - 1
+
+        A[j + 1] = key
+</pre>
+
+<h3>15.9 Python Implementation</h3>
+<pre>
+def insertion_sort(items):
+    for i in range(1, len(items)):
+        key = items[i]
+        j = i - 1
+
+        while j >= 0 and items[j] > key:
+            items[j + 1] = items[j]
+            j -= 1
+
+        items[j + 1] = key
+
+    return items
+
+numbers = [5, 2, 4, 1]
+print(insertion_sort(numbers))
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+[1, 2, 4, 5]
+</pre>
+
+<h3>15.10 Best, Average and Worst Cases</h3>
+<ul>
+<li><strong>Best Case:</strong> The list is already sorted. Each key needs only one main comparison, so the time complexity is O(n).</li>
+<li><strong>Average Case:</strong> Elements generally need to be shifted within the sorted portion: O(n²).</li>
+<li><strong>Worst Case:</strong> The list is in reverse order, so each new key may be compared with and shifted past all earlier elements: O(n²).</li>
+</ul>
+
+<h3>15.11 Time and Space Complexity</h3>
+<table border="1">
+<tr><th>Case</th><th>Time Complexity</th></tr>
+<tr><td>Best case</td><td>O(n)</td></tr>
+<tr><td>Average case</td><td>O(n²)</td></tr>
+<tr><td>Worst case</td><td>O(n²)</td></tr>
+<tr><td>Auxiliary space</td><td>O(1)</td></tr>
+</table>
+
+<h3>15.12 Advantages and Disadvantages</h3>
+<p><strong>Advantages</strong></p>
+<ul>
+<li>Simple to implement.</li>
+<li>Efficient for small or nearly sorted lists.</li>
+<li>Stable when equal elements are not shifted past one another.</li>
+<li>In-place and requires constant auxiliary space.</li>
+</ul>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li>Slow for large, randomly ordered collections.</li>
+<li>Average and worst-case time complexity is O(n²).</li>
+<li>May perform many shifts when elements are far from their correct positions.</li>
+</ul>
+
+<h3>15.13 Applications</h3>
+<ul>
+<li>Sorting small collections.</li>
+<li>Maintaining a list that is already mostly sorted.</li>
+<li>Sorting data as new elements arrive one at a time.</li>
+<li>Serving as a small-part sorting method inside more advanced sorting implementations.</li>
+</ul>
+
+<h2>16. Merge Sort</h2>
+
+<h3>16.1 Definition and Introduction</h3>
+<p><strong>Merge Sort</strong> is a comparison-based sorting algorithm that uses the <strong>Divide and Conquer</strong> approach. It divides a list into smaller sub-lists until each sub-list contains one element, then merges the sub-lists in sorted order.</p>
+
+<h3>16.2 Divide and Conquer Approach</h3>
+<p>Divide and Conquer is a problem-solving technique with three main activities:</p>
+<ol>
+<li><strong>Divide:</strong> Break the main problem into smaller sub-problems.</li>
+<li><strong>Conquer:</strong> Solve the smaller sub-problems, often recursively.</li>
+<li><strong>Combine:</strong> Combine the solutions to produce the final result.</li>
+</ol>
+
+<h3>16.3 Working Principle</h3>
+<p>Merge Sort repeatedly divides the list into two halves. When the sub-lists become small enough (one element each), it merges pairs of sub-lists in sorted order. Since a one-element list is already sorted, the merging process gradually creates larger sorted lists.</p>
+
+<h3>16.4 Dividing the List into Sub-Lists</h3>
+<p>For a list containing multiple elements, Merge Sort finds a middle position and divides the list into a left sub-list and a right sub-list. The same operation is applied to each sub-list.</p>
+
+<h3>16.5 Recursive Division</h3>
+<p>Division continues recursively until every sub-list contains only one element. These single-element lists are the base units used in the merging stage.</p>
+
+<h3>16.6 Merging Sorted Sub-Lists</h3>
+<p>To merge two sorted sub-lists, compare their first unprocessed elements. Copy the smaller element into the result and move forward in that sub-list. Continue until one sub-list is empty, then copy the remaining elements from the other sub-list.</p>
+
+<h3>16.7 Base Case</h3>
+<p>The <strong>base case</strong> is the condition that stops recursive division. In Merge Sort, a list containing zero or one element is already sorted, so it is returned without further division.</p>
+
+<h3>16.8 Step-by-Step Example</h3>
+<p>Sort <code>[8, 3, 5, 1]</code> using Merge Sort.</p>
+<pre>
+                 [8, 3, 5, 1]
+                  /        \
+              [8, 3]      [5, 1]
+              /   \        /   \
+            [8]   [3]    [5]   [1]
+              \   /        \   /
+             [3, 8]        [1, 5]
+                  \        /
+                 [1, 3, 5, 8]
+</pre>
+<p><strong>Merge operations:</strong></p>
+<ol>
+<li>Merge <code>[8]</code> and <code>[3]</code> to obtain <code>[3, 8]</code>.</li>
+<li>Merge <code>[5]</code> and <code>[1]</code> to obtain <code>[1, 5]</code>.</li>
+<li>Merge <code>[3, 8]</code> and <code>[1, 5]</code> to obtain <code>[1, 3, 5, 8]</code>.</li>
+</ol>
+
+<h3>16.9 Algorithm and Pseudocode</h3>
+<pre>
+MERGE_SORT(A)
+    if length(A) <= 1
+        return A
+
+    divide A into left and right halves
+    left = MERGE_SORT(left)
+    right = MERGE_SORT(right)
+
+    return MERGE(left, right)
+</pre>
+<pre>
+MERGE(left, right)
+    create an empty result list
+
+    while left and right both have elements
+        if first(left) <= first(right)
+            append first(left) to result
+            remove first element from left
+        else
+            append first(right) to result
+            remove first element from right
+
+    append remaining elements of left to result
+    append remaining elements of right to result
+
+    return result
+</pre>
+
+<h3>16.10 Recursive Python Implementation</h3>
+<pre>
+def merge_sort(items):
+    if len(items) <= 1:
+        return items
+
+    mid = len(items) // 2
+    left = merge_sort(items[:mid])
+    right = merge_sort(items[mid:])
+
+    return merge(left, right)
+
+
+def merge(left, right):
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+
+numbers = [8, 3, 5, 1]
+print(merge_sort(numbers))
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+[1, 3, 5, 8]
+</pre>
+
+<h3>16.11 Best, Average and Worst Cases</h3>
+<p>Merge Sort divides the list into halves and performs merging at each level. The number of levels is proportional to <code>log n</code>, and the total merging work at each level is proportional to <code>n</code>. Therefore, its best, average and worst-case time complexities are all O(n log n).</p>
+
+<h3>16.12 Time and Space Complexity</h3>
+<table border="1">
+<tr><th>Case</th><th>Time Complexity</th></tr>
+<tr><td>Best case</td><td>O(n log n)</td></tr>
+<tr><td>Average case</td><td>O(n log n)</td></tr>
+<tr><td>Worst case</td><td>O(n log n)</td></tr>
+<tr><td>Auxiliary space</td><td>O(n) for the temporary lists used during merging</td></tr>
+</table>
+
+<h3>16.13 Advantages and Disadvantages</h3>
+<p><strong>Advantages</strong></p>
+<ul>
+<li>Provides O(n log n) time complexity in all three cases.</li>
+<li>Stable when equal elements from the left sub-list are selected first.</li>
+<li>Works well for large data collections.</li>
+<li>Suitable for external sorting and linked lists.</li>
+</ul>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li>Requires additional memory for merging in the usual array/list implementation.</li>
+<li>Can involve more memory allocation than in-place sorting algorithms.</li>
+<li>May be less convenient for very small collections because of recursive and merging overhead.</li>
+</ul>
+
+<h3>16.14 Applications</h3>
+<ul>
+<li>Sorting large collections of data.</li>
+<li>External sorting when data is too large to fit in RAM.</li>
+<li>Sorting linked lists.</li>
+<li>Applications that require predictable O(n log n) performance and stability.</li>
+</ul>
+
+<h2>17. Quick Sort</h2>
+
+<h3>17.1 Definition and Introduction</h3>
+<p><strong>Quick Sort</strong> is a comparison-based sorting algorithm that uses the Divide and Conquer approach. It selects an element called the <strong>pivot</strong>, partitions the list around that pivot, and then sorts the resulting partitions recursively.</p>
+
+<h3>17.2 Working Principle</h3>
+<p>Quick Sort rearranges elements so that values smaller than or equal to the pivot are placed on one side and larger values are placed on the other side (depending on the partition scheme). The pivot reaches its final sorted position, and the algorithm recursively sorts the remaining partitions.</p>
+
+<h3>17.3 Divide and Conquer Approach</h3>
+<ul>
+<li><strong>Divide:</strong> Partition the list around a pivot.</li>
+<li><strong>Conquer:</strong> Recursively sort the left and right partitions.</li>
+<li><strong>Combine:</strong> The sorted partitions and pivot together form the sorted list; a separate merge operation is not required.</li>
+</ul>
+
+<h3>17.4 Pivot Element</h3>
+<p>The <strong>pivot</strong> is the element selected to divide the list into partitions. The pivot may be selected from the first element, last element, middle element or by a randomized method.</p>
+
+<h3>17.5 Partitioning Process</h3>
+<p>Partitioning rearranges the elements around the pivot. After partitioning, the pivot is in its final sorted position. Elements on its left are not greater than it, and elements on its right are not smaller than it, for the partition method used in the example below.</p>
+
+<h3>17.6 Elements Smaller and Greater than Pivot</h3>
+<p>For ascending order, values smaller than the pivot are placed to its left and values greater than the pivot are placed to its right. Equal values are handled according to the specific partition implementation.</p>
+
+<h3>17.7 Recursive Sorting of Partitions</h3>
+<p>After partitioning, Quick Sort applies the same process to the left and right partitions. Recursion stops when a partition contains zero or one element, because it is already sorted.</p>
+
+<h3>17.8 Choosing a Pivot</h3>
+<p>Pivot selection affects Quick Sort performance. A pivot that divides the list into two nearly equal parts generally produces good performance. Repeatedly choosing a pivot that is the smallest or largest element can create highly unbalanced partitions and lead to O(n²) time.</p>
+<ul>
+<li><strong>First element:</strong> Easy to choose, but can perform poorly on some ordered inputs.</li>
+<li><strong>Last element:</strong> Common in simple implementations, but may also produce unbalanced partitions.</li>
+<li><strong>Middle element:</strong> Can reduce some patterns of poor partitioning, depending on the data.</li>
+<li><strong>Random pivot:</strong> Helps reduce the likelihood of consistently poor partitions.</li>
+</ul>
+
+<h3>17.9 Step-by-Step Example</h3>
+<p>Sort <code>[6, 3, 8, 5, 2]</code> in ascending order using the last element as the pivot and a partition method that places smaller values before the pivot.</p>
+<ol>
+<li>Select <code>2</code> as the pivot. All other values are greater, so the pivot moves to the first position: <code>[2, 3, 8, 5, 6]</code>.</li>
+<li>Sort the right partition <code>[3, 8, 5, 6]</code>. Select <code>6</code> as pivot. Values smaller than 6 move before it, giving <code>[2, 3, 5, 6, 8]</code>.</li>
+<li>The remaining partitions contain zero or one element, so the process stops.</li>
+</ol>
+<pre>
+Original:       [6, 3, 8, 5, 2]
+Pivot = 2:      [2 | 3, 8, 5, 6]
+Pivot = 6:      [2, 3, 5 | 6 | 8]
+Sorted:         [2, 3, 5, 6, 8]
+</pre>
+
+<h3>17.10 Algorithm and Pseudocode</h3>
+<pre>
+QUICK_SORT(A, low, high)
+    if low < high
+        p = PARTITION(A, low, high)
+        QUICK_SORT(A, low, p - 1)
+        QUICK_SORT(A, p + 1, high)
+</pre>
+<pre>
+PARTITION(A, low, high)
+    pivot = A[high]
+    i = low - 1
+
+    for j = low to high - 1
+        if A[j] <= pivot
+            i = i + 1
+            swap A[i], A[j]
+
+    swap A[i + 1], A[high]
+    return i + 1
+</pre>
+
+<h3>17.11 Python Implementation</h3>
+<pre>
+def partition(items, low, high):
+    pivot = items[high]
+    i = low - 1
+
+    for j in range(low, high):
+        if items[j] <= pivot:
+            i += 1
+            items[i], items[j] = items[j], items[i]
+
+    items[i + 1], items[high] = items[high], items[i + 1]
+    return i + 1
+
+
+def quick_sort(items, low, high):
+    if low < high:
+        pivot_index = partition(items, low, high)
+        quick_sort(items, low, pivot_index - 1)
+        quick_sort(items, pivot_index + 1, high)
+
+    return items
+
+
+numbers = [6, 3, 8, 5, 2]
+quick_sort(numbers, 0, len(numbers) - 1)
+print(numbers)
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+[2, 3, 5, 6, 8]
+</pre>
+
+<h3>17.12 Best, Average and Worst Cases</h3>
+<ul>
+<li><strong>Best Case:</strong> Each pivot divides the list into two nearly equal parts: O(n log n).</li>
+<li><strong>Average Case:</strong> Partitions are reasonably balanced on average: O(n log n).</li>
+<li><strong>Worst Case:</strong> Partitions are highly unbalanced, such as one empty partition and one partition containing nearly all remaining elements: O(n²).</li>
+</ul>
+
+<h3>17.13 Time and Space Complexity</h3>
+<table border="1">
+<tr><th>Case</th><th>Time Complexity</th><th>Typical recursion stack space</th></tr>
+<tr><td>Best case</td><td>O(n log n)</td><td>O(log n)</td></tr>
+<tr><td>Average case</td><td>O(n log n)</td><td>O(log n) expected</td></tr>
+<tr><td>Worst case</td><td>O(n²)</td><td>O(n)</td></tr>
+</table>
+<p>The partitioning process in this implementation is in-place and uses O(1) auxiliary array space, but recursive calls require stack memory. Therefore, total auxiliary space is affected by recursion depth.</p>
+
+<h3>17.14 Advantages and Disadvantages</h3>
+<p><strong>Advantages</strong></p>
+<ul>
+<li>Usually very fast in practice for arrays and lists stored in memory.</li>
+<li>In-place partitioning avoids the need for a full auxiliary array.</li>
+<li>Average-case time complexity is O(n log n).</li>
+</ul>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li>Worst-case time complexity is O(n²).</li>
+<li>Performance depends on pivot selection and partition balance.</li>
+<li>Recursive calls use stack memory.</li>
+<li>The standard partition implementation is not stable.</li>
+</ul>
+
+<h3>17.15 Applications</h3>
+<ul>
+<li>General-purpose in-memory sorting.</li>
+<li>Sorting arrays and list-like collections where fast average performance is important.</li>
+<li>Systems that can benefit from in-place partitioning.</li>
+</ul>
+
+<h1>Recursion in Searching and Sorting</h1>
+
+<h2>18. Definition of Recursion</h2>
+<p><strong>Recursion</strong> is a programming technique in which a function calls itself to solve a problem. A recursive solution breaks a large problem into smaller versions of the same problem until a stopping condition is reached.</p>
+
+<h2>19. Recursive Functions</h2>
+<p>A <strong>recursive function</strong> is a function that calls itself directly or indirectly. Each call works on a smaller or simpler input so that the problem moves toward its stopping condition.</p>
+<pre>
+def countdown(n):
+    if n == 0:
+        print("Finished")
+    else:
+        print(n)
+        countdown(n - 1)
+
+countdown(3)
+</pre>
+<p><strong>Output:</strong></p>
+<pre>
+3
+2
+1
+Finished
+</pre>
+
+<h2>20. Base Case and Recursive Case</h2>
+<ul>
+<li><strong>Base Case:</strong> The condition that stops further recursive calls.</li>
+<li><strong>Recursive Case:</strong> The part of the function that calls itself with a smaller or simpler input.</li>
+</ul>
+<p>Without a correct base case, recursion may continue until the program reaches its recursion limit or causes a stack-related error.</p>
+
+<h2>21. How Recursion Works</h2>
+<p>When a function calls itself, the program creates a new function-call frame containing information such as local variables and the return location. These frames are managed using the call stack. When a base case is reached, the function calls return in reverse order.</p>
+
+<h2>22. Call Stack and Recursive Function Calls</h2>
+<p>The <strong>call stack</strong> stores information about active function calls. Each recursive call adds a new frame. When a call finishes, its frame is removed and control returns to the previous call.</p>
+<pre>
+countdown(3)
+    countdown(2)
+        countdown(1)
+            countdown(0)  <- base case
+        return
+    return
+return
+</pre>
+
+<h2>23. Recursion vs Iteration</h2>
+<table border="1">
+<tr><th>Basis</th><th>Recursion</th><th>Iteration</th></tr>
+<tr><td>Meaning</td><td>A function calls itself.</td><td>A loop repeats a block of statements.</td></tr>
+<tr><td>Stopping condition</td><td>Base case.</td><td>Loop condition becomes false or a break occurs.</td></tr>
+<tr><td>Memory</td><td>Uses call stack frames for recursive calls.</td><td>Often uses constant extra memory for simple loops.</td></tr>
+<tr><td>Code structure</td><td>Can be concise for divide-and-conquer problems.</td><td>Often straightforward for repeated operations.</td></tr>
+<tr><td>Risk</td><td>Deep recursion may exceed the recursion limit.</td><td>An incorrect loop condition may create an infinite loop.</td></tr>
+<tr><td>Examples</td><td>Recursive Binary Search and Merge Sort.</td><td>Iterative Binary Search and loops.</td></tr>
+</table>
+
+<h2>24. Advantages and Disadvantages of Recursion</h2>
+<p><strong>Advantages</strong></p>
+<ul>
+<li>Can make divide-and-conquer solutions easier to express.</li>
+<li>Matches problems that naturally contain smaller versions of themselves.</li>
+<li>Can reduce the amount of control-flow code.</li>
+</ul>
+<p><strong>Disadvantages</strong></p>
+<ul>
+<li>Function-call overhead can make it slower than an equivalent loop.</li>
+<li>Each active call requires stack memory.</li>
+<li>Deep recursion can cause a recursion-depth error.</li>
+<li>Incorrect base cases can cause non-terminating recursion.</li>
+</ul>
+
+<h2>25. Recursion in Binary Search</h2>
+<p>Recursive Binary Search calls itself on only one half of the current sorted search range. If the target is smaller than the middle element, it searches the left half. Otherwise, it searches the right half. Its time complexity is O(log n), and its recursive call stack requires O(log n) space in the worst case.</p>
+
+<h2>26. Recursion in Merge Sort</h2>
+<p>Merge Sort uses recursion to divide a list into smaller sub-lists. Each recursive call sorts one half. After both calls return, the algorithm merges their sorted results. Its recursion depth is O(log n), while the usual merging implementation requires O(n) auxiliary memory.</p>
+
+<h2>27. Recursion in Quick Sort</h2>
+<p>Quick Sort uses recursion to sort the partitions created around the pivot. It calls itself for the left and right partitions. The recursion depth is O(log n) when partitions are balanced, but can become O(n) when partitions are highly unbalanced.</p>
+
+<h2>28. Recursive vs Iterative Binary Search</h2>
+<table border="1">
+<tr><th>Basis</th><th>Iterative Binary Search</th><th>Recursive Binary Search</th></tr>
+<tr><td>Technique</td><td>Uses a loop.</td><td>Uses recursive function calls.</td></tr>
+<tr><td>Time complexity</td><td>O(log n).</td><td>O(log n).</td></tr>
+<tr><td>Auxiliary space</td><td>O(1).</td><td>O(log n) for the call stack.</td></tr>
+<tr><td>Implementation</td><td>Uses low and high variables in a loop.</td><td>Passes updated search boundaries to each call.</td></tr>
+<tr><td>Use</td><td>Often preferred when lower memory use is important.</td><td>Useful for understanding recursive problem solving.</td></tr>
+</table>
+
+<h2>29. Stack Memory and Recursion Depth</h2>
+<p>Every active recursive call uses a stack frame. <strong>Recursion depth</strong> is the maximum number of function calls that are active at the same time. If recursion becomes too deep, the program may exceed Python's recursion limit and raise a <code>RecursionError</code>.</p>
+
+<h2>30. Common Recursion Errors</h2>
+<ul>
+<li><strong>Missing Base Case:</strong> The function has no condition to stop recursive calls.</li>
+<li><strong>Incorrect Base Case:</strong> The stopping condition is never reached for some inputs.</li>
+<li><strong>No Progress Toward the Base Case:</strong> The recursive call uses the same input instead of a smaller or simpler one.</li>
+<li><strong>Excessive Recursion Depth:</strong> Too many nested calls exceed the interpreter's recursion limit.</li>
+<li><strong>Incorrect Return Value:</strong> A recursive call's result is not returned or combined correctly.</li>
+</ul>
+
+<h1>Time and Space Complexity Analysis</h1>
+
+<h2>31. Introduction to Algorithm Analysis</h2>
+<p><strong>Algorithm analysis</strong> is the study of the resources an algorithm uses as the input size increases. The two main resources are execution time and memory space. Complexity analysis helps compare algorithms independently of a particular computer's speed.</p>
+
+<h2>32. Best Case Complexity</h2>
+<p><strong>Best-case complexity</strong> describes the minimum amount of work an algorithm performs for an input of a given size. For Linear Search, the best case occurs when the target is the first element, giving O(1) time.</p>
+
+<h2>33. Average Case Complexity</h2>
+<p><strong>Average-case complexity</strong> describes the expected amount of work over a defined set or distribution of inputs. It gives an idea of typical performance, but the result depends on the assumptions about input data.</p>
+
+<h2>34. Worst Case Complexity</h2>
+<p><strong>Worst-case complexity</strong> describes the maximum amount of work an algorithm may perform for any input of a given size. It is useful when a predictable upper bound on performance is important.</p>
+
+<h2>35. Time Complexity</h2>
+<p><strong>Time Complexity</strong> describes how the number of basic operations performed by an algorithm grows as the input size increases. It does not usually measure exact seconds; instead, it expresses the growth rate using notations such as O(1), O(n), O(log n) and O(n²).</p>
+
+<h2>36. Space Complexity</h2>
+<p><strong>Space Complexity</strong> describes how memory usage grows with input size. It can include memory used for input storage as well as extra memory used by the algorithm. When comparing algorithms, auxiliary space is often reported separately.</p>
+
+<h2>37. Big O Notation</h2>
+<p><strong>Big O Notation</strong> describes an asymptotic upper bound on the growth of an algorithm's resource usage. It helps express how performance changes as the input size becomes large.</p>
+<table border="1">
+<tr><th>Notation</th><th>Name</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>O(1)</td><td>Constant</td><td>Work does not grow with input size.</td><td>Accessing an array element by index.</td></tr>
+<tr><td>O(log n)</td><td>Logarithmic</td><td>Work grows slowly as the input size increases.</td><td>Binary Search.</td></tr>
+<tr><td>O(n)</td><td>Linear</td><td>Work grows in proportion to the input size.</td><td>Linear Search.</td></tr>
+<tr><td>O(n log n)</td><td>Linearithmic</td><td>Work grows approximately as n multiplied by log n.</td><td>Merge Sort.</td></tr>
+<tr><td>O(n²)</td><td>Quadratic</td><td>Work grows approximately as the square of input size.</td><td>Basic Bubble Sort.</td></tr>
+</table>
+
+<h2>38. Auxiliary Space</h2>
+<p><strong>Auxiliary Space</strong> is the extra memory an algorithm uses, excluding the memory required to store the input itself. For example, iterative Binary Search uses O(1) auxiliary space because it needs only a fixed number of variables.</p>
+
+<h2>39. Recursion Stack Space</h2>
+<p><strong>Recursion Stack Space</strong> is the memory used to store active recursive function calls. Recursive Binary Search has O(log n) stack space in the worst case. Merge Sort also has O(log n) recursion depth, although its temporary merging lists require O(n) additional memory. Quick Sort uses O(log n) stack space on balanced partitions and O(n) in the worst case.</p>
+
+<h2>40. Comparing Searching Algorithms</h2>
+<table border="1">
+<tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th><th>Requirement</th></tr>
+<tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>Works with sorted or unsorted data.</td></tr>
+<tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>Requires sorted data and efficient middle access.</td></tr>
+</table>
+
+<h2>41. Comparing Sorting Algorithms</h2>
+<table border="1">
+<tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th><th>Auxiliary Space (typical implementation)</th><th>Stable?</th></tr>
+<tr><td>Bubble Sort (optimized)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+<tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+<tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td></tr>
+<tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n) average stack; O(n) worst stack</td><td>No (standard partition method)</td></tr>
+</table>
+
+<h2>42. Important: Algorithm Complexity Comparison</h2>
+<table border="1">
+<tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th></tr>
+<tr><td>Linear Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Binary Search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td>Bubble Sort (optimized)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td></tr>
+<tr><td>Insertion Sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td></tr>
+<tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td></tr>
+<tr><td>Quick Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td></tr>
+</table>
+<p><strong>Note:</strong> The comparison assumes the standard implementations described in this chapter. Optimized Bubble Sort uses an early-stop flag. Quick Sort's worst case depends on partition balance and pivot selection. Space complexity is not shown in this comparison table because it is listed separately above.</p>
+
+</body>
+</html>

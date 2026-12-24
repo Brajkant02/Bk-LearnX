@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Graphs</title>
+</head>
+<body>
+<h1>Introduction to Graphs</h1>
+
+<h2>Introduction to Graphs</h2>
+<h3>Definition of Graph Data Structure</h3>
+<p>A <strong>Graph</strong> is a non-linear data structure consisting of a set of vertices and a set of edges that connect pairs of vertices. It is commonly represented as <code>G = (V, E)</code>, where <code>V</code> is the set of vertices and <code>E</code> is the set of edges. A graph can represent relationships between objects, locations, devices, or other entities.</p>
+<h3>Meaning and Importance of Graphs</h3>
+<p>Graphs are used when data items are connected in ways that cannot be represented naturally by a simple sequence or hierarchy. Unlike a tree, a graph may contain cycles, multiple routes between vertices, and connections that do not follow a parent-child relationship. Graphs are important because many real-world problems involve relationships, movement, communication, dependency, or interaction.</p>
+<p>Graph algorithms help solve problems such as finding the shortest route, identifying connected groups, detecting cycles, scheduling dependent tasks, and finding efficient networks.</p>
+<h3>Basic Structure of a Graph</h3>
+<p>A graph is formed from vertices and edges. Vertices represent entities, while edges represent relationships or connections between those entities. Depending on the graph type, an edge may have a direction, a weight, or neither.</p>
+<pre><code>        A -------- B
+        |          |
+        |          |
+        C -------- D</code></pre>
+<p>In this example, A, B, C, and D are vertices. The lines connecting them are edges.</p>
+<h3>Vertices (Nodes) and Edges</h3>
+<ul>
+<li><strong>Vertex (Node):</strong> An individual object or point in a graph.</li>
+<li><strong>Edge:</strong> A connection between two vertices. In an undirected graph, an edge has no direction. In a directed graph, it has a specified direction.</li>
+</ul>
+<p>For example, in a road network, cities can be represented by vertices and roads by edges.</p>
+<h3>Graph Representation in Computer Science</h3>
+<p>In computer science, graphs represent relationships among data objects. A social network can be represented by users as vertices and friendships as edges. A computer network can be represented by devices as vertices and communication links as edges. A compiler may use a directed graph to represent dependencies between tasks or program components.</p>
+<h3>Graphs as Non-Linear Data Structures</h3>
+<p>A graph is a non-linear data structure because its elements are not arranged in one sequential order. A vertex may be connected to several other vertices, and a traversal may follow different possible routes. This flexibility makes graphs suitable for modeling complex relationships.</p>
+<h3>Real-Life Applications of Graphs</h3>
+<ul>
+<li><strong>Social Networks:</strong> People or accounts are vertices, and friendships or follows are edges.</li>
+<li><strong>Maps and Navigation:</strong> Locations are vertices, while roads or routes are edges. Weights may represent distance or travel time.</li>
+<li><strong>Computer Networks:</strong> Computers, routers, and switches are vertices; communication links are edges.</li>
+<li><strong>Web Pages:</strong> Pages are vertices, and hyperlinks are directed edges.</li>
+<li><strong>Project Scheduling:</strong> Tasks are vertices, and dependency relationships are directed edges.</li>
+<li><strong>Recommendation Systems:</strong> Users and items can be represented as vertices connected by interaction edges.</li>
+<li><strong>Transportation Systems:</strong> Stations or airports are vertices, and routes are edges.</li>
+</ul>
+<h3>Difference Between Trees and Graphs</h3>
+<table border="1">
+<tr><th>Basis</th><th>Tree</th><th>Graph</th></tr>
+<tr><td>Structure</td><td>A hierarchical non-linear structure.</td><td>A general network of vertices and edges.</td></tr>
+<tr><td>Root</td><td>A rooted tree has one designated root.</td><td>A graph does not require a root.</td></tr>
+<tr><td>Cycles</td><td>A tree contains no cycles.</td><td>A graph may contain cycles.</td></tr>
+<tr><td>Connections</td><td>Every non-root vertex has one parent in a rooted tree.</td><td>A vertex may connect to any number of other vertices.</td></tr>
+<tr><td>Paths</td><td>There is exactly one simple path between any two vertices in a tree.</td><td>There may be zero, one, or many paths between two vertices.</td></tr>
+<tr><td>Edges</td><td>A tree with V vertices has V − 1 edges.</td><td>The number of edges depends on the graph type.</td></tr>
+<tr><td>Applications</td><td>Hierarchies, file systems, search structures.</td><td>Networks, maps, dependencies, social relationships.</td></tr>
+</table>
+<h3>Graphs in Python</h3>
+<p>Python does not require a special built-in graph type. Graphs are commonly represented using dictionaries, lists, sets, or custom classes. A dictionary can map each vertex to the collection of its neighbouring vertices.</p>
+<pre><code>graph = {
+    "A": ["B", "C"],
+    "B": ["A", "D"],
+    "C": ["A", "D"],
+    "D": ["B", "C"]
+}
+
+print(graph["A"])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>['B', 'C']</code></pre>
+<p>The key <code>"A"</code> represents a vertex, and its list contains the vertices directly connected to it.</p>
+
+<h2>Graph Terminology and Concepts</h2>
+<p>Graph terminology describes the elements of a graph and the relationships between them. Consider the following undirected graph:</p>
+<pre><code>        A ----- B
+        |       |
+        |       |
+        C ----- D       E</code></pre>
+<h3>Vertex (Node)</h3>
+<p>A <strong>vertex</strong> is a basic unit of a graph. It represents an object, location, person, or other entity. In the example, A, B, C, D, and E are vertices.</p>
+<h3>Edge (Connection)</h3>
+<p>An <strong>edge</strong> is a connection between two vertices. In an undirected graph, the edge between A and B is written as <code>{A, B}</code>. In a directed graph, an edge from A to B is written as <code>(A, B)</code> or <code>A → B</code>.</p>
+<h3>Adjacent Vertices</h3>
+<p>Two vertices are adjacent if an edge directly connects them. In the example, A and B are adjacent, and A and C are adjacent. A and D are not adjacent because there is no direct edge between them.</p>
+<h3>Incident Edges</h3>
+<p>An edge is said to be incident on the vertices at its endpoints. For example, edge A–B is incident on both A and B. The degree of a vertex is determined by counting its incident edges, with special conventions for loops.</p>
+<h3>Neighbouring Vertices</h3>
+<p>The neighbours of a vertex are the vertices directly connected to it by an edge. The neighbours of A in the example are B and C. In a directed graph, the terms in-neighbour and out-neighbour may be used to distinguish incoming and outgoing connections.</p>
+<h3>Degree of a Vertex</h3>
+<p>The <strong>degree</strong> of a vertex in an undirected graph is the number of edges incident on it. A self-loop contributes two to the degree of its vertex. In the example, degree(A) = 2, degree(B) = 2, degree(C) = 2, degree(D) = 2, and degree(E) = 0.</p>
+<h3>In-Degree</h3>
+<p>The <strong>in-degree</strong> of a vertex in a directed graph is the number of directed edges entering that vertex. It is commonly written as <code>indegree(v)</code>. For example, if A → C and B → C, then the in-degree of C is 2.</p>
+<h3>Out-Degree</h3>
+<p>The <strong>out-degree</strong> of a vertex in a directed graph is the number of directed edges leaving that vertex. It is commonly written as <code>outdegree(v)</code>. If C → D and C → E, then the out-degree of C is 2.</p>
+<h3>Path</h3>
+<p>A <strong>path</strong> is a sequence of vertices in which each consecutive pair is connected by an edge in the required direction. In an undirected graph, A–B–D is a path if edges A–B and B–D exist. In a directed graph, the direction of every edge must be followed.</p>
+<h3>Simple Path</h3>
+<p>A simple path is a path in which no vertex is repeated. For example, A–B–D is a simple path when all three vertices are distinct.</p>
+<h3>Cycle</h3>
+<p>A <strong>cycle</strong> is a closed path that starts and ends at the same vertex and contains at least one edge. In a simple cycle, no vertex is repeated except the starting vertex at the end.</p>
+<h3>Circuit</h3>
+<p>A circuit is a closed trail: it starts and ends at the same vertex and does not repeat an edge. Some textbooks use the terms cycle and circuit differently, so follow the definitions given in a particular course or question.</p>
+<h3>Connected Vertices</h3>
+<p>In an undirected graph, two vertices are connected if at least one path exists between them. In a directed graph, reachability must respect edge directions.</p>
+<h3>Connected Components</h3>
+<p>A connected component of an undirected graph is a maximal set of vertices in which every pair of vertices is connected by a path. An isolated vertex forms a component by itself.</p>
+<h3>Subgraph</h3>
+<p>A <strong>subgraph</strong> is a graph formed from a subset of the vertices and a subset of the edges of another graph, where each selected edge has endpoints among the selected vertices.</p>
+<h3>Self-Loop</h3>
+<p>A self-loop is an edge that connects a vertex to itself. It is written as <code>(A, A)</code> in a directed graph or represented as a loop at A in an undirected graph.</p>
+<h3>Parallel Edges</h3>
+<p>Parallel edges are two or more distinct edges that connect the same pair of vertices. They are permitted in a multigraph but not in a simple graph.</p>
+<h3>Isolated Vertex</h3>
+<p>An isolated vertex has degree zero. It has no incident edges. Vertex E in the example is isolated.</p>
+<h3>Pendant Vertex</h3>
+<p>A pendant vertex is a vertex of degree one in an undirected graph. It is connected to exactly one other vertex.</p>
+<h3>Walk, Trail and Path</h3>
+<table border="1">
+<tr><th>Term</th><th>Meaning</th><th>Repetition Allowed?</th></tr>
+<tr><td>Walk</td><td>A sequence of vertices connected by edges.</td><td>Vertices and edges may repeat.</td></tr>
+<tr><td>Trail</td><td>A walk in which no edge is repeated.</td><td>Vertices may repeat; edges may not.</td></tr>
+<tr><td>Path</td><td>A walk in which no vertex is repeated under the common simple-path definition.</td><td>Vertices do not repeat.</td></tr>
+</table>
+<h3>Length of a Path</h3>
+<p>The length of a path is the number of edges in that path. For example, A–B–D contains two edges, so its length is 2. In a weighted graph, the path cost is the sum of the weights of its edges; path length and path cost are therefore not always the same.</p>
+
+<h2>Types of Graphs</h2>
+<h3>Undirected Graph</h3>
+<p>An <strong>undirected graph</strong> is a graph in which edges have no direction. If A is connected to B, the connection can be followed from A to B and from B to A. An edge is represented as an unordered pair, such as {A, B}. Examples include mutual friendships and two-way roads.</p>
+<h3>Directed Graph (Digraph)</h3>
+<p>A <strong>directed graph</strong>, or digraph, contains edges with directions. An edge from A to B is written as A → B and does not automatically imply an edge from B to A. Directed graphs are useful for one-way roads, web links, and task dependencies.</p>
+<h3>Weighted Graph</h3>
+<p>A weighted graph assigns a numerical value, called a weight, to each edge. The weight may represent distance, time, cost, capacity, or another measurable quantity. Shortest-path algorithms use these weights to compare routes.</p>
+<h3>Unweighted Graph</h3>
+<p>An unweighted graph does not assign explicit numerical weights to its edges. Each edge is treated equally for basic path-length calculations. A shortest path in an unweighted graph is commonly the path containing the fewest edges.</p>
+<h3>Simple Graph</h3>
+<p>A simple graph is an undirected graph with no self-loops and no parallel edges. Between any pair of distinct vertices, there is at most one edge.</p>
+<h3>Multigraph</h3>
+<p>A multigraph allows multiple edges between the same pair of vertices. Depending on the formal definition being used, self-loops may also be allowed. Multigraphs can represent situations where two locations have several distinct routes or services between them.</p>
+<h3>Connected Graph</h3>
+<p>An undirected graph is connected if a path exists between every pair of vertices. Starting from any vertex, it is possible to reach all other vertices.</p>
+<h3>Disconnected Graph</h3>
+<p>An undirected graph is disconnected if at least one pair of vertices has no path between them. A disconnected graph contains two or more connected components.</p>
+<h3>Complete Graph</h3>
+<p>A complete simple undirected graph is a graph in which every pair of distinct vertices is connected by exactly one edge. A complete graph with V vertices has <code>V(V − 1) / 2</code> edges, and is denoted by <code>K<sub>V</sub></code>.</p>
+<h3>Null Graph</h3>
+<p>A null graph is a graph with vertices but no edges. Every vertex is isolated. A null graph with V vertices has zero edges.</p>
+<h3>Cyclic Graph</h3>
+<p>A cyclic graph contains at least one cycle. For example, three vertices connected in a closed triangle form a cycle in an undirected graph.</p>
+<h3>Acyclic Graph</h3>
+<p>An acyclic graph contains no cycles. An undirected acyclic graph is a forest; if it is also connected, it is a tree. A directed acyclic graph is called a DAG.</p>
+<h3>Directed Acyclic Graph (DAG)</h3>
+<p>A <strong>DAG</strong> is a directed graph that contains no directed cycle. It is used to represent dependencies that must proceed in a valid order, such as course prerequisites, build steps, and task scheduling.</p>
+<h3>Regular Graph</h3>
+<p>An undirected graph is k-regular if every vertex has the same degree k. For example, a cycle graph with at least three vertices is 2-regular because every vertex has degree 2.</p>
+<h3>Bipartite Graph</h3>
+<p>A bipartite graph is a graph whose vertices can be divided into two disjoint sets such that every edge connects a vertex in one set to a vertex in the other set. There are no edges between vertices within the same set. A graph is bipartite if and only if it contains no odd-length cycle.</p>
+<h3>Complete Bipartite Graph</h3>
+<p>A complete bipartite graph connects every vertex in one set to every vertex in the other set. It is denoted by <code>K<sub>m,n</sub></code>, where the two sets contain m and n vertices. It has <code>m × n</code> edges.</p>
+
+<h2>Graph Properties</h2>
+<h3>Number of Vertices and Edges</h3>
+<p>The number of vertices is commonly represented by <code>V</code>, and the number of edges by <code>E</code>. These values are basic measures of graph size. For a simple undirected graph with V vertices, the maximum number of edges is <code>V(V − 1) / 2</code>. For a simple directed graph without self-loops, the maximum number of directed edges is <code>V(V − 1)</code>.</p>
+<h3>Vertex Degree Properties</h3>
+<p>The degree of a vertex in an undirected graph counts its incident edges. In a simple graph with V vertices, the degree of any vertex is between 0 and V − 1. A vertex of degree 0 is isolated, while a vertex of degree 1 is pendant.</p>
+<h3>Handshaking Lemma</h3>
+<p>The <strong>Handshaking Lemma</strong> states that the sum of the degrees of all vertices in an undirected graph equals twice the number of edges:</p>
+<p><strong>Σ degree(v) = 2E</strong></p>
+<p>This is because every edge has two endpoints and contributes one to the degree of each endpoint. A self-loop contributes two to the degree of its vertex. An important result is that the number of vertices with odd degree in an undirected graph is always even.</p>
+<p><strong>Example:</strong> If the degrees of four vertices are 2, 2, 3, and 1, their sum is 8. Therefore, the graph has 8 / 2 = 4 edges.</p>
+<h3>In-Degree and Out-Degree Properties</h3>
+<p>In a directed graph, each edge has one source and one destination. The sum of all in-degrees equals the number of edges, and the sum of all out-degrees also equals the number of edges:</p>
+<ul><li><strong>Σ indegree(v) = E</strong></li><li><strong>Σ outdegree(v) = E</strong></li></ul>
+<p>A directed edge contributes one to the out-degree of its source and one to the in-degree of its destination.</p>
+<h3>Connectivity</h3>
+<p>Connectivity describes whether vertices can reach one another. In an undirected graph, a graph is connected when every pair of vertices has a path between them. In directed graphs, stronger concepts such as strong and weak connectivity are used.</p>
+<h3>Graph Density</h3>
+<p>Graph density measures how many edges exist compared with the maximum possible number of edges. For a simple undirected graph with V greater than 1:</p>
+<p><strong>Density = 2E / [V(V − 1)]</strong></p>
+<p>The density lies between 0 and 1. A value close to 0 indicates a sparse graph, while a value close to 1 indicates a dense graph.</p>
+<h3>Sparse Graph</h3>
+<p>A sparse graph has relatively few edges compared with the maximum possible number. Many real-world networks, such as large road or web graphs, are sparse. Adjacency lists are often suitable for storing sparse graphs.</p>
+<h3>Dense Graph</h3>
+<p>A dense graph has a large number of edges relative to the maximum possible number. An adjacency matrix may be practical for dense graphs because it provides constant-time edge checks.</p>
+<h3>Cyclic and Acyclic Properties</h3>
+<p>A cycle returns to its starting vertex by following edges. A graph is cyclic if at least one cycle exists and acyclic otherwise. Trees are connected, undirected, acyclic graphs. DAGs are directed and contain no directed cycles.</p>
+<h3>Eulerian Graph (Introduction)</h3>
+<p>An Eulerian circuit is a closed trail that uses every edge exactly once. A connected undirected graph with at least one edge has an Eulerian circuit if every vertex has even degree. An Eulerian trail uses every edge exactly once but may start and end at different vertices; in a connected undirected graph, exactly zero or two vertices have odd degree for such a trail to exist.</p>
+<h3>Hamiltonian Graph (Introduction)</h3>
+<p>A Hamiltonian cycle visits every vertex exactly once and returns to the starting vertex. A graph containing such a cycle is called Hamiltonian. Unlike the Eulerian condition, there is no single simple degree rule that completely determines whether an arbitrary graph is Hamiltonian.</p>
+<h3>Planar and Non-Planar Graphs (Introduction)</h3>
+<p>A planar graph can be drawn on a plane so that no two edges cross except at a shared endpoint. A graph is non-planar if no such drawing is possible. The complete graph K5 and the complete bipartite graph K3,3 are standard examples of non-planar graphs.</p>
+<h3>Properties of Directed and Undirected Graphs</h3>
+<table border="1">
+<tr><th>Property</th><th>Undirected Graph</th><th>Directed Graph</th></tr>
+<tr><td>Edge direction</td><td>No direction.</td><td>Each edge has a direction.</td></tr>
+<tr><td>Degree</td><td>One degree value per vertex.</td><td>In-degree and out-degree.</td></tr>
+<tr><td>Edge notation</td><td>{u, v}</td><td>(u, v) or u → v</td></tr>
+<tr><td>Degree sum</td><td>Sum of degrees = 2E.</td><td>Sum of in-degrees = E and sum of out-degrees = E.</td></tr>
+<tr><td>Connectivity</td><td>Connected components.</td><td>Strong and weak connectivity are distinguished.</td></tr>
+<tr><td>Examples</td><td>Mutual friendship, two-way links.</td><td>Web links, one-way roads, dependencies.</td></tr>
+</table>
+
+<h2>Graph Representations and Coded Representations</h2>
+<h3>Introduction to Graph Representation</h3>
+<p>Graph representation is the method used to store vertices and edges in computer memory. Common representations include adjacency matrices, adjacency lists, edge lists, and incidence matrices. The best choice depends on graph size, density, and the operations that an application performs frequently.</p>
+<h3>Need for Graph Representation</h3>
+<p>A graph must be represented in a form that a program can process. A suitable representation makes it possible to add vertices and edges, check connections, find neighbours, and run graph algorithms. Representation also affects memory use and execution time.</p>
+<h3>Mathematical Representation of Graphs</h3>
+<p>A graph is written as <code>G = (V, E)</code>. For example:</p>
+<pre><code>V = {A, B, C, D}
+E = {{A, B}, {A, C}, {B, D}, {C, D}}</code></pre>
+<p>This is an undirected graph. For a directed graph, edges are ordered pairs, such as <code>E = {(A, B), (B, C)}</code>. A weighted graph may associate a weight with each edge, such as <code>(A, B, 5)</code>.</p>
+<h3>Adjacency Matrix</h3>
+<h4>Definition and Structure</h4>
+<p>An <strong>adjacency matrix</strong> is a two-dimensional V × V array in which rows and columns represent vertices. For an unweighted graph, a matrix entry is 1 when an edge exists between the corresponding vertices and 0 otherwise. For a weighted graph, the entry stores the edge weight or a chosen value representing no edge.</p>
+<h4>Matrix Construction</h4>
+<p>Consider an undirected graph with vertices A, B, and C and edges A–B and B–C:</p>
+<pre><code>      A  B  C
+A     0  1  0
+B     1  0  1
+C     0  1  0</code></pre>
+<p>Because the graph is undirected, its adjacency matrix is symmetric. For a directed graph, the matrix need not be symmetric. The entry in row u and column v represents the edge u → v.</p>
+<h4>Weighted and Unweighted Representation</h4>
+<p>In an unweighted matrix, 1 indicates an edge and 0 indicates no edge. In a weighted matrix, the corresponding cell stores the edge weight. A special value such as <code>None</code> or infinity may be used to represent the absence of an edge; using zero for no edge can be ambiguous when zero-weight edges are valid.</p>
+<h4>Advantages and Disadvantages</h4>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Checking whether an edge exists takes O(1) time.</td><td>Requires O(V²) space, even when few edges exist.</td></tr>
+<tr><td>Simple to implement and understand.</td><td>Finding all neighbours of a vertex takes O(V) time.</td></tr>
+<tr><td>Useful for dense graphs.</td><td>Adding a vertex generally requires creating a larger matrix.</td></tr>
+<tr><td>Convenient for matrix-based graph algorithms.</td><td>Can waste memory for sparse graphs.</td></tr></table>
+<h3>Adjacency List</h3>
+<h4>Definition and Structure</h4>
+<p>An <strong>adjacency list</strong> stores, for each vertex, a collection of the vertices directly connected to it. In an undirected graph, each edge is usually stored in the lists of both endpoints. In a directed graph, an edge u → v is stored in the outgoing list of u.</p>
+<h4>List Construction</h4>
+<pre><code>A: B, C
+B: A, D
+C: A, D
+D: B, C</code></pre>
+<p>This list represents an undirected graph. Each line shows a vertex followed by its neighbours.</p>
+<h4>Dictionary-Based Representation</h4>
+<p>In Python, a dictionary can map each vertex to a list or set of its neighbours.</p>
+<pre><code>graph = {
+    "A": ["B", "C"],
+    "B": ["A", "D"],
+    "C": ["A", "D"],
+    "D": ["B", "C"]
+}
+
+for vertex, neighbours in graph.items():
+    print(vertex, ":", neighbours)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>A : ['B', 'C']
+B : ['A', 'D']
+C : ['A', 'D']
+D : ['B', 'C']</code></pre>
+<h4>Advantages and Disadvantages</h4>
+<table border="1"><tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Uses O(V + E) space.</td><td>Checking a particular edge may require scanning a neighbour list.</td></tr>
+<tr><td>Efficient for sparse graphs.</td><td>Finding neighbours requires accessing and processing the list.</td></tr>
+<tr><td>Easy to iterate over adjacent vertices.</td><td>Undirected edges must be stored at both endpoints.</td></tr>
+<tr><td>Adding a vertex is usually straightforward with a dictionary.</td><td>Less direct than a matrix for dense graphs or constant-time edge checks.</td></tr></table>
+<h3>Edge List Representation</h3>
+<p>An edge list stores the graph as a collection of edges. Each edge is represented by its endpoints; a weighted edge also stores its weight.</p>
+<pre><code>edges = [
+    ("A", "B"),
+    ("A", "C"),
+    ("B", "D"),
+    ("C", "D")
+]</code></pre>
+<p>An edge list is simple and compact, requiring O(E) space apart from vertex storage. Checking whether a particular edge exists generally requires scanning the list, which takes O(E) time.</p>
+<h3>Incidence Matrix (Basic Concept)</h3>
+<p>An incidence matrix represents the relationship between vertices and edges. Its rows represent vertices and its columns represent edges. In an undirected graph, a column normally contains 1 at the two endpoint rows and 0 elsewhere. In a directed graph, a common convention uses −1 at the source and +1 at the destination. The exact convention may vary.</p>
+<h3>Graph Representation Using Python</h3>
+<p>The following examples show common ways to store a graph in Python. Vertex labels can be strings, numbers, or other hashable objects.</p>
+<h3>Implementing Graphs Using Dictionaries</h3>
+<pre><code>graph = {}
+
+def add_vertex(v):
+    if v not in graph:
+        graph[v] = []
+
+def add_edge(u, v):
+    add_vertex(u)
+    add_vertex(v)
+    graph[u].append(v)
+    graph[v].append(u)  # Remove this line for a directed graph
+
+add_edge("A", "B")
+add_edge("A", "C")
+add_edge("B", "D")
+
+print(graph)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>{'A': ['B', 'C'], 'B': ['A', 'D'], 'C': ['A'], 'D': ['B']}</code></pre>
+<h3>Implementing Graphs Using Lists</h3>
+<p>When vertices are numbered from 0 to V − 1, a list of lists is a convenient adjacency-list representation.</p>
+<pre><code>V = 4
+graph = [[] for _ in range(V)]
+
+def add_edge(u, v):
+    graph[u].append(v)
+    graph[v].append(u)
+
+add_edge(0, 1)
+add_edge(0, 2)
+add_edge(1, 3)
+
+for vertex in range(V):
+    print(vertex, ":", graph[vertex])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>0 : [1, 2]
+1 : [0, 3]
+2 : [0]
+3 : [1]</code></pre>
+<h3>Implementing Weighted Graphs</h3>
+<p>A weighted adjacency list can store each neighbour together with the edge weight. A tuple such as <code>(neighbour, weight)</code> is commonly used.</p>
+<pre><code>weighted_graph = {
+    "A": [("B", 5), ("C", 2)],
+    "B": [("A", 5), ("C", 4)],
+    "C": [("A", 2), ("B", 4)]
+}
+
+for vertex, neighbours in weighted_graph.items():
+    print(vertex, ":", neighbours)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>A : [('B', 5), ('C', 2)]
+B : [('A', 5), ('C', 4)]
+C : [('A', 2), ('B', 4)]</code></pre>
+<h3>Comparison of Graph Representations</h3>
+<table border="1">
+<tr><th>Representation</th><th>Storage</th><th>Edge Check</th><th>Find Neighbours</th><th>Best Suited For</th></tr>
+<tr><td>Adjacency Matrix</td><td>O(V²)</td><td>O(1)</td><td>O(V)</td><td>Dense graphs and frequent edge checks.</td></tr>
+<tr><td>Adjacency List</td><td>O(V + E)</td><td>O(degree(u)) with a list</td><td>O(degree(u)) to iterate</td><td>Sparse graphs and traversal.</td></tr>
+<tr><td>Edge List</td><td>O(E)</td><td>O(E)</td><td>O(E) to collect a vertex's neighbours</td><td>Simple edge processing and algorithms such as Kruskal's.</td></tr>
+<tr><td>Incidence Matrix</td><td>O(VE)</td><td>Depends on matrix scan</td><td>Depends on matrix scan</td><td>Mathematical graph analysis.</td></tr>
+</table>
+<h3>Space and Time Complexity of Representations</h3>
+<p>For an adjacency matrix, storage is O(V²), edge checking is O(1), and finding all neighbours takes O(V). For an adjacency list, storage is O(V + E); checking an edge in a list takes O(degree(u)), and iterating over the neighbours of u takes O(degree(u)). A set-based neighbour collection can provide average O(1) membership checks at the cost of additional overhead. An edge list uses O(E) space and generally requires O(E) time to test a particular edge.</p>
+
+<h2>Graph Traversals</h2>
+<h3>Definition and Importance of Graph Traversal</h3>
+<p>Graph traversal is the process of visiting vertices of a graph in a systematic order. Traversal is used to search for a vertex, explore reachable vertices, find connected components, detect cycles, and support many other graph algorithms. Because graphs may contain cycles, a traversal must keep track of visited vertices to avoid repeatedly processing the same vertices.</p>
+<h3>Visiting Vertices and Edges</h3>
+<p>Visiting a vertex means processing it, for example by printing its label or updating a result. Exploring an edge means examining a connection from the current vertex to a neighbour. A traversal may start from one specified vertex; if the graph is disconnected, a single traversal may not reach every vertex. To cover the entire graph, an outer loop can start a traversal from each still-unvisited vertex.</p>
+<h3>Graph Traversal Techniques</h3>
+<p>The two fundamental graph traversal techniques are Breadth-First Search (BFS) and Depth-First Search (DFS). BFS explores vertices in increasing distance from the starting vertex in an unweighted graph. DFS explores one branch as far as possible before backtracking.</p>
+
+<h3>Breadth-First Search (BFS)</h3>
+<h4>Definition and Introduction</h4>
+<p><strong>Breadth-First Search (BFS)</strong> is a graph traversal algorithm that explores all immediate neighbours of a vertex before moving to the next level of neighbours. It uses a queue to maintain the order in which vertices are explored.</p>
+<h4>Working Principle</h4>
+<ol><li>Choose a starting vertex.</li><li>Mark it as visited and insert it into a queue.</li><li>Remove the front vertex from the queue and process it.</li><li>For each unvisited neighbour, mark it visited and add it to the queue.</li><li>Repeat until the queue becomes empty.</li></ol>
+<h4>Queue-Based Implementation</h4>
+<p>A queue follows the FIFO (First In, First Out) principle. The vertex added earliest is processed first. This ensures that vertices closer to the starting vertex are explored before more distant vertices.</p>
+<h4>Visited Array / Set</h4>
+<p>A visited set records which vertices have already been discovered. A vertex should be marked visited when it is added to the queue, not only when it is removed. This prevents the same vertex from being added many times through different neighbours.</p>
+<h4>Step-by-Step Traversal</h4>
+<p>Consider the following graph and start BFS at A:</p>
+<pre><code>        A
+       / \
+      B   C
+     /     \
+    D       E</code></pre>
+<table border="1">
+<tr><th>Step</th><th>Vertex Processed</th><th>Queue After Adding New Neighbours</th><th>Visited Order</th></tr>
+<tr><td>1</td><td>A</td><td>B, C</td><td>A</td></tr>
+<tr><td>2</td><td>B</td><td>C, D</td><td>A, B</td></tr>
+<tr><td>3</td><td>C</td><td>D, E</td><td>A, B, C</td></tr>
+<tr><td>4</td><td>D</td><td>E</td><td>A, B, C, D</td></tr>
+<tr><td>5</td><td>E</td><td>Empty</td><td>A, B, C, D, E</td></tr>
+</table>
+<p>The resulting BFS order is A, B, C, D, E. If a vertex has multiple neighbours, their order may depend on the order in which neighbours are stored.</p>
+<h4>Algorithm and Pseudocode</h4>
+<pre><code>BFS(Graph, start):
+    create an empty queue Q
+    create an empty visited set
+    mark start as visited
+    enqueue start into Q
+
+    while Q is not empty:
+        u = dequeue Q
+        process u
+
+        for each neighbour v of u:
+            if v is not visited:
+                mark v as visited
+                enqueue v into Q</code></pre>
+<h4>Python Implementation</h4>
+<pre><code>from collections import deque
+
+def bfs(graph, start):
+    visited = {start}
+    queue = deque([start])
+    order = []
+
+    while queue:
+        vertex = queue.popleft()
+        order.append(vertex)
+
+        for neighbour in graph[vertex]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)
+
+    return order
+
+graph = {
+    "A": ["B", "C"],
+    "B": ["A", "D"],
+    "C": ["A", "E"],
+    "D": ["B"],
+    "E": ["C"]
+}
+
+print(bfs(graph, "A"))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>['A', 'B', 'C', 'D', 'E']</code></pre>
+<h4>Time and Space Complexity</h4>
+<p>With an adjacency list, BFS takes O(V + E) time because each vertex is enqueued and processed at most once and each edge is examined a constant number of times. The visited set and queue require O(V) additional space. With an adjacency matrix, scanning all possible neighbours for each vertex takes O(V²) time.</p>
+<h4>Applications of BFS</h4>
+<ul><li>Finding shortest paths in unweighted graphs, measured by number of edges.</li><li>Finding connected components in undirected graphs.</li><li>Checking whether all vertices are reachable from a starting vertex.</li><li>Finding levels or distances from a source vertex.</li><li>Exploring social networks by degrees of connection.</li><li>Level-order exploration in state-space problems.</li></ul>
+
+<h3>Depth-First Search (DFS)</h3>
+<h4>Definition and Introduction</h4>
+<p><strong>Depth-First Search (DFS)</strong> is a graph traversal algorithm that explores one path as deeply as possible before returning to explore another path. DFS uses a stack, either explicitly or through the program's recursion stack.</p>
+<h4>Working Principle</h4>
+<ol><li>Choose a starting vertex and mark it visited.</li><li>Process the vertex.</li><li>Move to an unvisited neighbour.</li><li>Continue exploring unvisited neighbours as deeply as possible.</li><li>When no unvisited neighbour remains, backtrack to the previous vertex.</li><li>Stop when all vertices reachable from the start have been visited.</li></ol>
+<h4>Stack-Based Implementation</h4>
+<p>A stack follows the LIFO (Last In, First Out) principle. The most recently added vertex is processed first, allowing DFS to continue down a branch before returning to earlier vertices.</p>
+<h4>Recursive DFS</h4>
+<p>Recursive DFS calls the same function for each unvisited neighbour. The function call stack automatically stores the path and supports backtracking.</p>
+<h4>Iterative DFS</h4>
+<p>Iterative DFS uses an explicit stack. A vertex is pushed onto the stack and later popped for processing. The order may differ from recursive DFS depending on the order in which neighbours are pushed.</p>
+<h4>Visited Array / Set</h4>
+<p>A visited set prevents infinite loops in cyclic graphs and avoids processing a vertex repeatedly. Marking vertices at discovery time is a common and safe approach.</p>
+<h4>Step-by-Step Traversal</h4>
+<p>For the graph below, start DFS at A and consider neighbours in the displayed left-to-right order:</p>
+<pre><code>        A
+       / \
+      B   C
+     /     \
+    D       E</code></pre>
+<p>One possible recursive DFS sequence is A, B, D, C, E. After visiting A, DFS explores B and then D. When D has no unvisited neighbour, it backtracks to A and explores C and E.</p>
+<h4>Algorithm and Pseudocode</h4>
+<pre><code>DFS(Graph, vertex):
+    mark vertex as visited
+    process vertex
+
+    for each neighbour v of vertex:
+        if v is not visited:
+            DFS(Graph, v)</code></pre>
+<h4>Python Implementation</h4>
+<p><strong>Recursive DFS:</strong></p>
+<pre><code>def dfs_recursive(graph, start, visited=None, order=None):
+    if visited is None:
+        visited = set()
+    if order is None:
+        order = []
+
+    visited.add(start)
+    order.append(start)
+
+    for neighbour in graph[start]:
+        if neighbour not in visited:
+            dfs_recursive(graph, neighbour, visited, order)
+
+    return order
+
+graph = {
+    "A": ["B", "C"],
+    "B": ["A", "D"],
+    "C": ["A", "E"],
+    "D": ["B"],
+    "E": ["C"]
+}
+
+print(dfs_recursive(graph, "A"))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>['A', 'B', 'D', 'C', 'E']</code></pre>
+<p><strong>Iterative DFS:</strong></p>
+<pre><code>def dfs_iterative(graph, start):
+    visited = set()
+    stack = [start]
+    order = []
+
+    while stack:
+        vertex = stack.pop()
+        if vertex in visited:
+            continue
+
+        visited.add(vertex)
+        order.append(vertex)
+
+        # Reverse insertion preserves the displayed neighbour order
+        for neighbour in reversed(graph[vertex]):
+            if neighbour not in visited:
+                stack.append(neighbour)
+
+    return order
+
+print(dfs_iterative(graph, "A"))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>['A', 'B', 'D', 'C', 'E']</code></pre>
+<h4>Time and Space Complexity</h4>
+<p>With an adjacency list, DFS takes O(V + E) time because each vertex is visited once and each edge is examined a constant number of times. The visited set and recursion or explicit stack require O(V) additional space in the worst case. With an adjacency matrix, DFS takes O(V²) time.</p>
+<h4>Applications of DFS</h4>
+<ul><li>Cycle detection in directed and undirected graphs.</li><li>Finding connected components.</li><li>Topological sorting of a DAG.</li><li>Finding paths between vertices.</li><li>Detecting strongly connected components with suitable DFS-based algorithms.</li><li>Maze solving and state-space exploration.</li></ul>
+
+<h3>BFS vs DFS</h3>
+<h4>Working Differences</h4>
+<table border="1">
+<tr><th>Basis</th><th>BFS</th><th>DFS</th></tr>
+<tr><td>Exploration</td><td>Explores level by level.</td><td>Explores deeply along a branch before backtracking.</td></tr>
+<tr><td>Main structure</td><td>Queue.</td><td>Stack or recursion.</td></tr>
+<tr><td>Unweighted shortest path</td><td>Finds a shortest path by number of edges.</td><td>Does not generally guarantee a shortest path.</td></tr>
+<tr><td>Time with adjacency list</td><td>O(V + E).</td><td>O(V + E).</td></tr>
+<tr><td>Extra space</td><td>O(V) for queue and visited set.</td><td>O(V) for stack/recursion and visited set.</td></tr>
+<tr><td>Typical uses</td><td>Levels, unweighted shortest paths, reachability.</td><td>Cycle detection, topological sorting, component exploration.</td></tr>
+</table>
+<h4>Queue vs Stack</h4>
+<p>BFS uses a queue, so the earliest discovered vertex is processed first. DFS uses a stack, so the most recently discovered vertex is processed first. This difference in processing order creates their different exploration patterns.</p>
+<h4>Recursive vs Iterative Approach</h4>
+<p>Recursive DFS is concise and naturally expresses depth-first exploration, but very deep graphs may exceed Python's recursion limit. Iterative DFS avoids that recursion limit by using an explicit stack. BFS is commonly implemented iteratively with a queue.</p>
+<h4>Memory Usage</h4>
+<p>Both algorithms may require O(V) auxiliary memory. The actual amount depends on graph structure and traversal order. BFS can hold a large frontier at one level, while DFS may hold a long path. The visited set also requires memory proportional to the number of discovered vertices.</p>
+<h4>Applications and Selection Criteria</h4>
+<ul><li>Choose BFS when the shortest path in an unweighted graph or level-wise exploration is required.</li><li>Choose DFS when exploring complete paths, detecting cycles, or performing topological sorting.</li><li>For reachability or connected-component discovery, either may be appropriate.</li><li>For weighted shortest paths, use a suitable weighted shortest-path algorithm rather than ordinary BFS or DFS.</li></ul>
+
+<h2>Paths and Connectivity</h2>
+<h3>Introduction to Paths in Graphs</h3>
+<p>A path describes a route through a graph from one vertex to another. Each consecutive pair of vertices must be connected by an edge, and in a directed graph each edge must be followed in its direction. Paths are central to navigation, network routing, dependency analysis, and graph search.</p>
+<h3>Finding Paths Between Vertices</h3>
+<p>To find whether a path exists from a source to a destination, BFS or DFS can explore vertices reachable from the source. If the destination is visited, a path exists. To reconstruct an actual path, store the predecessor (parent) of each vertex when it is first discovered. Follow predecessor links backward from the destination to the source, then reverse the sequence.</p>
+<h3>Simple Paths and Repeated Vertices</h3>
+<p>A simple path does not repeat vertices. A general walk may repeat vertices and edges. Repeated vertices can indicate a cycle, but whether a route is valid depends on the problem. For example, a simple route may be required when listing paths without revisiting locations.</p>
+<h3>Shortest Path Concept</h3>
+<p>A shortest path is a path with minimum total cost between two vertices. In an unweighted graph, each edge is commonly treated as having cost 1, so a shortest path has the fewest edges. In a weighted graph, the cost is usually the sum of edge weights. Different shortest-path algorithms are suitable for different weight conditions.</p>
+<h3>Path Length and Path Cost</h3>
+<p>Path length is the number of edges in a path. Path cost is the sum of the weights on those edges. For an unweighted graph, path length is often used as the path cost. For a weighted graph, a path with more edges may still have a lower total cost.</p>
+<h3>Reachability</h3>
+<p>A vertex v is reachable from vertex u if a path exists from u to v. In an undirected graph, reachability is symmetric. In a directed graph, u may reach v even when v cannot reach u.</p>
+<h3>Connected Components</h3>
+<p>Connected components are maximal connected groups of vertices in an undirected graph. They can be found by running BFS or DFS from each unvisited vertex. Each new traversal identifies one component.</p>
+<pre><code>def connected_components(graph):
+    visited = set()
+    components = []
+
+    for start in graph:
+        if start in visited:
+            continue
+
+        component = []
+        stack = [start]
+        visited.add(start)
+
+        while stack:
+            vertex = stack.pop()
+            component.append(vertex)
+
+            for neighbour in graph[vertex]:
+                if neighbour not in visited:
+                    visited.add(neighbour)
+                    stack.append(neighbour)
+
+        components.append(component)
+
+    return components
+
+graph = {
+    0: [1],
+    1: [0],
+    2: [3],
+    3: [2],
+    4: []
+}
+
+print(connected_components(graph))</code></pre>
+<p><strong>Output (component order may depend on traversal order):</strong></p>
+<pre><code>[[0, 1], [2, 3], [4]]</code></pre>
+<h3>Connectivity in Undirected Graphs</h3>
+<p>An undirected graph is connected if it has exactly one connected component. If it has more than one component, it is disconnected. A single BFS or DFS from any vertex visits all vertices only when the graph is connected.</p>
+<h3>Strongly Connected Components</h3>
+<p>In a directed graph, a strongly connected component (SCC) is a maximal set of vertices in which every vertex can reach every other vertex by following directed edges. Algorithms such as Kosaraju's and Tarjan's find SCCs in O(V + E) time using adjacency-list representations.</p>
+<h3>Weakly Connected Components</h3>
+<p>A directed graph is weakly connected when replacing every directed edge with an undirected edge produces a connected undirected graph. Weakly connected components are the connected components obtained after ignoring edge directions.</p>
+<h3>Cycle Detection</h3>
+<p>Cycle detection determines whether a graph contains a cycle. In an undirected graph, DFS can track the parent vertex; a visited neighbour that is not the current vertex's parent indicates a cycle. In a directed graph, DFS can track the recursion state (unvisited, active, finished); an edge to an active vertex indicates a directed cycle. Other methods include disjoint-set union for undirected edge processing and topological sorting for directed graphs.</p>
+<h3>Finding All Possible Paths (Basic Concept)</h3>
+<p>All simple paths between two vertices can be found using backtracking with DFS. The algorithm marks a vertex as part of the current path, explores unvisited neighbours, and removes the vertex from the current path when backtracking. The number of simple paths can be exponential in the size of a graph, so listing all paths may be expensive even when the graph is small.</p>
+<h3>Applications of Graph Paths</h3>
+<ul><li>Finding routes between cities or network devices.</li><li>Finding connections between people in social networks.</li><li>Checking whether a task or state can be reached.</li><li>Finding dependency chains in software projects.</li><li>Route planning, logistics, and communication networks.</li></ul>
+
+<h2>Common Graph Algorithms (Introduction)</h2>
+<h3>Shortest Path Algorithms</h3>
+<p>Shortest-path algorithms find a minimum-cost path between vertices. The correct algorithm depends on whether edges are weighted, whether negative weights exist, and whether distances from one source or between all pairs are required.</p>
+<h4>Dijkstra's Algorithm</h4>
+<p>Dijkstra's algorithm finds shortest paths from one source vertex to all other reachable vertices in a graph with non-negative edge weights. It repeatedly selects the unprocessed vertex with the smallest tentative distance and relaxes its outgoing edges. With an adjacency list and a binary heap priority queue, its common time complexity is O((V + E) log V). It is not correct for graphs containing negative-weight edges.</p>
+<ol><li>Set the source distance to 0 and all other distances to infinity.</li><li>Insert the source into a min-priority queue.</li><li>Extract the vertex with the smallest tentative distance.</li><li>For each outgoing edge, calculate the possible new distance.</li><li>If the new distance is smaller, update the distance and predecessor and update the queue.</li><li>Continue until the queue is empty or all required destinations are finalized.</li></ol>
+<h4>Bellman-Ford Algorithm</h4>
+<p>Bellman-Ford computes shortest paths from one source and supports negative edge weights. It relaxes every edge repeatedly for up to V − 1 rounds. If a further relaxation is possible after those rounds, a reachable negative-weight cycle exists. Its time complexity is O(VE).</p>
+<h4>Floyd-Warshall Algorithm</h4>
+<p>Floyd-Warshall finds shortest-path distances between all pairs of vertices. It uses dynamic programming: for each intermediate vertex k, it checks whether a route from i to j becomes shorter by passing through k. Its time complexity is O(V³), and its space complexity is O(V²). It can handle negative edges but not a negative cycle when finite shortest paths are required.</p>
+<h3>Minimum Spanning Tree</h3>
+<p>A <strong>spanning tree</strong> of a connected, undirected graph is a subgraph that includes every vertex, is connected, and contains no cycles. A minimum spanning tree (MST) is a spanning tree with the minimum possible sum of edge weights. A graph may have more than one MST when edge weights allow ties.</p>
+<h4>Prim's Algorithm</h4>
+<p>Prim's algorithm builds an MST by starting from one vertex and repeatedly adding the minimum-weight edge that connects a vertex already in the growing tree to a vertex outside it. With an adjacency list and a binary heap, a common complexity is O(E log V).</p>
+<h4>Kruskal's Algorithm</h4>
+<p>Kruskal's algorithm sorts all edges by weight and adds them in increasing order, skipping any edge that would create a cycle. A Disjoint Set Union (Union-Find) structure efficiently tracks connected groups. Its common time complexity is O(E log E), mainly due to sorting the edges.</p>
+<h3>Topological Sorting</h3>
+<p>Topological sorting is a linear ordering of the vertices of a directed acyclic graph (DAG) such that for every edge u → v, u appears before v. It can be performed using Kahn's algorithm (in-degree and queue) or DFS finishing order. Its time complexity with adjacency lists is O(V + E). A directed graph has a topological ordering if and only if it is acyclic.</p>
+<h3>Cycle Detection Algorithms</h3>
+<ul><li><strong>Undirected DFS:</strong> Track the parent of each vertex; a visited neighbour other than the parent indicates a cycle.</li><li><strong>Directed DFS:</strong> Use recursion states to detect a back edge to an active vertex.</li><li><strong>Disjoint Set Union:</strong> For an undirected graph, an edge whose endpoints are already in the same set creates a cycle during incremental edge processing.</li><li><strong>Topological Sorting:</strong> If Kahn's algorithm cannot process all vertices, the directed graph contains a cycle.</li></ul>
+<h3>Connected Components Detection</h3>
+<p>For an undirected graph, repeatedly start BFS or DFS from an unvisited vertex. Each traversal identifies one connected component. The total time is O(V + E) with an adjacency list. For directed graphs, use algorithms designed for strongly or weakly connected components depending on the required definition.</p>
+<h3>Graph Searching and Traversal Applications</h3>
+<p>BFS and DFS are building blocks for many graph algorithms. They are used in reachability checks, component detection, cycle detection, topological sorting, maze exploration, network analysis, and the preparation of data for more advanced algorithms.</p>
+
+<h2>Efficiency and Complexity Analysis</h2>
+<h3>Introduction to Graph Algorithm Efficiency</h3>
+<p>Graph algorithm efficiency is commonly measured in terms of the number of vertices V and edges E. The graph representation has a major effect on performance. For example, an adjacency list can process all neighbours efficiently in a sparse graph, while an adjacency matrix provides constant-time edge checks.</p>
+<h3>Time Complexity</h3>
+<p>Time complexity describes how the running time of an algorithm grows as the graph becomes larger. Graph algorithms often depend on both V and E because an algorithm may visit vertices and examine edges. For example, BFS and DFS with adjacency lists take O(V + E) time.</p>
+<h3>Space Complexity</h3>
+<p>Space complexity describes the memory required by the graph representation and the algorithm. An adjacency matrix requires O(V²) storage. An adjacency list requires O(V + E) storage. Traversal algorithms also need a visited structure and a queue or stack, generally requiring O(V) additional space.</p>
+<h3>Complexity of Adjacency Matrix</h3>
+<ul><li>Space: O(V²).</li><li>Check whether an edge exists: O(1).</li><li>Find all neighbours of a vertex: O(V).</li><li>Add an edge: O(1), if the matrix already has space for the vertices.</li><li>Add a vertex: O(V²) in a basic fixed-size matrix representation because a larger matrix must be created and populated.</li><li>Remove a vertex: commonly O(V²) when the matrix is rebuilt.</li></ul>
+<h3>Complexity of Adjacency List</h3>
+<ul><li>Space: O(V + E).</li><li>Iterate over neighbours of u: O(degree(u)).</li><li>Check an edge in a list: O(degree(u)); with a set, average membership checking can be O(1).</li><li>Add a vertex: typically O(1) with a dictionary or expandable list.</li><li>Add an edge: typically O(1) amortized for append operations, storing both directions for an undirected graph.</li><li>Remove an edge from a list: O(degree(u)) in the relevant neighbour list.</li></ul>
+<h3>Complexity of BFS</h3>
+<p>With an adjacency list, BFS takes O(V + E) time when run across the entire graph. Each vertex is discovered at most once, and each adjacency entry is examined once. With an adjacency matrix, each processed vertex requires scanning a row of V entries, resulting in O(V²) time.</p>
+<h3>Complexity of DFS</h3>
+<p>With an adjacency list, DFS takes O(V + E) time for a full traversal. Each vertex is visited once and each adjacency entry is examined once. With an adjacency matrix, the time complexity is O(V²) because every row scan examines V possible neighbours.</p>
+<h3>Complexity of Graph Operations</h3>
+<table border="1">
+<tr><th>Operation</th><th>Adjacency Matrix</th><th>Adjacency List</th></tr>
+<tr><td>Space</td><td>O(V²)</td><td>O(V + E)</td></tr>
+<tr><td>Check Edge</td><td>O(1)</td><td>O(degree of vertex) with a list</td></tr>
+<tr><td>Find Neighbours</td><td>O(V)</td><td>O(degree of vertex)</td></tr>
+<tr><td>Add Vertex</td><td>O(V²) in a basic representation</td><td>O(1) typically</td></tr>
+<tr><td>BFS / DFS</td><td>O(V²)</td><td>O(V + E)</td></tr>
+</table>
+<h3>Best, Average and Worst Case Analysis</h3>
+<p><strong>Best Case</strong> describes the minimum work required for a particular input. <strong>Average Case</strong> describes expected performance over an assumed distribution of inputs. <strong>Worst Case</strong> describes the maximum work required for an input of a given size. For graph algorithms, the exact case depends on graph structure, vertex ordering, and the operation being performed.</p>
+<p>For example, a search may find its target immediately in the best case, but may need to explore the entire reachable graph in the worst case. BFS and DFS have O(V + E) time for a complete traversal using an adjacency list, regardless of whether the graph is sparse or dense; the actual number of examined vertices and edges depends on the portion of the graph reached when traversal starts from a single source.</p>
+<h3>Choosing an Appropriate Graph Representation</h3>
+<table border="1">
+<tr><th>Requirement</th><th>Recommended Representation</th><th>Reason</th></tr>
+<tr><td>Sparse graph with many traversal operations</td><td>Adjacency List</td><td>Stores only existing edges and visits neighbours directly.</td></tr>
+<tr><td>Dense graph with frequent edge checks</td><td>Adjacency Matrix</td><td>Provides O(1) edge existence checks.</td></tr>
+<tr><td>Processing or sorting edges</td><td>Edge List</td><td>Stores each edge directly in a simple collection.</td></tr>
+<tr><td>Mathematical incidence analysis</td><td>Incidence Matrix</td><td>Shows which vertices are incident to each edge.</td></tr>
+<tr><td>Weighted sparse graph</td><td>Weighted Adjacency List</td><td>Stores each neighbour together with its edge weight.</td></tr>
+</table>
+<p><strong>V</strong> = Number of vertices, and <strong>E</strong> = Number of edges. Complexity statements assume standard implementations; details can change with the choice of lists, sets, heaps, or other supporting structures.</p>
+
+</body>
+</html>

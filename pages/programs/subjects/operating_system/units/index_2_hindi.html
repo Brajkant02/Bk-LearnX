@@ -1,1921 +1,795 @@
-<!doctype html>
-<!doctype html>
-
+<!DOCTYPE html>
 <html lang="hi">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>
-      Operating System | Chapter 02 - Process Management | BK LearnX
-    </title>
-  </head>
-  <body>
-   
-    <h1>PROCESS MANAGEMENT</h1>
-    <h2>Process Concept</h2>
-   
-    <p>
-      Process एक ऐसा program है जो वर्तमान में execute हो रहा होता है। यह एक
-      active entity है, जिसमें program code, उसकी current activity और execution
-      के लिए आवश्यक resources शामिल होते हैं। इन resources में CPU time, memory,
-      files और input/output devices शामिल हो सकते हैं।
-    </p>
-    <p>
-      Disk में stored program instructions का एक passive set होता है। जब program
-      को memory में load करके execute किया जाता है, तो वह process बन जाता है। एक
-      process execution के दौरान अन्य processes भी create कर सकता है।
-    </p>
-    <h3>Program vs Process</h3>
-    <p>
-      Program और Process आपस में related हैं, लेकिन दोनों एक समान नहीं हैं।
-      Program instructions वाली एक passive file होती है, जबकि Process उस program
-      का active instance होता है जो execute हो रहा होता है।
-    </p>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Program</th>
-        <th>Process</th>
-      </tr>
-      <tr>
-        <td>Program किसी file में stored instructions का एक set होता है।</td>
-        <td>Process वह program है जो वर्तमान में execute हो रहा होता है।</td>
-      </tr>
-      <tr>
-        <td>यह nature में passive होता है।</td>
-        <td>यह nature में active होता है।</td>
-      </tr>
-      <tr>
-        <td>यह SSD या hard disk जैसे secondary storage में stored होता है।</td>
-        <td>Execution के दौरान इसे main memory में manage किया जाता है।</td>
-      </tr>
-      <tr>
-        <td>इसकी कोई process state नहीं होती है।</td>
-        <td>यह Ready, Running और Waiting जैसी states से गुजरता है।</td>
-      </tr>
-      <tr>
-        <td>
-          एक program का उपयोग करके multiple processes create किए जा सकते हैं।
-        </td>
-        <td>
-          हर process का अपना execution context और process information होता है।
-        </td>
-      </tr>
-      <tr>
-        <td>Execute होने तक इसे CPU time की आवश्यकता नहीं होती है।</td>
-        <td>
-          Execution के दौरान इसे CPU time और अन्य resources की आवश्यकता होती है।
-        </td>
-      </tr>
-    </table>
-    <h3>Components of a Process</h3>
-    <p>
-      एक process में कई components होते हैं, जो मिलकर उसके code, data, current
-      execution और resources को दर्शाते हैं।
-    </p>
-    <ol>
-      <li>
-        <strong>Text Section:</strong> इसमें program की executable instructions
-        होती हैं। इसे code section भी कहा जाता है।
-      </li>
-      <li>
-        <strong>Data Section:</strong> यह program द्वारा उपयोग किए जाने वाले
-        global और static variables को store करता है।
-      </li>
-      <li>
-        <strong>Heap:</strong> यह memory area program execution के दौरान dynamic
-        memory allocation के लिए उपयोग होता है। Memory allocate या release होने
-        पर इसका size बढ़ या घट सकता है।
-      </li>
-      <li>
-        <strong>Stack:</strong> यह function parameters, local variables, return
-        addresses और function call information जैसे temporary data को store करता
-        है।
-      </li>
-      <li>
-        <strong>Program Counter:</strong> यह CPU द्वारा execute की जाने वाली
-        next instruction का address store करता है।
-      </li>
-      <li>
-        <strong>CPU Registers:</strong> ये process execute करते समय processor के
-        लिए आवश्यक temporary values और information रखते हैं।
-      </li>
-      <li>
-        <strong>Process Control Block (PCB):</strong> यह process को manage करने
-        के लिए Operating System द्वारा उपयोग की जाने वाली important information
-        store करता है।
-      </li>
-    </ol>
-    <h3>Process Memory Layout</h3>
-    <p>
-      एक process की memory सामान्यतः अलग-अलग sections में organized होती है।
-      इसका exact arrangement Operating System और processor architecture पर
-      निर्भर करता है, लेकिन एक typical process memory layout में निम्न areas
-      होते हैं।
-    </p>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Memory Area</th>
-        <th>विवरण</th>
-      </tr>
-      <tr>
-        <td>Stack</td>
-        <td>
-          यह function calls, local variables, parameters और return addresses
-          store करता है। सामान्यतः यह lower memory addresses की ओर grow करता है।
-        </td>
-      </tr>
-      <tr>
-        <td>Heap</td>
-        <td>
-          यह dynamically allocated memory store करता है। सामान्यतः यह higher
-          memory addresses की ओर grow करता है।
-        </td>
-      </tr>
-      <tr>
-        <td>Data Section</td>
-        <td>
-          यह initialized और uninitialized global तथा static variables store करता
-          है।
-        </td>
-      </tr>
-      <tr>
-        <td>Text Section</td>
-        <td>यह program की executable machine instructions store करता है।</td>
-      </tr>
-    </table>
-    <p><strong>Conceptual Process Memory Layout:</strong></p>
-    <table border="1" cellpadding="10" cellspacing="0">
-      <tr>
-        <th>Higher Memory Addresses</th>
-      </tr>
-      <tr>
-        <td>
-          <strong>Stack</strong><br />Function calls, local variables, return
-          addresses<br />↓ Usually grows downward
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>Free Memory Area</strong><br />Stack और Heap के बीच का space
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>Heap</strong><br />Dynamic memory allocation<br />↑ Usually
-          grows upward
-        </td>
-      </tr>
-      <tr>
-        <td><strong>Data Section</strong><br />Global और static variables</td>
-      </tr>
-      <tr>
-        <td><strong>Text Section</strong><br />Program instructions</td>
-      </tr>
-      <tr>
-        <td><strong>Lower Memory Addresses</strong></td>
-      </tr>
-    </table>
-    <h2>Process State</h2>
-    <h3>Introduction to Process State</h3>
-    <p>
-      एक process अपने lifetime के दौरान अपनी condition बदलता रहता है। इस
-      condition को Process State कहा जाता है। Operating System प्रत्येक process
-      की current state maintain करता है, ताकि यह decide कर सके कि किस process को
-      execute करना है, wait करना है या resources देने हैं।
-    </p>
-    <h3>Different Process States</h3>
-    <p>Basic five-state process model में process निम्न states से गुजरता है:</p>
-    <ol>
-      <li>
-        <strong>New:</strong> इस अवस्था में process create हो रहा होता है।
-        Operating System इसके लिए आवश्यक data structures और resources तैयार करता
-        है।
-      </li>
-      <li>
-        <strong>Ready:</strong> Process main memory में मौजूद होता है और execute
-        होने के लिए ready होता है, लेकिन CPU allocate होने की प्रतीक्षा करता है।
-      </li>
-      <li>
-        <strong>Running:</strong> इस अवस्था में CPU process की instructions
-        execute कर रहा होता है। Single-core CPU पर किसी एक समय में केवल एक
-        process running हो सकता है।
-      </li>
-      <li>
-        <strong>Waiting / Blocked:</strong> Process तब तक आगे execute नहीं कर
-        सकता, जब तक कोई particular event न हो जाए; जैसे input/output operation
-        पूरा होना या required resource available होना।
-      </li>
-      <li>
-        <strong>Terminated:</strong> Process अपना execution complete कर चुका
-        होता है या उसे stop कर दिया जाता है। Operating System उसे allocate किए
-        गए resources release कर देता है।
-      </li>
-    </ol>
-    <h3>Process State Transition</h3>
-    <p>
-      Admission, CPU scheduling, input/output completion, interruption या
-      process completion जैसी events के कारण process एक state से दूसरी state में
-      जाता है।
-    </p>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Transition</th>
-        <th>कारण</th>
-      </tr>
-      <tr>
-        <td>New → Ready</td>
-        <td>
-          Operating System newly created process को Ready Queue में admit करता
-          है।
-        </td>
-      </tr>
-      <tr>
-        <td>Ready → Running</td>
-        <td>CPU Scheduler execution के लिए process select करता है।</td>
-      </tr>
-      <tr>
-        <td>Running → Ready</td>
-        <td>
-          Process को preempt किया जाता है, उदाहरण के लिए जब उसका Time Quantum
-          समाप्त हो जाए या higher-priority process को run करना हो।
-        </td>
-      </tr>
-      <tr>
-        <td>Running → Waiting</td>
-        <td>
-          Process I/O operation request करता है या किसी event अथवा resource की
-          प्रतीक्षा करता है।
-        </td>
-      </tr>
-      <tr>
-        <td>Waiting → Ready</td>
-        <td>Required I/O operation या event complete हो जाता है।</td>
-      </tr>
-      <tr>
-        <td>Running → Terminated</td>
-        <td>
-          Process अपना execution complete कर लेता है या terminate कर दिया जाता
-          है।
-        </td>
-      </tr>
-    </table>
-    <h3>Process State Transition Diagram</h3>
-    <table border="1" cellpadding="10" cellspacing="0">
-      <tr>
-        <th colspan="3">Basic Five-State Process Model</th>
-      </tr>
-      <tr>
-        <td align="center"><strong>New</strong></td>
-        <td align="center">— Admission →</td>
-        <td align="center"><strong>Ready</strong></td>
-      </tr>
-      <tr>
-        <td></td>
-        <td align="center">CPU Dispatch ↓</td>
-        <td align="center">↑ Preemption</td>
-      </tr>
-      <tr>
-        <td></td>
-        <td align="center"><strong>Running</strong></td>
-        <td align="center"></td>
-      </tr>
-      <tr>
-        <td></td>
-        <td align="center">↙ I/O or Event Wait</td>
-        <td align="center">Completion ↗</td>
-      </tr>
-      <tr>
-        <td></td>
-        <td align="center"><strong>Waiting / Blocked</strong></td>
-        <td align="center"></td>
-      </tr>
-      <tr>
-        <td align="center" colspan="3">
-          Running — Exit / Completion → <strong>Terminated</strong>
-        </td>
-      </tr>
-    </table>
-    <h2>Process Control Block (PCB)</h2>
-    <h3>Definition of PCB</h3>
-    <p>
-      Process Control Block (PCB) एक data structure है, जिसे Operating System
-      प्रत्येक process के लिए maintain करता है। इसमें process के execution के
-      दौरान उसे manage और track करने के लिए आवश्यक सभी important information
-      होती है।
-    </p>
-    <p>
-      जब भी कोई process create होता है, Operating System उसका corresponding PCB
-      बनाता है। Process terminate होने पर आवश्यक cleanup के बाद उसका PCB remove
-      कर दिया जाता है।
-    </p>
-    <h3>Information Stored in PCB</h3>
-    <ol>
-      <li>
-        <strong>Process ID (PID):</strong> Process को assign किया गया एक unique
-        identification number।
-      </li>
-      <li>
-        <strong>Process State:</strong> Process की current state, जैसे New,
-        Ready, Running, Waiting या Terminated।
-      </li>
-      <li>
-        <strong>Program Counter:</strong> उस next instruction का address जिसे
-        process को execute करना है।
-      </li>
-      <li>
-        <strong>CPU Registers:</strong> Processor registers की वे values जिन्हें
-        process interrupt होने पर save करना आवश्यक होता है।
-      </li>
-      <li>
-        <strong>CPU Scheduling Information:</strong> Process priority और
-        scheduling queues के pointers जैसी information।
-      </li>
-      <li>
-        <strong>Memory Management Information:</strong> Process को allocate की
-        गई memory की details, जैसे page tables या memory limits।
-      </li>
-      <li>
-        <strong>Accounting Information:</strong> CPU द्वारा उपयोग किया गया time,
-        process limits और user या account details जैसी information।
-      </li>
-      <li>
-        <strong>I/O Status Information:</strong> Allocated devices, open files
-        और pending input/output operations की details।
-      </li>
-    </ol>
-    <h3>Functions of PCB</h3>
-    <ul>
-      <li>
-        यह Operating System को प्रत्येक process identify और manage करने में मदद
-        करता है।
-      </li>
-      <li>यह process state और execution information store करता है।</li>
-      <li>
-        जब CPU दूसरे process पर switch करता है, तब यह process की information
-        सुरक्षित रखकर Context Switching में मदद करता है।
-      </li>
-      <li>
-        यह scheduling और resource-allocation से संबंधित information provide करता
-        है।
-      </li>
-      <li>
-        यह process द्वारा उपयोग की गई memory, files और I/O resources की
-        information maintain करने में Operating System की मदद करता है।
-      </li>
-    </ul>
-    <h3>PCB Structure Diagram</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Process Control Block (PCB)</th>
-      </tr>
-      <tr>
-        <td>Process ID (PID)</td>
-      </tr>
-      <tr>
-        <td>Process State</td>
-      </tr>
-      <tr>
-        <td>Program Counter</td>
-      </tr>
-      <tr>
-        <td>CPU Registers</td>
-      </tr>
-      <tr>
-        <td>CPU Scheduling Information</td>
-      </tr>
-      <tr>
-        <td>Memory Management Information</td>
-      </tr>
-      <tr>
-        <td>Accounting Information</td>
-      </tr>
-      <tr>
-        <td>I/O Status Information</td>
-      </tr>
-    </table>
-    <h2>Scheduling Queues</h2>
-    <h3>Introduction to Scheduling Queues</h3>
-    <p>
-      Operating System processes को उनकी current status और resource requirements
-      के अनुसार organize करने के लिए अलग-अलग queues maintain करता है। ये queues
-      schedulers को processes select करने और system में उनकी movement manage
-      करने में मदद करती हैं।
-    </p>
-    <h3>Job Queue</h3>
-    <p>
-      Job Queue में वे सभी processes होते हैं जो system में आ चुके हैं और
-      execution के लिए main memory में admit होने की प्रतीक्षा कर रहे हैं।
-      Long-Term Scheduler system capacity और scheduling policies के अनुसार इस
-      queue से processes select करके memory में भेजता है।
-    </p>
-    <h3>Ready Queue</h3>
-    <p>
-      Ready Queue में वे processes होते हैं जो main memory में load हो चुके हैं
-      और CPU use करने के लिए ready हैं। ये Short-Term Scheduler द्वारा execution
-      के लिए select किए जाने की प्रतीक्षा करते हैं।
-    </p>
-    <h3>Device Queue</h3>
-    <p>
-      Device Queue में वे processes होते हैं जो किसी particular input/output
-      device या operation की प्रतीक्षा कर रहे होते हैं। प्रत्येक device के लिए
-      अलग queue maintain की जा सकती है। Operation complete होने पर waiting
-      process वापस Ready Queue में आ सकता है।
-    </p>
-    <h3>Scheduling Queue Diagram</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Queue / Component</th>
-        <th>Process Movement</th>
-      </tr>
-      <tr>
-        <td>Job Queue</td>
-        <td>
-          New processes main memory में admit होने से पहले यहाँ wait करते हैं।
-        </td>
-      </tr>
-      <tr>
-        <td>Long-Term Scheduler</td>
-        <td>Job Queue से processes select करता है।</td>
-      </tr>
-      <tr>
-        <td>Ready Queue</td>
-        <td>Admitted processes यहाँ CPU allocation की प्रतीक्षा करते हैं।</td>
-      </tr>
-      <tr>
-        <td>Short-Term Scheduler → CPU</td>
-        <td>Ready process select करके उसे CPU पर dispatch करता है।</td>
-      </tr>
-      <tr>
-        <td>Device Queue</td>
-        <td>
-          जब running process I/O request करता है, तो वह यहाँ move हो सकता है।
-        </td>
-      </tr>
-      <tr>
-        <td>I/O Completion</td>
-        <td>
-          I/O complete होने के बाद process वापस Ready Queue में आ जाता है।
-        </td>
-      </tr>
-    </table>
-    <h2>Scheduler</h2>
-    <h3>Introduction to Scheduler</h3>
-    <p>
-      Operating System में कई processes अलग-अलग resources की प्रतीक्षा कर सकते
-      हैं। Scheduler एक system component है, जो scheduling queues से processes
-      select करता है और decide करता है कि उन्हें memory में कब admit करना है या
-      CPU कब allocate करना है।
-    </p>
-    <h3>Definition of Scheduler</h3>
-    <p>
-      Scheduler Operating System का एक component है, जो execution के लिए या
-      अलग-अलग scheduling queues के बीच movement के लिए processes select करता है।
-      इसका मुख्य उद्देश्य process execution manage करना और system resources का
-      प्रभावी उपयोग करना है।
-    </p>
-    <h3>Types of Schedulers</h3>
-    <h4>Job Scheduler (Long-Term Scheduler)</h4>
-    <p>
-      Job Scheduler, Job Queue से processes select करके उन्हें execution के लिए
-      main memory में admit करता है। यह Degree of Multiprogramming को control
-      करता है, अर्थात एक ही समय में memory में मौजूद processes की संख्या।
-    </p>
-    <ul>
-      <li>
-        यह decide करता है कि किन jobs को system में admit किया जाना चाहिए।
-      </li>
-      <li>
-        यह CPU-bound और I/O-bound processes के बीच उचित balance बनाए रखने में
-        मदद करता है।
-      </li>
-      <li>
-        इसे सामान्यतः Short-Term Scheduler की तुलना में कम बार invoke किया जाता
-        है।
-      </li>
-    </ul>
-    <h4>Process Scheduler (Short-Term Scheduler)</h4>
-    <p>
-      Process Scheduler, जिसे Short-Term Scheduler या CPU Scheduler भी कहा जाता
-      है, Ready Queue से एक process select करके उसे CPU allocate करता है।
-    </p>
-    <ul>
-      <li>यह execution के लिए next ready process select करता है।</li>
-      <li>
-        इसे बहुत frequently invoke किया जाता है, जैसे जब कोई process block,
-        finish या preempt होता है।
-      </li>
-      <li>
-        इसे decisions जल्दी लेने होते हैं क्योंकि इसका operation normal CPU
-        scheduling का हिस्सा है।
-      </li>
-    </ul>
-    <h4>Medium-Term Scheduler</h4>
-    <p>
-      Medium-Term Scheduler अस्थायी रूप से processes को main memory से remove
-      करके secondary storage में रखता है। इस activity को Swapping Out कहते हैं।
-      बाद में process को वापस memory में लाया जा सकता है, जिसे Swapping In कहते
-      हैं।
-    </p>
-    <ul>
-      <li>यह Degree of Multiprogramming को control करने में मदद करता है।</li>
-      <li>
-        जब system में memory की कमी होती है, तब यह memory free कर सकता है।
-      </li>
-      <li>
-        यह processes के temporary suspension और reactivation को manage करता है।
-      </li>
-    </ul>
-    <h3>Functions of Scheduler</h3>
-    <ul>
-      <li>Selects processes from the appropriate scheduling queues.</li>
-      <li>Controls the admission of jobs into main memory.</li>
-      <li>Chooses the next ready process for CPU execution.</li>
-      <li>
-        Supports swapping when temporary removal of processes is required.
-      </li>
-      <li>
-        Helps improve CPU utilization, throughput, and system responsiveness.
-      </li>
-    </ul>
-    <h3>Comparison of Schedulers</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>आधार</th>
-        <th>Long-Term Scheduler</th>
-        <th>Short-Term Scheduler</th>
-        <th>Medium-Term Scheduler</th>
-      </tr>
-      <tr>
-        <td>Main Function</td>
-        <td>Admits jobs into main memory.</td>
-        <td>Selects a ready process for the CPU.</td>
-        <td>Swaps processes out of and into memory.</td>
-      </tr>
-      <tr>
-        <td>Selection From</td>
-        <td>Job Queue</td>
-        <td>Ready Queue</td>
-        <td>Processes selected for suspension or reactivation.</td>
-      </tr>
-      <tr>
-        <td>Frequency</td>
-        <td>Less frequent</td>
-        <td>Very frequent</td>
-        <td>Occasional, depending on system needs</td>
-      </tr>
-      <tr>
-        <td>Main Concern</td>
-        <td>Degree of multiprogramming</td>
-        <td>CPU allocation</td>
-        <td>Memory load and process suspension</td>
-      </tr>
-    </table>
-    <h2>Context Switch</h2>
-    <h3>Definition of Context Switch</h3>
-    <p>
-      A Context Switch is the process of saving the execution state of the
-      currently running process and loading the saved state of another process
-      so that the CPU can switch from one process to another.
-    </p>
-    <p>
-      किसी process के context में Program Counter, CPU Registers, Process State
-      और processor से संबंधित अन्य information शामिल होती है। Operating System
-      सामान्यतः इस information को process के PCB में store करता है।
-    </p>
-    <h3>Working of Context Switch</h3>
-    <p>
-      जब कोई process interrupt होता है, block होता है या scheduling के कारण CPU
-      छोड़ता है, तब Operating System उसका current context save करता है। इसके बाद
-      यह दूसरा ready process select करता है, उसका saved context restore करता है
-      और उसका execution फिर से शुरू करता है।
-    </p>
-    <h3>Steps Involved in Context Switching</h3>
-    <ol>
-      <li>
-        ऐसी event होती है जिसके कारण CPU को current process का execution रोकना
-        पड़ता है। यह interrupt, system call, I/O के लिए block होना या preemption
-        हो सकता है।
-      </li>
-      <li>
-        Operating System current process के CPU Registers, Program Counter और
-        अन्य आवश्यक information को उसके PCB में save करता है।
-      </li>
-      <li>
-        Current process की state update की जाती है और process को appropriate
-        queue में move किया जाता है।
-      </li>
-      <li>Scheduler Ready Queue से दूसरा process select करता है।</li>
-      <li>
-        Operating System selected process का saved context उसके PCB से load करता
-        है।
-      </li>
-      <li>
-        Selected process Running state में आ जाता है और CPU execution उसकी saved
-        position से continue होता है।
-      </li>
-    </ol>
-    <h3>Context Switch Diagram</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Stage</th>
-        <th>Action</th>
-      </tr>
-      <tr>
-        <td>Process P1 Running</td>
-        <td>The CPU is executing Process P1.</td>
-      </tr>
-      <tr>
-        <td>Save P1 Context</td>
-        <td>The current CPU state of P1 is saved in PCB 1.</td>
-      </tr>
-      <tr>
-        <td>Scheduler Selection</td>
-        <td>The scheduler selects Process P2 from the Ready Queue.</td>
-      </tr>
-      <tr>
-        <td>Load P2 Context</td>
-        <td>The saved CPU state of P2 is restored from PCB 2.</td>
-      </tr>
-      <tr>
-        <td>Process P2 Running</td>
-        <td>The CPU continues executing Process P2.</td>
-      </tr>
-    </table>
-    <h3>Context Switching Overhead</h3>
-    <p>
-      Multitasking के लिए Context Switching आवश्यक है, लेकिन इससे overhead
-      उत्पन्न होता है। Switch के दौरान CPU user processes का useful work करने के
-      बजाय process information save और restore करने में time spend करता है।
-    </p>
-    <ul>
-      <li>
-        Process context save और restore करने में लगने वाला time system overhead
-        बढ़ाता है।
-      </li>
-      <li>
-        Frequent context switches के कारण actual process execution के लिए
-        available CPU time कम हो सकता है।
-      </li>
-      <li>
-        Switch के बाद cache और memory से संबंधित effects performance कम कर सकते
-        हैं, क्योंकि नया running process अलग data और instructions use कर सकता
-        है।
-      </li>
-      <li>
-        Overhead की मात्रा processor, Operating System, hardware support और
-        प्रत्येक switch के दौरान किए जाने वाले work पर depend करती है।
-      </li>
-    </ul>
-    <h2>Operations on Processes</h2>
-    <h3>Introduction to Process Operations</h3>
-    <p>
-      अपने lifetime के दौरान process create, execute, suspend, resume या
-      terminate हो सकता है। Operating System इन operations को perform करने और
-      processes के बीच relationships maintain करने के लिए mechanisms provide
-      करता है।
-    </p>
-    <h3>Process Creation</h3>
-    <p>
-      Process Creation एक नया process start करने की operation है। कोई running
-      process दूसरा process create कर सकता है। Create करने वाले process को
-      Parent Process और नए process को Child Process कहा जाता है।
-    </p>
-    <p>
-      Process Creation के दौरान Operating System निम्न activities perform करता
-      है:
-    </p>
-    <ol>
-      <li>एक unique Process ID (PID) assign करना।</li>
-      <li>Process Control Block create और initialize करना।</li>
-      <li>Required memory और अन्य resources allocate करना।</li>
-      <li>Process की initial execution information set करना।</li>
-      <li>Process ready होने पर उसे appropriate scheduling queue में रखना।</li>
-    </ol>
-    <h3>Process Termination</h3>
-    <p>
-      Process Termination तब होता है जब process अपना task finish कर लेता है या
-      Operating System अथवा किसी अन्य authorized process द्वारा stop कर दिया
-      जाता है। Termination के बाद Operating System process द्वारा उपयोग किए गए
-      resources release करता है और आवश्यकता समाप्त होने पर उसकी process
-      information remove कर देता है।
-    </p>
-    <p>
-      Process अपना normal execution complete होने, unrecoverable error आने या
-      explicitly terminate किए जाने के कारण समाप्त हो सकता है।
-    </p>
-    <h3>Parent and Child Processes</h3>
-    <p>
-      Parent Process वह process है जो दूसरा process create करता है। नए बने
-      process को Child Process कहते हैं। एक parent एक या अधिक child processes
-      create कर सकता है, जिससे process hierarchy बनती है।
-    </p>
-    <ul>
-      <li>प्रत्येक process की पहचान उसकी अपनी Process ID से होती है।</li>
-      <li>
-        Operating System और creation method के अनुसार child process कोई अलग
-        program execute कर सकता है या related task continue कर सकता है।
-      </li>
-      <li>
-        Parent Process, child process के complete होने की प्रतीक्षा कर सकता है।
-      </li>
-      <li>
-        Operating System के अनुसार parent और child processes कुछ resources share
-        कर सकते हैं या अलग-अलग resources use कर सकते हैं।
-      </li>
-    </ul>
-    <h3>Process Creation and Termination Diagram</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Process Relationship</th>
-        <th>विवरण</th>
-      </tr>
-      <tr>
-        <td>Parent Process P1</td>
-        <td>The existing process that creates a new process.</td>
-      </tr>
-      <tr>
-        <td>Creation Operation ↓</td>
-        <td>The Operating System creates and initializes the child process.</td>
-      </tr>
-      <tr>
-        <td>Child Process P2</td>
-        <td>
-          The newly created process executes independently or as part of the
-          parent's work.
-        </td>
-      </tr>
-      <tr>
-        <td>Termination / Exit</td>
-        <td>
-          When P2 completes or is terminated, the Operating System performs
-          cleanup and releases its resources.
-        </td>
-      </tr>
-    </table>
-    <h2>Interprocess Communication (IPC)</h2>
-    <h3>Definition of IPC</h3>
-    <p>
-      Interprocess Communication (IPC), Operating System द्वारा provide किए गए
-      mechanisms का set है, जो processes को data exchange करने और अपनी
-      activities coordinate करने की सुविधा देता है। जब processes को information
-      share करनी हो या किसी task को पूरा करने के लिए साथ काम करना हो, तब IPC
-      उपयोगी होता है।
-    </p>
-    <h3>Need for Interprocess Communication</h3>
-    <ul>
-      <li>
-        <strong>Information Sharing:</strong> Processes को data exchange करने या
-        common information access करने की आवश्यकता हो सकती है।
-      </li>
-      <li>
-        <strong>Computation Speedup:</strong> एक बड़े task को छोटे tasks में
-        divide किया जा सकता है, जो concurrently execute होकर results exchange
-        करते हैं।
-      </li>
-      <li>
-        <strong>Modularity:</strong> System को अलग-अलग processes के रूप में
-        design किया जा सकता है, जहाँ प्रत्येक process किसी particular function
-        के लिए responsible होता है।
-      </li>
-      <li>
-        <strong>Convenience:</strong> Users कई related applications या processes
-        run कर सकते हैं, जिन्हें अपना work coordinate करना होता है।
-      </li>
-      <li>
-        <strong>Coordination:</strong> Conflicts से बचने और correct results
-        maintain करने के लिए processes को अपनी actions synchronize करनी पड़ सकती
-        हैं।
-      </li>
-    </ul>
-    <h3>IPC Models</h3>
-    <p>Two fundamental IPC models are Shared Memory and Message Passing.</p>
-    <h4>Shared Memory System</h4>
-    <p>
-      Shared Memory System में Operating System एक ऐसा memory area establish
-      करता है जिसे multiple cooperating processes access कर सकते हैं। Processes
-      इस common area में data read और write करके communicate करते हैं। जब
-      processes shared data को concurrently access करते हैं, तब Synchronization
-      mechanisms की आवश्यकता होती है।
-    </p>
-    <h4>Message-Passing System</h4>
-    <p>
-      Message-Passing System में processes, Operating System द्वारा provide की
-      गई facilities के माध्यम से messages send और receive करके communicate करते
-      हैं। Information exchange करने के लिए processes को same memory area share
-      करने की आवश्यकता नहीं होती है।
-    </p>
-    <h3>Difference Between Shared Memory and Message Passing</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Shared Memory</th>
-        <th>Message Passing</th>
-      </tr>
-      <tr>
-        <td>
-          Processes एक common memory area के माध्यम से communicate करते हैं।
-        </td>
-        <td>Processes messages send और receive करके communicate करते हैं।</td>
-      </tr>
-      <tr>
-        <td>Processes shared memory में data read और write करते हैं।</td>
-        <td>Processes Send और Receive operations use करते हैं।</td>
-      </tr>
-      <tr>
-        <td>
-          Shared area establish होने के बाद data exchange fast हो सकता है,
-          क्योंकि kernel के माध्यम से बार-बार message copying की आवश्यकता कम हो
-          सकती है।
-        </td>
-        <td>
-          Message exchange में सामान्यतः Operating System communication
-          mechanisms शामिल होते हैं और data copying की आवश्यकता हो सकती है।
-        </td>
-      </tr>
-      <tr>
-        <td>
-          Processes को Synchronization Tools का उपयोग करके shared data का access
-          coordinate करना होता है।
-        </td>
-        <td>
-          Communication operations अपने behavior के हिस्से के रूप में
-          synchronization provide कर सकते हैं।
-        </td>
-      </tr>
-      <tr>
-        <td>
-          यह same computer पर large amount of data exchange करने के लिए उपयोगी
-          होता है।
-        </td>
-        <td>
-          Mechanism के अनुसार यह same या different computers पर मौजूद processes
-          के बीच communication के लिए उपयोगी होता है।
-        </td>
-      </tr>
-    </table>
-    <h2>Shared Memory Systems</h2>
-    <h3>Definition of Shared Memory</h3>
-    <p>
-      Shared Memory एक IPC mechanism है जिसमें दो या अधिक processes memory के
-      same region को access करते हैं। Operating System shared memory region
-      create या map करता है और processes इसका उपयोग information exchange करने के
-      लिए करते हैं।
-    </p>
-    <h3>Working of Shared Memory</h3>
-    <ol>
-      <li>
-        एक process Operating System से shared memory region create या access
-        करने का request करता है।
-      </li>
-      <li>
-        Operating System यह region create करता है और required processes को इसे
-        अपने address spaces में attach या map करने की अनुमति देता है।
-      </li>
-      <li>एक process shared memory region में data write करता है।</li>
-      <li>दूसरा process उसी region से data read करता है।</li>
-      <li>
-        आवश्यकता पड़ने पर processes access control करने के लिए Mutex Locks या
-        Semaphores जैसे synchronization mechanisms use करते हैं।
-      </li>
-      <li>
-        Communication complete होने पर processes region को detach करते हैं और
-        Operating System के rules के अनुसार इसे release किया जा सकता है।
-      </li>
-    </ol>
-    <h3>Shared Memory Architecture</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Component</th>
-        <th>Role</th>
-      </tr>
-      <tr>
-        <td>Process A</td>
-        <td>Writes or reads data through its mapped shared memory area.</td>
-      </tr>
-      <tr>
-        <td>Shared Memory Region</td>
-        <td>A common memory area accessible to the cooperating processes.</td>
-      </tr>
-      <tr>
-        <td>Process B</td>
-        <td>Reads or writes data through its mapped shared memory area.</td>
-      </tr>
-      <tr>
-        <td>Synchronization Mechanism</td>
-        <td>
-          Coordinates access and prevents conflicting operations on shared data.
-        </td>
-      </tr>
-    </table>
-    <h3>Advantages and Disadvantages</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Advantages</th>
-        <th>Disadvantages</th>
-      </tr>
-      <tr>
-        <td>
-          Shared region establish होने के बाद data exchange बहुत fast हो सकता
-          है।
-        </td>
-        <td>
-          Processes को shared data का access carefully synchronize करना पड़ता
-          है।
-        </td>
-      </tr>
-      <tr>
-        <td>यह large amount of data exchange करने के लिए suitable है।</td>
-        <td>Programming और debugging अधिक complex हो सकती है।</td>
-      </tr>
-      <tr>
-        <td>यह processes के बीच बार-बार data copying को कम कर सकता है।</td>
-        <td>
-          एक process में error होने से अन्य processes द्वारा use किया जाने वाला
-          shared data प्रभावित हो सकता है।
-        </td>
-      </tr>
-      <tr>
-        <td>Multiple processes common information access कर सकते हैं।</td>
-        <td>
-          यह सामान्यतः उन processes के लिए design किया जाता है जो common memory
-          system access कर सकते हैं।
-        </td>
-      </tr>
-    </table>
-    <h2>Message-Passing Systems</h2>
-    <h3>Definition of Message Passing</h3>
-    <p>
-      Message Passing एक IPC mechanism है जिसमें processes messages send और
-      receive करके information exchange करते हैं। Operating System communication
-      operations provide करता है और processes के बीच messages के transfer को
-      manage करता है।
-    </p>
-    <h3>Communication Operations</h3>
-    <h4>Send Operation</h4>
-    <p>
-      Send operation का उपयोग process द्वारा दूसरे process या communication
-      mailbox तक message transmit करने के लिए किया जाता है। Message में
-      receiving process के लिए आवश्यक data, instructions या status information
-      हो सकती है।
-    </p>
-    <h4>Receive Operation</h4>
-    <p>
-      Receive operation का उपयोग process द्वारा दूसरे process या mailbox से
-      message प्राप्त करने के लिए किया जाता है। Communication method के अनुसार
-      receiving process message available होने तक wait कर सकता है या बिना wait
-      किए message check कर सकता है।
-    </p>
-    <h3>Types of Message Passing</h3>
-    <h4>Direct Communication</h4>
-    <p>
-      Direct Communication में sending और receiving processes एक-दूसरे का नाम
-      explicitly specify करते हैं। Message सीधे specified process को भेजा जाता
-      है और receiver उस process की पहचान करता है जिससे उसे message receive करना
-      है।
-    </p>
-    <p>
-      <strong>Example:</strong> Process P1 sends a message directly to Process
-      P2.
-    </p>
-    <h4>Indirect Communication</h4>
-    <p>
-      Indirect Communication में messages का exchange mailbox या port के माध्यम
-      से होता है। Sender mailbox में message रखता है और एक या अधिक authorized
-      receivers उस mailbox से messages प्राप्त करते हैं। Processes एक-दूसरे का
-      नाम directly specify करने के बजाय mailbox के माध्यम से communicate करते
-      हैं।
-    </p>
-    <p>
-      <strong>Example:</strong> Process P1 sends a message to Mailbox M, and
-      Process P2 receives it from Mailbox M.
-    </p>
-    <h3>Synchronization in Message Passing</h3>
-    <p>Message-passing operations blocking या non-blocking हो सकते हैं।</p>
-    <ul>
-      <li>
-        <strong>Blocking Send:</strong> Sending process तब तक wait करता है जब तक
-        message accept न हो जाए या required sending condition satisfy न हो जाए।
-      </li>
-      <li>
-        <strong>Non-Blocking Send:</strong> Send operation issue करने के बाद
-        sending process receiver द्वारा message accept किए जाने की प्रतीक्षा किए
-        बिना अपना execution continue करता है।
-      </li>
-      <li>
-        <strong>Blocking Receive:</strong> Receiving process message available
-        होने तक wait करता है।
-      </li>
-      <li>
-        <strong>Non-Blocking Receive:</strong> Receiving process message check
-        करता है और यदि message available नहीं है तो आगे continue करता है।
-      </li>
-    </ul>
-    <p>
-      कई contexts में Blocking operations को synchronous operations भी कहा जाता
-      है, जबकि non-blocking operations सामान्यतः asynchronous communication से
-      संबंधित होते हैं।
-    </p>
-    <h3>Buffering in Message Passing</h3>
-    <p>
-      Receive होने की प्रतीक्षा करते समय messages को अस्थायी रूप से एक queue में
-      store किया जा सकता है, जिसे Buffer कहते हैं। Message Buffering को
-      सामान्यतः तीन types में classify किया जाता है।
-    </p>
-    <ol>
-      <li>
-        <strong>Zero Capacity:</strong> Communication link में कोई waiting queue
-        नहीं होती। Sender को receiver के message receive करने के लिए ready होने
-        तक wait करना पड़ता है। इस arrangement को Rendezvous भी कहा जाता है।
-      </li>
-      <li>
-        <strong>Bounded Capacity:</strong> Communication link में fixed और
-        limited capacity वाली queue होती है। Space available होने पर sender
-        continue कर सकता है, लेकिन buffer full होने पर उसे wait करना पड़ सकता
-        है।
-      </li>
-      <li>
-        <strong>Unbounded Capacity:</strong> इस model में communication link की
-        queue में wait करने वाले messages की संख्या पर कोई practical limit नहीं
-        मानी जाती। इस model के अंतर्गत full queue के कारण sender को wait नहीं
-        करना पड़ता।
-      </li>
-    </ol>
-    <h3>Advantages and Disadvantages</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Advantages</th>
-        <th>Disadvantages</th>
-      </tr>
-      <tr>
-        <td>Processes memory share किए बिना communicate कर सकते हैं।</td>
-        <td>Message transfer में extra overhead शामिल हो सकता है।</td>
-      </tr>
-      <tr>
-        <td>
-          यह suitable communication systems के माध्यम से different computers पर
-          मौजूद processes के बीच communication support करता है।
-        </td>
-        <td>
-          Large messages transfer करने के लिए additional time और resources की
-          आवश्यकता हो सकती है।
-        </td>
-      </tr>
-      <tr>
-        <td>
-          Operating System controlled communication facilities provide कर सकता
-          है।
-        </td>
-        <td>
-          Message size, buffering और synchronization को manage करना आवश्यक होता
-          है।
-        </td>
-      </tr>
-      <tr>
-        <td>
-          यह communicating processes के बीच clear separation provide कर सकता है।
-        </td>
-        <td>
-          कुछ situations में communication, shared memory के direct access की
-          तुलना में slower हो सकता है।
-        </td>
-      </tr>
-    </table>
-    <h2>CPU Scheduler</h2>
-    <h3>Definition of CPU Scheduler</h3>
-    <p>
-      CPU Scheduler Operating System का वह component है जो Ready Queue से एक
-      process select करके उसे CPU allocate करता है। इसे Short-Term Scheduler भी
-      कहा जाता है।
-    </p>
-    <h3>Role of CPU Scheduler</h3>
-    <ul>
-      <li>
-        यह Ready Queue से execute करने के लिए next process select करता है।
-      </li>
-      <li>यह selected CPU Scheduling Algorithm apply करता है।</li>
-      <li>यह multiple processes के बीच CPU time share करने में मदद करता है।</li>
-      <li>
-        जब scheduling policy running process को interrupt करने की अनुमति देती
-        है, तब यह preemption support करता है।
-      </li>
-      <li>
-        इसका उद्देश्य CPU Utilization, Throughput और Response Time improve करना
-        है।
-      </li>
-    </ul>
-    <h3>CPU Scheduling Working</h3>
-    <ol>
-      <li>
-        Execute होने के लिए ready processes को Ready Queue में रखा जाता है।
-      </li>
-      <li>
-        CPU Scheduler scheduling algorithm के अनुसार एक process select करता है।
-      </li>
-      <li>Dispatcher selected process को CPU का control देता है।</li>
-      <li>
-        Process तब तक execute होता है जब तक वह finish न हो जाए, किसी event के
-        लिए block न हो या preempt न कर दिया जाए।
-      </li>
-      <li>
-        यदि process अभी भी execute होने के योग्य है, तो वह Ready Queue में वापस
-        जा सकता है; अन्यथा वह appropriate waiting या terminated state में चला
-        जाता है।
-      </li>
-      <li>
-        CPU available होने या scheduling event होने पर scheduler दूसरा ready
-        process select करता है।
-      </li>
-    </ol>
-    <h3>CPU Scheduling Diagram</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Step</th>
-        <th>CPU Scheduling Flow</th>
-      </tr>
-      <tr>
-        <td>1</td>
-        <td>Processes enter the Ready Queue.</td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td>CPU Scheduler selects one ready process.</td>
-      </tr>
-      <tr>
-        <td>3</td>
-        <td>Dispatcher assigns the CPU to the selected process.</td>
-      </tr>
-      <tr>
-        <td>4</td>
-        <td>Process executes on the CPU.</td>
-      </tr>
-      <tr>
-        <td>5</td>
-        <td>Process completes, waits for I/O, or is preempted.</td>
-      </tr>
-      <tr>
-        <td>6</td>
-        <td>The next scheduling decision is made.</td>
-      </tr>
-    </table>
-    <h2>Scheduling Criteria</h2>
-    <p>
-      Scheduling Criteria वे measurements हैं जिनका उपयोग CPU Scheduling
-      Algorithm की performance evaluate करने के लिए किया जाता है। एक अच्छा
-      scheduling algorithm CPU का efficiently उपयोग करने और processes को
-      acceptable service देने का प्रयास करता है।
-    </p>
-    <h3>CPU Utilization</h3>
-    <p>
-      CPU Utilization उस time का percentage है जिसमें CPU useful work करने में
-      busy रहता है। Scheduling Algorithm का सामान्य उद्देश्य CPU Utilization को
-      maximize करना होता है।
-    </p>
-    <h3>Throughput</h3>
-    <p>
-      Throughput, per unit time में complete होने वाले processes की संख्या है।
-      Higher Throughput का अर्थ है कि system दिए गए समय में अधिक processes
-      complete करता है।
-    </p>
-    <h3>Turnaround Time</h3>
-    <p>
-      Turnaround Time वह total time है जो process को arrival या submission से
-      लेकर completion तक लगता है। इसमें Waiting Time, CPU Execution Time और I/O
-      operations में लगा time शामिल होता है।
-    </p>
-    <p>
-      <strong>Formula:</strong> Turnaround Time = Completion Time − Arrival Time
-    </p>
-    <h3>Waiting Time</h3>
-    <p>
-      Waiting Time वह total time है जो process CPU allocation के लिए Ready Queue
-      में wait करते हुए बिताता है। इसमें CPU पर execution या I/O operations की
-      प्रतीक्षा में बिताया गया time शामिल नहीं होता है।
-    </p>
-    <p>
-      <strong>Formula:</strong> Waiting Time = Turnaround Time − CPU Burst Time
-    </p>
-    <p>
-      यह formula उन basic single-CPU scheduling examples में use होता है जिनमें
-      process का एक CPU burst होता है।
-    </p>
-    <h3>Response Time</h3>
-    <p>
-      Response Time, process के arrival और पहली बार CPU मिलने या first response
-      मिलने के बीच का time होता है। Interactive systems में shorter response
-      time important होता है, क्योंकि users को feedback जल्दी मिलता है।
-    </p>
-    <p>
-      <strong>Formula:</strong> Response Time = First CPU Start Time − Arrival
-      Time
-    </p>
-    <h3>Scheduling Criteria Comparison</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Criteria</th>
-        <th>अर्थ</th>
-        <th>सामान्य उद्देश्य</th>
-      </tr>
-      <tr>
-        <td>CPU Utilization</td>
-        <td>Percentage of time the CPU remains busy.</td>
-        <td>Maximize</td>
-      </tr>
-      <tr>
-        <td>Throughput</td>
-        <td>Number of processes completed per unit time.</td>
-        <td>Maximize</td>
-      </tr>
-      <tr>
-        <td>Turnaround Time</td>
-        <td>Total time from process arrival to completion.</td>
-        <td>Minimize</td>
-      </tr>
-      <tr>
-        <td>Waiting Time</td>
-        <td>Total time spent waiting in the Ready Queue.</td>
-        <td>Minimize</td>
-      </tr>
-      <tr>
-        <td>Response Time</td>
-        <td>
-          Time until the process first receives CPU service or a first response.
-        </td>
-        <td>Minimize</td>
-      </tr>
-    </table>
-    <h2>Scheduling Algorithms</h2>
-    <h3>Introduction to Scheduling Algorithms</h3>
-    <p>
-      CPU Scheduling Algorithm एक method है जिसका उपयोग Operating System यह
-      decide करने के लिए करता है कि next किस ready process को CPU मिलना चाहिए।
-      अलग-अलग algorithms arrival order, CPU burst length, priority या Time
-      Quantum जैसे अलग rules use करते हैं।
-    </p>
-    <h3>Types of Scheduling Algorithms</h3>
-    <p>
-      CPU Scheduling Algorithms को broadly Preemptive और Non-Preemptive
-      Scheduling में classify किया जा सकता है।
-    </p>
-    <h3>Preemptive Scheduling</h3>
-    <p>
-      Preemptive Scheduling में Operating System running process को interrupt
-      करके CPU किसी दूसरे process को allocate कर सकता है। ऐसा Time Quantum
-      समाप्त होने पर या higher-priority process ready होने पर हो सकता है।
-    </p>
-    <h3>Non-Preemptive Scheduling</h3>
-    <p>
-      Non-Preemptive Scheduling में process को CPU allocate होने के बाद वह अपना
-      CPU burst complete होने या waiting state में जाने तक run करता रहता है।
-      Normal scheduling के दौरान Operating System उससे जबरदस्ती CPU वापस नहीं
-      लेता है।
-    </p>
-    <h3>Difference Between Preemptive and Non-Preemptive Scheduling</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Management (Principles and Brief Concept) - Hindi</title>
+</head>
+<body>
+  
+<h1>Process Management (Principles and Brief Concept)</h1>
+
+  
+<h2>Process Concept</h2>
+
+  <p>Process, execution में चल रहा एक program होता है। Program, storage device में stored instructions का एक passive set होता है, जबकि Process एक active entity है जिसे CPU execute कर रहा होता है। जब किसी program को memory में load करके run किया जाता है, तो वह Process बन जाता है।</p>
+  <p>अपने tasks को पूरा करने के लिए Process को CPU time, memory, files और input/output devices जैसे resources की आवश्यकता होती है। Operating System इन resources को manage करता है और processes के execution को control करता है।</p>
+
+  
+<h3>Program और Process</h3>
+
+  <p>Program instructions का एक collection होता है, जिसे किसी विशेष task को perform करने के लिए बनाया जाता है। जब तक इसे execute नहीं किया जाता, तब तक यह कोई कार्य नहीं करता। Process किसी ऐसे program का instance होता है जो वर्तमान में execute हो रहा होता है। एक ही program कई processes create कर सकता है।</p>
+  <ul>
+    <li><strong>Program:</strong> A passive entity containing instructions.</li>
+    <li><strong>Process:</strong> An active entity with a current execution state and allocated resources.</li>
+  </ul>
+
+  
+<h3>Process के Components</h3>
+
+  <p>एक Process में सामान्यतः memory के निम्नलिखित sections होते हैं:</p>
+  <ul>
+    <li><strong>Text Section:</strong> Program की executable instructions contain करता है।</li>
+    <li><strong>Data Section:</strong> Global और static variables contain करता है।</li>
+    <li><strong>Heap:</strong> Execution के दौरान dynamically allocate की गई memory contain करता है।</li>
+    <li><strong>Stack:</strong> Function parameters, local variables और return addresses जैसे temporary data store करता है।</li>
+  </ul>
+
+  
+<h3>Process Execution</h3>
+
+  <p>Execution के दौरान Process अलग-अलग states से होकर गुजरता है। Operating System उसकी current state, allocated resources और execution information का record रखता है। कोई Process execute कर सकता है, किसी event का wait कर सकता है या CPU का उपयोग करने के लिए ready हो सकता है।</p>
+
+  
+<h2>Process State</h2>
+
+  <p>Process State किसी विशेष समय पर Process की current condition को दर्शाती है। अपने life cycle के दौरान Process, अपने execution और resource requirements के अनुसार अलग-अलग states के बीच move करता है।</p>
+
+  
+<h3>Basic Process States</h3>
+
+  <ul>
+    <li><strong>New:</strong> Operating System द्वारा Process create किया जा रहा होता है।</li>
+    <li><strong>Ready:</strong> Process execute होने के लिए तैयार होता है और CPU allocation की प्रतीक्षा करता है।</li>
+    <li><strong>Running:</strong> Process की instructions वर्तमान में CPU द्वारा execute की जा रही होती हैं।</li>
+    <li><strong>Waiting or Blocked:</strong> Process किसी event, जैसे input/output operation complete होने, की प्रतीक्षा कर रहा होता है।</li>
+    <li><strong>Terminated:</strong> Process अपना execution complete कर चुका होता है या उसे stop कर दिया गया होता है।</li>
+  </ul>
+
+  
+<h3>Process States के बीच Transitions</h3>
+
+  <p>जब कोई विशेष event होता है, तो Process अपनी state change करता है। सामान्य state transitions निम्नलिखित हैं:</p>
+  <ul>
+    <li><strong>New to Ready:</strong> Operating System नए बने Process को Ready Queue में admit करता है।</li>
+    <li><strong>Ready to Running:</strong> CPU Scheduler, execution के लिए Process select करता है।</li>
+    <li><strong>Running to Waiting:</strong> Process input/output operation request करता है या किसी event का wait करता है।</li>
+    <li><strong>Waiting to Ready:</strong> Required event या input/output operation complete हो जाता है।</li>
+    <li><strong>Running to Ready:</strong> किसी दूसरे Process को CPU उपयोग करने देने के लिए Process interrupt या preempt किया जाता है।</li>
+    <li><strong>Running to Terminated:</strong> Process अपना execution finish कर लेता है।</li>
+  </ul>
+
+  
+<h3>Extended Process States</h3>
+
+  <p>कुछ Operating Systems उन processes को manage करने के लिए additional states का उपयोग करते हैं जिन्हें temporary रूप से main memory से बाहर move किया जाता है।</p>
+  <ul>
+    <li><strong>Ready Suspended:</strong> Process execute होने के लिए ready है, लेकिन उसे main memory से secondary storage में move कर दिया गया है।</li>
+    <li><strong>Blocked Suspended:</strong> Process किसी event का wait कर रहा है और उसे main memory से secondary storage में भी move कर दिया गया है।</li>
+  </ul>
+
+  
+<h2>Process Control Block (PCB)</h2>
+
+  <p>Process Control Block (PCB) एक data structure है, जिसे Operating System किसी Process की information store करने के लिए maintain करता है। इसे Process Descriptor भी कहा जाता है। Operating System, PCB का उपयोग processes को manage, schedule, suspend और resume करने के लिए करता है।</p>
+
+  
+<h3>PCB में Stored Information</h3>
+
+  <ul>
+    <li><strong>Process State:</strong> यह बताता है कि Process New, Ready, Running, Waiting या Terminated state में है।</li>
+    <li><strong>Process ID:</strong> Process को assign किया गया एक unique identification number।</li>
+    <li><strong>Program Counter:</strong> अगली execute होने वाली instruction का address store करता है।</li>
+    <li><strong>CPU Registers:</strong> Process से संबंधित CPU Registers की current values store करता है।</li>
+    <li><strong>CPU Scheduling Information:</strong> इसमें Scheduling Priority, Queue Pointers और अन्य scheduling parameters शामिल होते हैं।</li>
+    <li><strong>Memory Management Information:</strong> इसमें Process को allocate की गई memory की information होती है, जैसे Page Tables या Segment Tables।</li>
+    <li><strong>Accounting Information:</strong> इसमें CPU Usage, Time Limits, Process Ownership और अन्य resource-usage details शामिल होती हैं।</li>
+    <li><strong>Input/Output Status Information:</strong> इसमें allocated devices, open files और pending input/output operations की information होती है।</li>
+  </ul>
+
+  
+<h3>Importance of PCB</h3>
+
+  <p>PCB, Operating System को प्रत्येक Process की अलग-अलग information maintain करने में मदद करता है। यह Process Scheduling और Context Switching के लिए आवश्यक है, क्योंकि Operating System, PCB के माध्यम से Process की information save और restore करता है।</p>
+
+  
+<h2>Scheduling Queues</h2>
+
+  <p>Scheduling Queues, Operating System द्वारा maintain की जाने वाली processes की lists होती हैं। Processes को उनकी current state और आवश्यक resources के अनुसार अलग-अलग queues में रखा जाता है। ये queues, Operating System को Process Execution व्यवस्थित करने में मदद करती हैं।</p>
+
+  
+<h3>Job Queue</h3>
+
+  <p>Job Queue में वे सभी processes होती हैं जो system में आ चुकी हैं और execution के लिए admit किए जाने की प्रतीक्षा कर रही हैं। यह system में submit की गई processes को दर्शाती है।</p>
+
+  
+<h3>Ready Queue</h3>
+
+  <p>Ready Queue में वे processes होती हैं जो main memory में मौजूद हैं, execute होने के लिए ready हैं और CPU allocation की प्रतीक्षा कर रही हैं। CPU Scheduler इसी queue से Process select करता है।</p>
+
+  
+<h3>Device Queue</h3>
+
+  <p>Device Queue में वे processes होती हैं जो किसी विशेष input/output device या input/output operation के complete होने की प्रतीक्षा कर रही होती हैं। प्रत्येक device की अपनी queue हो सकती है।</p>
+
+  
+<h3>Movement of Processes Between Queues</h3>
+
+  <p>Execution के दौरान Process एक queue से दूसरी queue में move कर सकता है। उदाहरण के लिए, Ready Queue से select किया गया Process Running State में जा सकता है। यदि वह input/output request करता है, तो वह संबंधित Device Queue में wait करता है। Operation complete होने के बाद वह वापस Ready Queue में आ जाता है।</p>
+
+  
+<h2>Scheduler</h2>
+
+  <p>Scheduler, Operating System का एक component है जो Scheduling Queues से processes select करता है और निर्धारित करता है कि किन processes को admit, execute या temporary रूप से memory से remove किया जाना चाहिए। Scheduling, Operating System को multiple processes efficiently manage करने में मदद करती है।</p>
+
+  
+<h3>Job Scheduler</h3>
+
+  <p>Job Scheduler को Long-Term Scheduler भी कहा जाता है। यह Job Pool से processes select करके उन्हें execution के लिए main memory में load करता है। यह Degree of Multiprogramming को control करता है, अर्थात एक ही समय में memory में मौजूद processes की संख्या को।</p>
+  <ul>
+    <li>यह Job Queue से processes select करता है।</li>
+    <li>यह selected processes को main memory में admit करता है।</li>
+    <li>यह CPU-bound और I/O-bound processes के बीच उचित balance बनाए रखने में मदद करता है।</li>
+    <li>इसे सामान्यतः Short-Term Scheduler की तुलना में कम बार invoke किया जाता है।</li>
+  </ul>
+
+  
+<h3>Process Scheduler</h3>
+
+  <p>Process Scheduler term का उपयोग सामान्यतः Operating System के Process-Scheduling function को describe करने के लिए किया जाता है। यह Scheduling States और Queues के बीच processes के selection और movement को manage करता है। Context के अनुसार, यह term व्यापक रूप से processes की scheduling या execution के लिए Process select करने वाले scheduler को refer कर सकता है। CPU Scheduler वह specific component है जो CPU allocation के लिए Ready Process select करता है।</p>
+
+  
+<h3>CPU Scheduler</h3>
+
+  <p>CPU Scheduler को Short-Term Scheduler भी कहा जाता है। यह Ready Queue से एक Process select करके उसे CPU allocate करता है। इसकी मुख्य जिम्मेदारी यह तय करना है कि अगला कौन-सा Ready Process execute होगा।</p>
+  <ul>
+    <li>यह Ready Queue से Process select करता है।</li>
+    <li>यह selected Process को CPU allocate करता है।</li>
+    <li>इसे बहुत frequently invoke किया जाता है, जैसे जब कोई Process block, terminate या preempt होता है।</li>
+    <li>इसे अपने decisions जल्दी लेने होते हैं क्योंकि scheduling decisions frequently होते हैं।</li>
+  </ul>
+
+  
+<h3>Medium-Term Scheduler</h3>
+
+  <p>कुछ Operating Systems Medium-Term Scheduler का उपयोग processes को temporary रूप से main memory से remove करने और बाद में वापस लाने के लिए करते हैं। इस प्रक्रिया को Swapping कहा जाता है। यह memory usage और Degree of Multiprogramming को control करने में मदद करती है।</p>
+
+  
+<h2>Context Switch</h2>
+
+  <p>Context Switch वह process है जिसमें currently running Process की state save की जाती है और किसी दूसरे Process की state restore की जाती है, ताकि CPU एक Process से दूसरे Process पर execution switch कर सके।</p>
+
+  
+<h3>Context Switch में शामिल Steps</h3>
+
+  <ul>
+    <li>Operating System को ऐसा event मिलता है जिसके कारण Process change करना आवश्यक होता है, जैसे Interrupt या System Call।</li>
+    <li>Current Process की state, जिसमें Program Counter और CPU Registers शामिल हैं, उसके PCB में save की जाती है।</li>
+    <li>Scheduler execution के लिए दूसरा Process select करता है।</li>
+    <li>Selected Process की saved state उसके PCB से restore की जाती है।</li>
+    <li>CPU selected Process का execution फिर से शुरू करता है।</li>
+  </ul>
+
+  
+<h3>Context-Switching Overhead</h3>
+
+  <p>Context Switch के दौरान CPU किसी Process की application instructions execute करने के बजाय administrative work करता है। इस समय को Context-Switching Overhead कहा जाता है। बार-बार Context Switch होने से system performance कम हो सकती है।</p>
+
+  
+<h2>Operations on Processes</h2>
+
+  <p>Operating System, Process के life cycle के दौरान उसे manage करने के लिए अलग-अलग operations perform करता है। मुख्य operations में Process Creation और Process Termination शामिल हैं।</p>
+
+  
+<h3>Process Creation</h3>
+
+  <p>Execution के दौरान कोई Process दूसरा Process create कर सकता है। Process create करने वाले Process को Parent Process और नए बने Process को Child Process कहा जाता है। Operating System नए Process को Process ID assign करता है और उसके लिए PCB create करता है।</p>
+
+  
+<h4>Process Creation के Reasons</h4>
+
+  <ul>
+    <li>System Initialization.</li>
+    <li>User किसी application को start करता है।</li>
+    <li>Running Process किसी अलग task को perform करने के लिए Child Process create करता है।</li>
+    <li>Batch-Processing System कोई Job start करता है।</li>
+  </ul>
+
+  
+<h4>Resource Sharing During Process Creation</h4>
+
+  <p>Parent और Child Processes सभी resources share कर सकते हैं, कुछ resources share कर सकते हैं या उनके resources अलग-अलग हो सकते हैं। यह व्यवस्था Operating System और Process-Creation Mechanism पर निर्भर करती है।</p>
+
+  
+<h4>Execution of Parent and Child Processes</h4>
+
+  <p>Child Process create होने के बाद Parent और Child दोनों concurrently execute हो सकते हैं। कुछ स्थितियों में Parent, Child Process के finish होने तक wait करता है। Child Process अतिरिक्त processes भी create कर सकता है, जिससे Process Tree बनती है।</p>
+
+  
+<h3>Process Termination</h3>
+
+  <p>जब कोई Process अपना task पूरा कर लेता है या Operating System अथवा कोई अन्य authorized Process उसे stop कर देता है, तब Process Termination होती है। Operating System उस Process को allocate किए गए resources release करता है और आवश्यकता समाप्त होने पर उसकी process information remove कर देता है।</p>
+
+  
+<h4>Process Termination के Reasons</h4>
+
+  <ul>
+    <li><strong>Normal Completion:</strong> Process अपनी instructions successfully complete कर लेता है।</li>
+    <li><strong>Error Exit:</strong> Error के कारण Process terminate हो जाता है।</li>
+    <li><strong>Fatal Error:</strong> Process किसी serious error का सामना करता है, जैसे Illegal Memory Access।</li>
+    <li><strong>Termination by Another Process:</strong> कोई authorized Process या Operating System उसके termination की request करता है।</li>
+  </ul>
+
+  
+<h3>Parent and Child Process Termination</h3>
+
+  <p>कुछ Operating Systems, Parent Process को अपने Child Processes terminate करने की अनुमति देते हैं। Operating System के Process-Management rules के अनुसार, Parent के terminate होने के बाद भी Child Process execute करता रह सकता है।</p>
+
+  
+<h2>Interprocess Communication (IPC)</h2>
+
+  <p>Interprocess Communication (IPC) एक mechanism है जो processes को data exchange करने और अपनी activities coordinate करने की अनुमति देता है। जब processes को information share करनी हो, साथ मिलकर काम करना हो या किसी event के बारे में एक-दूसरे को notify करना हो, तब IPC की आवश्यकता होती है।</p>
+
+  
+<h3>Interprocess Communication की आवश्यकता</h3>
+
+  <ul>
+    <li><strong>Information Sharing:</strong> Processes data exchange कर सकती हैं और shared information access कर सकती हैं।</li>
+    <li><strong>Computation Speedup:</strong> किसी task को multiple cooperating processes के बीच divide किया जा सकता है।</li>
+    <li><strong>Modularity:</strong> System को अलग-अलग processes में divide किया जा सकता है, जिनमें प्रत्येक एक specific function perform करती है।</li>
+    <li><strong>Convenience:</strong> Users एक ही समय में multiple activities perform कर सकते हैं।</li>
+  </ul>
+
+  
+<h3>Interprocess Communication के Models</h3>
+
+  <p>IPC के दो सामान्य models Shared Memory और Message Passing हैं। दोनों models processes को communicate करने की अनुमति देते हैं, लेकिन information exchange करने के लिए अलग-अलग methods का उपयोग करते हैं।</p>
+
+  
+<h3>Shared Memory Systems</h3>
+
+  <p>Shared Memory System में दो या अधिक processes memory के एक common region को access करके communicate करती हैं। Operating System Shared Memory Area establish करता है और processes data exchange करने के लिए उस area से read तथा उसमें write करती हैं।</p>
+
+  
+<h4>Working of Shared Memory</h4>
+
+  <ul>
+    <li>Operating System एक Shared Memory Region create करता है।</li>
+    <li>इस region को cooperating processes के address spaces में map किया जाता है।</li>
+    <li>Processes shared region में data read और write करके communicate करती हैं।</li>
+    <li>Processes shared data के access को coordinate करने के लिए Synchronization Mechanisms का उपयोग करती हैं।</li>
+  </ul>
+
+  
+<h4>Shared Memory के Advantages</h4>
+
+  <ul>
+    <li>Shared Region establish होने के बाद यह fast communication की सुविधा देता है।</li>
+    <li>यह large amounts of data exchange करने के लिए suitable है।</li>
+    <li>यह Operating System के माध्यम से बार-बार data transfer करने के overhead को कम कर सकता है।</li>
+  </ul>
+
+  
+<h4>Shared Memory की Limitations</h4>
+
+  <ul>
+    <li>Processes को shared data के access को coordinate करना पड़ता है।</li>
+    <li>Incorrect Synchronization से Race Conditions या inconsistent data हो सकता है।</li>
+    <li>Shared data को design और manage करना complex हो सकता है।</li>
+  </ul>
+
+  
+<h3>Message-Passing Systems</h3>
+
+  <p>Message-Passing System में processes messages send और receive करके communicate करती हैं। Operating System ऐसे mechanisms provide करता है जिनसे एक Process दूसरे Process को information send कर सकता है, और इसके लिए दोनों को same memory area share करने की आवश्यकता नहीं होती।</p>
+
+  
+<h4>Message Passing के Basic Operations</h4>
+
+  <ul>
+    <li><strong>Send:</strong> एक Process दूसरे Process या Communication Endpoint को message send करता है।</li>
+    <li><strong>Receive:</strong> एक Process दूसरे Process या Communication Endpoint से message receive करता है।</li>
+  </ul>
+
+  
+<h4>Direct और Indirect Communication</h4>
+
+  <ul>
+    <li><strong>Direct Communication:</strong> Messages exchange करते समय Sender और Receiver एक-दूसरे की पहचान explicitly करते हैं।</li>
+    <li><strong>Indirect Communication:</strong> Messages, Mailboxes या Ports के माध्यम से exchange किए जाते हैं। Processes एक shared communication endpoint का उपयोग करके communicate करती हैं।</li>
+  </ul>
+
+  
+<h4>Message Passing में Synchronization</h4>
+
+  <p>Message-Passing Operations, Blocking या Non-Blocking हो सकती हैं। Blocking Send या Receive Operations में Process तब तक wait कर सकता है जब तक operation आवश्यक condition तक न पहुँच जाए। Non-Blocking Operations में Process operation complete होने की प्रतीक्षा किए बिना अपना execution जारी रखता है।</p>
+
+  
+<h4>Message Passing के Advantages</h4>
+
+  <ul>
+    <li>Processes को Address Space share करने की आवश्यकता नहीं होती।</li>
+    <li>यह Distributed Systems में अलग-अलग computers पर मौजूद processes के बीच communication support करता है।</li>
+    <li>यह information exchange करने के लिए एक structured method provide करता है।</li>
+  </ul>
+
+  
+<h4>Message Passing की Limitations</h4>
+
+  <ul>
+    <li>Message Transfer में Shared Memory के direct access की तुलना में अधिक overhead हो सकता है।</li>
+    <li>Processes को message delivery या reception के लिए wait करना पड़ सकता है।</li>
+    <li>Message Size और Communication Speed system द्वारा limited हो सकती है।</li>
+  </ul>
+
+  
+<h2>CPU Scheduler</h2>
+
+  <p>CPU Scheduler, Operating System का वह component है जो Ready Queue से एक Process choose करके उसे CPU allocate करता है। इसे Short-Term Scheduler भी कहा जाता है। इसका मुख्य उद्देश्य Scheduling Policy के अनुसार CPU Execution के लिए अगला Process select करना है।</p>
+
+  
+<h3>CPU Scheduler के Functions</h3>
+
+  <ul>
+    <li>Ready Queue से Process select करता है।</li>
+    <li>यह निर्धारित करता है कि अगला कौन-सा Ready Process execute होना चाहिए।</li>
+    <li>Selected Process को CPU control transfer करने के लिए Dispatcher के साथ काम करता है।</li>
+    <li>CPU-Scheduling Algorithms के implementation को support करता है।</li>
+  </ul>
+
+  
+<h3>CPU Scheduling Decisions कब हो सकते हैं</h3>
+
+  <p>जब कोई Process अपनी state change करता है, तब CPU Scheduling Decisions हो सकते हैं। ऐसी सामान्य स्थितियाँ हैं:</p>
+  <ul>
+    <li>Process Running से Waiting State में change होता है।</li>
+    <li>Process Running से Ready State में change होता है।</li>
+    <li>Process Waiting से Ready State में change होता है।</li>
+    <li>Process terminate हो जाता है।</li>
+  </ul>
+
+  
+<h3>Dispatcher</h3>
+
+  <p>Dispatcher, Operating System का वह module है जो CPU Scheduler द्वारा select किए गए Process को CPU का control देता है। इसके कार्यों में Context Switch perform करना, आवश्यकता पड़ने पर User Mode में switch करना और selected Process के उचित location पर जाना शामिल है, ताकि वह अपना execution resume कर सके।</p>
+
+  
+<h4>Dispatch Latency</h4>
+
+  <p>Dispatch Latency वह समय है जो Dispatcher को एक Process रोककर दूसरे Process को run करवाने में लगता है। कम Dispatch Latency बेहतर होती है क्योंकि इससे processes switch करने में होने वाली delay कम होती है।</p>
+
+  
+<h2>Scheduling Criteria</h2>
+
+  <p>Scheduling Criteria वे measures हैं जिनका उपयोग CPU-Scheduling Algorithms को evaluate और compare करने के लिए किया जाता है। एक अच्छा Scheduling Algorithm, processes को उचित performance और response देते हुए CPU का efficiently उपयोग करने का प्रयास करता है।</p>
+
+  
+<h3>CPU Utilization</h3>
+
+  <p>CPU Utilization उस समय का percentage है जिसके दौरान CPU processes execute करने में busy रहता है। Scheduling Algorithm का सामान्य उद्देश्य CPU Utilization को maximize करना होता है।</p>
+
+  
+<h3>Throughput</h3>
+
+  <p>Throughput, प्रति unit time में complete होने वाली processes की संख्या है। अधिक Throughput सामान्यतः यह दर्शाता है कि system अधिक work complete कर रहा है।</p>
+
+  
+<h3>Turnaround Time</h3>
+
+  <p>Turnaround Time, Process के submit होने से लेकर complete होने तक लिया गया total time है। इसमें Waiting Time, CPU Execution Time और system में बिताया गया अन्य समय शामिल होता है।</p>
+
+  
+<h3>Waiting Time</h3>
+
+  <p>Waiting Time वह total time है जो Process CPU allocation के लिए Ready Queue में wait करते हुए बिताता है। Scheduling Algorithm का सामान्य उद्देश्य Waiting Time को minimize करना होता है।</p>
+
+  
+<h3>Response Time</h3>
+
+  <p>Response Time, request submit करने और first response मिलने के बीच का समय है। यह विशेष रूप से Interactive Systems में महत्वपूर्ण होता है।</p>
+
+  
+<h3>Fairness</h3>
+
+  <p>Fairness का अर्थ है कि processes को CPU उपयोग करने का उचित अवसर मिले। एक fair Scheduling Algorithm को indefinite postponement से बचना चाहिए, जिसे Starvation भी कहा जाता है।</p>
+
+  
+<h2>Scheduling Algorithms</h2>
+
+  <p>Scheduling Algorithm वह method है जिसका उपयोग Operating System यह तय करने के लिए करता है कि Ready Queue में मौजूद processes को किस क्रम में CPU time दिया जाएगा। अलग-अलग algorithms अगला Process select करने के लिए अलग-अलग rules का उपयोग करते हैं। Algorithm का चुनाव CPU Utilization, Throughput, Waiting Time, Turnaround Time और Response Time को प्रभावित करता है।</p>
+
+  
+<h3>Preemptive and Non-Preemptive Scheduling</h3>
+
+  <p>CPU-Scheduling Algorithms को सामान्यतः Preemptive और Non-Preemptive Scheduling में classify किया जाता है। यह classification इस बात पर निर्भर करती है कि Operating System किसी Running Process से CPU वापस ले सकता है या नहीं।</p>
+
+  
+<h4>Preemptive Scheduling</h4>
+
+  <p>Preemptive Scheduling में Operating System किसी Running Process को interrupt करके CPU किसी दूसरे Process को allocate कर सकता है। ऐसा तब हो सकता है जब higher-priority Process ready हो जाए या time slice समाप्त हो जाए।</p>
+  <ul>
+    <li>यह Interactive Systems के लिए बेहतर Responsiveness प्रदान करता है।</li>
+    <li>यह Operating System को Higher-Priority Processes के प्रति response देने की अनुमति देता है।</li>
+    <li>इससे अधिक Context Switches और उनसे संबंधित overhead हो सकता है।</li>
+    <li>जब processes data share करती हैं, तब इसमें careful Synchronization आवश्यक होता है।</li>
+  </ul>
+
+  
+<h4>Non-Preemptive Scheduling</h4>
+
+  <p>Non-Preemptive Scheduling में एक बार किसी Process को CPU allocate हो जाने पर वह तब तक run करता है जब तक terminate न हो जाए या Waiting State में न चला जाए। Normal Scheduling के दौरान Operating System उससे जबरदस्ती CPU वापस नहीं लेता।</p>
+  <ul>
+    <li>इसे implement करना आसान होता है।</li>
+    <li>इसमें सामान्यतः कम Context Switches होते हैं।</li>
+    <li>एक लंबे समय तक run होने वाला Process अन्य processes को लंबे समय तक wait करवा सकता है।</li>
+    <li>यह Interactive Systems में खराब Response Time दे सकता है।</li>
+  </ul>
+
+  
+<h4>Difference Between Preemptive and Non-Preemptive Scheduling</h4>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Basis</th>
         <th>Preemptive Scheduling</th>
         <th>Non-Preemptive Scheduling</th>
       </tr>
+    </thead>
+    <tbody>
       <tr>
-        <td>The CPU can be taken away from a running process.</td>
-        <td>
-          The process keeps the CPU until it finishes its CPU burst or blocks.
-        </td>
+        <td>CPU Control</td>
+        <td>Operating System किसी Running Process से CPU वापस ले सकता है।</td>
+        <td>Process, terminate होने या Waiting State में जाने तक CPU अपने पास रखता है।</td>
       </tr>
       <tr>
-        <td>It can provide better response for interactive processes.</td>
-        <td>
-          A process may have to wait longer if a long CPU burst is running.
-        </td>
+        <td>Interruption</td>
+        <td>Running Process को interrupt किया जा सकता है।</td>
+        <td>Scheduler द्वारा Running Process को जबरदस्ती interrupt नहीं किया जाता।</td>
       </tr>
       <tr>
-        <td>It may require more context switches.</td>
-        <td>It generally causes fewer scheduling-related context switches.</td>
+        <td>Response Time</td>
+        <td>Interactive workloads के लिए सामान्यतः बेहतर।</td>
+        <td>जब कोई लंबा Process run कर रहा हो, तब अधिक हो सकता है।</td>
       </tr>
       <tr>
-        <td>It is useful in time-sharing and interactive systems.</td>
-        <td>
-          It is suitable for systems where simple execution order is acceptable.
-        </td>
+        <td>Context Switching</td>
+        <td>इसमें अधिक Context Switches हो सकते हैं।</td>
+        <td>इसमें सामान्यतः कम Context Switches होते हैं।</td>
       </tr>
       <tr>
-        <td>Examples include Round Robin and Shortest Remaining Time First.</td>
-        <td>Examples include FCFS and Non-Preemptive SJF.</td>
-      </tr>
-    </table>
-    <h2>First Come First Serve (FCFS)</h2>
-    <h3>Introduction to FCFS</h3>
-    <p>
-      First Come First Serve (FCFS) एक simple CPU Scheduling Algorithm है जिसमें
-      Ready Queue में सबसे पहले आने वाले process को सबसे पहले CPU allocate किया
-      जाता है। यह First In, First Out (FIFO) principle follow करता है।
-    </p>
-    <h3>Working Principle</h3>
-    <ul>
-      <li>
-        Processes को उनके arrival order के अनुसार Ready Queue में रखा जाता है।
-      </li>
-      <li>Queue के front पर मौजूद process सबसे पहले select किया जाता है।</li>
-      <li>
-        एक बार CPU मिलने के बाद process तब तक execute करता है जब तक उसका CPU
-        burst complete न हो जाए या वह किसी event के लिए block न हो जाए।
-      </li>
-      <li>इसके बाद queue में मौजूद next process select किया जाता है।</li>
-    </ul>
-    <h3>FCFS Scheduling Example</h3>
-    <p>
-      निम्न processes पर विचार करें। मान लें कि सभी processes time 0 पर arrive
-      होते हैं और दिए गए order में execute होते हैं।
-    </p>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Process</th>
-        <th>Arrival Time</th>
-        <th>Burst Time</th>
+        <td>Complexity</td>
+        <td>सामान्यतः अधिक complex।</td>
+        <td>सामान्यतः सरल।</td>
       </tr>
       <tr>
-        <td>P1</td>
-        <td>0</td>
-        <td>5</td>
+        <td>Examples</td>
+        <td>Round Robin और Preemptive Shortest Remaining Time First।</td>
+        <td>First Come First Serve और Non-Preemptive Shortest Job First।</td>
       </tr>
-      <tr>
-        <td>P2</td>
-        <td>0</td>
-        <td>3</td>
-      </tr>
-      <tr>
-        <td>P3</td>
-        <td>0</td>
-        <td>2</td>
-      </tr>
-    </table>
-    <p><strong>Execution Order:</strong> P1 → P2 → P3</p>
-    <h3>Gantt Chart</h3>
-    <table border="1" cellpadding="10" cellspacing="0">
-      <tr>
-        <th colspan="3">FCFS Gantt Chart</th>
-      </tr>
-      <tr>
-        <td align="center">P1</td>
-        <td align="center">P2</td>
-        <td align="center">P3</td>
-      </tr>
-      <tr>
-        <td align="center">0 – 5</td>
-        <td align="center">5 – 8</td>
-        <td align="center">8 – 10</td>
-      </tr>
-    </table>
-    <p><strong>Waiting Time:</strong></p>
-    <ul>
-      <li>P1 = 0 − 0 = 0</li>
-      <li>P2 = 5 − 0 = 5</li>
-      <li>P3 = 8 − 0 = 8</li>
-    </ul>
-    <p>
-      <strong>Average Waiting Time:</strong> (0 + 5 + 8) / 3 = 4.33 time units.
-    </p>
-    <h3>Advantages and Disadvantages</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Advantages</th>
-        <th>Disadvantages</th>
-      </tr>
-      <tr>
-        <td>इसे implement करना simple और easy है।</td>
-        <td>
-          एक long process के कारण short processes को लंबे समय तक wait करना पड़
-          सकता है।
-        </td>
-      </tr>
-      <tr>
-        <td>यह fair arrival-order rule follow करता है।</td>
-        <td>
-          इससे Convoy Effect हो सकता है, जिसमें कई short processes एक long
-          process के पीछे wait करते हैं।
-        </td>
-      </tr>
-      <tr>
-        <td>इसमें scheduling overhead कम होता है।</td>
-        <td>
-          यह कई interactive या time-sharing environments के लिए suitable नहीं
-          है।
-        </td>
-      </tr>
-    </table>
-    <h2>Shortest Job First (SJF)</h2>
-    <h3>Introduction to SJF</h3>
-    <p>
-      Shortest Job First (SJF) एक CPU Scheduling Algorithm है जो सबसे कम next
-      CPU burst वाले ready process को select करता है। जब required burst-time
-      information known हो या accurately estimate की गई हो, तब SJF अपनी
-      assumptions के अंतर्गत दिए गए processes के set के लिए minimum average
-      waiting time दे सकता है।
-    </p>
-    <h3>Working Principle</h3>
-    <ul>
-      <li>Scheduler ready processes के CPU burst times examine करता है।</li>
-      <li>सबसे shortest CPU burst वाला process select किया जाता है।</li>
-      <li>
-        Non-Preemptive SJF में selected process तब तक execute करता है जब तक उसका
-        CPU burst finish न हो जाए या वह block न हो जाए।
-      </li>
-      <li>
-        Preemptive SJF में कम remaining time वाला newly arrived process
-        currently running process को preempt कर सकता है।
-      </li>
-    </ul>
-    <h3>Types of SJF</h3>
-    <h4>Non-Preemptive SJF</h4>
-    <p>
-      Non-Preemptive SJF में जब भी CPU free होता है, सबसे shortest available CPU
-      burst वाला process select किया जाता है। Execution शुरू होने के बाद उसे कम
-      burst वाले दूसरे process द्वारा interrupt नहीं किया जाता है।
-    </p>
-    <h4>Preemptive SJF (Shortest Remaining Time First)</h4>
-    <p>
-      Preemptive SJF को Shortest Remaining Time First (SRTF) भी कहा जाता है।
-      Scheduler सबसे कम remaining CPU burst वाला process select करता है। यदि
-      currently running process की तुलना में कम remaining time वाला नया process
-      arrive होता है, तो current process preempt किया जा सकता है।
-    </p>
-    <h3>SJF Scheduling Example</h3>
-    <p>
-      निम्न processes पर विचार करें। सभी processes time 0 पर arrive होते हैं,
-      इसलिए सबसे shortest CPU burst पहले select किया जाता है। इस example में
-      Non-Preemptive SJF use किया गया है।
-    </p>
-    <table border="1" cellpadding="8" cellspacing="0">
+    </tbody>
+  </table>
+
+  
+<h3>First Come First Serve (FCFS)</h3>
+
+  <p>First Come First Serve (FCFS) एक Non-Preemptive CPU-Scheduling Algorithm है। इस algorithm में Ready Queue में सबसे पहले आने वाले Process को सबसे पहले CPU allocate किया जाता है। यह First In, First Out (FIFO) principle का पालन करता है।</p>
+
+  
+<h4>FCFS का Working</h4>
+
+  <ul>
+    <li>Processes arrival order में Ready Queue में enter करती हैं।</li>
+    <li>Queue के front में मौजूद Process को CPU मिलता है।</li>
+    <li>Process तब तक continue करता है जब तक वह terminate न हो जाए या Waiting State में न चला जाए।</li>
+    <li>इसके बाद Queue में अगला Process select किया जाता है।</li>
+  </ul>
+
+  
+<h4>Example of FCFS Scheduling</h4>
+
+  <p>निम्नलिखित processes पर विचार करें। मान लें कि सभी processes time 0 पर arrive होती हैं और इन्हें नीचे दिए गए क्रम में schedule किया जाता है।</p>
+  <table border="1">
+    <thead>
       <tr>
         <th>Process</th>
-        <th>Arrival Time</th>
         <th>Burst Time</th>
       </tr>
-      <tr>
-        <td>P1</td>
-        <td>0</td>
-        <td>6</td>
-      </tr>
-      <tr>
-        <td>P2</td>
-        <td>0</td>
-        <td>2</td>
-      </tr>
-      <tr>
-        <td>P3</td>
-        <td>0</td>
-        <td>8</td>
-      </tr>
-      <tr>
-        <td>P4</td>
-        <td>0</td>
-        <td>3</td>
-      </tr>
-    </table>
-    <p><strong>Execution Order:</strong> P2 → P4 → P1 → P3</p>
-    <h3>Gantt Chart</h3>
-    <table border="1" cellpadding="10" cellspacing="0">
-      <tr>
-        <th colspan="4">Non-Preemptive SJF Gantt Chart</th>
-      </tr>
-      <tr>
-        <td align="center">P2</td>
-        <td align="center">P4</td>
-        <td align="center">P1</td>
-        <td align="center">P3</td>
-      </tr>
-      <tr>
-        <td align="center">0 – 2</td>
-        <td align="center">2 – 5</td>
-        <td align="center">5 – 11</td>
-        <td align="center">11 – 19</td>
-      </tr>
-    </table>
-    <p><strong>Waiting Time:</strong></p>
-    <ul>
-      <li>P1 = 5 − 0 = 5</li>
-      <li>P2 = 0 − 0 = 0</li>
-      <li>P3 = 11 − 0 = 11</li>
-      <li>P4 = 2 − 0 = 2</li>
-    </ul>
-    <p>
-      <strong>Average Waiting Time:</strong> (5 + 0 + 11 + 2) / 4 = 4.5 time
-      units.
-    </p>
-    <h3>Advantages and Disadvantages</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Advantages</th>
-        <th>Disadvantages</th>
-      </tr>
-      <tr>
-        <td>यह low average waiting time provide कर सकता है।</td>
-        <td>Exact next CPU burst time पहले से जानना difficult हो सकता है।</td>
-      </tr>
-      <tr>
-        <td>Short processes को CPU service जल्दी मिलती है।</td>
-        <td>
-          यदि short processes लगातार arrive होते रहें, तो long processes
-          starvation का सामना कर सकते हैं।
-        </td>
-      </tr>
-      <tr>
-        <td>जब CPU burst estimates available हों, तब यह useful होता है।</td>
-        <td>Preemptive SJF के कारण additional context switches हो सकते हैं।</td>
-      </tr>
-    </table>
-    <h2>Round Robin (RR)</h2>
-    <h3>Introduction to Round Robin</h3>
-    <p>
-      Round Robin (RR) एक preemptive CPU Scheduling Algorithm है, जिसे मुख्य रूप
-      से time-sharing systems के लिए design किया गया है। प्रत्येक ready process
-      को एक fixed time interval के लिए CPU दिया जाता है, जिसे Time Quantum कहते
-      हैं। यदि process उस interval में complete नहीं होता, तो उसे preempt करके
-      Ready Queue के end में रखा जाता है।
-    </p>
-    <h3>Working Principle</h3>
-    <ol>
-      <li>Processes को circular Ready Queue में maintain किया जाता है।</li>
-      <li>Scheduler queue के front पर मौजूद process select करता है।</li>
-      <li>
-        Process को एक Time Quantum तक या उसके finish अथवा block होने तक CPU
-        मिलता है।
-      </li>
-      <li>
-        Quantum expire होने पर यदि process complete नहीं हुआ है, तो उसे queue के
-        end में move कर दिया जाता है।
-      </li>
-      <li>
-        Scheduler next ready process select करता है और cycle repeat करता है।
-      </li>
-    </ol>
-    <h3>Time Quantum</h3>
-    <p>
-      Time Quantum वह fixed maximum time है जिसके लिए Round Robin Scheduling में
-      एक process अपनी एक turn के दौरान CPU use कर सकता है।
-    </p>
-    <ul>
-      <li>
-        यदि Time Quantum बहुत बड़ा हो, तो Round Robin लगभग FCFS की तरह behave
-        करता है।
-      </li>
-      <li>
-        यदि Time Quantum बहुत छोटा हो, तो processes को CPU service अधिक
-        frequently मिलती है, लेकिन context-switching overhead बढ़ सकता है।
-      </li>
-      <li>
-        Suitable Time Quantum, Response Time और context-switching overhead के
-        बीच balance provide करता है।
-      </li>
-    </ul>
-    <h3>Round Robin Scheduling Example</h3>
-    <p>
-      तीन processes पर विचार करें जो time 0 पर arrive होते हैं। Time Quantum 2
-      time units है।
-    </p>
-    <table border="1" cellpadding="8" cellspacing="0">
+    </thead>
+    <tbody>
+      <tr><td>P1</td><td>5 ms</td></tr>
+      <tr><td>P2</td><td>3 ms</td></tr>
+      <tr><td>P3</td><td>2 ms</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Execution Order:</strong> P1 → P2 → P3</p>
+  <p><strong>Gantt Chart:</strong></p>
+  <pre>0        5       8      10
+|   P1   |  P2   |  P3  |</pre>
+  <p><strong>Waiting Time:</strong></p>
+  <ul>
+    <li>P1 = 0 ms</li>
+    <li>P2 = 5 ms</li>
+    <li>P3 = 8 ms</li>
+  </ul>
+  <p>Average Waiting Time = (0 + 5 + 8) / 3 = 4.33 ms.</p>
+
+  
+<h4>FCFS के Advantages</h4>
+
+  <ul>
+    <li>यह simple है और आसानी से समझा जा सकता है।</li>
+    <li>इसे FIFO Queue का उपयोग करके आसानी से implement किया जा सकता है।</li>
+    <li>Arrival Order के अनुसार यह fair है।</li>
+  </ul>
+
+  
+<h4>FCFS के Disadvantages</h4>
+
+  <ul>
+    <li>इससे Convoy Effect हो सकता है, जिसमें छोटे processes को लंबे Process के पीछे wait करना पड़ता है।</li>
+    <li>Average Waiting Time अधिक हो सकता है।</li>
+    <li>यह quick response की आवश्यकता वाले कई Interactive Systems के लिए suitable नहीं है।</li>
+  </ul>
+
+  
+<h3>Shortest Job First (SJF)</h3>
+
+  <p>Shortest Job First (SJF) एक CPU-Scheduling Algorithm है जो सबसे छोटे next CPU burst वाले Process को select करता है। इसके basic Non-Preemptive form में, एक बार Process execute होना शुरू हो जाए तो वह अपना CPU burst complete होने या input/output के लिए block होने तक execute करता रहता है।</p>
+
+  
+<h4>SJF Scheduling के प्रकार</h4>
+
+  <ul>
+    <li><strong>Non-Preemptive SJF:</strong> सबसे छोटे CPU Burst वाले Process को select किया जाता है। एक बार शुरू होने के बाद उसे किसी दूसरे Ready Process द्वारा interrupt नहीं किया जाता।</li>
+    <li><strong>Preemptive SJF:</strong> इसे Shortest Remaining Time First (SRTF) भी कहा जाता है। यदि कोई नया Process ऐसे CPU Burst के साथ arrive होता है जो Running Process के remaining time से कम है, तो Running Process को preempt किया जा सकता है।</li>
+  </ul>
+
+  
+<h4>Non-Preemptive SJF का Working</h4>
+
+  <ul>
+    <li>Operating System, Ready Queue में उपलब्ध processes को check करता है।</li>
+    <li>यह सबसे छोटे CPU Burst वाला Process select करता है।</li>
+    <li>Selected Process तब तक execute करता है जब तक उसका CPU Burst complete न हो जाए या वह block न हो जाए।</li>
+    <li>Scheduler अगला ऐसा Process select करता है जिसका available CPU Burst सबसे छोटा हो।</li>
+  </ul>
+
+  
+<h4>Example of SJF Scheduling</h4>
+
+  <p>निम्नलिखित processes पर विचार करें। मान लें कि सभी processes time 0 पर arrive होती हैं।</p>
+  <table border="1">
+    <thead>
       <tr>
         <th>Process</th>
-        <th>Arrival Time</th>
         <th>Burst Time</th>
       </tr>
+    </thead>
+    <tbody>
+      <tr><td>P1</td><td>6 ms</td></tr>
+      <tr><td>P2</td><td>2 ms</td></tr>
+      <tr><td>P3</td><td>4 ms</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Execution Order:</strong> P2 → P3 → P1</p>
+  <p><strong>Gantt Chart:</strong></p>
+  <pre>0      2        6          12
+|  P2  |   P3   |    P1    |</pre>
+  <p><strong>Waiting Time:</strong></p>
+  <ul>
+    <li>P2 = 0 ms</li>
+    <li>P3 = 2 ms</li>
+    <li>P1 = 6 ms</li>
+  </ul>
+  <p>Average Waiting Time = (0 + 2 + 6) / 3 = 2.67 ms.</p>
+
+  
+<h4>SJF के Advantages</h4>
+
+  <ul>
+    <li>जब CPU Burst Lengths ज्ञात हों और आवश्यक assumptions लागू हों, तब यह minimum average waiting time दे सकता है।</li>
+    <li>छोटे processes को जल्दी CPU service मिलती है।</li>
+    <li>यह कई छोटे processes वाले workloads में Throughput improve कर सकता है।</li>
+  </ul>
+
+  
+<h4>SJF के Disadvantages</h4>
+
+  <ul>
+    <li>Future CPU Burst Times को exact रूप से जानना सामान्यतः कठिन होता है।</li>
+    <li>यदि छोटे processes लगातार आते रहें, तो लंबे processes को Starvation का सामना करना पड़ सकता है।</li>
+    <li>जब Process Execution Times बहुत अधिक unpredictable हों, तब यह कम suitable होता है।</li>
+  </ul>
+
+  
+<h3>Round Robin (RR)</h3>
+
+  <p>Round Robin (RR) एक Preemptive CPU-Scheduling Algorithm है, जिसे मुख्य रूप से Time-Sharing Systems के लिए design किया गया है। प्रत्येक Process को CPU time की एक fixed मात्रा दी जाती है, जिसे Time Quantum या Time Slice कहा जाता है। यदि Process अपना Time Quantum पूरा होने तक finish नहीं होता, तो उसे preempt करके Ready Queue के अंत में भेज दिया जाता है।</p>
+
+  
+<h4>Round Robin का Working</h4>
+
+  <ul>
+    <li>Processes को Circular Ready Queue में maintain किया जाता है।</li>
+    <li>पहले Process को एक Time Quantum के लिए CPU मिलता है।</li>
+    <li>यदि Process complete हो जाता है, तो वह system से बाहर हो जाता है।</li>
+    <li>यदि वह complete नहीं होता, तो उसे preempt करके Ready Queue के अंत में रखा जाता है।</li>
+    <li>अगले Process को उसके Time Quantum के लिए CPU मिलता है।</li>
+    <li>यह cycle सभी processes के finish होने तक जारी रहता है।</li>
+  </ul>
+
+  
+<h4>Example of Round Robin Scheduling</h4>
+
+  <p>तीन processes पर विचार करें जो time 0 पर arrive होती हैं। उनके CPU Burst Times नीचे दिए गए हैं। मान लें कि Time Quantum 2 ms है।</p>
+  <table border="1">
+    <thead>
       <tr>
-        <td>P1</td>
-        <td>0</td>
-        <td>5</td>
+        <th>Process</th>
+        <th>Burst Time</th>
       </tr>
-      <tr>
-        <td>P2</td>
-        <td>0</td>
-        <td>4</td>
-      </tr>
-      <tr>
-        <td>P3</td>
-        <td>0</td>
-        <td>2</td>
-      </tr>
-    </table>
-    <p><strong>Time Quantum:</strong> 2 time units.</p>
-    <p><strong>Execution Sequence:</strong> P1 → P2 → P3 → P1 → P2 → P1</p>
-    <h3>Gantt Chart</h3>
-    <table border="1" cellpadding="10" cellspacing="0">
-      <tr>
-        <th colspan="6">Round Robin Gantt Chart</th>
-      </tr>
-      <tr>
-        <td align="center">P1</td>
-        <td align="center">P2</td>
-        <td align="center">P3</td>
-        <td align="center">P1</td>
-        <td align="center">P2</td>
-        <td align="center">P1</td>
-      </tr>
-      <tr>
-        <td align="center">0 – 2</td>
-        <td align="center">2 – 4</td>
-        <td align="center">4 – 6</td>
-        <td align="center">6 – 8</td>
-        <td align="center">8 – 10</td>
-        <td align="center">10 – 11</td>
-      </tr>
-    </table>
-    <p><strong>Completion Time:</strong> P1 = 11, P2 = 10, P3 = 6.</p>
-    <p>
-      <strong>Turnaround Time:</strong> P1 = 11, P2 = 10, P3 = 6, because all
-      processes arrive at time 0.
-    </p>
-    <p>
-      <strong>Waiting Time:</strong> P1 = 11 − 5 = 6; P2 = 10 − 4 = 6; P3 = 6 −
-      2 = 4.
-    </p>
-    <p>
-      <strong>Average Waiting Time:</strong> (6 + 6 + 4) / 3 = 5.33 time units.
-    </p>
-    <h3>Advantages and Disadvantages</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Advantages</th>
-        <th>Disadvantages</th>
-      </tr>
-      <tr>
-        <td>
-          यह ready processes को नियमित रूप से CPU use करने का अवसर देता है।
-        </td>
-        <td>बहुत छोटा Time Quantum कई context switches का कारण बन सकता है।</td>
-      </tr>
-      <tr>
-        <td>यह interactive और time-sharing systems के लिए suitable है।</td>
-        <td>
-          बहुत बड़ा Time Quantum इसके time-sharing benefit को कम कर देता है।
-        </td>
-      </tr>
-      <tr>
-        <td>
-          यह सामान्यतः एक single long process द्वारा लगातार CPU occupy करने के
-          कारण होने वाली indefinite waiting से बचाता है।
-        </td>
-        <td>
-          कुछ workloads में इसका average waiting time और turnaround time अन्य
-          algorithms से अधिक हो सकता है।
-        </td>
-      </tr>
-    </table>
-    <h2>Multiprocessor Scheduling</h2>
-    <h3>Definition of Multiprocessor Scheduling</h3>
-    <p>
-      Multiprocessor Scheduling वह process है जिसमें computer system के दो या
-      अधिक processors को tasks या processes assign किए जाते हैं। इसका उद्देश्य
-      work को effectively distribute करना, performance improve करना और available
-      processing units का efficient use करना है।
-    </p>
-    <h3>Types of Multiprocessor Systems</h3>
-    <h4>Asymmetric Multiprocessing</h4>
-    <p>
-      Asymmetric Multiprocessing (AMP) में processors की responsibilities
-      अलग-अलग होती हैं। एक processor, जिसे अक्सर Master Processor कहा जाता है,
-      scheduling और system activities control करता है, जबकि अन्य processors
-      assigned tasks perform करते हैं। यह approach responsibilities का clear
-      division provide करती है, लेकिन Master Processor पर additional workload
-      डाल सकती है।
-    </p>
-    <h4>Symmetric Multiprocessing</h4>
-    <p>
-      Symmetric Multiprocessing (SMP) में सभी processors को peers माना जाता है
-      और वे Operating System तथा user tasks perform कर सकते हैं। Processors
-      memory और अन्य system resources share कर सकते हैं तथा scheduling decisions
-      common या distributed scheduling mechanism द्वारा लिए जा सकते हैं।
-    </p>
-    <h3>Load Balancing</h3>
-    <p>
-      Load Balancing वह process है जिसमें available processors के बीच work
-      distribute किया जाता है, ताकि कोई processor unnecessarily overloaded न रहे
-      जबकि अन्य idle हों। यह overall processor utilization और system performance
-      improve करने में मदद करता है।
-    </p>
-    <p>
-      Load Balancing use करने वाले systems में workload को अधिक evenly
-      distribute करने के लिए processes या threads को processor queues के बीच
-      move किया जा सकता है।
-    </p>
-    <h3>Processor Affinity</h3>
-    <p>
-      Processor Affinity वह tendency या policy है जिसमें process को उसी
-      processor पर रखने का प्रयास किया जाता है जिस पर वह पहले execute हुआ था।
-      इससे performance improve हो सकती है, क्योंकि process द्वारा use किया गया
-      data और instructions उस processor की cache में रह सकते हैं।
-    </p>
-    <ul>
-      <li>
-        <strong>Soft Affinity:</strong> Operating System process को same
-        processor पर रखने का प्रयास करता है, लेकिन आवश्यकता पड़ने पर process को
-        move कर सकता है।
-      </li>
-      <li>
-        <strong>Hard Affinity:</strong> Process को केवल specified set of
-        processors पर run करने की अनुमति होती है।
-      </li>
-    </ul>
-    <h3>Advantages and Challenges</h3>
-    <table border="1" cellpadding="8" cellspacing="0">
-      <tr>
-        <th>Advantages</th>
-        <th>Challenges</th>
-      </tr>
-      <tr>
-        <td>
-          यह multiple processors का उपयोग करके system throughput बढ़ा सकता है।
-        </td>
-        <td>Processors के बीच work scheduling करना अधिक complex होता है।</td>
-      </tr>
-      <tr>
-        <td>
-          जब tasks parallel run कर सकते हैं, तब यह execution time कम कर सकता है।
-        </td>
-        <td>
-          कुछ tasks को efficiently parallel work में divide नहीं किया जा सकता।
-        </td>
-      </tr>
-      <tr>
-        <td>
-          यह Load Balancing के माध्यम से processor utilization improve कर सकता
-          है।
-        </td>
-        <td>
-          Processors के बीच processes move करने से cache performance प्रभावित हो
-          सकती है।
-        </td>
-      </tr>
-      <tr>
-        <td>यह system की अधिक capacity support कर सकता है।</td>
-        <td>
-          Processors को shared memory और अन्य resources का access coordinate
-          करना होता है।
-        </td>
-      </tr>
-    </table>
-    <h2>Process Synchronization</h2>
-    <h3>Definition of Process Synchronization</h3>
-    <p>
-      Process Synchronization, multiple processes या threads का coordination है
-      जो data या resources share करते हैं। यह ensure करता है कि उनके operations
-      controlled manner में हों, ताकि shared information consistent रहे और
-      program results correct हों।
-    </p>
-    <h3>Need for Synchronization</h3>
-    <ul>
-      <li>
-        यह shared data access करते समय processes को एक-दूसरे के काम में
-        interfere करने से रोकता है।
-      </li>
-      <li>
-        जब multiple processes same resource update करते हैं, तब यह data
-        consistency maintain करने में मदद करता है।
-      </li>
-      <li>यह related operations perform होने के order को control करता है।</li>
-      <li>
-        यह unpredictable execution timing के कारण होने वाली errors से बचने में
-        मदद करता है।
-      </li>
-      <li>यह concurrent processes के बीच safe cooperation support करता है।</li>
-    </ul>
-    <h3>Race Condition</h3>
-    <p>
-      Race Condition तब होती है जब multiple processes या threads shared data को
-      concurrently access करते हैं और final result उनके execution के order या
-      timing पर depend करता है। यदि access properly control न किया जाए, तो
-      shared data incorrect या inconsistent हो सकता है।
-    </p>
-    <p>
-      <strong>Example:</strong> मान लें कि दो processes same bank balance read
-      करते हैं और किसी के result write करने से पहले दोनों update calculate कर
-      लेते हैं। एक update दूसरे को overwrite कर सकता है, जिससे final balance
-      incorrect हो जाता है। Shared balance का access control करने के लिए
-      Synchronization आवश्यक है।
-    </p>
-    <h3>Critical Section Problem</h3>
-    <p>
-      Critical Section program का वह part है जिसमें process shared data या
-      resources access अथवा update करता है। Critical Section Problem का उद्देश्य
-      ऐसा protocol design करना है जो processes को safely अपनी critical sections
-      में enter करने दे और incorrect simultaneous access को रोके।
-    </p>
-    <p>
-      Shared data handle करते समय process सामान्यतः चार sections follow करता है:
-    </p>
-    <ol>
-      <li>
-        <strong>Entry Section:</strong> Process अपनी Critical Section में enter
-        करने की permission request करता है।
-      </li>
-      <li>
-        <strong>Critical Section:</strong> Process shared resource को access या
-        modify करता है।
-      </li>
-      <li>
-        <strong>Exit Section:</strong> Process permission release करता है, ताकि
-        दूसरा process enter कर सके।
-      </li>
-      <li>
-        <strong>Remainder Section:</strong> Process बाकी work perform करता है
-        जिसके लिए shared resource access करने की आवश्यकता नहीं होती है।
-      </li>
-    </ol>
-    <h3>Requirements of Critical Section Solution</h3>
-    <h4>Mutual Exclusion</h4>
-    <p>
-      Mutual Exclusion का अर्थ है कि किसी particular shared resource के लिए एक
-      समय में केवल एक process अपनी Critical Section execute कर सकता है। यदि एक
-      process अपनी Critical Section में है, तो अन्य processes उसी protected
-      section में enter नहीं कर सकते।
-    </p>
-    <h4>Progress</h4>
-    <p>
-      Progress का अर्थ है कि यदि कोई process अभी Critical Section execute नहीं
-      कर रहा है और कुछ processes enter करना चाहते हैं, तो next process का
-      selection indefinitely postpone नहीं होना चाहिए। इस decision में केवल वही
-      processes participate करें जो Critical Section में enter करना चाहते हैं।
-    </p>
-    <h4>Bounded Waiting</h4>
-    <p>
-      Bounded Waiting का अर्थ है कि किसी process द्वारा Critical Section में
-      entry request करने के बाद, उसकी request grant होने से पहले अन्य processes
-      कितनी बार अपनी Critical Sections में enter कर सकते हैं, इसकी एक limit होनी
-      चाहिए। यह requirement starvation को रोकने में मदद करती है।
-    </p>
-    <h3>Synchronization Tools</h3>
-    <h4>Mutex Locks</h4>
-    <p>
-      Mutex Lock एक synchronization tool है जिसका उपयोग Mutual Exclusion provide
-      करने के लिए किया जाता है। किसी process या thread को protected Critical
-      Section में enter करने से पहले lock acquire करना और section से बाहर आने के
-      बाद release करना होता है। Lock held होने पर अन्य processes या threads same
-      lock acquire नहीं कर सकते।
-    </p>
-    <ul>
-      <li>
-        <strong>Acquire:</strong> यदि lock available हो, तो उसे request करके
-        obtain करता है।
-      </li>
-      <li>
-        <strong>Release:</strong> Resource को unlock करता है, ताकि दूसरा process
-        या thread इसे acquire कर सके।
-      </li>
-    </ul>
-    <h4>Semaphores</h4>
-    <p>
-      Semaphore एक synchronization variable है जिसका उपयोग shared resources का
-      access control करने और processes coordinate करने के लिए किया जाता है। इसे
-      atomic operations के माध्यम से operate किया जाता है, जिन्हें सामान्यतः
-      Wait और Signal कहते हैं।
-    </p>
-    <ul>
-      <li>
-        <strong>Wait (P):</strong> Semaphore value को decrease करता है या
-        required resource available न होने पर process को block करता है।
-      </li>
-      <li>
-        <strong>Signal (V):</strong> Semaphore type और implementation के अनुसार
-        value increase करता है या waiting process को wake करता है।
-      </li>
-    </ul>
-    <p>Semaphores के दो common types हैं:</p>
-    <ul>
-      <li>
-        <strong>Binary Semaphore:</strong> इसकी दो logical states होती हैं और
-        इसका उपयोग सामान्यतः single shared resource का access control करने के
-        लिए किया जाता है।
-      </li>
-      <li>
-        <strong>Counting Semaphore:</strong> यह किसी resource के multiple
-        available instances को represent कर सकता है।
-      </li>
-    </ul>
-    <h4>Monitors</h4>
-    <p>
-      Monitor एक high-level synchronization construct है जो shared data, उस data
-      पर operations और synchronization rules को एक module में combine करता है।
-      एक समय में केवल एक process या thread monitor के अंदर execute कर सकता है।
-      Condition Variables का उपयोग process को तब तक wait कराने के लिए किया जा
-      सकता है जब तक required condition true न हो जाए।
-    </p>
-    <h3>Process Synchronization Examples</h3>
-    <p><strong>Example 1: Shared Counter</strong></p>
-    <p>
-      मान लें कि दो processes same shared counter update करते हैं। यदि दोनों
-      processes एक ही समय पर counter read करके अपनी updated values write करते
-      हैं, तो एक update lost हो सकता है। Mutex Lock ensure कर सकता है कि एक समय
-      में केवल एक process counter update करे।
-    </p>
-    <p><strong>Example 2: Printer Access</strong></p>
-    <p>
-      यदि कई processes को एक single printer use करना है, तो synchronization
-      mechanism access control कर सकता है, ताकि print jobs बिना conflicting
-      operations के handle हों।
-    </p>
-    <p><strong>Example 3: Producer-Consumer Coordination</strong></p>
-    <p>
-      Producer process shared buffer में items रखता है, जबकि Consumer Process
-      उसमें से items remove करता है। Semaphores या अन्य synchronization
-      mechanisms processes को coordinate कर सकते हैं, ताकि producer full buffer
-      में items add न करे और consumer empty buffer से items remove न करे।
-    </p>
-  </body>
+    </thead>
+    <tbody>
+      <tr><td>P1</td><td>5 ms</td></tr>
+      <tr><td>P2</td><td>3 ms</td></tr>
+      <tr><td>P3</td><td>1 ms</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Time Quantum:</strong> 2 ms</p>
+  <p><strong>Gantt Chart:</strong></p>
+  <pre>0      2      4      5      7      8      9
+|  P1  |  P2  |  P3  |  P1  |  P2  |  P1  |</pre>
+  <p><strong>Completion Times:</strong></p>
+  <ul>
+    <li>P1 = 9 ms</li>
+    <li>P2 = 8 ms</li>
+    <li>P3 = 5 ms</li>
+  </ul>
+  <p>क्योंकि सभी processes time 0 पर arrive होती हैं, इसलिए Turnaround Time = Completion Time।</p>
+  <p><strong>Waiting Time:</strong></p>
+  <ul>
+    <li>P1 = 9 − 5 = 4 ms</li>
+    <li>P2 = 8 − 3 = 5 ms</li>
+    <li>P3 = 5 − 1 = 4 ms</li>
+  </ul>
+  <p>Average Waiting Time = (4 + 5 + 4) / 3 = 4.33 ms.</p>
+
+  
+<h4>Time Quantum का महत्व</h4>
+
+  <p>Time Quantum, Round Robin Scheduling की performance को काफी प्रभावित करता है।</p>
+  <ul>
+    <li>यदि Time Quantum बहुत बड़ा हो, तो Round Robin लगभग FCFS की तरह behave करता है।</li>
+    <li>यदि Time Quantum बहुत छोटा हो, तो Context Switches की संख्या बढ़ जाती है और overhead अधिक हो सकता है।</li>
+    <li>उचित Time Quantum, Response Time और Context-Switching Overhead के बीच balance प्रदान करता है।</li>
+  </ul>
+
+  
+<h4>Round Robin के Advantages</h4>
+
+  <ul>
+    <li>यह Ready Processes को CPU Time का fair share देता है।</li>
+    <li>यह कई Time-Sharing Workloads के लिए अच्छा Response Time देता है।</li>
+    <li>यह किसी एक Process द्वारा लंबे समय तक बिना interruption CPU उपयोग करने की संभावना कम करता है।</li>
+  </ul>
+
+  
+<h4>Round Robin के Disadvantages</h4>
+
+  <ul>
+    <li>Performance, selected Time Quantum पर निर्भर करती है।</li>
+    <li>बहुत छोटा Time Quantum frequent Context Switches का कारण बनता है।</li>
+    <li>कुछ workloads में Average Waiting Time अधिक हो सकता है।</li>
+  </ul>
+
+  
+<h3>Multiprocessor Scheduling</h3>
+
+  <p>Multiprocessor Scheduling वह process है जिसमें computer system के multiple CPUs या processor cores को processes अथवा threads assign किए जाते हैं। इसका उद्देश्य उपलब्ध processing units का efficiently उपयोग करना और system performance improve करना है।</p>
+
+  
+<h4>Multiprocessor Systems के प्रकार</h4>
+
+  <ul>
+    <li><strong>Asymmetric Multiprocessing:</strong> एक Processor मुख्य Scheduling और System-Management Tasks perform करता है, जबकि अन्य processors को दिए गए tasks execute करते हैं।</li>
+    <li><strong>Symmetric Multiprocessing (SMP):</strong> प्रत्येक Processor Scheduling और Operating-System Tasks perform कर सकता है। Processors एक common Ready Queue या अलग-अलग queues का उपयोग कर सकते हैं।</li>
+  </ul>
+
+  
+<h4>Multiprocessor Scheduling के Approaches</h4>
+
+  <ul>
+    <li><strong>Load Sharing:</strong> Processors के बीच work distribute किया जाता है ताकि वे busy रहें और किसी एक Processor पर अधिक load न पड़े।</li>
+    <li><strong>Processor Affinity:</strong> किसी Process या Thread को preferably उसी Processor पर रखा जाता है ताकि उस Processor की Cache का effective उपयोग हो सके।</li>
+    <li><strong>Load Balancing:</strong> Workload को अधिक समान रूप से distribute करने के लिए system आवश्यकता पड़ने पर tasks को एक Processor से दूसरे Processor में move करता है।</li>
+  </ul>
+
+  
+<h4>Multiprocessor Scheduling के Advantages</h4>
+
+  <ul>
+    <li>यह overall processing capacity बढ़ा सकता है।</li>
+    <li>यह multiple processes या threads को parallel execute करने की अनुमति देता है।</li>
+    <li>यह Throughput और System Responsiveness improve कर सकता है।</li>
+  </ul>
+
+  
+<h4>Multiprocessor Scheduling की Challenges</h4>
+
+  <ul>
+    <li>Processors के बीच work efficiently distribute करना आवश्यक है।</li>
+    <li>Shared Data और Resources के लिए Synchronization आवश्यक है।</li>
+    <li>Tasks को एक Processor से दूसरे में move करने से Cache Performance प्रभावित हो सकती है।</li>
+    <li>Processors की संख्या बढ़ने पर Scheduling Decisions अधिक complex हो जाते हैं।</li>
+  </ul>
+
+  
+<h2>Process Synchronization</h2>
+
+  <p>Process Synchronization उन multiple processes का coordination है जो concurrently execute होती हैं और data या resources share करती हैं। यह सुनिश्चित करता है कि processes shared resources को controlled manner में access करें और shared data consistent बना रहे।</p>
+
+  
+<h3>Need for Process Synchronization</h3>
+
+  <p>जब multiple processes एक ही समय पर shared data access और modify करती हैं, तो उनके operations एक-दूसरे के कार्य में interfere कर सकते हैं। Execution का order control करने और incorrect results रोकने के लिए Synchronization आवश्यक है।</p>
+
+  
+<h3>Race Condition</h3>
+
+  <p>Race Condition तब होती है जब किसी program का result shared data access करने वाली concurrent processes के order या timing पर निर्भर करता है। यदि processes को properly coordinate नहीं किया जाता, तो shared data की final value incorrect या unpredictable हो सकती है।</p>
+
+  
+<h3>Critical Section</h3>
+
+  <p>Critical Section किसी program का वह भाग है जिसमें Process shared data या resources को access अथवा modify करता है। जब exclusive access आवश्यक हो, तब एक समय में केवल एक Process को संबंधित Critical Section execute करना चाहिए।</p>
+
+  
+<h4>Structure of a Process</h4>
+
+  <ul>
+    <li><strong>Entry Section:</strong> Process अपने Critical Section में enter करने की permission request करता है।</li>
+    <li><strong>Critical Section:</strong> Process shared data access या update करता है।</li>
+    <li><strong>Exit Section:</strong> Process permission या lock release करता है ताकि दूसरा Process enter कर सके।</li>
+    <li><strong>Remainder Section:</strong> Process ऐसा अन्य work perform करता है जिसके लिए shared resource access करने की आवश्यकता नहीं होती।</li>
+  </ul>
+
+  
+<h3>Requirements of a Critical-Section Solution</h3>
+
+  <ul>
+    <li><strong>Mutual Exclusion:</strong> किसी particular shared resource के लिए एक समय में केवल एक Process अपना Critical Section execute कर सकता है।</li>
+    <li><strong>Progress:</strong> यदि कोई Process Critical Section में नहीं है और कुछ processes enter करना चाहती हैं, तो अगले Process का selection अनिश्चित समय तक postpone नहीं होना चाहिए।</li>
+    <li><strong>Bounded Waiting:</strong> Critical Section में enter करने की request के बाद किसी Process को अनिश्चित समय तक wait नहीं करना चाहिए। उसकी request grant होने से पहले अन्य processes कितनी बार enter कर सकती हैं, इसकी एक limit होनी चाहिए।</li>
+  </ul>
+
+  
+<h3>Synchronization Tools</h3>
+
+  <ul>
+    <li><strong>Mutex Lock:</strong> Mutual-Exclusion Lock एक समय में केवल एक Process या Thread को protected Critical Section access करने की अनुमति देता है।</li>
+    <li><strong>Semaphore:</strong> एक Synchronization Variable जिसका उपयोग Wait और Signal कहलाने वाले operations के माध्यम से shared resources के access को control करने के लिए किया जाता है।</li>
+    <li><strong>Monitor:</strong> एक High-Level Synchronization Construct जो shared data और procedures को group करता है तथा उनके access को control करता है।</li>
+  </ul>
+
+  
+<h3>Importance of Process Synchronization</h3>
+
+  <ul>
+    <li>यह Race Conditions को रोकता है।</li>
+    <li>यह shared data को inconsistent updates से सुरक्षित रखता है।</li>
+    <li>यह cooperating processes के execution को coordinate करता है।</li>
+    <li>यह system resources की safe sharing को support करता है।</li>
+  </ul>
+</body>
 </html>

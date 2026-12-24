@@ -1,1421 +1,355 @@
-<!doctype html>
-<!doctype html>
+<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="hi">
-
 <head>
-       <meta charset="utf-8" />
-       <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-       <title>
-             Memory Management | Bk LearnX
-       </title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Memory Management</title>
 </head>
-
 <body>
-       <h1>Memory Management</h1>
-       <h2>Memory Management</h2>
-       <strong>Memory Management</strong> is an important function of an
-       operating system that controls and coordinates the use of main memory
-       (RAM). It keeps track of which parts of memory are being used, which parts
-       are free, and how memory is allocated to processes.
-       </p>
-       <p>
-              जब कोई program execute होता है, तो वह process बन जाता है और उसे अपने
-              instructions तथा data store करने के लिए memory की आवश्यकता होती है।
-              Operating System इस memory को manage करता है, ताकि multiple processes
-              efficiently और safely run कर सकें।
-       </p>
-       <h3>Need for Memory Management</h3>
-       <p>
-              Memory Management आवश्यक है क्योंकि main memory limited होती है और एक ही
-              समय पर multiple programs को इसकी आवश्यकता हो सकती है। यह Operating System
-              को available memory का सही उपयोग करने में सहायता करता है।
-       </p>
-       <ul>
-              <li>
-                     <strong>Efficient Memory Utilization:</strong> यह available RAM का
-                     प्रभावी उपयोग करता है और memory की बर्बादी कम करता है।
-              </li>
-              <li>
-                     <strong>Process Execution:</strong> यह execution के दौरान processes को
-                     आवश्यक memory space प्रदान करता है।
-              </li>
-              <li>
-                     <strong>Memory Protection:</strong> यह किसी process को बिना permission
-                     किसी दूसरी process की memory access करने से रोकता है।
-              </li>
-              <li>
-                     <strong>Process Sharing:</strong> आवश्यकता पड़ने पर यह processes को
-                     selected memory areas share करने की सुविधा देता है।
-              </li>
-              <li>
-                     <strong>Multiprogramming:</strong> यह memory में multiple processes रखने
-                     में सहायता करता है, जिससे CPU utilization बेहतर हो सकता है।
-              </li>
-              <li>
-                     <strong>Memory Allocation and Deallocation:</strong> यह आवश्यकता होने पर
-                     memory allocate करता है और आवश्यकता समाप्त होने पर उसे release कर देता
-                     है।
-              </li>
-       </ul>
-       <h3>1.3 Functions of Memory Management</h3>
-       <ol>
-              <li>
-                     <strong>Tracking Memory:</strong> Allocated और free memory areas का
-                     record रखता है।
-              </li>
-              <li>
-                     <strong>Memory Allocation:</strong> Processes और programs को memory
-                     space assign करता है।
-              </li>
-              <li>
-                     <strong>Memory Deallocation:</strong> Process के समाप्त होने या memory
-                     की आवश्यकता न रहने पर memory release करता है।
-              </li>
-              <li>
-                     <strong>Address Translation:</strong> CPU द्वारा generate किए गए logical
-                     addresses को main memory के physical addresses में convert करता है।
-              </li>
-              <li>
-                     <strong>Memory Protection:</strong> Memory access को control करता है और
-                     unauthorized access को रोकता है।
-              </li>
-              <li>
-                     <strong>Memory Sharing:</strong> Authorized processes को common code या
-                     data share करने की सुविधा देता है।
-              </li>
-              <li>
-                     <strong>Virtual Memory Support:</strong> ऐसी processes को execute करने
-                     की सुविधा देता है जो पूरी तरह physical memory में fit नहीं हो सकतीं।
-              </li>
-       </ol>
-       <h3>1.4 Role of Operating System in Memory Management</h3>
-       <p>
-              Operating System, processes और physical memory के बीच manager की तरह कार्य
-              करता है। यह decide करता है कि किस process को memory मिलेगी, कितनी memory
-              assign होगी और memory कब release की जाएगी।
-       </p>
-       <ul>
-              <li>Used और free memory की information maintain करता है।</li>
-              <li>Processes के लिए memory allocate और deallocate करता है।</li>
-              <li>Different processes के बीच protection प्रदान करता है।</li>
-              <li>
-                     MMU जैसे hardware की सहायता से address translation manage करता है।
-              </li>
-              <li>
-                     Paging, segmentation, swapping और virtual memory जैसी techniques को
-                     support करता है।
-              </li>
-       </ul>
-       <h2>2. Logical and Physical Address Space</h2>
-       <h3>2.1 Introduction to Address Space</h3>
-       <p>
-              Address memory में किसी particular byte या word की location को identify
-              करता है। Program execution के दौरान CPU, instructions और data access करने
-              के लिए addresses generate करता है। Memory-management system इन addresses
-              को interpret और translate करता है।
-       </p>
-       <h3>2.2 Logical Address</h3>
-       <p>
-              A <strong>Logical Address</strong>, also called a virtual address, is an
-              address generated by the CPU while a program is running. It is the address
-              seen by the process. A logical address must be translated into a physical
-              address before main memory can be accessed.
-       </p>
-       <h3>2.3 Physical Address</h3>
-       <p>
-              A <strong>Physical Address</strong> is the actual location in main memory
-              (RAM) where an instruction or data item is stored. The memory hardware
-              uses the physical address to access the required location.
-       </p>
-       <h3>2.4 Logical Address Space</h3>
-       <p>
-              <strong>Logical Address Space</strong> is the set of all logical addresses
-              generated by a program or process during its execution. Each process
-              normally works within its own logical address space.
-       </p>
-       <h3>2.5 Physical Address Space</h3>
-       <p>
-              <strong>Physical Address Space</strong> is the set of all physical
-              addresses available in the computer's main memory. It represents the
-              actual memory locations that can be accessed by the hardware.
-       </p>
-       <h3>2.6 Difference Between Logical and Physical Address</h3>
-       <table border="1">
-              <tr>
-                     <th>Logical Address</th>
-                     <th>Physical Address</th>
-              </tr>
-              <tr>
-                     <td>इसे CPU generate करता है.</td>
-                     <td>यह RAM की actual location को दर्शाता है।</td>
-              </tr>
-              <tr>
-                     <td>इसे virtual address भी कहा जाता है।</td>
-                     <td>इसे real address भी कहा जाता है।</td>
-              </tr>
-              <tr>
-                     <td>इसका उपयोग process execution के दौरान करती है।</td>
-                     <td>Memory hardware इसका उपयोग RAM access करने के लिए करता है।</td>
-              </tr>
-              <tr>
-                     <td>यह logical address space का हिस्सा होता है।</td>
-                     <td>यह physical address space का हिस्सा होता है।</td>
-              </tr>
-              <tr>
-                     <td>इसे physical address में translate किया जाता है।</td>
-                     <td>यह address translation के बाद प्राप्त होता है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            Different processes समान logical address values का उपयोग कर सकती हैं।
-                     </td>
-                     <td>
-                            प्रत्येक physical address, physical memory की एक particular location
-                            identify करता है।
-                     </td>
-              </tr>
-       </table>
-       <h3>2.7 Memory Management Unit (MMU)</h3>
-       <p>
-              The <strong>Memory Management Unit (MMU)</strong> is a hardware component
-              that performs address translation. It converts logical addresses generated
-              by the CPU into physical addresses used to access main memory.
-       </p>
-       <p>
-              MMU, memory protection और अन्य memory-management functions को भी support
-              कर सकता है। Address translation की exact method उपयोग की जा रही technique,
-              जैसे paging या segmentation, पर निर्भर करती है।
-       </p>
-       <pre>
-        CPU
-         |
-         | Logical Address
-         v
-   +-------------+
-   |     MMU     |
-   |  Address    |
-   | Translation |
-   +-------------+
-         |
-         | Physical Address
-         v
-   +-------------+
-   | Main Memory |
-   |    (RAM)    |
-   +-------------+
-</pre>
-       <h2>3. Swapping</h2>
-       <h3>3.1 Definition of Swapping</h3>
-       <p>
-              <strong>Swapping</strong> is a memory-management technique in which a
-              process is temporarily moved from main memory to secondary storage and
-              later brought back into main memory for execution. The area on secondary
-              storage used for this purpose is commonly called swap space or backing
-              store.
-       </p>
-       <h3>3.2 Working Principle of Swapping</h3>
-       <p>
-              जब main memory insufficient हो जाती है, तो Operating System ऐसी process
-              select कर सकता है जिसकी तत्काल आवश्यकता नहीं है और उसे RAM से secondary
-              storage में move कर सकता है। इससे RAM में दूसरी process के लिए free space
-              बनती है। जब हटाई गई process की दोबारा आवश्यकता होती है, तो उसे memory में
-              वापस लाया जाता है।
-       </p>
-       <ol>
-              <li>
-                     Operating System RAM से बाहर move करने के लिए एक process select करता है।
-              </li>
-              <li>
-                     Selected process को secondary storage के swap space में transfer किया
-                     जाता है।
-              </li>
-              <li>उस process द्वारा उपयोग की जा रही memory available हो जाती है।</li>
-              <li>Free memory में दूसरी process load की जा सकती है।</li>
-              <li>आवश्यकता पड़ने पर suspended process को RAM में वापस लाया जाता है।</li>
-       </ol>
-       <h3>3.3 Swap In and Swap Out</h3>
-       <ul>
-              <li>
-                     <strong>Swap Out:</strong> किसी process को main memory से secondary
-                     storage में move करने की प्रक्रिया Swap Out कहलाती है।
-              </li>
-              <li>
-                     <strong>Swap In:</strong> किसी process को secondary storage से वापस main
-                     memory में लाने की प्रक्रिया Swap In कहलाती है।
-              </li>
-       </ul>
-       <h3>3.4 Swapping Diagram</h3>
-       <pre>
-              MAIN MEMORY (RAM)
-          +-----------------------+
-          |       Process P1      |
-          +-----------------------+
-          |       Process P2      |
-          +-----------------------+
-                    |
-                    | Swap Out
-                    v
-          +-----------------------+
-          |       SWAP SPACE      |
-          |   Process P2 Stored  |
-          +-----------------------+
-                    |
-                    | Swap In
-                    v
-              MAIN MEMORY (RAM)
-          +-----------------------+
-          |       Process P1      |
-          +-----------------------+
-          |       Process P2      |
-          +-----------------------+
-</pre>
-       <h3>3.5 Advantages and Disadvantages of Swapping</h3>
-       <table border="1">
-              <tr>
-                     <th>Advantages</th>
-                     <th>Disadvantages</th>
-              </tr>
-              <tr>
-                     <td>
-                            यह RAM में एक समय पर fit होने वाली संख्या से अधिक processes को manage
-                            करने देता है।
-                     </td>
-                     <td>
-                            Processes को RAM और secondary storage के बीच move करने में समय लगता
-                            है।
-                     </td>
-              </tr>
-              <tr>
-                     <td>यह active processes के लिए memory availability बेहतर करता है।</td>
-                     <td>अत्यधिक swapping से system performance कम हो सकती है।</td>
-              </tr>
-              <tr>
-                     <td>यह multiprogramming को support करता है।</td>
-                     <td>इसके लिए secondary storage में पर्याप्त swap space आवश्यक है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            यह system को temporary memory pressure handle करने में सहायता कर सकता
-                            है।
-                     </td>
-                     <td>
-                            वापस लाते समय processes को relocation या address-management support की
-                            आवश्यकता हो सकती है।
-                     </td>
-              </tr>
-       </table>
-       <h2>4. Memory Allocation</h2>
-       <h3>4.1 Definition of Memory Allocation</h3>
-       <p>
-              <strong>Memory Allocation</strong> is the process of assigning available
-              memory space to programs or processes so that they can execute. The
-              operating system decides how memory is divided and which memory area is
-              assigned to each process.
-       </p>
-       <h3>4.2 Types of Memory Allocation</h3>
-       <h4>1. Contiguous Memory Allocation</h4>
-       <p>
-              In <strong>Contiguous Memory Allocation</strong>, each process is
-              allocated one continuous block of physical memory. All memory locations
-              assigned to that process are adjacent to one another.
-       </p>
-       <h4>2. Non-Contiguous Memory Allocation</h4>
-       <p>
-              In <strong>Non-Contiguous Memory Allocation</strong>, a process is divided
-              into parts and these parts can be stored in different locations of
-              physical memory. Paging and segmentation are common memory-management
-              techniques that support non-contiguous allocation.
-       </p>
-       <h3>4.3 Memory Allocation Strategies</h3>
-       <p>
-              Variable-partition memory allocation में Operating System किसी process के
-              लिए free memory block select करने हेतु अलग-अलग strategies का उपयोग कर सकता
-              है।
-       </p>
-       <h4>1. First Fit</h4>
-       <p>
-              <strong>First Fit</strong> allocates the first free memory block that is
-              large enough to satisfy the process's memory requirement. The search
-              begins from the start of the free-memory list or from the position where
-              the previous search ended, depending on the implementation.
-       </p>
-       <h4>2. Best Fit</h4>
-       <p>
-              <strong>Best Fit</strong> selects the smallest free memory block that is
-              large enough for the process. It aims to leave the smallest leftover space
-              in the selected block, but finding the best block may require searching
-              many or all free blocks.
-       </p>
-       <h4>3. Worst Fit</h4>
-       <p>
-              <strong>Worst Fit</strong> selects the largest available free memory
-              block. The intention is to leave a relatively large remaining block after
-              allocation, although this strategy may use large blocks inefficiently.
-       </p>
-       <h3>4.4 Memory Allocation Diagram</h3>
-       <pre>
-          FREE MEMORY BLOCKS
-       +---------+  +----------+  +---------+
-       |  100 KB |  |  300 KB  |  |  500 KB |
-       +---------+  +----------+  +---------+
-                         |
-                         | Process needs 250 KB
-                         v
-                  Selected free block
-                  +------------------+
-                  |   Process 250 KB |
-                  +------------------+
-                  |   Free 50 KB     |
-                  +------------------+
-
-     First Fit  : First suitable block
-     Best Fit   : Smallest suitable block
-     Worst Fit  : Largest available block
-</pre>
-       <h2>5. Contiguous Memory Allocation</h2>
-       <h3>5.1 Definition of Contiguous Memory Allocation</h3>
-       <p>
-              <strong>Contiguous Memory Allocation</strong> is a memory-management
-              method in which each process is stored in a single continuous section of
-              main memory. The operating system allocates a memory block large enough to
-              hold the process.
-       </p>
-       <h3>5.2 Working Principle</h3>
-       <p>
-              Contiguous allocation में memory को partitions में divide किया जाता है।
-              किसी process को एक partition में load किया जाता है और उसके instructions
-              तथा data adjacent memory locations में store होते हैं। Operating System
-              allocated partitions और available memory areas का record रखता है।
-       </p>
-       <p>
-              कई systems में base register, process का starting physical address store
-              करता है, जबकि limit register उसकी allowed address range का size store करता
-              है। ये registers relocation और memory protection प्रदान करने में सहायता कर
-              सकते हैं।
-       </p>
-       <h3>5.3 Types of Contiguous Memory Allocation</h3>
-       <h4>1. Fixed Partitioning</h4>
-       <p>
-              In <strong>Fixed Partitioning</strong>, main memory is divided into a
-              fixed number of partitions before processes are loaded. Each partition can
-              hold one process at a time. Partition sizes may be equal or unequal.
-       </p>
-       <h4>2. Variable Partitioning</h4>
-       <p>
-              In <strong>Variable Partitioning</strong>, partitions are created
-              dynamically according to the memory requirements of processes. The size of
-              each partition depends on the size of the process being loaded.
-       </p>
-       <h3>5.4 Advantages and Disadvantages</h3>
-       <table border="1">
-              <tr>
-                     <th>Advantages</th>
-                     <th>Disadvantages</th>
-              </tr>
-              <tr>
-                     <td>इसे समझना और implement करना comparatively आसान है।</td>
-                     <td>इसमें fragmentation हो सकती है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            Base और limit registers की सहायता से address translation अपेक्षाकृत
-                            simple हो सकती है।
-                     </td>
-                     <td>Process को एक continuous free memory block में fit होना चाहिए।</td>
-              </tr>
-              <tr>
-                     <td>
-                            Partition information का उपयोग करके memory allocation और protection
-                            manage की जा सकती है।
-                     </td>
-                     <td>पर्याप्त बड़ा free block खोजना कठिन हो सकता है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            कुछ अधिक complex techniques की तुलना में इसका management overhead कम
-                            होता है।
-                     </td>
-                     <td>कुछ situations में memory utilization inefficient हो सकता है।</td>
-              </tr>
-       </table>
-       <h2>6. Fixed and Variable Partitioning</h2>
-       <h3>6.1 Fixed Partitioning</h3>
-       <h4>Definition</h4>
-       <p>
-              <strong>Fixed Partitioning</strong> is a memory-allocation technique in
-              which main memory is divided into a predetermined number of partitions.
-              Each partition can contain only one process at a time.
-       </p>
-       <h4>Working Principle</h4>
-       <ol>
-              <li>
-                     System setup या initialization के दौरान main memory को fixed-size
-                     partitions में divide किया जाता है।
-              </li>
-              <li>
-                     जब कोई process आती है, तो Operating System उसे रखने के लिए पर्याप्त बड़े
-                     free partition को search करता है।
-              </li>
-              <li>Process को selected partition में load किया जाता है।</li>
-              <li>
-                     Process समाप्त होने पर उसका partition दूसरी process के लिए free हो जाता
-                     है।
-              </li>
-       </ol>
-       <h4>Memory Allocation</h4>
-       <pre>
-             MAIN MEMORY
-       +----------------------+
-       | Operating System     |
-       +----------------------+
-       | Partition 1          |
-       | Process P1           |
-       +----------------------+
-       | Partition 2          |
-       | Process P2           |
-       +----------------------+
-       | Partition 3          |
-       | Free                 |
-       +----------------------+
-       | Partition 4          |
-       | Process P3           |
-       +----------------------+
-</pre>
-       <h4>Advantages and Disadvantages</h4>
-       <table border="1">
-              <tr>
-                     <th>Advantages</th>
-                     <th>Disadvantages</th>
-              </tr>
-              <tr>
-                     <td>इसे implement करना simple है।</td>
-                     <td>इससे internal fragmentation हो सकती है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            Partition boundaries fixed होती हैं और manage करना आसान होता है।
-                     </td>
-                     <td>
-                            Memory में processes की संख्या, partitions की संख्या से limited होती
-                            है।
-                     </td>
-              </tr>
-              <tr>
-                     <td>
-                            Suitable free partition available होने पर allocation अपेक्षाकृत जल्दी
-                            हो जाता है।
-                     </td>
-                     <td>सबसे बड़े partition से बड़ी process load नहीं की जा सकती।</td>
-              </tr>
-       </table>
-       <h3>6.2 Variable Partitioning</h3>
-       <h4>Definition</h4>
-       <p>
-              <strong>Variable Partitioning</strong> is a memory-allocation technique in
-              which partitions are created dynamically according to the memory
-              requirements of processes. The partition size is not fixed in advance.
-       </p>
-       <h4>Working Principle</h4>
-       <ol>
-              <li>
-                     शुरुआत में user processes के लिए memory का एक बड़ा area available होता
-                     है।
-              </li>
-              <li>
-                     जब कोई process आती है, तो Operating System उसके लिए पर्याप्त बड़ा free
-                     block खोजता है।
-              </li>
-              <li>Process को आवश्यक मात्रा में memory allocate की जाती है।</li>
-              <li>Remaining space एक free block के रूप में available रहती है।</li>
-              <li>
-                     Process समाप्त होने पर उसकी memory release कर दी जाती है और उसे adjacent
-                     free blocks के साथ combine किया जा सकता है।
-              </li>
-       </ol>
-       <h4>Memory Allocation</h4>
-       <pre>
-             MAIN MEMORY
-       +----------------------+
-       | Operating System     |
-       +----------------------+
-       | Process P1           |
-       |      100 KB          |
-       +----------------------+
-       | Process P2           |
-       |      250 KB          |
-       +----------------------+
-       | Free Space           |
-       |      150 KB          |
-       +----------------------+
-       | Process P3           |
-       |      200 KB          |
-       +----------------------+
-</pre>
-       <h4>Advantages and Disadvantages</h4>
-       <table border="1">
-              <tr>
-                     <th>Advantages</th>
-                     <th>Disadvantages</th>
-              </tr>
-              <tr>
-                     <td>Partitions, process requirements के अनुसार create किए जाते हैं।</td>
-                     <td>इससे external fragmentation हो सकती है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            यह fixed partitioning की तुलना में memory का अधिक flexible उपयोग कर
-                            सकता है।
-                     </td>
-                     <td>
-                            Suitable free block खोजने के लिए allocation strategies की आवश्यकता
-                            होती है।
-                     </td>
-              </tr>
-              <tr>
-                     <td>यह fixed partition-size की limitation से बचाता है।</td>
-                     <td>
-                            Scattered free spaces को combine करने के लिए compaction की आवश्यकता हो
-                            सकती है।
-                     </td>
-              </tr>
-       </table>
-       <h3>6.3 Difference Between Fixed and Variable Partitioning</h3>
-       <table border="1">
-              <tr>
-                     <th>Fixed Partitioning</th>
-                     <th>Variable Partitioning</th>
-              </tr>
-              <tr>
-                     <td>Memory को fixed number of partitions में divide किया जाता है।</td>
-                     <td>Partitions dynamically create किए जाते हैं।</td>
-              </tr>
-              <tr>
-                     <td>Partition sizes पहले से decide किए जाते हैं।</td>
-                     <td>Partition sizes, process requirements पर depend करते हैं।</td>
-              </tr>
-              <tr>
-                     <td>एक process एक partition occupy करती है।</td>
-                     <td>एक process dynamically created memory block occupy करती है।</td>
-              </tr>
-              <tr>
-                     <td>इससे internal fragmentation हो सकती है।</td>
-                     <td>इससे external fragmentation हो सकती है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            Memory में processes की संख्या, partitions की संख्या से limited होती
-                            है।
-                     </td>
-                     <td>
-                            Processes की संख्या available memory और process sizes पर depend करती
-                            है।
-                     </td>
-              </tr>
-              <tr>
-                     <td>Management comparatively simple होता है।</td>
-                     <td>Management comparatively अधिक complex होता है।</td>
-              </tr>
-       </table>
-       <h2>7. Fragmentation and Compaction</h2>
-       <h3>7.1 Definition of Fragmentation</h3>
-       <p>
-              <strong>Fragmentation</strong> is a condition in which memory is wasted or
-              becomes divided into small pieces that cannot be used efficiently. It can
-              reduce the effective use of available memory.
-       </p>
-       <h3>7.2 Types of Fragmentation</h3>
-       <ul>
-              <li>
-                     <strong>Internal Fragmentation:</strong> Allocated memory block के अंदर
-                     waste हुई memory space।
-              </li>
-              <li>
-                     <strong>External Fragmentation:</strong> Free memory space allocated
-                     blocks के बाहर मौजूद होती है, लेकिन छोटे non-contiguous holes में बँटी
-                     होती है।
-              </li>
-       </ul>
-       <h3>7.3 Internal Fragmentation</h3>
-       <p>
-              <strong>Internal Fragmentation</strong> occurs when a process is allocated
-              a memory block larger than the memory it actually needs. The unused space
-              inside the allocated block is wasted and cannot be allocated separately to
-              another process.
-       </p>
-       <p>
-              <strong>Example:</strong> यदि किसी process को 18 KB memory की आवश्यकता है,
-              लेकिन उसे 25 KB का fixed partition मिलता है, तो उस partition के अंदर 7 KB
-              unused रह जाती है। यह 7 KB Internal Fragmentation कहलाती है।
-       </p>
-       <pre>
-       Allocated Partition: 25 KB
-       +-------------------------+
-       | Process uses 18 KB      |
-       +-------------------------+
-       | Unused space: 7 KB      |
-       +-------------------------+
-              Internal
-            Fragmentation
-</pre>
-       <h3>7.4 External Fragmentation</h3>
-       <p>
-              <strong>External Fragmentation</strong> occurs when free memory is
-              available in several small blocks between allocated memory areas. The
-              total free memory may be sufficient for a process, but there may be no
-              single continuous block large enough to hold it.
-       </p>
-       <p>
-              <strong>Example:</strong> किसी system में 10 KB, 15 KB और 20 KB के तीन
-              free blocks हो सकते हैं। Total free memory 45 KB है, लेकिन 30 KB की
-              आवश्यकता वाली process को allocate नहीं किया जा सकता यदि उसे एक continuous
-              block चाहिए।
-       </p>
-       <pre>
-       +----------------------+
-       | Process P1            |
-       +----------------------+
-       | Free 10 KB            |
-       +----------------------+
-       | Process P2            |
-       +----------------------+
-       | Free 15 KB            |
-       +----------------------+
-       | Process P3            |
-       +----------------------+
-       | Free 20 KB            |
-       +----------------------+
-
-       Total Free Memory = 45 KB
-       Largest Free Block = 20 KB
-</pre>
-       <h3>7.5 Difference Between Internal and External Fragmentation</h3>
-       <table border="1">
-              <tr>
-                     <th>Internal Fragmentation</th>
-                     <th>External Fragmentation</th>
-              </tr>
-              <tr>
-                     <td>Wasted space, allocated block के अंदर होती है।</td>
-                     <td>Free space, allocated blocks के बीच होती है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            यह सामान्यतः fixed-size allocation units या partitions में होती है।
-                     </td>
-                     <td>यह सामान्यतः variable-size contiguous allocation में होती है।</td>
-              </tr>
-              <tr>
-                     <td>Allocated block, actual requirement से बड़ा होता है।</td>
-                     <td>
-                            Total free memory पर्याप्त हो सकती है, लेकिन वह scattered होती है।
-                     </td>
-              </tr>
-              <tr>
-                     <td>
-                            Allocation-unit का size कम करने से इस प्रकार की wastage कम हो सकती है।
-                     </td>
-                     <td>
-                            Relocation संभव होने पर compaction scattered free spaces को combine कर
-                            सकता है।
-                     </td>
-              </tr>
-       </table>
-       <h3>7.6 Compaction</h3>
-       <h4>Definition of Compaction</h4>
-       <p>
-              <strong>Compaction</strong> is a memory-management technique in which
-              processes are relocated so that scattered free memory spaces are combined
-              into one large continuous free block. It is mainly used to reduce external
-              fragmentation.
-       </p>
-       <h4>Working Principle</h4>
-       <ol>
-              <li>
-                     Operating System scattered free memory spaces को identify करता है।
-              </li>
-              <li>
-                     जहाँ relocation supported हो, वहाँ processes को memory के एक तरफ move
-                     किया जाता है।
-              </li>
-              <li>Processes के बीच मौजूद छोटी free spaces को combine किया जाता है।</li>
-              <li>एक बड़ा continuous free block available हो जाता है।</li>
-       </ol>
-       <h4>Need for Compaction</h4>
-       <ul>
-              <li>Scattered free memory blocks को combine करने के लिए।</li>
-              <li>किसी process के लिए बड़ा continuous block बनाने के लिए।</li>
-              <li>External Fragmentation को कम करने के लिए।</li>
-              <li>Available contiguous memory के उपयोग को बेहतर बनाने के लिए।</li>
-       </ul>
-       <h4>Compaction Diagram</h4>
-       <pre>
-       BEFORE COMPACTION
-       +----------------------+
-       | Process P1            |
-       +----------------------+
-       | Free 10 KB            |
-       +----------------------+
-       | Process P2            |
-       +----------------------+
-       | Free 15 KB            |
-       +----------------------+
-       | Process P3            |
-       +----------------------+
-       | Free 20 KB            |
-       +----------------------+
-
-                 |
-                 | Compaction
-                 v
-
-       AFTER COMPACTION
-       +----------------------+
-       | Process P1            |
-       +----------------------+
-       | Process P2            |
-       +----------------------+
-       | Process P3            |
-       +----------------------+
-       |                      |
-       | Combined Free Space  |
-       |       45 KB          |
-       +----------------------+
-</pre>
-       <p class="small">
-              Compaction के लिए processes का relocatable होना आवश्यक है। इसमें
-              significant processing overhead हो सकता है क्योंकि memory contents को move
-              करना पड़ता है और address references को correct बनाए रखना होता है।
-       </p>
-       <h2>8. Paging</h2>
-       <h3>8.1 Definition of Paging</h3>
-       <p>
-              <strong>Paging</strong> is a non-contiguous memory-management technique in
-              which a process's logical memory is divided into fixed-size blocks called
-              pages, and physical memory is divided into blocks of the same size called
-              frames. Pages of a process can be loaded into any available frames in
-              physical memory.
-       </p>
-       <h3>8.2 Basic Concepts of Paging</h3>
-       <h4>1. Pages</h4>
-       <p>
-              <strong>Pages</strong> are fixed-size blocks into which the logical
-              address space of a process is divided. All pages in a particular paging
-              system have the same size.
-       </p>
-       <h4>2. Frames</h4>
-       <p>
-              <strong>Frames</strong> are fixed-size blocks into which physical memory
-              is divided. The size of a frame is equal to the size of a page.
-       </p>
-       <h4>3. Page Table</h4>
-       <p>
-              A <strong>Page Table</strong> is a data structure maintained for a
-              process. It stores the mapping between page numbers and the frame numbers
-              in which those pages are located.
-       </p>
-       <h3>8.3 Principle of Operation</h3>
-       <ol>
-              <li>
-                     Process के logical address space को pages में divide किया जाता है।
-              </li>
-              <li>Physical memory को equal-sized frames में divide किया जाता है।</li>
-              <li>Operating System pages को available frames में load करता है।</li>
-              <li>
-                     Page Table प्रत्येक page को assign किए गए frame number का record रखती
-                     है।
-              </li>
-              <li>
-                     जब CPU logical address generate करता है, तो MMU उसे page number और
-                     offset में separate करता है।
-              </li>
-              <li>
-                     Corresponding frame number खोजने के लिए Page Table का उपयोग किया जाता
-                     है।
-              </li>
-              <li>
-                     Physical address बनाने के लिए frame number और offset को combine किया
-                     जाता है।
-              </li>
-       </ol>
-       <h3>8.4 Logical Address Structure</h3>
-       <p>Paging में logical address को दो parts में divide किया जाता है:</p>
-       <ul>
-              <li>
-                     <strong>Page Number (p):</strong> Identifies the page in the process's
-                     logical address space.
-              </li>
-              <li>
-                     <strong>Page Offset (d):</strong> Identifies the exact location within
-                     that page.
-              </li>
-       </ul>
-       <pre>
-          LOGICAL ADDRESS
-       +-------------------+-------------------+
-       |    Page Number    |    Page Offset    |
-       |        (p)        |        (d)        |
-       +-------------------+-------------------+
-</pre>
-       <h3>8.5 Physical Address Structure</h3>
-       <p>Physical address को भी दो parts में divide किया जाता है:</p>
-       <ul>
-              <li>
-                     <strong>Frame Number (f):</strong> Identifies the frame in physical
-                     memory.
-              </li>
-              <li>
-                     <strong>Frame Offset (d):</strong> Identifies the exact location within
-                     that frame. It is the same offset value as the logical address offset.
-              </li>
-       </ul>
-       <pre>
-          PHYSICAL ADDRESS
-       +-------------------+-------------------+
-       |    Frame Number   |    Frame Offset   |
-       |        (f)        |        (d)        |
-       +-------------------+-------------------+
-</pre>
-       <h3>8.6 Address Translation in Paging</h3>
-       <p>
-              Address translation, Page Table का उपयोग करके logical address को physical
-              address में convert करता है।
-       </p>
-       <ol>
-              <li>
-                     CPU, page number p और offset d वाला logical address generate करता है।
-              </li>
-              <li>
-                     Page number का उपयोग Page Table में index के रूप में किया जाता है।
-              </li>
-              <li>Page Table corresponding frame number f प्रदान करती है।</li>
-              <li>Frame number को original offset d के साथ combine किया जाता है।</li>
-              <li>
-                     प्राप्त physical address RAM में required location को identify करता है।
-              </li>
-       </ol>
-       <pre>
-       CPU generates Logical Address
-                  |
-                  v
-          +---------------+
-          | Page No. (p)  |
-          | Offset (d)    |
-          +---------------+
-                  |
-                  v
-          +---------------+
-          |   Page Table  |
-          |  p -&gt; Frame f |
-          +---------------+
-                  |
-                  v
-          +---------------+
-          | Frame No. (f) |
-          | Offset (d)    |
-          +---------------+
-                  |
-                  v
-           Physical Memory
-</pre>
-       <h3>8.7 Page Allocation</h3>
-       <p>
-              Page Allocation वह process है जिसमें process के pages को available
-              physical frames assign किए जाते हैं। Pages और frames का size समान होने के
-              कारण किसी भी page को किसी भी free frame में रखा जा सकता है। Operating
-              System प्रत्येक page को assign किए गए frame का record रखने के लिए Page
-              Table update करता है।
-       </p>
-       <h3>8.8 Hardware Support for Paging</h3>
-       <h4>1. Page Table Base Register (PTBR)</h4>
-       <p>
-              The <strong>Page Table Base Register (PTBR)</strong> stores the starting
-              physical address of the page table used by the current process. It helps
-              the hardware locate the page table.
-       </p>
-       <h4>2. Page Table Length Register (PTLR)</h4>
-       <p>
-              The <strong>Page Table Length Register (PTLR)</strong> stores the size or
-              length of the page table. It can be used to check whether a page-table
-              index is within the valid range.
-       </p>
-       <h4>3. Translation Lookaside Buffer (TLB)</h4>
-       <p>
-              The <strong>Translation Lookaside Buffer (TLB)</strong> is a small, fast
-              associative memory that stores recently used page-table entries. It
-              reduces the time required for address translation when the required
-              mapping is found in the TLB.
-       </p>
-       <ul>
-              <li>
-                     <strong>TLB Hit:</strong> Required Page Table entry TLB में मिल जाती है।
-              </li>
-              <li>
-                     <strong>TLB Miss:</strong> Required entry TLB में नहीं मिलती, इसलिए
-                     system को इसे Page Table से प्राप्त करना पड़ता है।
-              </li>
-       </ul>
-       <h4>4. Memory Management Unit (MMU)</h4>
-       <p>
-              The <strong>MMU</strong> is the hardware responsible for translating
-              logical addresses into physical addresses. In a paging system, it uses the
-              page number, page table, and offset to perform address translation.
-       </p>
-       <h3>8.9 Protection and Sharing</h3>
-       <p>
-              <strong>Protection:</strong> Paging systems में Page Table entries के
-              protection bits का उपयोग यह control करने के लिए किया जा सकता है कि किसी
-              page को read, write या execute किया जा सकता है या नहीं। Invalid access को
-              detect करके block किया जा सकता है।
-       </p>
-       <p>
-              <strong>Sharing:</strong> Sharing की permission होने पर multiple processes
-              अपने logical pages को same physical frame से map कर सकती हैं। यह shared
-              libraries और common code के लिए उपयोगी हो सकता है। Unwanted interference
-              से बचने के लिए shared data को सावधानी से manage करना चाहिए।
-       </p>
-       <h3>8.10 Advantages of Paging</h3>
-       <ul>
-              <li>
-                     यह pages को physical frames allocate करने में external fragmentation
-                     समाप्त करता है।
-              </li>
-              <li>
-                     यह process को non-contiguous physical memory में store करने देता है।
-              </li>
-              <li>यह virtual memory और demand paging को support करता है।</li>
-              <li>सभी frames का size समान होने के कारण allocation सरल हो जाता है।</li>
-              <li>यह page-level protection और sharing support करता है।</li>
-       </ul>
-       <h3>8.11 Disadvantages of Paging</h3>
-       <ul>
-              <li>
-                     इससे internal fragmentation हो सकती है, विशेषकर process के last page
-                     में।
-              </li>
-              <li>Page Tables के लिए additional memory की आवश्यकता होती है।</li>
-              <li>Address translation से overhead बढ़ता है।</li>
-              <li>
-                     बड़े address spaces के लिए Page Table structures बड़े हो सकते हैं।
-              </li>
-              <li>
-                     TLB miss होने पर additional memory accesses की आवश्यकता हो सकती है।
-              </li>
-       </ul>
-       <h2>9. Segmentation</h2>
-       <h3>9.1 Definition of Segmentation</h3>
-       <p>
-              <strong>Segmentation</strong> is a memory-management technique in which a
-              program is divided into logical units of different sizes called segments.
-              Examples of segments include code, data, stack, and procedures.
-       </p>
-       <h3>9.2 Basic Concepts of Segmentation</h3>
-       <ul>
-              <li>
-                     <strong>Segment:</strong> Program का logical part, जैसे code, data या
-                     stack।
-              </li>
-              <li>
-                     <strong>Segment Number:</strong> किसी particular segment को identify
-                     करता है।
-              </li>
-              <li>
-                     <strong>Offset:</strong> Selected segment के अंदर किसी location को
-                     identify करता है।
-              </li>
-              <li>
-                     <strong>Segment Table:</strong> Segments को locate और manage करने के लिए
-                     आवश्यक information store करता है।
-              </li>
-              <li><strong>Base:</strong> किसी segment का starting physical address।</li>
-              <li><strong>Limit:</strong> किसी segment की length या size।</li>
-       </ul>
-       <h3>9.3 Logical Address in Segmentation</h3>
-       <p>Segmentation में logical address दो parts से मिलकर बनता है:</p>
-       <ul>
-              <li>
-                     <strong>Segment Number (s):</strong> Identifies the required segment.
-              </li>
-              <li>
-                     <strong>Offset (d):</strong> Specifies the location within that segment.
-              </li>
-       </ul>
-       <pre>
-           LOGICAL ADDRESS
-       +-------------------+-------------------+
-       |   Segment Number  |      Offset       |
-       |        (s)        |        (d)        |
-       +-------------------+-------------------+
-</pre>
-       <h3>9.4 Segment Table</h3>
-       <p>
-              A <strong>Segment Table</strong> stores the base address and limit of each
-              segment. The segment number is used to select the corresponding entry.
-       </p>
-       <table border="1">
-              <tr>
-                     <th>Segment Number</th>
-                     <th>Base Address</th>
-                     <th>Limit</th>
-              </tr>
-              <tr>
-                     <td>0</td>
-                     <td>1000</td>
-                     <td>400</td>
-              </tr>
-              <tr>
-                     <td>1</td>
-                     <td>2000</td>
-                     <td>300</td>
-              </tr>
-              <tr>
-                     <td>2</td>
-                     <td>3000</td>
-                     <td>500</td>
-              </tr>
-       </table>
-       <p>
-              <strong>Note:</strong> इस table में दिए गए values केवल समझाने के लिए
-              examples हैं। Base, starting physical address होता है, जबकि limit segment
-              का valid size बताती है।
-       </p>
-       <h3>9.5 Address Translation</h3>
-       <p>
-              Segmented logical address को translate करने के लिए system, segment number
-              की सहायता से Segment Table की entry locate करता है। यह check किया जाता है
-              कि offset, segment limit के अंदर है या नहीं। Offset valid होने पर उसे
-              segment के base address में add करके physical address प्राप्त किया जाता
-              है।
-       </p>
-       <ol>
-              <li>
-                     CPU, segment number s और offset d वाला logical address generate करता है।
-              </li>
-              <li>
-                     Segment Table access करने के लिए segment number का उपयोग किया जाता है।
-              </li>
-              <li>MMU check करता है कि offset, segment limit से कम है या नहीं।</li>
-              <li>
-                     यदि offset valid है, तो physical address की गणना Base + Offset के रूप
-                     में की जाती है।
-              </li>
-              <li>
-                     यदि offset limit से बाहर है, तो system address-protection exception
-                     generate करता है।
-              </li>
-       </ol>
-       <div><strong>Physical Address = Segment Base + Offset</strong></div>
-       <pre>
-       Logical Address (s, d)
-                  |
-                  v
-             Segment Table
-                  |
-          +-------+-------+
-          |               |
-       Base Address    Segment Limit
-          |               |
-          |         Check d &lt; Limit
-          |               |
-          +-------+-------+
-                  |
-          If Offset is Valid
-                  |
-                  v
-       Physical Address = Base + d
-</pre>
-       <h3>9.6 Hardware Support for Segmentation</h3>
-       <p>
-              Segmentation hardware, Segment Table और ऐसे registers का उपयोग करता है जो
-              table तथा उसके size की पहचान करते हैं।
-       </p>
-       <ul>
-              <li>
-                     <strong>Segment Table Base Register:</strong> Segment Table का starting
-                     address store करता है।
-              </li>
-              <li>
-                     <strong>Segment Table Length Register:</strong> Valid Segment Table
-                     entries की संख्या store करता है।
-              </li>
-              <li>
-                     <strong>MMU:</strong> Address translation और protection checks के लिए
-                     segment number, base, limit तथा offset का उपयोग करता है।
-              </li>
-       </ul>
-       <h3>9.7 Protection and Sharing</h3>
-       <p>
-              <strong>Protection:</strong> प्रत्येक segment के लिए read, write या
-              execute जैसी access permissions निर्धारित की जा सकती हैं। Access देने से
-              पहले system इन permissions को check करता है।
-       </p>
-       <p>
-              <strong>Sharing:</strong> Common code या shared libraries जैसे segments को
-              multiple processes के address spaces में map किया जा सकता है। Access
-              permissions यह control करने में सहायता करती हैं कि प्रत्येक process shared
-              segment का उपयोग कैसे करेगी।
-       </p>
-       <h3>9.8 Advantages and Disadvantages of Segmentation</h3>
-       <table border="1">
-              <tr>
-                     <th>Advantages</th>
-                     <th>Disadvantages</th>
-              </tr>
-              <tr>
-                     <td>यह program की logical structure को follow करता है।</td>
-                     <td>
-                            Segments के variable sizes होने के कारण external fragmentation हो सकती
-                            है।
-                     </td>
-              </tr>
-              <tr>
-                     <td>
-                            Different segments के लिए अलग-अलग protection permissions हो सकती हैं।
-                     </td>
-                     <td>Memory allocation और management अधिक complex होते हैं।</td>
-              </tr>
-              <tr>
-                     <td>यह program की logical units को share करना support करता है।</td>
-                     <td>कुछ systems में compaction की आवश्यकता हो सकती है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            Available memory और system limits के अधीन segments independently grow
-                            कर सकते हैं।
-                     </td>
-                     <td>Segment Table management से overhead बढ़ता है।</td>
-              </tr>
-       </table>
-       <h3>9.9 Difference Between Paging and Segmentation</h3>
-       <table border="1">
-              <tr>
-                     <th>Paging</th>
-                     <th>Segmentation</th>
-              </tr>
-              <tr>
-                     <td>Memory को fixed-size pages में divide किया जाता है।</td>
-                     <td>Memory को variable-size segments में divide किया जाता है।</td>
-              </tr>
-              <tr>
-                     <td>यह मुख्य रूप से physical memory-management units पर आधारित है।</td>
-                     <td>यह program के logical parts पर आधारित है।</td>
-              </tr>
-              <tr>
-                     <td>Logical address में page number और offset होते हैं।</td>
-                     <td>Logical address में segment number और offset होते हैं।</td>
-              </tr>
-              <tr>
-                     <td>यह Page Table का उपयोग करता है।</td>
-                     <td>यह Segment Table का उपयोग करता है।</td>
-              </tr>
-              <tr>
-                     <td>इससे internal fragmentation हो सकती है।</td>
-                     <td>इससे external fragmentation हो सकती है।</td>
-              </tr>
-              <tr>
-                     <td>
-                            Pages सामान्यतः program की meaningful units को represent नहीं करते।
-                     </td>
-                     <td>
-                            Segments, code, data, stack और अन्य logical units को represent कर सकते
-                            हैं।
-                     </td>
-              </tr>
-              <tr>
-                     <td>किसी system में सभी pages का size समान होता है।</td>
-                     <td>Segments के sizes अलग-अलग हो सकते हैं।</td>
-              </tr>
-       </table>
-       <h2>10. Virtual Memory</h2>
-       <h3>10.1 Definition of Virtual Memory</h3>
-       <p>
-              <strong>Virtual Memory</strong> is a memory-management technique that
-              allows a process to execute even when only part of its address space is
-              present in main memory. It gives processes the impression of having a
-              large, continuous address space, while the operating system and hardware
-              manage the mapping to physical memory and secondary storage.
-       </p>
-       <h3>10.2 Need for Virtual Memory</h3>
-       <ul>
-              <li>
-                     यह available physical memory से बड़े programs को execute होने देता है।
-              </li>
-              <li>
-                     यह प्रत्येक process के सभी pages RAM में load किए बिना अधिक processes को
-                     active रहने देता है।
-              </li>
-              <li>
-                     यह process के केवल required portions load करके memory utilization बेहतर
-                     करता है।
-              </li>
-              <li>
-                     यह अलग-अलग virtual address spaces के माध्यम से process isolation प्रदान
-                     करता है।
-              </li>
-              <li>यह selected memory areas की efficient sharing को support करता है।</li>
-       </ul>
-       <h3>10.3 Working Principle of Virtual Memory</h3>
-       <p>
-              Virtual Memory, main memory, secondary storage, Page Tables और hardware
-              address translation के combination का उपयोग करती है। किसी process के केवल
-              currently required pages का RAM में होना आवश्यक है। अन्य pages आवश्यकता
-              होने तक secondary storage में रह सकते हैं।
-       </p>
-       <ol>
-              <li>Process एक virtual address generate करती है।</li>
-              <li>
-                     MMU यह determine करने के लिए Page Table check करता है कि required page
-                     physical memory में है या नहीं।
-              </li>
-              <li>
-                     यदि page present है, तो address translate होता है और memory access जारी
-                     रहता है।
-              </li>
-              <li>यदि page present नहीं है, तो page fault occur होता है।</li>
-              <li>
-                     Operating System required page को RAM में लाता है। यदि free frame
-                     available नहीं है, तो संभवतः किसी दूसरे page को replace किया जाता है।
-              </li>
-              <li>
-                     Page Table update की जाती है और interrupted instruction को दोबारा start
-                     किया जाता है।
-              </li>
-       </ol>
-       <pre>
-          PROCESS
-             |
-             | Virtual Address
-             v
-       +-------------+
-       |     MMU     |
-       +-------------+
-             |
-             v
-       +-------------+
-       | Page Table  |
-       +-------------+
-          /       \
-     Page Present  Page Not Present
-         |               |
-         v               v
-    Main Memory       Page Fault
-                         |
-                         v
-                 Secondary Storage
-                         |
-                    Load Page
-                         |
-                         v
-                    Main Memory
-</pre>
-       <h3>10.4 Virtual Address Space</h3>
-       <p>
-              <strong>Virtual Address Space</strong> is the range of virtual addresses
-              that a process can use. It is independent of the exact locations where its
-              data and instructions are stored in physical memory. The operating system
-              and MMU map virtual addresses to physical locations as required.
-       </p>
-       <h3>10.5 Demand Paging</h3>
-       <p>
-              <strong>Demand Paging</strong> is a virtual-memory technique in which a
-              page is loaded into main memory only when it is actually needed. Instead
-              of loading all pages of a process at the beginning, the operating system
-              brings pages into RAM on demand.
-       </p>
-       <ul>
-              <li>
-                     शुरुआत में केवल required pages ही memory में load किए जा सकते हैं।
-              </li>
-              <li>
-                     जब process ऐसे page को access करती है जो present नहीं है, तो page fault
-                     occur होता है।
-              </li>
-              <li>
-                     Operating System required page को locate करके free frame में load करता
-                     है या किसी दूसरे page को replace करता है।
-              </li>
-              <li>
-                     Page Table update की जाती है ताकि यह show हो सके कि page अब present है।
-              </li>
-       </ul>
-       <h3>10.6 Page Fault</h3>
-       <p>
-              A <strong>Page Fault</strong> is an exception that occurs when a process
-              tries to access a page that is not currently present in physical memory,
-              or when the requested access is not permitted. In demand paging, a page
-              fault for a valid page causes the operating system to load that page from
-              secondary storage.
-       </p>
-       <p><strong>Basic Steps of Page Fault Handling:</strong></p>
-       <ol>
-              <li>
-                     CPU किसी page को access करता है और hardware पाता है कि वह RAM में
-                     present नहीं है।
-              </li>
-              <li>Hardware page-fault exception generate करता है।</li>
-              <li>
-                     Operating System check करता है कि memory reference valid है या नहीं।
-              </li>
-              <li>
-                     यदि reference invalid है, तो system policy के अनुसार Operating System
-                     error report करता है या process terminate कर देता है।
-              </li>
-              <li>
-                     यदि reference valid है, तो Operating System secondary storage में
-                     required page locate करता है।
-              </li>
-              <li>
-                     Page को free frame में load किया जाता है। यदि free frame available नहीं
-                     है, तो page-replacement algorithm हटाने के लिए एक page select करता है।
-              </li>
-              <li>The page table is updated.</li>
-              <li>Interrupted instruction को दोबारा start किया जाता है।</li>
-       </ol>
-       <h3>10.7 Page Replacement (Basic Concept)</h3>
-       <p>
-              <strong>Page Replacement</strong> is the process of selecting a page
-              currently in physical memory to be removed when a new page must be loaded
-              and no free frame is available. The selected page is called the victim
-              page.
-       </p>
-       <p>
-              Page-replacement algorithm decide करता है कि कौन-सा page remove किया जाना
-              चाहिए। इसका उद्देश्य page faults की संख्या कम करना और memory का efficient
-              उपयोग बनाए रखना है। Common algorithms में FIFO (First-In, First-Out),
-              Optimal Page Replacement और LRU (Least Recently Used) शामिल हैं।
-       </p>
-       <h3>10.8 Advantages and Disadvantages of Virtual Memory</h3>
-       <table border="1">
-              <tr>
-                     <th>Advantages</th>
-                     <th>Disadvantages</th>
-              </tr>
-              <tr>
-                     <td>यह physical memory से बड़े programs को execute होने देता है।</td>
-                     <td>Page faults के कारण memory access slow हो सकता है।</td>
-              </tr>
-              <tr>
-                     <td>यह multiprogramming की degree बढ़ा सकता है।</td>
-                     <td>Address translation और page management से overhead बढ़ता है।</td>
-              </tr>
-              <tr>
-                     <td>यह केवल required pages load करता है।</td>
-                     <td>Backing pages के लिए secondary storage में space चाहिए।</td>
-              </tr>
-              <tr>
-                     <td>
-                            यह processes के लिए अलग-अलग virtual address spaces प्रदान करता है।
-                     </td>
-                     <td>
-                            अत्यधिक page faults से thrashing और performance में भारी कमी हो सकती
-                            है।
-                     </td>
-              </tr>
-              <tr>
-                     <td>यह memory की controlled sharing support करता है।</td>
-                     <td>इसका implementation और management comparatively complex है।</td>
-              </tr>
-       </table>
+<h1>Memory Management</h1>
+<h2>Introduction to Memory Management</h2>
+<p>Memory Management, Operating System के प्रमुख functions में से एक है। Computer system में main memory (RAM) होती है, जिसमें CPU द्वारा वर्तमान में आवश्यक programs और data store रहते हैं। Main memory सीमित होती है, इसलिए Operating System को इसे सावधानीपूर्वक और कुशलता से manage करना पड़ता है।</p>
+<p>Memory Management यह record रखता है कि memory का कौन-सा भाग उपयोग में है और कौन-सा भाग उपलब्ध है। यह भी तय करता है कि processes को memory कैसे allocate की जाएगी और process समाप्त होने पर memory कैसे release की जाएगी।</p>
+<h2>Definition of Memory Management</h2>
+<p>Memory Management, Operating System का वह function है जो main memory के उपयोग को control और coordinate करता है। यह processes को memory allocate करता है, आवश्यकता समाप्त होने पर memory deallocate करता है और सुनिश्चित करता है कि processes memory का सुरक्षित तथा कुशलतापूर्वक उपयोग करें।</p>
+<h2>Functions of Memory Management</h2>
+<ul>
+<li><strong>Memory Allocation:</strong>आवश्यकता पड़ने पर processes को memory space allocate करता है।</li>
+<li><strong>Memory Deallocation:</strong>Process पूरा होने या memory की आवश्यकता समाप्त होने पर memory release करता है।</li>
+<li><strong>Memory Tracking:</strong>Used और free memory areas की जानकारी बनाए रखता है।</li>
+<li><strong>Address Translation:</strong>CPU द्वारा generate किए गए logical addresses को main memory के physical addresses में translate करने में सहायता करता है।</li>
+<li><strong>Memory Protection:</strong>एक process को बिना permission के दूसरे process के memory area को access करने से रोकता है।</li>
+<li><strong>Memory Sharing:</strong>आवश्यकता और अनुमति होने पर processes को selected memory areas share करने देता है।</li>
+<li><strong>Efficient Memory Utilization:</strong>उपलब्ध memory का प्रभावी उपयोग करता है और memory की बर्बादी कम करता है।</li>
+<li><strong>Virtual Memory Support:</strong>Programs को तब भी execute होने देता है, जब पूरा program एक ही समय पर main memory में मौजूद न हो।</li>
+</ul>
+<h2>Logical and Physical Address Space</h2>
+<p>जब कोई program execute होता है, तो CPU instructions और data को access करने के लिए addresses generate करता है। इन addresses को Operating System का Memory Management mechanism handle करता है।</p>
+<h3>Logical Address</h3>
+<p>Logical Address वह address है जिसे CPU program execution के दौरान generate करता है। इसे सामान्यतः Virtual Address भी कहा जाता है। Program सामान्यतः logical addresses के साथ कार्य करता है, न कि RAM की वास्तविक locations को सीधे उपयोग करके।</p>
+<h3>Physical Address</h3>
+<p>Physical Address, main memory (RAM) में किसी instruction या data item की वास्तविक location होती है। आवश्यकता पड़ने पर Memory Management Unit (MMU), logical addresses को physical addresses में translate करता है।</p>
+<h3>Logical Address Space</h3>
+<p>Logical Address Space, किसी program या process द्वारा generate किए गए सभी logical addresses का समूह होता है। इस address space का size computer के addressing system और architecture पर निर्भर करता है।</p>
+<h3>Physical Address Space</h3>
+<p>Physical Address Space, main memory में उपलब्ध सभी physical addresses का समूह होता है। यह उन वास्तविक memory locations को दर्शाता है जिन्हें memory hardware द्वारा address किया जा सकता है।</p>
+<h3>Difference Between Logical and Physical Address</h3>
+<table border="1">
+<thead>
+<tr><th>Logical Address</th><th>Physical Address</th></tr>
+</thead>
+<tbody>
+<tr><td>इसे CPU generate करता है।</td><td>यह main memory की वास्तविक location को दर्शाता है।</td></tr>
+<tr><td>इसे Virtual Address भी कहा जाता है।</td><td>यह memory hardware द्वारा उपयोग किया जाने वाला वास्तविक address है।</td></tr>
+<tr><td>यह किसी process के Logical Address Space का भाग होता है।</td><td>यह computer के Physical Address Space का भाग होता है।</td></tr>
+<tr><td>Program execution के दौरान logical addresses का उपयोग करता है।</td><td>Memory hardware, physical addresses का उपयोग करके data access करता है।</td></tr>
+<tr><td>Address translation की आवश्यकता होने पर इसे translate किया जाता है।</td><td>यह address translation के बाद प्राप्त होता है।</td></tr>
+</tbody>
+</table>
+<h3>Address Binding</h3>
+<p>Address Binding वह process है जिसमें program instructions और data को एक address space से दूसरे address space में map किया जाता है। Memory Management में इसका अर्थ logical addresses को physical addresses से map करना है।</p>
+<ul>
+<li><strong>Compile-Time Binding:</strong>यदि memory location, Compile Time पर ज्ञात हो, तो compiler absolute code generate कर सकता है। यदि starting location बदल जाती है, तो program को दोबारा compile करना पड़ सकता है।</li>
+<li><strong>Load-Time Binding:</strong>यदि memory location, Compile Time पर ज्ञात नहीं होती, तो compiler relocatable code generate करता है। Final address का निर्धारण तब होता है जब program को memory में load किया जाता है।</li>
+<li><strong>Execution-Time Binding:</strong>Process के execute होते समय address mapping की जा सकती है। इसके लिए MMU जैसे hardware support की आवश्यकता होती है।</li>
+</ul>
+<h2>Swapping</h2>
+<h3>Introduction to Swapping</h3>
+<p>Swapping एक Memory Management technique है जिसमें किसी process को अस्थायी रूप से main memory से secondary storage में move किया जाता है और बाद में execution के लिए वापस main memory में लाया जाता है। इस उद्देश्य के लिए secondary storage में उपयोग किए जाने वाले area को सामान्यतः Swap Space या Backing Store कहा जाता है।</p>
+<p>जब processes की कुल memory requirement उपलब्ध physical memory से अधिक होती है, तब Swapping system को main memory manage करने में सहायता करता है। यह ऐसे process को अस्थायी रूप से move करके दूसरे process के लिए memory space भी उपलब्ध करा सकता है जो उस समय execute होने के लिए ready नहीं है।</p>
+<h3>Working Principle of Swapping</h3>
+<ol>
+<li>Operating System main memory में मौजूद ऐसे process का चयन करता है जिसे बाहर move किया जा सकता है।</li>
+<li>Selected process को RAM से secondary storage के Swap Space में transfer किया जाता है। इस operation को Swap Out कहा जाता है।</li>
+<li>उस process द्वारा उपयोग की जा रही memory दूसरे उपयोग के लिए उपलब्ध हो जाती है।</li>
+<li>जब process की दोबारा आवश्यकता होती है, तो Operating System उसे Swap Space से वापस main memory में लाता है। इस operation को Swap In कहा जाता है।</li>
+<li>Process को वापस लाने और उसकी memory requirements पूरी होने के बाद उसका execution फिर से जारी रह सकता है।</li>
+</ol>
+<h3>Swap Out and Swap In</h3>
+<ul>
+<li><strong>Swap Out:</strong>किसी process को main memory से secondary storage में move करना।</li>
+<li><strong>Swap In:</strong>किसी process को secondary storage से वापस main memory में लाना।</li>
+</ul>
+<h3>Advantages of Swapping</h3>
+<ul>
+<li>यह दूसरे processes के लिए जगह बनाकर multiprogramming की degree बढ़ाने में सहायता करता है।</li>
+<li>यह Operating System को सीमित main memory अधिक लचीले तरीके से manage करने देता है।</li>
+<li>यह execute होने के लिए ready process को memory उपलब्ध करा सकता है।</li>
+</ul>
+<h3>Disadvantages of Swapping</h3>
+<ul>
+<li>Processes को RAM और secondary storage के बीच move करने में समय लगता है।</li>
+<li>अत्यधिक Swapping से system performance कम हो सकती है।</li>
+<li>इसके लिए secondary storage में पर्याप्त Swap Space की आवश्यकता होती है।</li>
+<li>Input/Output operations कर रहे processes को सुरक्षित रूप से swap करने से पहले विशेष handling की आवश्यकता हो सकती है।</li>
+</ul>
+<h2>Memory Allocation</h2>
+<h3>Introduction to Memory Allocation</h3>
+<p>Memory Allocation वह process है जिसमें किसी process या program को execute होने के लिए main memory का एक भाग assign किया जाता है। Operating System उपलब्ध और occupied memory की जानकारी बनाए रखता है तथा process को space की आवश्यकता होने पर उपयुक्त memory area चुनता है।</p>
+<h3>Types of Memory Allocation</h3>
+<p>Memory Allocation schemes को सामान्यतः निम्नलिखित categories में बाँटा जाता है:</p>
+<ul>
+<li><strong>Contiguous Memory Allocation:</strong>प्रत्येक process को physical memory का एक continuous block allocate किया जाता है।</li>
+<li><strong>Non-Contiguous Memory Allocation:</strong>किसी process को अलग-अलग memory locations में store किया जा सकता है। Paging और Segmentation, Non-Contiguous Allocation से संबंधित सामान्य Memory Management techniques हैं।</li>
+</ul>
+<h2>Contiguous Memory Allocation</h2>
+<p>Contiguous Memory Allocation में प्रत्येक process को main memory के एक continuous area में रखा जाता है। Operating System memory के एक भाग का उपयोग कर सकता है, जबकि शेष area में user processes store किए जाते हैं।</p>
+<p>एक सरल व्यवस्था में memory को Operating System के area और user processes के area में बाँटा जाता है। Operating System, उपलब्ध partitions को processes को assign करने के लिए Memory Allocation strategies का उपयोग करता है।</p>
+<h3>Single-Partition Allocation</h3>
+<p>Single-Partition Allocation में memory को दो मुख्य भागों में बाँटा जाता है: एक भाग Operating System के लिए reserve होता है और दूसरा भाग एक user process के लिए उपलब्ध होता है। यह method सरल है, लेकिन इसमें एक समय में केवल एक user process ही memory में रखा जा सकता है।</p>
+<h3>Multiple-Partition Allocation</h3>
+<p>Multiple-Partition Allocation में memory के user area को कई partitions में बाँटा जाता है, ताकि एक ही समय में एक से अधिक processes memory में रखे जा सकें। ये partitions fixed size के हो सकते हैं या process requirements के अनुसार dynamically बनाए जा सकते हैं।</p>
+<h2>Fixed and Variable Partitioning</h2>
+<h3>Fixed Partitioning</h3>
+<p>Fixed Partitioning एक Memory Allocation method है जिसमें processes load करने से पहले main memory को निश्चित संख्या में partitions में बाँटा जाता है। प्रत्येक partition में एक समय में एक process रखा जा सकता है। Partitions समान या अलग-अलग size के हो सकते हैं।</p>
+<p>जब कोई process आता है, तो Operating System उसे रखने के लिए पर्याप्त बड़ा partition चुनता है। यदि process का size selected partition से छोटा है, तो partition के अंदर बची हुई जगह waste हो जाती है।</p>
+<h4>Advantages of Fixed Partitioning</h4>
+<ul>
+<li>इसे implement और manage करना सरल है।</li>
+<li>Memory Allocation की प्रक्रिया अपेक्षाकृत सरल होती है।</li>
+<li>यह एक ही समय में multiple processes को memory में रहने देता है।</li>
+</ul>
+<h4>Disadvantages of Fixed Partitioning</h4>
+<ul>
+<li>Memory में processes की संख्या partitions की संख्या से सीमित होती है।</li>
+<li>जब process पूरे partition का उपयोग नहीं करता, तो Internal Fragmentation हो सकती है।</li>
+<li>सबसे बड़े available partition से बड़ा process इस partition arrangement में load नहीं किया जा सकता।</li>
+</ul>
+<h3>Variable Partitioning</h3>
+<p>Variable Partitioning एक Memory Allocation method है जिसमें processes की memory requirements के अनुसार partitions dynamically बनाए जाते हैं। Partitions का size और number पहले से fixed नहीं होता।</p>
+<p>जब कोई process आता है, तो Operating System पर्याप्त बड़े free memory area को search करता है और आवश्यक space allocate करता है। Process समाप्त होने पर उसकी memory release कर दी जाती है और future allocation के लिए उपलब्ध हो जाती है।</p>
+<h4>Common Placement Strategies</h4>
+<ul>
+<li><strong>First Fit:</strong>Operating System पहले ऐसे free block को allocate करता है जो process के लिए पर्याप्त बड़ा हो।</li>
+<li><strong>Best Fit:</strong>Operating System सबसे छोटे ऐसे free block को allocate करता है जो process के लिए पर्याप्त बड़ा हो।</li>
+<li><strong>Worst Fit:</strong>Operating System सबसे बड़ा available free block allocate करता है।</li>
+</ul>
+<h4>Advantages of Variable Partitioning</h4>
+<ul>
+<li>Memory को processes की वास्तविक requirements के अनुसार allocate किया जाता है।</li>
+<li>यह fixed partition size की limitation से बचाता है।</li>
+<li>यह Internal Fragmentation को कम कर सकता है क्योंकि partition को required size के करीब बनाया जा सकता है।</li>
+</ul>
+<h4>Disadvantages of Variable Partitioning</h4>
+<ul>
+<li>Free memory के छोटे-छोटे अलग holes में बँट जाने से External Fragmentation हो सकती है।</li>
+<li>उपयुक्त free block खोजने के लिए available memory को search करना पड़ सकता है।</li>
+<li>बिखरे हुए free spaces को जोड़ने के लिए Compaction की आवश्यकता हो सकती है।</li>
+</ul>
+<h3>Difference Between Fixed and Variable Partitioning</h3>
+<table border="1">
+<thead>
+<tr><th>Fixed Partitioning</th><th>Variable Partitioning</th></tr>
+</thead>
+<tbody>
+<tr><td>Process allocation से पहले memory को partitions में बाँट दिया जाता है।</td><td>Partitions को process requirements के अनुसार dynamically बनाया जाता है।</td></tr>
+<tr><td>Partitions की संख्या fixed होती है।</td><td>Partitions की संख्या बदल सकती है।</td></tr>
+<tr><td>Partition sizes पहले से निर्धारित होते हैं।</td><td>Partition sizes, processes द्वारा आवश्यक memory पर निर्भर करते हैं।</td></tr>
+<tr><td>इसमें सामान्यतः Internal Fragmentation होती है।</td><td>इसमें सामान्यतः External Fragmentation होती है।</td></tr>
+<tr><td>इसे manage करना अधिक सरल है।</td><td>इसमें allocation और free-space management अधिक जटिल होता है।</td></tr>
+</tbody>
+</table>
+<h2>Fragmentation and Compaction</h2>
+<p>Fragmentation, Memory Management की एक समस्या है जिसमें memory space waste हो जाती है या उसका कुशलतापूर्वक उपयोग करना कठिन हो जाता है। इसे मुख्यतः Internal Fragmentation और External Fragmentation में बाँटा जाता है।</p>
+<h3>Internal Fragmentation</h3>
+<p>Internal Fragmentation तब होती है जब किसी process को उसकी वास्तविक आवश्यकता से बड़ा memory block allocate किया जाता है। Allocated block के अंदर बची हुई unused space को Internal Fragmentation कहा जाता है।</p>
+<p><strong>Example:</strong>मान लीजिए किसी process को 18 KB memory की आवश्यकता है, लेकिन उसे 24 KB का fixed partition allocate किया जाता है। Partition के अंदर बची हुई 6 KB space Internal Fragmentation है।</p>
+<h3>External Fragmentation</h3>
+<p>External Fragmentation तब होती है जब free memory उपलब्ध होती है, लेकिन वह छोटे non-contiguous holes में बँटी होती है। कुल free memory किसी process के लिए पर्याप्त हो सकती है, फिर भी process को memory allocate नहीं की जा सकती क्योंकि कोई एक continuous free block पर्याप्त बड़ा नहीं होता।</p>
+<p><strong>Example:</strong>मान लीजिए free memory तीन अलग-अलग holes में 10 KB, 8 KB और 12 KB के रूप में उपलब्ध है। कुल free memory 30 KB है, लेकिन एक continuous block में 25 KB की आवश्यकता वाले process को इन अलग-अलग holes में allocate नहीं किया जा सकता।</p>
+<h3>Difference Between Internal and External Fragmentation</h3>
+<table border="1">
+<thead>
+<tr><th>Internal Fragmentation</th><th>External Fragmentation</th></tr>
+</thead>
+<tbody>
+<tr><td>Wasted memory, allocated block के अंदर मौजूद होती है।</td><td>Free memory, allocated blocks के बाहर अलग-अलग छोटे holes में बँटी होती है।</td></tr>
+<tr><td>यह fixed-size allocation units और partitions से संबंधित है।</td><td>यह सामान्यतः variable-sized contiguous allocation से संबंधित है।</td></tr>
+<tr><td>Allocated block का size process की requirement से बड़ा होता है।</td><td>कुल free memory पर्याप्त हो सकती है, लेकिन कोई एक उपयुक्त continuous block उपलब्ध नहीं होता।</td></tr>
+<tr><td>Compaction, Internal Fragmentation को समाप्त नहीं करता।</td><td>Compaction बिखरे हुए free spaces को जोड़कर External Fragmentation कम कर सकता है।</td></tr>
+</tbody>
+</table>
+<h3>Compaction</h3>
+<p>Compaction, External Fragmentation को कम करने की एक technique है। Operating System memory में processes को move करता है, ताकि बिखरे हुए free spaces मिलकर एक बड़ा continuous block बन जाएँ।</p>
+<p>Compaction के लिए relocation support की आवश्यकता हो सकती है क्योंकि processes को अलग-अलग physical memory locations पर move किया जाता है। इसमें processing time भी लगता है क्योंकि memory के अंदर data move करना पड़ता है।</p>
+<h4>Working Principle of Compaction</h4>
+<ol>
+<li>Operating System बिखरे हुए free memory holes की पहचान करता है।</li>
+<li>Processes को सुरक्षित रूप से move करना संभव होने पर main memory के अंदर relocate किया जाता है।</li>
+<li>Allocated memory blocks को एक साथ लाया जाता है।</li>
+<li>अलग-अलग free spaces को मिलाकर एक बड़ा continuous free block बनाया जाता है।</li>
+</ol>
+<h4>Advantages and Limitations of Compaction</h4>
+<ul>
+<li>यह बिखरे हुए free spaces को मिलाकर बड़ा free block बना सकता है।</li>
+<li>यह बड़ा contiguous memory block allocate करना संभव बना सकता है।</li>
+<li>Processes को move करने के लिए समय और system resources की आवश्यकता होती है।</li>
+<li>यह Internal Fragmentation को हल नहीं कर सकता।</li>
+</ul>
+<h2>Paging</h2>
+<h3>Introduction to Paging</h3>
+<p>Paging एक Non-Contiguous Memory Management technique है। इसमें किसी process की logical memory को fixed-size blocks में बाँटा जाता है जिन्हें Pages कहते हैं, और physical memory को समान size के blocks में बाँटा जाता है जिन्हें Frames कहते हैं।</p>
+<p>किसी process के Pages को physical memory के किसी भी available Frames में load किया जा सकता है। इसलिए process को main memory के एक continuous area में रहना आवश्यक नहीं होता।</p>
+<h3>Principle of Operation</h3>
+<ol>
+<li>Process के Logical Address Space को fixed-size Pages में बाँटा जाता है।</li>
+<li>Physical memory को Pages के समान size वाले Frames में बाँटा जाता है।</li>
+<li>जब कोई process load होता है, तो उसके Pages को available Frames में रखा जाता है। Pages को consecutive Frames में store करना आवश्यक नहीं होता।</li>
+<li>Operating System प्रत्येक process के लिए Page Table maintain करता है, जिसमें प्रत्येक Page से संबंधित Frame का record रखा जाता है।</li>
+<li>जब CPU logical address generate करता है, तो MMU Page Table का उपयोग करके उसे physical address में translate करता है।</li>
+</ol>
+<h3>Pages and Frames</h3>
+<ul>
+<li><strong>Page:</strong>किसी process के Logical Address Space का fixed-size block।</li>
+<li><strong>Frame:</strong>Physical Memory (RAM) का fixed-size block।</li>
+<li><strong>Page Size:</strong>प्रत्येक Page का size। Paging system में Frame का size, Page के size के बराबर होता है।</li>
+</ul>
+<h3>Page Table</h3>
+<p>Page Table, Operating System द्वारा maintain की जाने वाली एक data structure है, जो process के Page Numbers को physical memory के Frame Numbers से map करती है। सामान्यतः प्रत्येक process की अपनी Page Table होती है।</p>
+<p>Page Table Entry में Frame Number और control information हो सकती है, जैसे Valid या Invalid status, protection information तथा Memory Management hardware द्वारा उपयोग किए जाने वाले status bits।</p>
+<h3>Address Translation in Paging</h3>
+<p>Paging system में Logical Address को दो भागों में बाँटा जाता है: Page Number और Page Offset।</p>
+<ul>
+<li><strong>Page Number:</strong>यह Logical Address Space में Page की पहचान करता है। इसका उपयोग Page Table में संबंधित entry खोजने के लिए किया जाता है।</li>
+<li><strong>Page Offset:</strong>यह selected Page के अंदर exact location बताता है। Page को Frame से map करने पर Offset समान रहता है।</li>
+</ul>
+<p>Page Table, Frame Number प्रदान करती है। Frame Number और उसी Offset का उपयोग करके Physical Address बनाया जाता है।</p>
+<p><strong>Logical Address:</strong>Page Number + Page Offset</p>
+<p><strong>Physical Address:</strong>Frame Number + Page Offset</p>
+<h3>Page Allocation</h3>
+<p>Page Allocation वह process है जिसमें किसी process के Pages को available Physical Frames assign किए जाते हैं। Pages को अलग-अलग Frames में रखा जा सकता है, इसलिए Operating System जहाँ भी free Frames उपलब्ध हों, उनका उपयोग कर सकता है।</p>
+<p>Operating System free Frames की जानकारी maintain करता है और Pages allocate या move होने पर Page Table update करता है। किसी process को assign किए गए Frames की संख्या उसके memory उपयोग और performance को प्रभावित करती है।</p>
+<h3>Hardware Support for Paging</h3>
+<ul>
+<li><strong>Memory Management Unit (MMU):</strong>Paging information का उपयोग करके logical addresses को physical addresses में translate करता है।</li>
+<li><strong>Page Table Base Register (PTBR):</strong>जिन systems में इस register का उपयोग होता है, उनमें यह memory में Page Table का starting address रखता है।</li>
+<li><strong>Translation Lookaside Buffer (TLB):</strong>यह एक छोटी और तेज़ associative memory है, जो हाल ही में उपयोग की गई Page Table Entries store करती है ताकि address translation तेज़ हो सके।</li>
+<li><strong>Protection Bits:</strong>Page Table Entries में hardware-supported bits यह control कर सकते हैं कि किसी Page को read, write या execute करने की अनुमति है या नहीं।</li>
+<li><strong>Valid/Invalid Bit:</strong>यह बताता है कि Page Table Entry, process के लिए valid Page को दर्शाती है या नहीं।</li>
+</ul>
+<h3>Protection and Sharing in Paging</h3>
+<p><strong>Protection:</strong>Paging, Page Table Entries में मौजूद control bits के माध्यम से Memory Protection प्रदान करता है। ये bits निर्धारित कर सकते हैं कि किसी Page को read, write या execute किया जा सकता है या नहीं। इससे memory तक unauthorized access को रोकने में सहायता मिलती है।</p>
+<p><strong>Sharing:</strong>Paging में selected Physical Frames को एक से अधिक processes के Address Spaces में map किया जा सकता है। उचित अनुमति और control के साथ इसका उपयोग common code या data share करने के लिए किया जा सकता है।</p>
+<h3>Advantages of Paging</h3>
+<ul>
+<li>यह Physical Frames के allocation में External Fragmentation को समाप्त करता है।</li>
+<li>यह process को non-contiguous physical memory में store करने देता है।</li>
+<li>यह Page-level control information के माध्यम से Memory Protection support करता है।</li>
+<li>यह selected Pages को processes के बीच share करने देता है।</li>
+<li>यह Virtual Memory implement करने का आधार प्रदान करता है।</li>
+</ul>
+<h3>Disadvantages of Paging</h3>
+<ul>
+<li>Page Tables के लिए अतिरिक्त memory की आवश्यकता होती है।</li>
+<li>Address Translation से अतिरिक्त overhead आता है, हालाँकि TLB इसे कम कर सकता है।</li>
+<li>Paging में Internal Fragmentation हो सकती है, विशेषकर किसी process के अंतिम Page में।</li>
+<li>Page Tables और memory hardware को manage करने से system की complexity बढ़ सकती है।</li>
+<li>ऐसे Page को access करने पर जो वर्तमान में main memory में मौजूद नहीं है, Page Fault हो सकता है और उसे load करने में अतिरिक्त समय लग सकता है।</li>
+</ul>
+<h2>Segmentation</h2>
+<h3>Introduction to Segmentation</h3>
+<p>Segmentation एक Non-Contiguous Memory Management technique है जिसमें program को variable size की logical units में बाँटा जाता है जिन्हें Segments कहते हैं। प्रत्येक Segment, program के किसी अर्थपूर्ण भाग को दर्शाता है, जैसे main program, functions, procedures, stack या data।</p>
+<p>Paging में memory को fixed-size blocks में बाँटा जाता है, जबकि Segmentation में program को उसकी logical structure के अनुसार बाँटा जाता है। इसलिए Segments के sizes अलग-अलग हो सकते हैं।</p>
+<h3>Principle of Operation</h3>
+<ol>
+<li>Program को logical Segments में बाँटा जाता है।</li>
+<li>प्रत्येक Segment को एक Segment Number दिया जाता है।</li>
+<li>Operating System एक Segment Table maintain करता है जिसमें Segments की जानकारी होती है।</li>
+<li>Logical Address, किसी Segment और उसके अंदर के Offset की पहचान करता है।</li>
+<li>Hardware, Offset को Segment Limit से check करता है और Physical Address calculate करने के लिए Segment Base का उपयोग करता है।</li>
+</ol>
+<h3>Segment Table</h3>
+<p>Segment Table किसी process के Segments की जानकारी store करती है। सामान्य Segment Table Entry में निम्न जानकारी होती है:</p>
+<ul>
+<li><strong>Base:</strong>Segment का starting Physical Address।</li>
+<li><strong>Limit:</strong>Segment की length या size।</li>
+</ul>
+<p>Base और Limit, hardware को Segment की location खोजने तथा यह check करने में सहायता करते हैं कि कोई address उसकी permitted range के अंदर है या नहीं।</p>
+<h3>Address Translation in Segmentation</h3>
+<p>Segmentation में Logical Address, Segment Number और Offset से मिलकर बनता है।</p>
+<ul>
+<li>Segment Number का उपयोग Segment Table में एक entry select करने के लिए किया जाता है।</li>
+<li>Offset, selected Segment के अंदर position बताता है।</li>
+<li>Hardware check करता है कि Offset, Segment Limit से छोटा है या नहीं।</li>
+<li>यदि check सफल होता है, तो Segment Base में Offset जोड़कर Physical Address calculate किया जाता है।</li>
+</ul>
+<p><strong>Physical Address = Segment Base + Offset</strong></p>
+<p>यदि Offset, Segment Limit के बाहर होता है, तो address invalid होता है और hardware Protection Fault या Trap generate करता है।</p>
+<h3>Protection and Sharing in Segmentation</h3>
+<p><strong>Protection:</strong>प्रत्येक Segment की अपनी Protection Information हो सकती है। उदाहरण के लिए, Code Segment को read-only रखा जा सकता है, जबकि Data Segment में reading और writing की अनुमति हो सकती है। Segment Limit, Segment की boundary से बाहर access को रोकने में भी सहायता करती है।</p>
+<p><strong>Sharing:</strong>Segmentation processes को selected logical Segments, जैसे common Code Segments, share करने की अनुमति दे सकता है। Access Permissions यह निर्धारित करती हैं कि कोई process shared Segment का उपयोग कैसे कर सकता है।</p>
+<h3>Advantages of Segmentation</h3>
+<ul>
+<li>यह program की logical structure को दर्शाता है।</li>
+<li>अलग-अलग Segments के sizes अलग हो सकते हैं।</li>
+<li>यह Segment level पर Protection support करता है।</li>
+<li>यह selected program Segments की logical sharing की अनुमति देता है।</li>
+</ul>
+<h3>Disadvantages of Segmentation</h3>
+<ul>
+<li>Variable-sized Segments के कारण External Fragmentation हो सकती है।</li>
+<li>उपयुक्त free memory areas खोजने से Allocation अधिक जटिल हो सकता है।</li>
+<li>बिखरे हुए free spaces को जोड़ने के लिए Compaction की आवश्यकता हो सकती है।</li>
+<li>Segment Table management से अतिरिक्त overhead आता है।</li>
+</ul>
+<h3>Difference Between Paging and Segmentation</h3>
+<table border="1">
+<thead>
+<tr><th>Paging</th><th>Segmentation</th></tr>
+</thead>
+<tbody>
+<tr><td>Memory को fixed-size Pages और Frames में बाँटा जाता है।</td><td>Program को variable-size logical Segments में बाँटा जाता है।</td></tr>
+<tr><td>Pages, fixed-size memory blocks पर आधारित होते हैं।</td><td>Segments, program के logical parts पर आधारित होते हैं।</td></tr>
+<tr><td>Logical Address में Page Number और Offset होता है।</td><td>Logical Address में Segment Number और Offset होता है।</td></tr>
+<tr><td>Page Table, Pages को Frames से map करती है।</td><td>Segment Table, प्रत्येक Segment का Base और Limit store करती है।</td></tr>
+<tr><td>Paging में Physical Frame Allocation के दौरान External Fragmentation नहीं होती, लेकिन Internal Fragmentation हो सकती है।</td><td>Segmentation में Segments के sizes variable होने के कारण External Fragmentation हो सकती है।</td></tr>
+<tr><td>Programmer के लिए Pages सामान्यतः program की अर्थपूर्ण units के रूप में दिखाई नहीं देते।</td><td>Segments, program की logical units के अनुरूप होते हैं।</td></tr>
+</tbody>
+</table>
+<h2>Virtual Memory</h2>
+<h3>Introduction to Virtual Memory</h3>
+<p>Virtual Memory एक Memory Management technique है जो किसी process को तब भी execute होने देती है जब पूरा process एक ही समय पर main memory में load न हो। यह प्रत्येक process को बड़ा Logical Address Space प्रदान करती है, जबकि Operating System और hardware आवश्यक parts को physical memory में रखने का management करते हैं।</p>
+<p>Virtual Memory, उन process parts के लिए secondary storage को Backing Store के रूप में उपयोग करती है जो वर्तमान में RAM में मौजूद नहीं हैं। Execution के लिए केवल आवश्यक parts का main memory में मौजूद होना जरूरी होता है।</p>
+<h3>Need for Virtual Memory</h3>
+<ul>
+<li>Program का size उपलब्ध Physical Memory से बड़ा हो सकता है।</li>
+<li>एक ही समय में कई processes को memory की आवश्यकता हो सकती है।</li>
+<li>Processes के केवल आवश्यक parts को RAM में रखने से Memory Utilization बेहतर हो सकता है।</li>
+<li>यह system को processes के लिए बड़ा Logical Address Space support करने देता है।</li>
+</ul>
+<h3>Basic Working Principle of Virtual Memory</h3>
+<ol>
+<li>किसी process को Logical Address Space दिया जाता है।</li>
+<li>Process के केवल आवश्यक parts को main memory में load किया जाता है।</li>
+<li>शेष parts को आवश्यकता होने तक secondary storage में रखा जाता है।</li>
+<li>जब कोई process ऐसे Page को access करता है जो वर्तमान में RAM में मौजूद नहीं है, तो Page Fault होता है।</li>
+<li>Operating System check करता है कि requested access valid है या नहीं और secondary storage में आवश्यक Page की location खोजता है।</li>
+<li>आवश्यक Page को एक free Frame में लाया जाता है। यदि कोई free Frame उपलब्ध नहीं है, तो Operating System replacement के लिए किसी दूसरे Page का चयन कर सकता है।</li>
+<li>Page Table update की जाती है और interrupted instruction को दोबारा start किया जा सकता है।</li>
+</ol>
+<h3>Demand Paging</h3>
+<p>Demand Paging एक Virtual Memory technique है जिसमें किसी Page को main memory में तभी load किया जाता है जब पहली बार उसकी आवश्यकता होती है। Process के सभी Pages को पहले से load करने के बजाय, Operating System Pages को उनके access होने पर RAM में लाता है।</p>
+<h3>Page Fault</h3>
+<p>Page Fault तब होता है जब कोई process ऐसे Page को refer करता है जो वर्तमान में main memory में मौजूद नहीं है। Hardware, Operating System को इसकी सूचना देता है, जो reference को check करके स्थिति handle करता है। यदि reference valid है, तो आवश्यक Page को secondary storage से RAM में load किया जा सकता है। यदि reference invalid है, तो Operating System process को terminate कर सकता है या access error report कर सकता है।</p>
+<h3>Advantages of Virtual Memory</h3>
+<ul>
+<li>यह Physical Memory से बड़े programs को execute होने देता है।</li>
+<li>यह support किए जा सकने वाले processes की संख्या बढ़ा सकता है।</li>
+<li>यह आवश्यकता पड़ने पर required Pages load करके main memory का अधिक कुशल उपयोग करता है।</li>
+<li>यह प्रत्येक process को अपना Logical Address Space प्रदान करता है।</li>
+<li>उपयुक्त hardware और Operating System controls के साथ उपयोग करने पर यह Process Isolation और Memory Protection support करता है।</li>
+</ul>
+<h3>Disadvantages of Virtual Memory</h3>
+<ul>
+<li>Page Faults के कारण delay हो सकता है क्योंकि data को secondary storage से read करना पड़ सकता है।</li>
+<li>अत्यधिक Page Faults से system performance कम हो सकती है।</li>
+<li>इसके लिए अतिरिक्त hardware और Operating System support की आवश्यकता होती है।</li>
+<li>Page Tables और संबंधित data structures memory का उपयोग करते हैं।</li>
+<li>जब system processes execute करने के बजाय Pages को move करने में बहुत अधिक समय बिताता है, तो Thrashing नामक स्थिति उत्पन्न हो सकती है।</li>
+</ul>
+<h3>Thrashing</h3>
+<p>Thrashing ऐसी स्थिति है जिसमें system उपयोगी process instructions execute करने के बजाय अपना अधिकांश समय Page Faults handle करने और Pages को main memory तथा secondary storage के बीच transfer करने में बिताता है। यह तब हो सकता है जब processes के पास उन Pages को रखने के लिए पर्याप्त Frames नहीं होते जिनकी उन्हें लगातार आवश्यकता होती है।</p>
 </body>
-
 </html>
