@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scheduling in Cloud</title>
+</head>
+<body>
+
+<h1>Scheduling in Cloud</h1>
+
+<h2>Overview of Scheduling Problem</h2>
+<p>Scheduling in Cloud Computing is the process of assigning tasks, jobs, or applications to available cloud resources such as virtual machines, processors, storage systems, and servers. The main purpose of scheduling is to use resources efficiently while completing tasks within the required time and cost limits.</p>
+<p>Cloud environments usually contain a large number of distributed and shared resources. These resources may have different processing capacities, costs, and availability. A cloud scheduler decides which resource should execute a task and when the task should be executed.</p>
+
+<strong>Scheduling Problem</strong><br>
+<p>The scheduling problem arises when multiple tasks compete for limited cloud resources. The scheduler must select suitable resources and determine the execution order of tasks. It must consider task requirements, resource capacity, communication time, workload, deadlines, and service requirements.</p>
+
+<strong>Main Objectives of Cloud Scheduling</strong><br>
+<ul>
+<li><strong>Resource Utilization:</strong><br>
+To use available CPU, memory, storage, and network resources efficiently.</li>
+<li><strong>Execution Time:</strong><br>
+To complete tasks in minimum possible time or within their specified deadlines.</li>
+<li><strong>Cost Optimization:</strong><br>
+To reduce the cost of using cloud resources while meeting application requirements.</li>
+<li><strong>Load Balancing:</strong><br>
+To distribute tasks among available resources so that some resources are not overloaded while others remain underutilized.</li>
+<li><strong>Throughput:</strong><br>
+To increase the number of tasks completed by the cloud system during a given period.</li>
+<li><strong>Quality of Service (QoS):</strong><br>
+To meet agreed service requirements such as response time, availability, and performance.</li>
+<li><strong>Deadline Satisfaction:</strong><br>
+To schedule tasks so that important jobs are completed before their deadlines.</li>
+</ul>
+
+<strong>Factors Affecting Cloud Scheduling</strong><br>
+<ul>
+<li><strong>Task Characteristics:</strong><br>
+The processing time, memory requirement, input size, output size, and priority of each task affect scheduling decisions.</li>
+<li><strong>Resource Capacity:</strong><br>
+The CPU speed, memory, storage, and network capacity of available cloud resources determine which tasks they can execute.</li>
+<li><strong>Task Dependencies:</strong><br>
+Some tasks can start independently, while others must wait for the completion of preceding tasks.</li>
+<li><strong>Communication Time:</strong><br>
+Data transfer between tasks or resources may increase the total execution time.</li>
+<li><strong>Resource Availability:</strong><br>
+Cloud resources may become available, unavailable, or change their capacity during execution.</li>
+<li><strong>Cost and Service Requirements:</strong><br>
+The pricing model and required service levels influence the selection of resources.</li>
+</ul>
+
+<h2>Different Types of Scheduling</h2>
+<p>Cloud scheduling can be classified according to when scheduling decisions are made, how tasks are organized, and what objective the scheduler tries to achieve. Different scheduling methods are suitable for different workloads and cloud environments.</p>
+
+<strong>Batch Scheduling</strong><br>
+<p>In Batch Scheduling, tasks are collected into a group and submitted for execution. The scheduler selects resources and processes the tasks according to a scheduling policy. It is useful when tasks do not require immediate execution.</p>
+
+<strong>Real-Time Scheduling</strong><br>
+<p>Real-Time Scheduling assigns resources to tasks that must be completed within specified time limits. It is used in applications where a late result may be less useful or may cause a system failure, such as monitoring and control systems.</p>
+
+<strong>Priority-Based Scheduling</strong><br>
+<p>In Priority-Based Scheduling, each task is assigned a priority level. The scheduler gives preference to tasks with higher priority. This method is useful when some tasks are more important or time-sensitive than others.</p>
+
+<strong>Round Robin Scheduling</strong><br>
+<p>Round Robin Scheduling distributes processing time among tasks in a cyclic order. Each task receives a fixed time interval, called a time quantum. If a task is not completed during its time quantum, it may be placed at the end of the queue to wait for another turn.</p>
+
+<strong>First Come, First Served (FCFS) Scheduling</strong><br>
+<p>In First Come, First Served Scheduling, tasks are executed in the order in which they arrive. The task that enters the queue first is selected first. This method is simple to implement, but a long task may make shorter tasks wait.</p>
+
+<strong>Load Balancing Scheduling</strong><br>
+<p>Load Balancing Scheduling distributes tasks among multiple cloud resources to avoid overloading a particular server or virtual machine. It helps improve resource utilization, system performance, and response time.</p>
+
+<strong>Cost-Aware Scheduling</strong><br>
+<p>Cost-Aware Scheduling selects resources by considering their usage cost along with task requirements and performance. Its objective is to complete tasks while keeping the overall cloud resource cost within an acceptable limit.</p>
+
+<strong>Workflow Scheduling</strong><br>
+<p>Workflow Scheduling manages a group of related tasks that must be executed according to a defined order or dependency structure. It considers the relationships between tasks and may also consider communication time between them.</p>
+
+<h2>Scheduling for Independent and Dependent Tasks</h2>
+<p>Cloud tasks can be classified as independent or dependent according to whether they require the results of other tasks. This difference affects how a scheduler assigns tasks to cloud resources and determines their execution order.</p>
+
+<strong>Scheduling for Independent Tasks</strong><br>
+<p>Independent tasks are tasks that do not depend on the results of other tasks. They can be executed separately and may run at the same time on different cloud resources, provided sufficient resources are available. The completion of one independent task does not control the starting of another task.</p>
+
+<strong>Characteristics of Independent Tasks</strong><br>
+<ul>
+<li><strong>No Dependency:</strong><br>
+Each task can execute without waiting for another task to finish.</li>
+<li><strong>Parallel Execution:</strong><br>
+Multiple tasks can run simultaneously on different processors or virtual machines.</li>
+<li><strong>Flexible Assignment:</strong><br>
+The scheduler can assign tasks to available resources based on capacity, cost, or priority.</li>
+<li><strong>Simpler Scheduling:</strong><br>
+The scheduler does not need to maintain task-to-task dependency relationships.</li>
+</ul>
+
+<strong>Example of Independent Tasks</strong><br>
+<p>Suppose a cloud system receives three independent tasks: processing an image, generating a report, and converting a video. These tasks do not require the results of one another. Therefore, the scheduler can assign them to three different virtual machines and execute them at the same time.</p>
+
+<strong>Scheduling for Dependent Tasks</strong><br>
+<p>Dependent tasks are tasks in which one or more tasks require the output or completion of other tasks before they can begin. These tasks must follow a specific execution order. The scheduler must identify task dependencies and ensure that a task is assigned only after its required preceding tasks have completed.</p>
+
+<strong>Characteristics of Dependent Tasks</strong><br>
+<ul>
+<li><strong>Task Dependency:</strong><br>
+A task may require the output or completion of another task.</li>
+<li><strong>Execution Order:</strong><br>
+Tasks must follow the order defined by their dependency relationships.</li>
+<li><strong>Communication Requirement:</strong><br>
+Intermediate results may need to be transferred between tasks or resources.</li>
+<li><strong>Dependency Management:</strong><br>
+The scheduler must track which tasks are ready, running, or waiting for other tasks.</li>
+<li><strong>Workflow Representation:</strong><br>
+Dependencies can be represented using a Directed Acyclic Graph (DAG), where tasks are represented as nodes and dependencies as directed edges.</li>
+</ul>
+
+<strong>Example of Dependent Tasks</strong><br>
+<p>Consider a cloud application that performs three tasks: collecting data, analyzing the collected data, and generating a final report. The analysis task cannot start until data collection is complete. Similarly, report generation must wait until analysis is finished. Therefore, these tasks must execute in a dependent sequence.</p>
+
+<strong>Difference Between Independent and Dependent Tasks</strong><br>
+<table border="1">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Independent Tasks</th>
+<th>Dependent Tasks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dependency</td>
+<td>Do not depend on the results of other tasks.</td>
+<td>Depend on the results or completion of other tasks.</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Can execute separately and often in parallel.</td>
+<td>Must follow the required dependency order.</td>
+</tr>
+<tr>
+<td>Scheduling Complexity</td>
+<td>Generally simpler to schedule.</td>
+<td>More complex because dependencies must be managed.</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Usually require less task-to-task communication.</td>
+<td>May require transfer of intermediate results between tasks.</td>
+</tr>
+<tr>
+<td>Resource Assignment</td>
+<td>Can be assigned to available resources independently.</td>
+<td>Must be assigned while considering task order and data availability.</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Processing separate images or independent user requests.</td>
+<td>Data collection, data analysis, and report generation in sequence.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Static vs. Dynamic Scheduling</h2>
+<p>Static and Dynamic Scheduling are two approaches used to make task assignment decisions in a cloud environment. They mainly differ in when scheduling decisions are made and whether the scheduler can respond to changes during task execution.</p>
+
+<strong>Static Scheduling</strong><br>
+<p>Static Scheduling is a scheduling approach in which task assignments are planned before execution begins. The scheduler uses information known in advance, such as task requirements and available resource capacity, to prepare a schedule. The schedule generally remains unchanged during execution unless it is specifically recalculated.</p>
+
+<strong>Characteristics of Static Scheduling</strong><br>
+<ul>
+<li><strong>Predefined Schedule:</strong><br>
+Task-to-resource assignments are decided before the tasks start executing.</li>
+<li><strong>Known Information:</strong><br>
+Scheduling decisions are based on previously available information about tasks and resources.</li>
+<li><strong>Low Scheduling Overhead:</strong><br>
+Once the schedule is prepared, fewer scheduling decisions may be required during execution.</li>
+<li><strong>Limited Adaptability:</strong><br>
+It may not respond effectively to unexpected changes in workload or resource availability.</li>
+<li><strong>Suitable Environment:</strong><br>
+It is useful when task requirements and resource conditions are relatively predictable.</li>
+</ul>
+
+<strong>Example of Static Scheduling</strong><br>
+<p>A cloud organization knows in advance that it must execute a fixed group of tasks and has information about the available virtual machines. It prepares a schedule before execution and assigns each task to a particular virtual machine. This is an example of Static Scheduling.</p>
+
+<strong>Dynamic Scheduling</strong><br>
+<p>Dynamic Scheduling is a scheduling approach in which task assignments are made or updated during execution according to the current condition of the cloud environment. The scheduler can consider changing workloads, resource availability, task arrival, and system performance while making decisions.</p>
+
+<strong>Characteristics of Dynamic Scheduling</strong><br>
+<ul>
+<li><strong>Real-Time Decisions:</strong><br>
+Scheduling decisions can be made when tasks arrive or when the system condition changes.</li>
+<li><strong>Adaptability:</strong><br>
+The scheduler can adjust task assignments according to current resource availability and workload.</li>
+<li><strong>Load Management:</strong><br>
+It can redistribute tasks when some resources become overloaded or unavailable.</li>
+<li><strong>Scheduling Overhead:</strong><br>
+Continuous monitoring and rescheduling may require additional processing and management effort.</li>
+<li><strong>Suitable Environment:</strong><br>
+It is useful when workloads and resource conditions change frequently.</li>
+</ul>
+
+<strong>Example of Dynamic Scheduling</strong><br>
+<p>Suppose a cloud application receives new tasks continuously. If one virtual machine becomes overloaded, the scheduler can assign newly arriving tasks to another available virtual machine. It may also reschedule tasks when resources become unavailable. This is an example of Dynamic Scheduling.</p>
+
+<strong>Difference Between Static and Dynamic Scheduling</strong><br>
+<table border="1">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Static Scheduling</th>
+<th>Dynamic Scheduling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision Time</td>
+<td>Decisions are generally made before execution.</td>
+<td>Decisions are made or updated during execution.</td>
+</tr>
+<tr>
+<td>Information</td>
+<td>Uses information known in advance.</td>
+<td>Uses current and changing system information.</td>
+</tr>
+<tr>
+<td>Adaptability</td>
+<td>Has limited ability to respond to unexpected changes.</td>
+<td>Can adapt to changing workloads and resource conditions.</td>
+</tr>
+<tr>
+<td>Rescheduling</td>
+<td>Usually does not require frequent rescheduling.</td>
+<td>May reschedule tasks when conditions change.</td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>Generally has lower runtime scheduling overhead.</td>
+<td>May have higher overhead due to monitoring and rescheduling.</td>
+</tr>
+<tr>
+<td>Suitable Workload</td>
+<td>Works well with predictable workloads.</td>
+<td>Works well with changing or unpredictable workloads.</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Assigning a known set of tasks to virtual machines before execution.</td>
+<td>Assigning new tasks according to current virtual machine load.</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>
