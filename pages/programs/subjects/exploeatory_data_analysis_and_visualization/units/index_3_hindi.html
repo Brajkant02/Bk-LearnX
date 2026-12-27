@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Cleaning</title>
+</head>
+<body>
+  <h1>Data Cleaning</h1>
+
+  <h2>Introduction to Data Cleaning</h2>
+  <p>Data Cleaning वह प्रक्रिया है जिसमें किसी dataset में मौजूद गलत, अधूरे, duplicate, असंगत या अप्रासंगिक data की पहचान करके उन्हें ठीक किया जाता है। इसे data cleansing या data scrubbing भी कहा जाता है। Data cleaning का मुख्य उद्देश्य analysis, reporting, visualization या machine learning में उपयोग करने से पहले data की quality और reliability को बेहतर बनाना है।</p>
+  <p>वास्तविक दुनिया में data अक्सर अलग-अलग sources से collect किया जाता है। इसमें typing mistakes, missing values, duplicate records, असंगत formats और गलत data types हो सकते हैं। Data cleaning इस raw data को उपयोग के योग्य बनाने में सहायता करती है।</p>
+
+  <h3>Objectives of Data Cleaning</h3>
+  <ul>
+    <li>Dataset में errors की पहचान करना और उन्हें ठीक करना।</li>
+    <li>Duplicate और अप्रासंगिक records को हटाना।</li>
+    <li>Missing और असंगत values को संभालना।</li>
+    <li>पूरे dataset में एक standard format बनाए रखना।</li>
+    <li>Data analysis और decision-making की accuracy को बेहतर बनाना।</li>
+  </ul>
+
+  <h3>Examples of Unclean Data</h3>
+  <table border="1">
+    <tr><th>Problem</th><th>Example</th><th>Correction</th></tr>
+    <tr><td>Duplicate record</td><td>एक ही customer दो बार दिखाई देता है।</td><td>अतिरिक्त record की पहचान करके उसे हटाएँ।</td></tr>
+    <tr><td>Inconsistent capitalization</td><td>kanpur, Kanpur, KANPUR</td><td>एक समान format का उपयोग करें, जैसे Kanpur।</td></tr>
+    <tr><td>Missing value</td><td>Age का स्थान खाली है।</td><td>जाँच करें और आवश्यकता के अनुसार value भरें या उसे missing रहने दें।</td></tr>
+    <tr><td>Incorrect data type</td><td>Age को text के रूप में store किया गया है।</td><td>इसे numeric data type में convert करें।</td></tr>
+    <tr><td>Invalid value</td><td>Age को -5 record किया गया है।</td><td>Source की जाँच करें और value को ठीक करें या invalid mark करें।</td></tr>
+  </table>
+
+  <h2>The Importance of Integrity of Data</h2>
+  <p>Data Integrity का अर्थ data के पूरे lifecycle में उसकी accuracy, consistency, completeness और reliability बनाए रखना है। यह सुनिश्चित करता है कि data को collect, store, process, transfer और use करते समय वह सही तथा भरोसेमंद बना रहे।</p>
+  <p>Data cleaning उन समस्याओं की पहचान करके data integrity बनाए रखने में सहायता करती है जो information की correctness या consistency को प्रभावित कर सकती हैं। हालाँकि, cleaning सावधानी से करनी चाहिए, क्योंकि valid data को बदलने या उपयोगी records को delete करने से भी data integrity कम हो सकती है।</p>
+
+  <h3>Why Data Integrity Is Important</h3>
+  <ul>
+    <li><strong>Accuracy:</strong><br>सही data से भरोसेमंद calculations, reports और analysis प्राप्त होते हैं।</li>
+    <li><strong>Consistency:</strong><br>Standard formats और values से records की तुलना करना और उन्हें combine करना आसान होता है।</li>
+    <li><strong>Completeness:</strong><br>महत्वपूर्ण fields में संबंधित कार्य के लिए आवश्यक information होनी चाहिए।</li>
+    <li><strong>Reliability:</strong><br>जब data के source और उसमें किए गए changes को सही तरीके से control किया जाता है, तब users उस पर भरोसा कर सकते हैं।</li>
+    <li><strong>Better decisions:</strong><br>भरोसेमंद information का उपयोग करके organizations बेहतर decisions ले सकते हैं।</li>
+    <li><strong>Compliance and accountability:</strong><br>भरोसेमंद records बनाए रखने से audits, reporting और लागू data-handling requirements में सहायता मिलती है।</li>
+  </ul>
+
+  <h3>Ways to Maintain Data Integrity</h3>
+  <ul>
+    <li>Data entry के समय validation rules लागू करें।</li>
+    <li>उपयुक्त data types और constraints का उपयोग करें।</li>
+    <li>जहाँ आवश्यक हो, records के लिए unique identifiers बनाए रखें।</li>
+    <li>Backups रखें और महत्वपूर्ण changes को track करें।</li>
+    <li>बिना अनुमति access और editing को सीमित करें।</li>
+    <li>Cleaning rules को document करें और original data को सुरक्षित रखें।</li>
+  </ul>
+
+  <h2>Regular Expressions</h2>
+  <p>Regular Expression, जिसे सामान्यतः Regex या RegExp कहा जाता है, characters का एक sequence है जो search pattern को define करता है। इसका उपयोग text में किसी विशेष pattern को find, match, extract, validate या replace करने के लिए किया जाता है।</p>
+  <p>Data cleaning में Regular Expressions का उपयोग text को standardize करने, formats जाँचने, unwanted characters हटाने, information extract करने और invalid entries की पहचान करने के लिए किया जाता है।</p>
+
+  <h3>Common Regular Expression Symbols</h3>
+  <table border="1">
+    <tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><code>.</code></td><td>सामान्य mode में newline को छोड़कर किसी भी character से match करता है।</td><td><code>a.c</code> matches abc or a1c.</td></tr>
+    <tr><td><code>^</code></td><td>String या line की शुरुआत से match करता है।</td><td><code>^Hello</code></td></tr>
+    <tr><td><code>$</code></td><td>String या line के अंत से match करता है।</td><td><code>com$</code></td></tr>
+    <tr><td><code>*</code></td><td>इससे पहले वाले item की zero या अधिक occurrences से match करता है।</td><td><code>ab*</code></td></tr>
+    <tr><td><code>+</code></td><td>इससे पहले वाले item की one या अधिक occurrences से match करता है।</td><td><code>ab+</code></td></tr>
+    <tr><td><code>?</code></td><td>इससे पहले वाले item की zero या one occurrence से match करता है।</td><td><code>colou?r</code></td></tr>
+    <tr><td><code>\d</code></td><td>किसी digit से match करता है।</td><td><code>\d+</code></td></tr>
+    <tr><td><code>\w</code></td><td>एक word character से match करता है (सामान्य Python mode में letters, digits या underscore)।</td><td><code>\w+</code></td></tr>
+    <tr><td><code>\s</code></td><td>Whitespace से match करता है।</td><td><code>\s+</code></td></tr>
+    <tr><td><code>[abc]</code></td><td>दिए गए set के किसी एक character से match करता है।</td><td><code>[aeiou]</code></td></tr>
+    <tr><td><code>{n}</code></td><td>इससे पहले वाले item की ठीक n occurrences से match करता है।</td><td><code>\d{4}</code></td></tr>
+    <tr><td><code>()</code></td><td>Pattern के अलग-अलग हिस्सों को group करता है।</td><td><code>(ab)+</code></td></tr>
+  </table>
+
+  <h3>Using Regular Expressions in Python</h3>
+  <p>Python provides the built-in <code>re</code> module for working with regular expressions. The <code>re</code> module includes functions such as <code>search()</code>, <code>match()</code>, <code>fullmatch()</code>, <code>findall()</code>, and <code>sub()</code>.</p>
+  <pre><code>import re
+
+text = "Contact: student123@example.com"
+pattern = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+
+result = re.search(pattern, text)
+
+if result:
+    print(result.group())</code></pre>
+  <p><strong>Output:</strong><br><code>student123@example.com</code></p>
+  <p>In this example, <code>re.search()</code> searches the text for a pattern that resembles an email address. This pattern is useful for basic format checking, but it does not prove that an email address exists or can receive messages.</p>
+
+  <h3>Replacing Unwanted Characters with Regex</h3>
+  <pre><code>import re
+
+text = "Phone: 98-76-54-3210"
+cleaned_text = re.sub(r"\D", "", text)
+
+print(cleaned_text)</code></pre>
+  <p><strong>Output:</strong><br><code>9876543210</code></p>
+  <p>The <code>\D</code> pattern matches any non-digit character. The <code>re.sub()</code> function replaces those characters with an empty string.</p>
+
+  <h2>Tools and Techniques for Data Cleaning</h2>
+  <p>Data cleaning को spreadsheet applications, database systems, programming languages और specialized data preparation tools की सहायता से किया जा सकता है। Tool का चुनाव dataset के size, cleaning की complexity, उपलब्ध skills और project requirements पर निर्भर करता है।</p>
+
+  <h3>Common Data Cleaning Tools</h3>
+  <ul>
+    <li><strong>Microsoft Excel:</strong><br>Sorting, filtering, Remove Duplicates, Find and Replace, text functions और data validation की सुविधाएँ प्रदान करता है।</li>
+    <li><strong>Google Sheets:</strong><br>Filters, formulas, data validation और built-in cleanup features की सहायता से मिलकर data cleaning करने की सुविधा देता है।</li>
+    <li><strong>Python:</strong><br>Pandas, NumPy और built-in re module जैसी libraries cleaning tasks को automate करने में सहायता करती हैं।</li>
+    <li><strong>SQL:</strong><br>Relational databases में records को select, filter, update, group और duplicate records को remove करने के लिए उपयोग किया जा सकता है।</li>
+    <li><strong>OpenRefine:</strong><br>Messy tabular data को explore, transform, standardize और clean करने में सहायता करता है।</li>
+    <li><strong>Power Query:</strong><br>Microsoft Excel और Power BI में data import तथा transformation की सुविधाएँ प्रदान करता है।</li>
+  </ul>
+
+  <h3>Common Data Cleaning Techniques</h3>
+  <ul>
+    <li>Duplicate records की पहचान करना और उन्हें हटाना।</li>
+    <li>Irrelevant या invalid data को filter करना।</li>
+    <li>Text, dates, units और categories को standardize करना।</li>
+    <li>Values को उपयुक्त data types में convert करना।</li>
+    <li>Missing values को संभालना।</li>
+    <li>Spelling और formatting errors को ठीक करना।</li>
+    <li>Business rules के अनुसार values को validate करना।</li>
+    <li>हर महत्वपूर्ण transformation को document करना।</li>
+  </ul>
+
+  <h2>Effective Data Cleaning Techniques</h2>
+  <p>Effective data cleaning एक planned process का पालन करती है। Dataset में बदलाव करने से पहले उसकी structure जाँचें, प्रत्येक field का अर्थ समझें और तय करें कि कौन-सी values valid हैं। Original data की एक unchanged copy हमेशा सुरक्षित रखें, ताकि cleaning decisions की समीक्षा की जा सके या उन्हें वापस बदला जा सके।</p>
+
+  <h3>Remove Duplicates</h3>
+  <p>Duplicate records ऐसी repeated entries होती हैं जो एक ही entity या event को दर्शाती हैं। इनसे totals बढ़ सकते हैं, statistical results प्रभावित हो सकते हैं और confusion पैदा हो सकता है। Duplicate की पहचान suitable columns या unique identifier के आधार पर करनी चाहिए; हर repeated value को error नहीं मानना चाहिए।</p>
+  <p>उदाहरण के लिए, समान customer ID वाले दो customer records duplicate हो सकते हैं, जबकि दो अलग-अलग customers का नाम समान होना सामान्य हो सकता है।</p>
+  <pre><code>import pandas as pd
+
+data = {
+    "Name": ["Amit", "Neha", "Amit"],
+    "City": ["Kanpur", "Delhi", "Kanpur"]
+}
+
+df = pd.DataFrame(data)
+df = df.drop_duplicates()
+
+print(df)</code></pre>
+  <p><strong>Output:</strong><br><code>   Name    City<br>0  Amit  Kanpur<br>1  Neha  Delhi</code></p>
+  <p>The <code>drop_duplicates()</code> method removes repeated rows. By default, it considers all columns when identifying duplicates and keeps the first occurrence.</p>
+
+  <h3>Remove Irrelevant Data</h3>
+  <p>Irrelevant data ऐसी information होती है जिसकी किसी विशेष analysis के उद्देश्य के लिए आवश्यकता नहीं होती। Irrelevant columns या records हटाने से dataset को समझना और process करना आसान हो सकता है। लेकिन किसी field को केवल unused दिखाई देने के कारण delete नहीं करना चाहिए; पहले सुनिश्चित करें कि वह analysis, auditing या future work के लिए आवश्यक नहीं है।</p>
+  <pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    "Name": ["Amit", "Neha"],
+    "Age": [21, 22],
+    "Temporary_Note": ["old", "check"]
+})
+
+df = df.drop(columns=["Temporary_Note"])
+print(df)</code></pre>
+  <p><strong>Output:</strong><br><code>   Name  Age<br>0  Amit   21<br>1  Neha   22</code></p>
+
+  <h3>Standardize Capitalization</h3>
+  <p>Text values may use different capitalization styles even when they represent the same information. For example, <code>kanpur</code>, <code>Kanpur</code>, and <code>KANPUR</code> may refer to the same city. Standardizing capitalization helps group and compare such values correctly.</p>
+  <pre><code>import pandas as pd
+
+df = pd.DataFrame({"City": ["kanpur", "DELHI", "Lucknow"]})
+
+df["City"] = df["City"].str.title()
+print(df)</code></pre>
+  <p><strong>Output:</strong><br><code>      City<br>0   Kanpur<br>1    Delhi<br>2  Lucknow</code></p>
+  <p>Use <code>str.lower()</code> for lowercase text, <code>str.upper()</code> for uppercase text, and <code>str.title()</code> for title case. Choose a format that suits the data; title case is not appropriate for every kind of text, such as email addresses or case-sensitive identifiers.</p>
+
+  <h3>Convert Data Type</h3>
+  <p>Data type यह निर्धारित करता है कि किसी column में किस प्रकार की value store है, जैसे integer, decimal, string, Boolean या date। गलत data types के कारण calculation errors हो सकते हैं और सही sorting या filtering में समस्या आ सकती है। Column को सही data type में convert करने से वह निर्धारित operation के लिए उपयुक्त बनता है।</p>
+  <pre><code>import pandas as pd
+
+df = pd.DataFrame({"Age": ["20", "22", "25"]})
+
+df["Age"] = pd.to_numeric(df["Age"])
+print(df.dtypes)</code></pre>
+  <p><strong>Output:</strong><br><code>Age    int64<br>dtype: object</code></p>
+  <p>Use <code>pd.to_numeric()</code> for numeric values, <code>pd.to_datetime()</code> for date and time values, and <code>astype()</code> for supported type conversions. Invalid values should be investigated; conversion options such as <code>errors="coerce"</code> turn unparseable values into missing values and should be used deliberately.</p>
+
+  <h3>Clear Formatting</h3>
+  <p>Formatting problems में extra spaces, असंगत date formats, unwanted symbols और असंगत units शामिल हैं। इन अंतरों के कारण matching, grouping और comparison में समस्या आ सकती है। Formatting cleaning का अर्थ data का वास्तविक अर्थ सुरक्षित रखते हुए समान rules लागू करना है।</p>
+  <pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    "Name": ["  Amit ", "Neha  ", "  Ravi"]
+})
+
+df["Name"] = df["Name"].str.strip()
+print(df)</code></pre>
+  <p><strong>Output:</strong><br><code>   Name<br>0  Amit<br>1  Neha<br>2  Ravi</code></p>
+  <p>The <code>str.strip()</code> method removes whitespace from the beginning and end of each string. Other useful string methods include <code>str.replace()</code> and <code>str.split()</code>.</p>
+
+  <h3>Fix Errors</h3>
+  <p>Data errors typing mistakes, गलत calculations, invalid entries या data collection के दौरान हुई गलतियों के कारण हो सकते हैं। उदाहरण के लिए negative age, गलत दर्ज की गई date या गलत spelling वाली category। Errors को reliable source information या स्पष्ट validation rules के आधार पर ठीक करना चाहिए।</p>
+  <pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    "Age": [20, -5, 22, 150]
+})
+
+# Mark values outside the accepted range as missing
+df.loc[~df["Age"].between(0, 100), "Age"] = pd.NA
+
+print(df)</code></pre>
+  <p><strong>Output:</strong><br><code>    Age<br>0  20.0<br>1   NaN<br>2  22.0<br>3   NaN</code></p>
+  <p>इस example में उपयोग की गई range केवल समझाने के लिए है। किसी वास्तविक project में data के अर्थ और context के अनुसार valid ranges तय करनी चाहिए। किसी unusual value को verify किए बिना अपने-आप replace न करें।</p>
+
+  <h3>Language Translation</h3>
+  <p>अलग-अलग regions से collect किए गए datasets में कई languages का text हो सकता है। Language translation text को एक common language में बदल सकती है, जिससे searching, grouping, reporting या analysis करना आसान होता है। Translation में original meaning सुरक्षित रहना चाहिए और names, technical terms, local expressions तथा domain-specific vocabulary की सावधानी से जाँच करनी चाहिए।</p>
+  <p>आवश्यकता के अनुसार translation tools या language-processing services का उपयोग किया जा सकता है। Original text को अलग column में रखें, ताकि translation की source text से तुलना की जा सके।</p>
+  <pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    "Original_Text": ["नमस्ते", "धन्यवाद"],
+    "Translated_Text": ["Hello", "Thank you"]
+})
+
+print(df)</code></pre>
+  <p><strong>Output:</strong><br><code>  Original_Text Translated_Text<br>0          नमस्ते           Hello<br>1        धन्यवाद        Thank you</code></p>
+  <p>यह example original और translated text वाले dataset की structure दिखाता है। इसमें translations को values के रूप में दिया गया है; Pandas स्वयं languages का automatic translation नहीं करता।</p>
+
+  <h3>Handle Missing Values</h3>
+  <p>Missing values occur when information is not available, was not collected, or could not be recorded. They may appear as blank cells, <code>NaN</code>, <code>None</code>, or other markers. Missing data should be examined before choosing a treatment because the reason for the missing value may affect the analysis.</p>
+  <p>Missing values को handle करने के सामान्य methods निम्नलिखित हैं:</p>
+  <ul>
+    <li><strong>Remove rows:</strong><br>जब missing data की मात्रा कम हो और records हटाने से bias उत्पन्न न हो, तब missing values वाले records delete करें।</li>
+    <li><strong>Remove columns:</strong><br>किसी column को तभी remove करें जब उसका analytical value बहुत कम हो या निर्धारित task के लिए उसमें बहुत अधिक missing values हों।</li>
+    <li><strong>Fill with a constant:</strong><br>Use a meaningful value such as <code>"Unknown"</code> for a category when appropriate.</li>
+    <li><strong>Fill with mean or median:</strong><br>Numeric data के लिए distribution और values missing होने के कारण को ध्यान में रखते हुए उपयुक्त measure का उपयोग करें।</li>
+    <li><strong>Fill with mode:</strong><br>उचित होने पर categorical column के लिए सबसे अधिक बार आने वाली value का उपयोग करें।</li>
+    <li><strong>Keep as missing:</strong><br>जब missing values को replace करने से भ्रामक information उत्पन्न हो सकती हो, तब उन्हें missing ही रहने दें।</li>
+  </ul>
+  <pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    "Name": ["Amit", "Neha", "Ravi"],
+    "Marks": [80, None, 90]
+})
+
+df["Marks"] = df["Marks"].fillna(df["Marks"].mean())
+print(df)</code></pre>
+  <p><strong>Output:</strong><br><code>   Name  Marks<br>0  Amit   80.0<br>1  Neha   85.0<br>2  Ravi   90.0</code></p>
+  <p>The <code>fillna()</code> method replaces missing values. In this example, the missing mark is replaced with the mean of the available marks.</p>
+
+  <h2>Optimize the Data-Cleaning Process</h2>
+  <p>Data-cleaning process को optimize करने का अर्थ cleaning activities को accurate, repeatable, efficient और maintain करने में आसान बनाना है। Planned workflow अनावश्यक कार्य कम करता है और valid data में गलती से बदलाव होने से बचाता है।</p>
+
+  <h3>Steps to Optimize Data Cleaning</h3>
+  <ol>
+    <li><strong>Understand the dataset:</strong><br>Source, purpose, columns, data types और fields का अर्थ पहचानें।</li>
+    <li><strong>Keep a backup:</strong><br>Transformations लागू करने से पहले original dataset को सुरक्षित रखें।</li>
+    <li><strong>Profile the data:</strong><br>Rows की संख्या, missing values, unique values, data types, ranges और duplicate records जाँचें।</li>
+    <li><strong>Define cleaning rules:</strong><br>Acceptable formats, valid ranges, duplicate criteria और missing-value treatment तय करें।</li>
+    <li><strong>Automate repeated tasks:</strong><br>बार-बार किए जाने वाले tasks के लिए scripts, spreadsheet queries या database commands का उपयोग करें।</li>
+    <li><strong>Validate the results:</strong><br>Record counts की तुलना करें और जाँचें कि cleaned values निर्धारित rules को पूरा करती हैं या नहीं।</li>
+    <li><strong>Document changes:</strong><br>क्या बदला गया, क्यों बदला गया और कौन-से rules लागू किए गए, इसका record रखें।</li>
+    <li><strong>Review and improve:</strong><br>बार-बार होने वाली data problems को monitor करें और source पर data collection या validation को बेहतर बनाएँ।</li>
+  </ol>
+
+  <h3>Best Practices</h3>
+  <ul>
+    <li>Raw data की एकमात्र copy को कभी overwrite न करें।</li>
+    <li>Consistent naming conventions और date formats का उपयोग करें।</li>
+    <li>Validation rules को यथासंभव शुरुआत में लागू करें।</li>
+    <li>जाँच किए बिना unusual values delete न करें।</li>
+    <li>बड़े या बार-बार उपयोग होने वाले datasets के लिए reproducible scripts का उपयोग करें।</li>
+    <li>Sample records और summary statistics की सहायता से cleaned data जाँचें।</li>
+    <li>Data cleaning और sharing के दौरान confidential information को सुरक्षित रखें।</li>
+  </ul>
+
+  <h2>Data Cleaning Using Python</h2>
+  <p>Python is widely used for data cleaning because it provides libraries that can read, inspect, transform, and validate datasets. Pandas is especially useful for working with tabular data, while NumPy supports numerical operations and the built-in <code>re</code> module supports text-pattern operations.</p>
+
+  <h3>Important Python Libraries</h3>
+  <ul>
+    <li><strong>Pandas:</strong><br>Tabular data को load, inspect, filter, transform और clean करने के लिए उपयोग किया जाता है।</li>
+    <li><strong>NumPy:</strong><br>Numerical functions तथा missing या special numeric values के लिए support प्रदान करता है।</li>
+    <li><strong>re:</strong><br>Text को search और modify करने के लिए Regular Expression operations प्रदान करता है।</li>
+  </ul>
+
+  <h3>Install and Import Pandas</h3>
+  <p>यदि Pandas install नहीं है, तो इसे pip का उपयोग करके install किया जा सकता है।</p>
+  <pre><code>pip install pandas</code></pre>
+  <p>Functions का उपयोग करने से पहले library को import करें।</p>
+  <pre><code>import pandas as pd
+import numpy as np</code></pre>
+
+  <h3>Load a Dataset</h3>
+  <p>Pandas CSV और Excel जैसी files से data read कर सकता है। निम्नलिखित example एक CSV file को DataFrame में load करता है।</p>
+  <pre><code>import pandas as pd
+
+df = pd.read_csv("students.csv")
+print(df.head())</code></pre>
+  <p><strong>Explanation:</strong><br><code>read_csv()</code> reads the CSV file, and <code>head()</code> displays the first five rows by default.</p>
+
+  <h3>Inspect the Dataset</h3>
+  <p>Cleaning से पहले dataset की structure और quality inspect करें। ये commands data types, missing values, summary statistics और duplicate records की पहचान करने में सहायता करती हैं।</p>
+  <pre><code>print(df.shape)
+print(df.info())
+print(df.isnull().sum())
+print(df.describe())
+print(df.duplicated().sum())</code></pre>
+  <p><strong>Explanation:</strong><br><code>shape</code> returns the number of rows and columns. <code>info()</code> displays column details and data types. <code>isnull().sum()</code> counts missing values in each column. <code>describe()</code> provides summary statistics for numeric columns by default. <code>duplicated().sum()</code> counts duplicate rows.</p>
+
+  <h3>Remove Duplicate Records</h3>
+  <pre><code>df = df.drop_duplicates()</code></pre>
+  <p>यह command duplicate rows को remove करता है और default रूप से पहली occurrence को रखता है।</p>
+
+  <h3>Handle Missing Values</h3>
+  <pre><code># Remove rows containing at least one missing value
+df_without_missing = df.dropna()
+
+# Fill missing values in a selected column
+df["City"] = df["City"].fillna("Unknown")</code></pre>
+  <p><code>dropna()</code> removes missing data according to its selected options. <code>fillna()</code> replaces missing values with a specified value or calculated value.</p>
+
+  <h3>Standardize Text and Remove Extra Spaces</h3>
+  <pre><code>df["Name"] = df["Name"].str.strip()
+df["City"] = df["City"].str.title()</code></pre>
+  <p>ये commands names के आगे और पीछे के spaces हटाती हैं तथा city names को title case में standardize करती हैं।</p>
+
+  <h3>Convert Data Types</h3>
+  <pre><code>df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+df["Joining_Date"] = pd.to_datetime(
+    df["Joining_Date"], errors="coerce"
+)</code></pre>
+  <p><code>to_numeric()</code> converts values to a numeric type, while <code>to_datetime()</code> converts values to date-time values. With <code>errors="coerce"</code>, values that cannot be converted become missing values and should be reviewed.</p>
+
+  <h3>Replace Incorrect or Inconsistent Values</h3>
+  <pre><code>df["Gender"] = df["Gender"].replace({
+    "M": "Male",
+    "F": "Female",
+    "m": "Male",
+    "f": "Female"
+})</code></pre>
+  <p>The <code>replace()</code> method changes specified values into a standard form. The replacement mapping should be based on the meaning of the source data.</p>
+
+  <h3>Use Regular Expressions with Pandas</h3>
+  <pre><code># Keep only digits in a phone-number column
+df["Phone"] = df["Phone"].str.replace(
+    r"\D", "", regex=True
+)
+
+# Replace repeated whitespace with a single space
+df["Name"] = df["Name"].str.replace(
+    r"\s+", " ", regex=True
+).str.strip()</code></pre>
+  <p>The <code>str.replace()</code> method can use regular expressions when <code>regex=True</code>. The first command removes non-digit characters from phone values, while the second standardizes repeated whitespace.</p>
+
+  <h3>Validate Cleaned Data</h3>
+  <pre><code>print(df.isnull().sum())
+print(df.duplicated().sum())
+print(df.dtypes)
+print(df.head())</code></pre>
+  <p>Cleaning के बाद dataset को दोबारा inspect करें। पुष्टि करें कि cleaning rules सही तरीके से लागू हुए हैं और उपयोगी records गलती से remove नहीं हुए हैं।</p>
+
+  <h3>Save the Cleaned Dataset</h3>
+  <pre><code>df.to_csv("cleaned_students.csv", index=False)</code></pre>
+  <p>The <code>to_csv()</code> method saves the cleaned DataFrame as a CSV file. The argument <code>index=False</code> prevents Pandas from writing the DataFrame index as an additional column.</p>
+
+  <h3>Complete Data Cleaning Example</h3>
+  <p>निम्नलिखित program एक छोटे sample dataset की सहायता से basic cleaning workflow दर्शाता है।</p>
+  <pre><code>import pandas as pd
+
+data = {
+    "Name": [" Amit ", "NEHA", "Amit ", "Ravi"],
+    "Age": ["20", "22", "20", "-5"],
+    "City": ["kanpur", "DELHI", "kanpur", None]
+}
+
+df = pd.DataFrame(data)
+
+# Remove extra spaces and standardize capitalization
+df["Name"] = df["Name"].str.strip().str.title()
+df["City"] = df["City"].str.strip().str.title()
+
+# Convert Age to numeric values
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+
+# Mark invalid ages as missing
+df.loc[~df["Age"].between(0, 100), "Age"] = pd.NA
+
+# Fill missing city values
+df["City"] = df["City"].fillna("Unknown")
+
+# Remove duplicate rows
+df = df.drop_duplicates()
+
+print(df)</code></pre>
+  <p><strong>Possible Output:</strong><br><code>   Name   Age     City<br>0  Amit  20.0   Kanpur<br>1  Neha  22.0    Delhi<br>3  Ravi   NaN  Unknown</code></p>
+  <p>यह example सामान्य cleaning operations को दर्शाता है। वास्तविक dataset में valid ages, duplicate identification और missing-value replacement के rules dataset के purpose के अनुसार चुने जाने चाहिए और reliable information से verify किए जाने चाहिए।</p>
+</body>
+</html>

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DataFrames in Pandas</title>
+</head>
+<body>
+<h1>DataFrames in Pandas</h1>
+<h2>Introduction to DataFrames</h2>
+<p>Pandas library द्वारा प्रदान किया गया DataFrame एक two-dimensional, size-mutable और labeled data structure है। यह data को rows और columns में store करता है, जो database की table या spreadsheet की worksheet के समान होता है। प्रत्येक column में अलग-अलग data type हो सकता है, जैसे integers, floating-point numbers, strings या Boolean values।</p>
+<p>DataFrame के दो मुख्य axes होते हैं: row index और column labels। प्रत्येक row एक record को दर्शाती है, जबकि प्रत्येक column एक field या attribute को दर्शाता है। DataFrames का उपयोग data cleaning, filtering, analysis, transformation और reporting में व्यापक रूप से किया जाता है।</p>
+<h3>Creating a DataFrame</h3>
+<p>DataFrame को dictionary, dictionaries की list, NumPy array या अन्य supported data structures से बनाया जा सकता है। Dictionary में keys सामान्यतः column names बनती हैं और values, column data बनती हैं।</p>
+<pre><code>import pandas as pd
+
+data = {
+    "Name": ["Amit", "Riya", "Neha"],
+    "Age": [20, 21, 19],
+    "Marks": [85, 92, 78]
+}
+
+df = pd.DataFrame(data)
+print(df)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Age  Marks
+0  Amit   20     85
+1  Riya   21     92
+2  Neha   19     78</code></pre>
+<p>इस example में Name, Age और Marks column labels हैं, जबकि 0, 1 और 2 default row index labels हैं।</p>
+<h2>DataFrame Attributes</h2>
+<p>Attributes, DataFrame की structure और contents के बारे में जानकारी प्रदान करते हैं। इन्हें parentheses के बिना access किया जाता है। निम्नलिखित DataFrame के commonly used attributes हैं।</p>
+<h3>index Attribute</h3>
+<p>index attribute, DataFrame के row labels return करता है। By default, Pandas zero-based integer index बनाता है।</p>
+<pre><code>print(df.index)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>RangeIndex(start=0, stop=3, step=1)</code></pre>
+<h3>values Attribute</h3>
+<p>values attribute, DataFrame के data को NumPy array के रूप में return करता है। प्राप्त array में row और column labels के बिना केवल cell values होती हैं।</p>
+<pre><code>print(df.values)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[['Amit' 20 85]
+ ['Riya' 21 92]
+ ['Neha' 19 78]]</code></pre>
+<h3>shape Attribute</h3>
+<p>shape attribute, DataFrame में rows और columns की संख्या वाला tuple return करता है। पहली value rows की संख्या और दूसरी value columns की संख्या दर्शाती है।</p>
+<pre><code>print(df.shape)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>(3, 3)</code></pre>
+<h3>ndim Attribute</h3>
+<p>ndim attribute, DataFrame के dimensions की संख्या return करता है। DataFrame two-dimensional होता है, इसलिए इसकी ndim value हमेशा 2 होती है।</p>
+<pre><code>print(df.ndim)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>2</code></pre>
+<h3>dtypes Attribute</h3>
+<p>dtypes attribute, DataFrame के प्रत्येक column का data type return करता है। अलग-अलग columns के data types अलग हो सकते हैं।</p>
+<pre><code>print(df.dtypes)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Name     object
+Age       int64
+Marks     int64
+dtype: object</code></pre>
+<h3>columns Attribute</h3>
+<p>columns attribute, DataFrame के सभी columns के labels return करता है। इसमें labels का नया sequence भी assign किया जा सकता है, बशर्ते labels की संख्या columns की संख्या के बराबर हो।</p>
+<pre><code>print(df.columns)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Index(['Name', 'Age', 'Marks'], dtype='object')</code></pre>
+<h3>axes Attribute</h3>
+<p>axes attribute, DataFrame के दोनों axes वाली list return करता है। पहला element row index और दूसरा element column labels को दर्शाता है।</p>
+<pre><code>print(df.axes)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>[RangeIndex(start=0, stop=3, step=1),
+ Index(['Name', 'Age', 'Marks'], dtype='object')]</code></pre>
+<h3>Summary of DataFrame Attributes</h3>
+<table>
+<thead><tr><th>Attribute</th><th>विवरण</th></tr></thead>
+<tbody>
+<tr><td>index</td><td>DataFrame के row labels return करता है।</td></tr>
+<tr><td>values</td><td>Data को NumPy array के रूप में return करता है।</td></tr>
+<tr><td>shape</td><td>Rows और columns की संख्या वाला tuple return करता है।</td></tr>
+<tr><td>ndim</td><td>Dimensions की संख्या return करता है।</td></tr>
+<tr><td>dtypes</td><td>प्रत्येक column का data type return करता है।</td></tr>
+<tr><td>columns</td><td>Column labels return करता है।</td></tr>
+<tr><td>axes</td><td>Row index और column labels को list के रूप में return करता है।</td></tr>
+</tbody>
+</table>
+<h2>Column Selection from a DataFrame</h2>
+<p>DataFrame से एक या अधिक columns प्राप्त करने के लिए Column selection का उपयोग किया जाता है। किसी column को उसके label से select किया जा सकता है। एक column select करने पर Series return होती है, जबकि multiple columns select करने पर DataFrame return होता है।</p>
+<h3>One Column Selection from a DataFrame</h3>
+<p>Square brackets के अंदर column name लिखकर एक single column select किया जा सकता है। Column name को string के रूप में लिखा जाता है।</p>
+<pre><code>import pandas as pd
+
+data = {
+    "Name": ["Amit", "Riya", "Neha"],
+    "Age": [20, 21, 19],
+    "Marks": [85, 92, 78]
+}
+
+df = pd.DataFrame(data)
+
+names = df["Name"]
+print(names)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>0    Amit
+1    Riya
+2    Neha
+Name: Name, dtype: object</code></pre>
+<p>Select किया गया column एक Series होता है। उपयुक्त column names के लिए df.Name जैसे dot notation का भी उपयोग किया जा सकता है, लेकिन square bracket notation अधिक reliable है और spaces या special characters वाले column names के साथ भी काम करता है।</p>
+<h3>Two or More Column Selection from a DataFrame</h3>
+<p>दो या अधिक columns select करने के लिए square brackets के अंदर column names की list pass करें। इसका result एक अन्य DataFrame होता है।</p>
+<pre><code>selected = df[["Name", "Marks"]]
+print(selected)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit     85
+1  Riya     92
+2  Neha     78</code></pre>
+<p>Outer square brackets DataFrame selection करते हैं, जबकि inner square brackets column labels की list बनाते हैं।</p>
+<h2>New Column Addition</h2>
+<p>नए column label को values assign करके DataFrame में नया column जोड़ा जा सकता है। Assign की गई values की length compatible होनी चाहिए, या वे ऐसी values होनी चाहिए जिन्हें Pandas सभी rows में broadcast कर सके।</p>
+<h3>Adding a Column Using a List</h3>
+<pre><code>df["City"] = ["Kanpur", "Lucknow", "Delhi"]
+print(df)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Age  Marks     City
+0  Amit   20     85   Kanpur
+1  Riya   21     92  Lucknow
+2  Neha   19     78    Delhi</code></pre>
+<h3>Adding a Column Using a Single Value</h3>
+<p>जब किसी नए column को एक single scalar value assign की जाती है, तो Pandas उस value को प्रत्येक row में broadcast कर देता है।</p>
+<pre><code>df["Result"] = "Pass"
+print(df[["Name", "Result"]])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name Result
+0  Amit   Pass
+1  Riya   Pass
+2  Neha   Pass</code></pre>
+<h3>Adding a Calculated Column</h3>
+<p>Existing columns पर operation perform करके भी नया column बनाया जा सकता है। यह operation aligned index labels के अनुसार row-wise लागू होता है।</p>
+<pre><code>df["BonusMarks"] = df["Marks"] + 5
+print(df[["Name", "Marks", "BonusMarks"]])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks  BonusMarks
+0  Amit     85          90
+1  Riya     92          97
+2  Neha     78          83</code></pre>
+<h2>Broadcasting in DataFrame</h2>
+<p>Broadcasting एक ऐसी सुविधा है जो Pandas को अलग-अलग shapes वाले objects या DataFrame और single value के बीच operations perform करने देती है। Scalar value प्रत्येक applicable element पर लागू होती है। जब दो Pandas objects का उपयोग किया जाता है, तो operations सामान्यतः index और column labels के आधार पर उनके data को align करते हैं।</p>
+<h3>add() Method</h3>
+<p>add() method element-wise addition perform करता है। इससे scalar, Series या किसी अन्य DataFrame को add किया जा सकता है। Alignment के दौरान missing values के स्थान पर दूसरी value देने के लिए fill_value parameter का उपयोग किया जा सकता है।</p>
+<pre><code>df = pd.DataFrame({
+    "A": [10, 20],
+    "B": [30, 40]
+})
+
+print(df.add(5))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>    A   B
+0  15  35
+1  25  45</code></pre>
+<h3>sub() Method</h3>
+<p>sub() method element-wise subtraction perform करता है। दी गई value या aligned object को DataFrame की values में से subtract किया जाता है।</p>
+<pre><code>print(df.sub(5))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>    A   B
+0   5  25
+1  15  35</code></pre>
+<h3>mul() Method</h3>
+<p>mul() method, DataFrame की values को scalar या किसी अन्य aligned object से element-wise multiply करता है।</p>
+<pre><code>print(df.mul(2))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>    A   B
+0  20  60
+1  40  80</code></pre>
+<h3>div() Method</h3>
+<p>div() method element-wise division perform करता है। यह प्रत्येक applicable DataFrame value को specified scalar या aligned object से divide करता है।</p>
+<pre><code>print(df.div(10))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>     A    B
+0  1.0  3.0
+1  2.0  4.0</code></pre>
+<h3>Comparison of Broadcasting Methods</h3>
+<table>
+<thead><tr><th>Method</th><th>कार्य</th><th>उदाहरण</th></tr></thead>
+<tbody>
+<tr><td>add()</td><td>Addition</td><td>df.add(5)</td></tr>
+<tr><td>sub()</td><td>Subtraction</td><td>df.sub(5)</td></tr>
+<tr><td>mul()</td><td>Multiplication</td><td>df.mul(2)</td></tr>
+<tr><td>div()</td><td>Division</td><td>df.div(10)</td></tr>
+</tbody>
+</table>
+<h2>DataFrame Methods</h2>
+<p>DataFrame methods ऐसे functions हैं जिनका उपयोग DataFrame data को inspect, modify, transform और analyze करने के लिए किया जाता है। Methods को parentheses के साथ call किया जाता है। निम्नलिखित methods values count करने, missing data handle करने, data types बदलने और values की ranking करने में उपयोगी हैं।</p>
+<h3>value_counts() Method</h3>
+<p>value_counts() method प्रत्येक distinct value के आने की संख्या count करता है। इसका उपयोग सामान्यतः DataFrame के column (Series) पर किया जाता है। By default, missing values को छोड़ दिया जाता है और results frequency के descending order में arrange होते हैं।</p>
+<pre><code>df = pd.DataFrame({
+    "Department": ["IT", "HR", "IT", "Sales", "HR", "IT"]
+})
+
+print(df["Department"].value_counts())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Department
+IT       3
+HR       2
+Sales    1
+Name: count, dtype: int64</code></pre>
+<h3>dropna() Method</h3>
+<p>dropna() method missing values को remove करता है। DataFrame पर उपयोग करने पर, by default यह उन rows को remove करता है जिनमें कम-से-कम एक missing value होती है। किन rows या columns को remove करना है, इसे control करने के लिए axis और how parameters का उपयोग किया जा सकता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha"],
+    "Marks": [85, None, 78]
+})
+
+print(df.dropna())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit   85.0
+2  Neha   78.0</code></pre>
+<p>By default, dropna() एक नया DataFrame return करता है और original object को modify नहीं करता है।</p>
+<h3>fillna() Method</h3>
+<p>fillna() method missing values को किसी specified value या दूसरे object द्वारा दी गई values से replace करता है। यह तब उपयोगी होता है जब missing data वाली rows को remove करने के बजाय उन्हें बनाए रखकर missing data handle करना हो।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha"],
+    "Marks": [85, None, 78]
+})
+
+print(df.fillna({"Marks": 0}))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit   85.0
+1  Riya    0.0
+2  Neha   78.0</code></pre>
+<h3>astype() Method</h3>
+<p>astype() method किसी column या पूरे DataFrame को specified data type में convert करता है। Selected columns को अलग-अलग data types में convert करने के लिए dictionary pass की जा सकती है।</p>
+<pre><code>df = pd.DataFrame({
+    "Age": ["20", "21", "19"],
+    "Marks": [85.5, 92.0, 78.5]
+})
+
+df["Age"] = df["Age"].astype(int)
+print(df.dtypes)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Age        int64
+Marks    float64
+dtype: object</code></pre>
+<h3>rank() Method</h3>
+<p>rank() method प्रत्येक value को numerical rank assign करता है। By default, सबसे छोटी value को rank 1 मिलता है और समान values को उनकी ranks का average मिलता है। Ranking order को ascending parameter control करता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha", "Raj"],
+    "Marks": [85, 92, 78, 92]
+})
+
+df["Rank"] = df["Marks"].rank(ascending=False)
+print(df)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks  Rank
+0  Amit     85   3.0
+1  Riya     92   1.5
+2  Neha     78   4.0
+3   Raj     92   1.5</code></pre>
+<p>method parameter का उपयोग करके tie-breaking के अलग-अलग methods select किए जा सकते हैं, जैसे average, min, max, first या dense।</p>
+<h2>Sorting in DataFrame</h2>
+<p>Sorting, DataFrame की rows को specified order में arrange करता है। Pandas, एक या अधिक column values के आधार पर sort करने के लिए sort_values() और row या column labels के आधार पर sort करने के लिए sort_index() प्रदान करता है।</p>
+<h3>Sorting with Respect to Values</h3>
+<p>sort_values() method एक या अधिक columns की values के अनुसार rows को sort करता है। by parameter में column name या column names की list specify की जाती है। By default, sorting ascending order में होती है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha"],
+    "Marks": [85, 92, 78]
+})
+
+print(df.sort_values(by="Marks"))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+2  Neha     78
+0  Amit     85
+1  Riya     92</code></pre>
+<p>Values को descending order में sort करने के लिए ascending=False का उपयोग करें।</p>
+<pre><code>print(df.sort_values(by="Marks", ascending=False))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+1  Riya     92
+0  Amit     85
+2  Neha     78</code></pre>
+<h3>Sorting with Respect to Index</h3>
+<p>sort_index() method, DataFrame को उसके row index labels के अनुसार sort करता है। By default, index ascending order में sort होता है। Column labels को sort करने के लिए axis parameter का उपयोग किया जा सकता है।</p>
+<pre><code>df = pd.DataFrame(
+    {"Marks": [85, 92, 78]},
+    index=["C", "A", "B"]
+)
+
+print(df.sort_index())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Marks
+A     92
+B     78
+C     85</code></pre>
+<p>Index को descending order में sort करने के लिए ascending=False का उपयोग करें।</p>
+<pre><code>print(df.sort_index(ascending=False))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Marks
+C     85
+B     78
+A     92</code></pre>
+<h2>Filtering the Data</h2>
+<p>Filtering वह प्रक्रिया है जिसमें एक या अधिक conditions के आधार पर DataFrame से specific rows select की जाती हैं। इससे केवल वे records display होते हैं जो आवश्यक criteria को satisfy करते हैं। Pandas में rows filter करने के लिए सामान्यतः Boolean conditions का उपयोग किया जाता है।</p>
+<h3>Filtering Rows Based on One Condition</h3>
+<p>DataFrame के किसी column पर condition लगाने से Boolean Series प्राप्त होती है। इस Boolean Series को square brackets के अंदर pass करने पर वे rows select होती हैं जहाँ condition True होती है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha", "Raj"],
+    "Marks": [85, 92, 78, 65]
+})
+
+result = df[df["Marks"] &gt; 80]
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit     85
+1  Riya     92</code></pre>
+<h3>Filtering Rows Based on Multiple Conditions</h3>
+<p>Rows filter करने के लिए multiple conditions को combine किया जा सकता है। AND के लिए &amp; operator और OR के लिए | operator का उपयोग करें। प्रत्येक condition को parentheses में लिखना चाहिए। Pandas Boolean Series के बीच Python keywords and और or का सीधे उपयोग नहीं करना चाहिए।</p>
+<pre><code>result = df[(df["Marks"] &gt; 70) &amp; (df["Marks"] &lt; 90)]
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit     85
+2  Neha     78</code></pre>
+<h3>Filtering with OR Condition</h3>
+<p>| operator उन rows को select करता है जो दी गई conditions में से कम-से-कम एक condition satisfy करती हैं।</p>
+<pre><code>result = df[(df["Marks"] &gt; 90) | (df["Marks"] &lt; 70)]
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>  Name  Marks
+1 Riya     92
+3  Raj     65</code></pre>
+<h2>Methods for Filtering</h2>
+<p>Pandas values को identify करने, missing data check करने, किसी collection से values select करने, duplicate records detect करने और unique entries count करने के लिए कई methods प्रदान करता है। ये methods data validation और data cleaning में उपयोगी हैं।</p>
+<h3>isin() Method</h3>
+<p>isin() method check करता है कि प्रत्येक value दी गई list, set या अन्य collection में मौजूद है या नहीं। यह Boolean Series return करता है जिसका उपयोग rows filter करने के लिए किया जा सकता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha", "Raj"],
+    "City": ["Kanpur", "Delhi", "Kanpur", "Lucknow"]
+})
+
+result = df[df["City"].isin(["Kanpur", "Delhi"])]
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name    City
+0  Amit  Kanpur
+1  Riya   Delhi
+2  Neha  Kanpur</code></pre>
+<h3>isnull() Method</h3>
+<p>isnull() method प्रत्येक value को check करता है और जहाँ value missing होती है (जैसे NaN या None), वहाँ True return करता है। यह DataFrame में missing data का स्थान पता करने के लिए उपयोगी है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha"],
+    "Marks": [85, None, 78]
+})
+
+print(df["Marks"].isnull())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>0    False
+1     True
+2    False
+Name: Marks, dtype: bool</code></pre>
+<h3>notnull() Method</h3>
+<p>notnull() method उन values के लिए True return करता है जो missing नहीं हैं और missing values के लिए False return करता है। इसका उपयोग किसी particular column में valid values वाली rows select करने के लिए किया जा सकता है।</p>
+<pre><code>print(df[df["Marks"].notnull()])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit   85.0
+2  Neha   78.0</code></pre>
+<h3>between() Method</h3>
+<p>between() method check करता है कि values specified range के अंदर आती हैं या नहीं। By default, दोनों boundary values शामिल होती हैं। इसका result Boolean Series होता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha", "Raj"],
+    "Marks": [85, 92, 78, 65]
+})
+
+result = df[df["Marks"].between(70, 90)]
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit     85
+2  Neha     78</code></pre>
+<h3>duplicated() Method</h3>
+<p>duplicated() method duplicate rows या duplicate values को identify करता है। यह Boolean Series return करता है। By default, पहली occurrence को False और बाद में दोहराई गई occurrences को True mark किया जाता है। किन columns को check करना है, यह subset parameter से specify किया जा सकता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Amit", "Neha"],
+    "City": ["Kanpur", "Delhi", "Kanpur", "Lucknow"]
+})
+
+print(df.duplicated())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>0    False
+1    False
+2     True
+3    False
+dtype: bool</code></pre>
+<h3>drop_duplicates() Method</h3>
+<p>drop_duplicates() method DataFrame से duplicate rows remove करता है। By default, यह पहली occurrence को रखता है और बाद के duplicates remove कर देता है। किन columns को check करना है और किस occurrence को रखना है, इसे subset और keep parameters control करते हैं।</p>
+<pre><code>print(df.drop_duplicates())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name     City
+0  Amit   Kanpur
+1  Riya    Delhi
+3  Neha  Lucknow</code></pre>
+<h3>unique() Method</h3>
+<p>unique() method Series में मौजूद distinct values को उनकी पहली appearance के क्रम में return करता है। इसे सामान्यतः DataFrame के किसी column पर call किया जाता है, पूरे DataFrame पर सीधे नहीं।</p>
+<pre><code>print(df["City"].unique())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>['Kanpur' 'Delhi' 'Lucknow']</code></pre>
+<h3>nunique() Method</h3>
+<p>nunique() method, Series या DataFrame में distinct values की संख्या return करता है। DataFrame के लिए by default यह प्रत्येक column में unique values की संख्या calculate करता है। By default, missing values को count में शामिल नहीं किया जाता है।</p>
+<pre><code>print(df.nunique())</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Name    3
+City    3
+dtype: int64</code></pre>
+<h3>Comparison of Filtering Methods</h3>
+<table>
+<thead><tr><th>Method</th><th>उद्देश्य</th><th>सामान्य Result</th></tr></thead>
+<tbody>
+<tr><td>isin()</td><td>Check करता है कि values किसी collection में शामिल हैं या नहीं।</td><td>Boolean Series</td></tr>
+<tr><td>isnull()</td><td>Missing values को identify करता है।</td><td>Boolean Series or DataFrame</td></tr>
+<tr><td>notnull()</td><td>Non-missing values को identify करता है।</td><td>Boolean Series or DataFrame</td></tr>
+<tr><td>between()</td><td>Check करता है कि values किसी range में आती हैं या नहीं।</td><td>Boolean Series</td></tr>
+<tr><td>duplicated()</td><td>Duplicate rows या values को identify करता है।</td><td>Boolean Series</td></tr>
+<tr><td>drop_duplicates()</td><td>Duplicate rows को remove करता है।</td><td>DataFrame</td></tr>
+<tr><td>unique()</td><td>Series से distinct values return करता है।</td><td>Array of unique values</td></tr>
+<tr><td>nunique()</td><td>Distinct values को count करता है।</td><td>Integer or Series</td></tr>
+</tbody>
+</table>
+<h2>Data Extraction</h2>
+<p>Data extraction का अर्थ DataFrame से आवश्यक rows, columns या individual values प्राप्त करना है। Pandas index management tools, accessors और methods प्रदान करता है, जिनकी सहायता से data को select, remove, sample और transform किया जा सकता है।</p>
+<h3>Customize the Index Using set_index()</h3>
+<p>set_index() method, एक या अधिक existing columns को DataFrame का index बना देता है। यह तब उपयोगी होता है जब किसी column में meaningful labels हों, जैसे employee ID, roll number या product code। By default, यह एक नया DataFrame return करता है।</p>
+<pre><code>df = pd.DataFrame({
+    "RollNo": [101, 102, 103],
+    "Name": ["Amit", "Riya", "Neha"],
+    "Marks": [85, 92, 78]
+})
+
+new_df = df.set_index("RollNo")
+print(new_df)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>         Name  Marks
+RollNo
+101      Amit     85
+102      Riya     92
+103      Neha     78</code></pre>
+<p>drop parameter by default True होता है, इसलिए selected column सामान्य columns से हटकर index बन जाता है। इसे column के रूप में भी बनाए रखने के लिए drop=False का उपयोग करें।</p>
+<h3>Reset the Index Using reset_index()</h3>
+<p>reset_index() method existing row index को default integer index से replace करता है। By default, पुराना index एक column के रूप में जोड़ दिया जाता है। पुराने index को हटाने के लिए drop=True का उपयोग करें।</p>
+<pre><code>reset_df = new_df.reset_index()
+print(reset_df)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   RollNo  Name  Marks
+0     101  Amit     85
+1     102  Riya     92
+2     103  Neha     78</code></pre>
+<h3>Row Retrieval by loc Accessor</h3>
+<p>loc accessor का उपयोग rows और columns के label-based selection के लिए किया जाता है। इसमें row labels और column labels दिए जाते हैं। किसी requirement को satisfy करने वाली rows select करने के लिए condition भी दी जा सकती है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha"],
+    "Marks": [85, 92, 78]
+}, index=["a", "b", "c"])
+
+print(df.loc["b"])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Name     Riya
+Marks      92
+Name: b, dtype: object</code></pre>
+<p>किसी row label के साथ particular columns select करने के लिए row और column selectors के बीच comma का उपयोग करें।</p>
+<pre><code>print(df.loc["a", "Marks"])
+print(df.loc["a":"b", ["Name", "Marks"]])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>85
+   Name  Marks
+a  Amit     85
+b  Riya     92</code></pre>
+<h3>Row Retrieval by iloc Accessor</h3>
+<p>iloc accessor का उपयोग integer position-based selection के लिए किया जाता है। यह zero से शुरू होने वाली numerical positions के आधार पर rows और columns select करता है। Slice में stop position शामिल नहीं होती है।</p>
+<pre><code>print(df.iloc[1])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Name     Riya
+Marks      92
+Name: b, dtype: object</code></pre>
+<p>Row और column positions specify करके two-dimensional selection किया जा सकता है।</p>
+<pre><code>print(df.iloc[0:2, 0:2])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+a  Amit     85
+b  Riya     92</code></pre>
+<h3>Difference Between loc and iloc</h3>
+<table>
+<thead><tr><th>आधार</th><th>loc</th><th>iloc</th></tr></thead>
+<tbody>
+<tr><td>Selection type</td><td>Label-based selection।</td><td>Integer position-based selection।</td></tr>
+<tr><td>Input</td><td>Row और column labels।</td><td>Integer positions।</td></tr>
+<tr><td>Slicing</td><td>मौजूद होने पर stop label को शामिल करता है।</td><td>Stop position को शामिल नहीं करता है।</td></tr>
+<tr><td>Example</td><td>df.loc["a", "Name"]</td><td>df.iloc[0, 0]</td></tr>
+</tbody>
+</table>
+<h2>Methods for Data Extraction</h2>
+<p>Pandas selected data को retrieve या remove करने, sample records प्राप्त करने, smallest या largest values खोजने, conditions apply करने और independent copies बनाने के लिए कई methods प्रदान करता है।</p>
+<h3>drop() Method</h3>
+<p>drop() method DataFrame से specified rows या columns remove करता है। By default, यह दिए गए index labels वाली rows remove करता है। Columns remove करने के लिए columns या axis=1 का उपयोग करें। जब तक inplace=True specify न किया जाए, यह नया DataFrame return करता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha"],
+    "Age": [20, 21, 19],
+    "Marks": [85, 92, 78]
+})
+
+print(df.drop(index=1))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Age  Marks
+0  Amit   20     85
+2  Neha   19     78</code></pre>
+<p>किसी column को remove करने के लिए इसका उपयोग करें:</p>
+<pre><code>print(df.drop(columns=["Age"]))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit     85
+1  Riya     92
+2  Neha     78</code></pre>
+<h3>pop() Method</h3>
+<p>pop() method DataFrame से specified column remove करता है और उस column को Series के रूप में return करता है। Default settings वाले drop() के विपरीत, pop() original DataFrame को modify करता है।</p>
+<pre><code>marks = df.pop("Marks")
+print(marks)
+print(df)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>0    85
+1    92
+2    78
+Name: Marks, dtype: int64
+
+   Name  Age
+0  Amit   20
+1  Riya   21
+2  Neha   19</code></pre>
+<h3>sample() Method</h3>
+<p>sample() method DataFrame से rows या columns का random sample return करता है। n parameter return किए जाने वाले items की संख्या specify करता है। Result को reproducible बनाने के लिए random_state parameter का उपयोग किया जा सकता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha", "Raj"],
+    "Marks": [85, 92, 78, 88]
+})
+
+print(df.sample(n=2, random_state=1))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+3   Raj     88
+2  Neha     78</code></pre>
+<h3>nsmallest() Method</h3>
+<p>nsmallest() method specified column या columns में सबसे छोटी values वाली पहली n rows return करता है। यह सबसे कम scores, prices या measurements वाले records खोजने के लिए उपयोगी है।</p>
+<pre><code>print(df.nsmallest(2, "Marks"))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+2  Neha     78
+0  Amit     85</code></pre>
+<h3>nlargest() Method</h3>
+<p>nlargest() method specified column या columns में सबसे बड़ी values वाली पहली n rows return करता है। यह top-performing या highest-value records identify करने के लिए उपयोगी है।</p>
+<pre><code>print(df.nlargest(2, "Marks"))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+1  Riya     92
+3   Raj     88</code></pre>
+<h3>where() Method</h3>
+<p>where() method उन values को बनाए रखता है जहाँ condition True होती है और जहाँ condition False होती है, वहाँ by default values को NaN से replace करता है। यह original DataFrame की shape को बनाए रखता है।</p>
+<pre><code>marks_df = pd.DataFrame({
+    "Marks": [85, 92, 78, 65]
+})
+
+print(marks_df.where(marks_df["Marks"] &gt;= 80))</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Marks
+0   85.0
+1   92.0
+2    NaN
+3    NaN</code></pre>
+<h3>query() Method</h3>
+<p>query() method string के रूप में लिखे गए query expression का उपयोग करके rows filter करता है। यह conditions को पढ़ना आसान बना सकता है, विशेषकर जब कई columns शामिल हों। Spaces वाले column names के लिए backticks का उपयोग करके विशेष रूप से लिखना आवश्यक होता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha", "Raj"],
+    "Age": [20, 21, 19, 22],
+    "Marks": [85, 92, 78, 88]
+})
+
+result = df.query("Age &gt; 20 and Marks &gt; 80")
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>  Name  Age  Marks
+1 Riya   21     92
+3  Raj   22     88</code></pre>
+<h3>apply() Method</h3>
+<p>apply() method DataFrame के किसी axis के अनुसार function apply करता है। axis=0 के साथ function प्रत्येक column पर apply होता है। axis=1 के साथ यह प्रत्येक row पर apply होता है। यह custom calculations और transformations के लिए उपयोगी है।</p>
+<pre><code>df = pd.DataFrame({
+    "Name": ["Amit", "Riya", "Neha"],
+    "Marks": [85, 92, 78]
+})
+
+df["Status"] = df["Marks"].apply(
+    lambda mark: "Pass" if mark &gt;= 40 else "Fail"
+)
+
+print(df)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks Status
+0  Amit     85   Pass
+1  Riya     92   Pass
+2  Neha     78   Pass</code></pre>
+<h3>copy() Method</h3>
+<p>copy() method DataFrame की copy बनाता है। By default, यह deep copy बनाता है, इसलिए copied DataFrame में किए गए changes original DataFrame के data को modify नहीं करते हैं। Pandas के copy-on-write behavior के अधीन deep=False का उपयोग करके shallow copy भी बनाई जा सकती है।</p>
+<pre><code>original = pd.DataFrame({
+    "Name": ["Amit", "Riya"],
+    "Marks": [85, 92]
+})
+
+copied = original.copy()
+copied.loc[0, "Marks"] = 100
+
+print("Original:")
+print(original)
+print("Copied:")
+print(copied)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Original:
+   Name  Marks
+0  Amit     85
+1  Riya     92
+
+Copied:
+   Name  Marks
+0  Amit    100
+1  Riya     92</code></pre>
+<h2>MultiIndex in Pandas</h2>
+<p>MultiIndex, Pandas की hierarchical indexing सुविधा है, जो row axis या column axis पर एक से अधिक index levels की अनुमति देती है। यह DataFrame में higher-dimensional data दर्शाने और records को multiple categories के आधार पर व्यवस्थित करने के लिए उपयोगी है, जैसे department और employee या state और city।</p>
+<h3>Creating a MultiIndex DataFrame</h3>
+<p>Index के रूप में tuples की list देकर MultiIndex बनाया जा सकता है। प्रत्येक tuple में अलग-अलग index levels के labels होते हैं।</p>
+<pre><code>import pandas as pd
+
+index = [
+    ("IT", "Amit"),
+    ("IT", "Riya"),
+    ("HR", "Neha"),
+    ("HR", "Raj")
+]
+
+df = pd.DataFrame(
+    {"Salary": [30000, 35000, 28000, 32000]},
+    index=pd.MultiIndex.from_tuples(
+        index, names=["Department", "Employee"]
+    )
+)
+
+print(df)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>                       Salary
+Department Employee
+IT         Amit          30000
+           Riya          35000
+HR         Neha          28000
+           Raj           32000</code></pre>
+<h3>Accessing Data in MultiIndex</h3>
+<p>loc में एक या अधिक index labels देकर MultiIndex DataFrame से data select किया जा सकता है। Partial key, specified outer level से match करने वाले सभी records select करती है।</p>
+<pre><code>print(df.loc["IT"])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>          Salary
+Employee
+Amit       30000
+Riya       35000</code></pre>
+<p>किसी particular record को प्राप्त करने के लिए दोनों index levels specify किए जा सकते हैं।</p>
+<pre><code>print(df.loc[("HR", "Neha")])</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Salary    28000
+Name: (HR, Neha), dtype: int64</code></pre>
+<h2>GroupBy in Pandas</h2>
+<p>GroupBy का उपयोग एक या अधिक columns के आधार पर data को groups में बाँटने, प्रत्येक group पर function apply करने और results को combine करने के लिए किया जाता है। इस प्रक्रिया को सामान्यतः split, apply और combine कहा जाता है। यह categories के लिए totals, averages, counts और अन्य summaries calculate करने में उपयोगी है।</p>
+<h3>Grouping Data Using groupby()</h3>
+<p>groupby() method उन rows को groups में बाँटता है जिनके selected column में समान value होती है। प्राप्त GroupBy object के साथ sum(), mean() और count() जैसे aggregation methods का उपयोग किया जा सकता है।</p>
+<pre><code>df = pd.DataFrame({
+    "Department": ["IT", "HR", "IT", "HR", "Sales"],
+    "Employee": ["Amit", "Riya", "Neha", "Raj", "Karan"],
+    "Salary": [30000, 28000, 35000, 32000, 25000]
+})
+
+result = df.groupby("Department")["Salary"].sum()
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Department
+HR       60000
+IT       65000
+Sales    25000
+Name: Salary, dtype: int64</code></pre>
+<h3>Using Multiple Aggregation Functions</h3>
+<p>agg() method grouped data पर multiple aggregation functions apply कर सकता है। यह प्रत्येक group के लिए एक से अधिक summary measures calculate कर सकता है।</p>
+<pre><code>result = df.groupby("Department")["Salary"].agg(
+    ["count", "sum", "mean", "max"]
+)
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>            count    sum     mean    max
+Department
+HR              2  60000  30000.0  32000
+IT              2  65000  32500.0  35000
+Sales           1  25000  25000.0  25000</code></pre>
+<h3>Grouping by More Than One Column</h3>
+<p>Values के combinations के आधार पर groups बनाने के लिए groupby() में एक से अधिक columns pass किए जा सकते हैं। यह तब उपयोगी है जब data का summary multiple categories के आधार पर बनाना हो।</p>
+<pre><code>df = pd.DataFrame({
+    "Department": ["IT", "IT", "HR", "HR"],
+    "Gender": ["Male", "Female", "Female", "Male"],
+    "Salary": [30000, 35000, 28000, 32000]
+})
+
+result = df.groupby(["Department", "Gender"])["Salary"].mean()
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Department  Gender
+HR          Female    28000.0
+            Male      32000.0
+IT          Female    35000.0
+            Male      30000.0
+Name: Salary, dtype: float64</code></pre>
+<h2>Merging, Joining and Concatenating DataFrames</h2>
+<p>Pandas दो या अधिक DataFrames के data को combine करने के लिए merge(), join() और concat() प्रदान करता है। ये operations तब उपयोगी होते हैं जब संबंधित information अलग-अलग tables या files में store होती है।</p>
+<h3>Merging DataFrames</h3>
+<p>merge() function एक या अधिक common columns या indexes का उपयोग करके DataFrames combine करता है। यह inner, left, right और outer joins जैसे database-style joins support करता है। on parameter records match करने के लिए उपयोग होने वाला common column specify करता है।</p>
+<pre><code>students = pd.DataFrame({
+    "StudentID": [1, 2, 3],
+    "Name": ["Amit", "Riya", "Neha"]
+})
+
+marks = pd.DataFrame({
+    "StudentID": [1, 2, 4],
+    "Marks": [85, 92, 75]
+})
+
+result = pd.merge(students, marks, on="StudentID", how="inner")
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   StudentID  Name  Marks
+0          1  Amit     85
+1          2  Riya     92</code></pre>
+<h3>Types of Merge Operations</h3>
+<table>
+<thead><tr><th>Join का प्रकार</th><th>विवरण</th></tr></thead>
+<tbody>
+<tr><td>inner</td><td>दोनों DataFrames से केवल matching records return करता है।</td></tr>
+<tr><td>left</td><td>Left DataFrame के सभी records और right DataFrame के matching records return करता है।</td></tr>
+<tr><td>right</td><td>Right DataFrame के सभी records और left DataFrame के matching records return करता है।</td></tr>
+<tr><td>outer</td><td>दोनों DataFrames के सभी records return करता है और match न होने वाली values को missing values से भरता है।</td></tr>
+</tbody>
+</table>
+<h3>Joining DataFrames</h3>
+<p>join() method मुख्यतः index के आधार पर DataFrames combine करता है। By default, यह left join perform करता है। Calling DataFrame के किसी column को दूसरे DataFrame के index से match करने के लिए on parameter का उपयोग किया जा सकता है।</p>
+<pre><code>employee = pd.DataFrame(
+    {"Name": ["Amit", "Riya", "Neha"]},
+    index=[1, 2, 3]
+)
+
+salary = pd.DataFrame(
+    {"Salary": [30000, 35000, 28000]},
+    index=[1, 2, 3]
+)
+
+result = employee.join(salary)
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Salary
+1  Amit   30000
+2  Riya   35000
+3  Neha   28000</code></pre>
+<h3>Concatenating DataFrames</h3>
+<p>concat() function rows या columns के अनुसार DataFrames combine करता है। By default, यह rows के अनुसार concatenate करता है (axis=0)। DataFrames को columns के रूप में side by side रखने के लिए axis=1 का उपयोग करें। ignore_index parameter नया continuous integer index बना सकता है।</p>
+<pre><code>df1 = pd.DataFrame({
+    "Name": ["Amit", "Riya"],
+    "Marks": [85, 92]
+})
+
+df2 = pd.DataFrame({
+    "Name": ["Neha", "Raj"],
+    "Marks": [78, 88]
+})
+
+result = pd.concat([df1, df2], ignore_index=True)
+print(result)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>   Name  Marks
+0  Amit     85
+1  Riya     92
+2  Neha     78
+3   Raj     88</code></pre>
+<h3>Difference Between merge(), join() and concat()</h3>
+<table>
+<thead><tr><th>आधार</th><th>merge()</th><th>join()</th><th>concat()</th></tr></thead>
+<tbody>
+<tr><td>Main purpose</td><td>Common columns या indexes का उपयोग करके data combine करता है।</td><td>मुख्यतः indexes का उपयोग करके DataFrames combine करता है।</td><td>Rows या columns के अनुसार DataFrames combine करता है।</td></tr>
+<tr><td>Matching</td><td>Common key columns या indexes का उपयोग करता है।</td><td>By default, index labels का उपयोग करता है।</td><td>Selected axis के अनुसार data align करता है।</td></tr>
+<tr><td>Common use</td><td>Database-style table relationships।</td><td>Index का उपयोग करके संबंधित columns जोड़ना।</td><td>Datasets को append करना या side by side रखना।</td></tr>
+</tbody>
+</table>
+<h2>Importing and Exporting Excel/CSV Files in Pandas</h2>
+<p>Pandas, CSV और Excel files से data read करने तथा उनमें data write करने को support करता है। इन functions की सहायता से Python programs, spreadsheets और अन्य data-processing systems के बीच information transfer करना आसान होता है।</p>
+<h3>Importing a CSV File Using read_csv()</h3>
+<p>read_csv() function CSV file को read करके DataFrame return करता है। File path को argument के रूप में दिया जाता है। सामान्य optional parameters में sep, header, index_col, usecols और nrows शामिल हैं।</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("students.csv")
+print(df.head())</code></pre>
+<p><strong>Output (example):</strong></p>
+<pre><code>   RollNo  Name  Marks
+0     101  Amit     85
+1     102  Riya     92
+2     103  Neha     78</code></pre>
+<h3>Exporting a CSV File Using to_csv()</h3>
+<p>to_csv() method DataFrame को CSV file में write करता है। By default, यह row index भी write करता है। जब output file में index शामिल नहीं करना हो, तब index=False set करें।</p>
+<pre><code>df.to_csv("students_output.csv", index=False)</code></pre>
+<p>यह command current working directory में students_output.csv नाम की CSV file बनाती है।</p>
+<h3>Importing an Excel File Using read_excel()</h3>
+<p>read_excel() function Excel workbook से data read करके DataFrame return करता है। sheet_name parameter worksheet को उसके name या position से select करता है। Excel files read करने के लिए openpyxl जैसे additional engine package की आवश्यकता हो सकती है।</p>
+<pre><code>df = pd.read_excel("students.xlsx", sheet_name="Sheet1")
+print(df.head())</code></pre>
+<p><strong>Output (example):</strong></p>
+<pre><code>   RollNo  Name  Marks
+0     101  Amit     85
+1     102  Riya     92
+2     103  Neha     78</code></pre>
+<h3>Exporting an Excel File Using to_excel()</h3>
+<p>to_excel() method DataFrame को Excel workbook में write करता है। index parameter यह control करता है कि row index labels write किए जाएँ या नहीं। sheet_name parameter worksheet का name specify करता है। Excel files write करने के लिए openpyxl जैसे engine package की आवश्यकता हो सकती है।</p>
+<pre><code>df.to_excel(
+    "students_output.xlsx",
+    sheet_name="Students",
+    index=False
+)</code></pre>
+<p>यह command Students नाम की worksheet के साथ students_output.xlsx नाम की Excel file बनाती है।</p>
+<h3>Common CSV and Excel File Methods</h3>
+<table>
+<thead><tr><th>Method</th><th>उद्देश्य</th></tr></thead>
+<tbody>
+<tr><td>pd.read_csv()</td><td>CSV file से data read करके DataFrame में लाता है।</td></tr>
+<tr><td>to_csv()</td><td>DataFrame को CSV file में write करता है।</td></tr>
+<tr><td>pd.read_excel()</td><td>Excel worksheet से data read करके DataFrame में लाता है।</td></tr>
+<tr><td>to_excel()</td><td>DataFrame को Excel file में write करता है।</td></tr>
+</tbody>
+</table>
+<h3>Important Points While Working with Files</h3>
+<ul>
+<li><strong>File Path:</strong><br/>Provide the correct file name and path. If only a file name is supplied, Pandas looks in the current working directory.</li>
+<li><strong>CSV Separator:</strong><br/>Use the sep parameter in read_csv() when values are separated by a character other than a comma.</li>
+<li><strong>Worksheet Selection:</strong><br/>Use sheet_name in read_excel() to select a particular worksheet.</li>
+<li><strong>Index Handling:</strong><br/>Use index=False in to_csv() or to_excel() when row index labels should not be written as a separate column.</li>
+<li><strong>Excel Engine:</strong><br/>Install a compatible Excel engine, such as openpyxl, if it is required by the environment.</li>
+</ul>
+</body>
+</html>

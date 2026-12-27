@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classification Techniques</title>
+</head>
+<body>
+<h1>Classification Techniques</h1>
+
+<h2>Introduction to Classification</h2>
+<p>Classification एक Supervised Machine Learning technique है, जिसका उपयोग data objects को पहले से निर्धारित categories या classes में बाँटने के लिए किया जाता है। Classification model, labelled training dataset से patterns सीखता है और उन patterns की सहायता से नए तथा पहले न देखे गए observations की class का अनुमान लगाता है।</p>
+<p>इसके उदाहरणों में किसी email को spam या not spam के रूप में पहचानना, यह अनुमान लगाना कि कोई customer service छोड़ देगा या नहीं, medical data से diseases की पहचान करना और images में objects को पहचानना शामिल हैं।</p>
+<p><strong>Training Data:</strong><br>Training data में input features और उनके ज्ञात class labels होते हैं। Algorithm इन examples का उपयोग करके features और target class के बीच संबंध सीखता है।</p>
+<p><strong>Testing Data:</strong><br>Testing data में ऐसे observations होते हैं जिनका उपयोग model को train करने में नहीं किया गया होता है। इसका उपयोग यह जाँचने के लिए किया जाता है कि trained classifier नए data पर कितना अच्छा प्रदर्शन करता है।</p>
+<p><strong>Features:</strong><br>Features वे input attributes हैं जिनका उपयोग classifier prediction करने के लिए करता है।</p>
+<p><strong>Class Label:</strong><br>Class label वह category है जिसका अनुमान model से लगाया जाना अपेक्षित होता है।</p>
+
+<h2>Naive Bayes Classifiers</h2>
+<p>Naive Bayes, Bayes' theorem पर आधारित probabilistic classification algorithms का एक समूह है। यह observed feature values को ध्यान में रखकर उस class का अनुमान लगाता है जिसकी posterior probability सबसे अधिक होती है। इसमें "naive" शब्द उस सरल assumption को दर्शाता है जिसके अनुसार class ज्ञात होने पर features एक-दूसरे से conditionally independent होते हैं।</p>
+<p>Bayes' theorem बताता है कि किसी evidence को observe करने के बाद class की probability में किस प्रकार बदलाव होता है।</p>
+<p><strong>Bayes' Theorem:</strong><br>P(C|X) = [P(X|C) × P(C)] / P(X)</p>
+<p>यहाँ P(C|X), feature information X दिए जाने पर class C की posterior probability है; P(X|C), class C होने पर X observe होने की likelihood है; P(C), class C की prior probability है और P(X), evidence probability है।</p>
+<p><strong>Classification Rule:</strong><br>उस class को चुनें जिसकी posterior probability सबसे अधिक हो। Multiple classes के मामले में classifier प्रत्येक संभावित class की posterior probability calculate या compare करता है।</p>
+
+<h3>Model Assumptions</h3>
+<p>Naive Bayes कुछ assumptions का उपयोग करता है, जिनसे probability estimation सरल और computational रूप से efficient हो जाता है।</p>
+<ul>
+<li><strong>Conditional Independence:</strong><br>यह माना जाता है कि class label ज्ञात होने पर features conditionally independent होते हैं। उदाहरण के लिए, class ज्ञात होने के बाद एक feature की उपस्थिति दूसरे feature की probability को प्रभावित नहीं करती।</li>
+<li><strong>Training and Prediction Consistency:</strong><br>यह माना जाता है कि training examples उन patterns का प्रतिनिधित्व करते हैं जो future observations में दिखाई दे सकते हैं।</li>
+<li><strong>Feature Representation:</strong><br>Features को चुने गए Naive Bayes variant के अनुकूल format में represent करना आवश्यक है, जैसे counts, binary indicators या continuous numerical values।</li>
+<li><strong>Probability-Based Decision:</strong><br>Class prediction, estimated prior और conditional probabilities पर आधारित होता है।</li>
+</ul>
+<p>वास्तविक datasets में conditional independence assumption अक्सर पूरी तरह सही नहीं होता। फिर भी Naive Bayes अच्छा प्रदर्शन कर सकता है, विशेषकर तब जब features class से संबंधित उपयोगी information प्रदान करते हैं।</p>
+
+<h3>Probability Estimation</h3>
+<p>Naive Bayes, training data से prior probabilities और likelihoods का estimation करता है। Prior probability बताती है कि कोई class कितनी बार आती है, जबकि likelihood बताती है कि किसी विशेष class के भीतर कोई feature value कितनी बार आती है।</p>
+<p><strong>Prior Probability:</strong><br>P(C) = Number of training records in class C / Total number of training records</p>
+<p><strong>Likelihood for a Categorical Feature:</strong><br>P(Xᵢ = v | C) = Count of records in class C having value v / Count of records in class C</p>
+<p><strong>Posterior Probability:</strong><br>Posterior probability, prior probability को observed features की likelihoods के साथ जोड़ती है। Naive conditional independence assumption के अंतर्गत unnormalized posterior, P(C) और प्रत्येक feature की likelihood के गुणनफल के proportional होता है।</p>
+<p>Numerical features के लिए Gaussian Naive Bayes variant सामान्यतः यह मानता है कि प्रत्येक class के भीतर feature values, normal distribution का पालन करती हैं। यह प्रत्येक class में हर feature का mean और variance estimate करता है तथा likelihood calculate करने के लिए Gaussian probability density का उपयोग करता है।</p>
+
+<h3>Required Data Processing</h3>
+<p>Data preparation से probability estimates की reliability बेहतर होती है और यह सुनिश्चित होता है कि features चुने गए classifier के लिए उपयुक्त format में हों।</p>
+<ul>
+<li><strong>Missing Values:</strong><br>Missing values की जाँच करके उन्हें किसी उपयुक्त method से handle करना चाहिए, जैसे imputation या उचित स्थिति में removal। कुछ implementations missing values को विशेष तरीकों से support करती हैं, इसलिए model की requirements जाँचनी चाहिए।</li>
+<li><strong>Categorical Encoding:</strong><br>Categorical features को उपयुक्त representation में बदलने की आवश्यकता हो सकती है। Encoding approach चुने गए Naive Bayes variant के अनुसार होनी चाहिए।</li>
+<li><strong>Text Processing:</strong><br>Text classification में सामान्य steps में tokenization, text को word counts या term-frequency features में बदलना और आवश्यकता के अनुसार कम उपयोगी tokens को हटाना शामिल है।</li>
+<li><strong>Numerical Features:</strong><br>Gaussian Naive Bayes सीधे continuous numerical features के साथ काम कर सकता है। Discrete variants में numerical values को counts या intervals में बदलना पड़ सकता है।</li>
+<li><strong>Duplicate and Invalid Records:</strong><br>Duplicate records, inconsistent categories और invalid values की जाँच करनी चाहिए, क्योंकि ये estimated probabilities को गलत रूप से प्रभावित कर सकते हैं।</li>
+<li><strong>Train-Test Separation:</strong><br>Preprocessing parameters सीखने से पहले dataset को split करें, ताकि test data की information training process में leak न हो।</li>
+</ul>
+
+<h3>M-Estimates and Smoothing</h3>
+<p>जब किसी विशेष class के training examples में कोई feature value मौजूद नहीं होती, तो उसकी estimated likelihood zero हो सकती है। Naive Bayes calculation में zero से गुणा करने पर पूरी class probability zero हो सकती है। Smoothing methods, unseen values को छोटी non-zero probability देकर इस समस्या को कम करती हैं।</p>
+<p><strong>Laplace Smoothing:</strong><br>k संभावित values वाले categorical feature के लिए Laplace smoothing प्रत्येक category count में 1 जोड़ता है:</p>
+<p>P(Xᵢ = v | C) = (Count(v, C) + 1) / (Count(C) + k)</p>
+<p><strong>M-Estimate:</strong><br>M-estimate एक अधिक general smoothing method है, जो observed count में prior probability का contribution जोड़ता है:</p>
+<p>P(Xᵢ = v | C) = (nᵥ + m × p) / (n + m)</p>
+<p>यहाँ nᵥ, class C में value v के occurrences की संख्या है; n, उस feature के लिए class C में कुल observations की संख्या है; p, value v की probability का prior estimate है और m, equivalent sample size है जो prior के प्रभाव को नियंत्रित करता है।</p>
+<p>बड़ा m prior estimate को अधिक प्रभाव देता है, जबकि छोटा m observed data को अधिक प्रभाव देता है। जब uniform prior का उपयोग किया जाता है और m संभावित categories की संख्या के बराबर होता है, तब Laplace smoothing, M-estimate का एक special case होता है।</p>
+
+<h3>Feature Selection: Mutual Information</h3>
+<p>Feature selection उन input variables की पहचान करता है जो target class का अनुमान लगाने के लिए उपयोगी information प्रदान करते हैं। Irrelevant या redundant features हटाने से model complexity कम हो सकती है, efficiency बढ़ सकती है और कभी-कभी generalization भी बेहतर हो सकता है।</p>
+<p>Mutual Information मापता है कि एक variable दूसरे variable के बारे में कितनी information देता है। Feature X और class variable C के लिए, यह X को observe करने के बाद C के बारे में uncertainty में होने वाली कमी को मापता है।</p>
+<p><strong>Mutual Information:</strong><br>I(X; C) = Σₓ Σ꜀ P(x, c) log [P(x, c) / (P(x)P(c))]</p>
+<p>Mutual Information का अधिक value बताता है कि feature और class label के बीच मजबूत statistical relationship है। Zero value statistical independence को दर्शाती है।</p>
+<p><strong>Feature Selection Process:</strong><br>प्रत्येक candidate feature और class label के बीच Mutual Information calculate करें, features की ranking करें और चुने गए threshold या feature count के अनुसार सबसे informative features चुनें।</p>
+<p>Mutual Information non-linear statistical dependencies का पता लगा सकता है, लेकिन यह स्वयं useful information और कई features के बीच साझा redundant information में अंतर नहीं करता। इसलिए Feature selection को उचित evaluation procedure द्वारा validate करना चाहिए।</p>
+
+<h3>Naive Bayes Classifier Variants</h3>
+<table>
+<thead>
+<tr><th>Variant</th><th>Feature Type</th><th>Basic Idea</th><th>Common Application</th></tr>
+</thead>
+<tbody>
+<tr><td>Gaussian Naive Bayes</td><td>Continuous numerical features</td><td>यह मानता है कि प्रत्येक class में feature values Gaussian distribution का पालन करती हैं।</td><td>Numerical measurements और sensor data</td></tr>
+<tr><td>Multinomial Naive Bayes</td><td>Counts or frequencies</td><td>Feature counts को model करता है, सामान्यतः word counts का उपयोग करके।</td><td>Document और text classification</td></tr>
+<tr><td>Bernoulli Naive Bayes</td><td>Binary features</td><td>यह model करता है कि कोई feature present है या absent।</td><td>Binary text features और yes/no attributes</td></tr>
+<tr><td>Categorical Naive Bayes</td><td>Categorical features</td><td>Discrete category values की probabilities estimate करता है।</td><td>Survey और category-based records</td></tr>
+</tbody>
+</table>
+<p><strong>Advantages:</strong><br>Naive Bayes सरल और तेज है, high-dimensional data पर अच्छा काम करता है तथा text classification में प्रभावी हो सकता है। यह अपेक्षाकृत छोटे training datasets के साथ भी काम कर सकता है।</p>
+<p><strong>Limitations:</strong><br>इसका conditional independence assumption वास्तविक data में सही न भी हो सकता है। Sparse observations से probability estimates प्रभावित हो सकते हैं और महत्वपूर्ण feature dependencies को अनदेखा करने पर performance कम हो सकती है।</p>
+
+<h2>K-Nearest Neighbors</h2>
+<p>K-Nearest Neighbors (KNN), classification और regression के लिए उपयोग किया जाने वाला एक supervised, instance-based learning algorithm है। यह चुने गए distance measure के अनुसार K सबसे नज़दीकी training observations की जाँच करके नए observation का output predict करता है।</p>
+<p>Classification में nearest neighbors के बीच majority voting सबसे सामान्य approach है। Regression में prediction सामान्यतः nearest neighbors के target values का average होता है।</p>
+<p><strong>Basic Idea:</strong><br>Feature space में एक-दूसरे के पास स्थित objects के labels या target values समान होने की संभावना मानी जाती है। KNN training examples को store करता है और नया query मिलने पर मुख्य computation करता है।</p>
+
+<h3>Computational Geometry</h3>
+<p>Computational geometry, points, lines, polygons और regions जैसे geometric objects के लिए algorithms का अध्ययन है। यह ऐसे concepts और data structures प्रदान करता है जो spatial data को व्यवस्थित करने तथा geometric queries का efficiently उत्तर देने में मदद करते हैं।</p>
+<p>KNN में प्रत्येक observation को multidimensional feature space में एक point के रूप में represent किया जा सकता है। इसलिए nearest neighbors खोजना एक geometric search problem है। Low-dimensional data में geometric structures आवश्यक distance calculations की संख्या कम कर सकते हैं।</p>
+<p>Dimensionality बढ़ने पर spatial search structures कम effective हो सकते हैं। यह curse of dimensionality से संबंधित है, जिसमें distances की भेद करने की क्षमता कम हो जाती है और कई points लगभग समान दूरी पर दिखाई दे सकते हैं।</p>
+
+<h3>Voronoi Diagrams</h3>
+<p>Voronoi diagram, sites कहलाने वाले representative points के आधार पर किसी space को अलग-अलग regions में बाँटता है। चुने गए distance measure के अनुसार, प्रत्येक Voronoi cell के अंदर का location अपने associated site के उतना या उससे अधिक नज़दीक होता है जितना किसी अन्य site के।</p>
+<p>Training points के समूह के लिए Voronoi diagram उन regions को दर्शाता है जहाँ प्रत्येक point सबसे नज़दीकी representative होता है। 1-nearest-neighbor classifier में प्रत्येक training observation ऐसा region निर्धारित कर सकता है जहाँ वही सबसे नज़दीकी training point होता है। यदि training points के class labels हों, तो ये regions classifier की decision boundaries समझाने में मदद करते हैं।</p>
+<p><strong>Important Properties:</strong><br>Voronoi cells ऐसी boundaries से बनते हैं जो neighboring sites से समान दूरी पर होती हैं। Two-dimensional Euclidean space में ये boundaries, sites के pairs के बीच perpendicular bisectors के हिस्से होते हैं।</p>
+
+<h3>Delaunay Triangulations</h3>
+<p>Delaunay triangulation, Voronoi diagram से संबंधित एक geometric structure है। यह sites को इस प्रकार जोड़ता है कि प्रत्येक triangle के circumcircle के अंदर कोई अन्य site नहीं होता, बशर्ते point set सामान्य स्थिति में हो।</p>
+<p>Delaunay triangulation, Voronoi diagram का geometric dual है: जब दो sites के Voronoi cells एक boundary साझा करते हैं, तब वे Delaunay edge से जुड़े होते हैं। यह neighborhood relationships को represent करने और geometric algorithms को support करने में उपयोगी है।</p>
+<p><strong>Applications:</strong><br>Delaunay triangulations का उपयोग mesh generation, interpolation, spatial analysis और कुछ nearest-neighbor search methods में किया जाता है। प्रत्येक KNN implementation में इनकी आवश्यकता नहीं होती।</p>
+
+<h3>K-Nearest Neighbor Algorithm</h3>
+<p>KNN algorithm सरल steps के एक क्रम का पालन करता है।</p>
+<ol>
+<li><strong>Choose K:</strong><br>विचार किए जाने वाले neighbors की संख्या चुनें।</li>
+<li><strong>Prepare the Data:</strong><br>Data को clean करें, categorical attributes को उचित रूप से encode करें और जब distance measure scale के प्रति sensitive हो, तब numerical features को scale करें।</li>
+<li><strong>Calculate Distances:</strong><br>नए query point के लिए चुने गए distance measure का उपयोग करके training observations से उसकी distance calculate करें।</li>
+<li><strong>Find Nearest Neighbors:</strong><br>Observations को sort करें या उनमें से आवश्यक points चुनें और K सबसे छोटी distances की पहचान करें।</li>
+<li><strong>Predict the Class:</strong><br>Classification में K neighbors के बीच सबसे अधिक votes प्राप्त करने वाली class assign करें। Distance-weighted vote में अधिक नज़दीकी neighbors को अधिक influence दिया जा सकता है।</li>
+<li><strong>Return the Result:</strong><br>Predicted class को output करें या regression के मामले में estimated numerical value दें।</li>
+</ol>
+<p><strong>Example:</strong><br>मान लीजिए K = 5 है और पाँच सबसे नज़दीकी training observations के labels A, A, B, A और B हैं। Class A को तीन votes तथा Class B को दो votes मिलते हैं। इसलिए सामान्य majority voting के अनुसार query observation को Class A में classify किया जाएगा।</p>
+
+<p><strong>Distance-Weighted Voting:</strong><br>प्रत्येक neighbor को समान vote देने के बजाय classifier, अधिक नज़दीकी observations को बड़ा weight दे सकता है। एक सामान्य तरीका distance के inversely proportional weight देना है; zero distance के लिए उचित handling आवश्यक है।</p>
+
+<h3>Wilson Editing and Triangulations</h3>
+<p>Wilson editing, जिसे Edited Nearest Neighbor (ENN) भी कहते हैं, एक data-cleaning method है। यह उन training observations को हटाता है जिनके class labels, उनके nearest neighbors द्वारा predict किए गए labels से मेल नहीं खाते। इसका उद्देश्य class boundaries के पास मौजूद noisy या गलत स्थान पर स्थित observations को कम करना है।</p>
+<p><strong>Basic Procedure:</strong><br>प्रत्येक training observation के लिए चुने गए neighborhood size के अनुसार उसके nearest neighbors खोजें। उन neighbors से उसकी class predict करें और prediction की तुलना उसके ज्ञात label से करें। यदि prediction मेल नहीं खाती, तो उस observation को training set से हटा दें। इसके बाद edited dataset का उपयोग KNN जैसे classifier द्वारा किया जा सकता है।</p>
+<p>Wilson editing decision boundaries को smooth कर सकता है और mislabeled examples के प्रभाव को कम कर सकता है। हालाँकि, यह छोटी या overlapping classes के valid observations को भी हटा सकता है, इसलिए validation data से इसके प्रभाव की जाँच करनी चाहिए।</p>
+<p><strong>Triangulations and Neighbor Relationships:</strong><br>Delaunay triangulation, geometric dataset में points के बीच local relationships को represent कर सकता है। इसकी edges triangulation में neighboring sites की पहचान करती हैं और Voronoi diagram की adjacency से निकटता से संबंधित होती हैं। ऐसे relationships local structure को visualize करने और कुछ geometric neighborhood operations को support करने में मदद करते हैं।</p>
+<p>Triangulation और Wilson editing एक ही चीज़ नहीं हैं। Wilson editing, neighbors के labels में असहमति पर आधारित noise-reduction procedure है, जबकि Delaunay triangulation points के बीच relationships का geometric representation है।</p>
+
+<h3>Aspects to Consider While Designing K-Nearest Neighbor</h3>
+<ul>
+<li><strong>Choice of K:</strong><br>छोटा K noise के प्रति sensitive हो सकता है, जबकि बड़ा K decision boundary को आवश्यकता से अधिक smooth कर सकता है। K का चयन validation या cross-validation द्वारा करें।</li>
+<li><strong>Distance Measure:</strong><br>Continuous numerical data के लिए Euclidean distance सामान्य है। अलग-अलग data types के लिए Manhattan, Minkowski, Hamming या अन्य उपयुक्त measures अधिक सही हो सकते हैं।</li>
+<li><strong>Feature Scaling:</strong><br>बड़ी numeric range वाले features distance calculations पर हावी हो सकते हैं। इसलिए अक्सर standardization या normalization आवश्यक होता है।</li>
+<li><strong>Feature Selection:</strong><br>Irrelevant features distances को विकृत कर सकते हैं। उपयोगी features चुनें और आवश्यकता होने पर dimensionality reduction पर विचार करें।</li>
+<li><strong>Voting Strategy:</strong><br>Uniform majority voting और distance-weighted voting में से उपयुक्त तरीका चुनें। Tie की स्थिति के लिए एक consistent policy निर्धारित करें।</li>
+<li><strong>Class Imbalance:</strong><br>जब एक class दूसरी class की तुलना में बहुत अधिक बार आती है, तो majority voting dominant class के पक्ष में जा सकती है। Class-aware evaluation, weighting या resampling methods पर विचार करें।</li>
+<li><strong>Missing and Categorical Values:</strong><br>उचित imputation और encoding strategy चुनें। Category labels पर सामान्य Euclidean distance ऐसे लागू न करें जैसे वे meaningful numerical quantities हों।</li>
+<li><strong>Computational Cost:</strong><br>Basic KNN में प्रत्येक prediction के लिए कई training observations के साथ distance calculations करनी पड़ सकती हैं। Indexing structures, approximate search या efficient vectorized computation मदद कर सकते हैं।</li>
+<li><strong>Memory Requirement:</strong><br>KNN सामान्यतः training data को store करता है, इसलिए बड़े datasets में memory usage काफी बढ़ सकता है।</li>
+<li><strong>High Dimensionality:</strong><br>High-dimensional spaces में distances कम informative हो सकती हैं। Feature selection, dimensionality reduction या किसी दूसरे model की आवश्यकता हो सकती है।</li>
+<li><strong>Evaluation:</strong><br>Classifier का evaluation accuracy, precision, recall, F1-score और confusion matrix जैसे उपयुक्त metrics से करें। ऐसी validation strategy अपनाएँ जो data leakage से बचाए।</li>
+</ul>
+<p><strong>Advantages:</strong><br>KNN को समझना आसान है, यह decision boundary के shape के बारे में बहुत कम assumptions करता है और multi-class classification को स्वाभाविक रूप से handle कर सकता है।</p>
+<p><strong>Limitations:</strong><br>बड़े datasets पर prediction धीमा हो सकता है, memory usage अधिक हो सकता है और परिणाम distance measure, feature scaling तथा K के चयन पर काफी निर्भर करते हैं।</p>
+
+<h2>Support Vector Machines</h2>
+<p>Support Vector Machine (SVM) एक supervised learning method है जिसका उपयोग मुख्य रूप से classification और regression के लिए किया जाता है। यह hyperplane कहलाने वाली decision boundary खोजता है, जो classes को अलग करती है और boundary तथा सबसे नज़दीकी training observations के बीच margin को अधिकतम करने का प्रयास करती है।</p>
+<p>Decision boundary के सबसे नज़दीक observations को support vectors कहा जाता है। Separating hyperplane की position और orientation निर्धारित करने में इनकी मुख्य भूमिका होती है।</p>
+
+<h3>Linear Learning Machines and Kernel Space</h3>
+<p>Linear learning machine, input features के linear function का उपयोग करके predictions करता है। Binary classification में linear decision function को इस प्रकार लिखा जा सकता है:</p>
+<p><strong>Decision Function:</strong><br>f(x) = w · x + b</p>
+<p>यहाँ w, weight vector है; x, feature vector है और b, bias है। चुने गए label convention के अनुसार f(x) के sign से predicted class निर्धारित होती है।</p>
+<p>Hyperplane उन points का समूह है जिनके लिए w · x + b = 0 होता है। Margin, इस hyperplane और classes के सबसे नज़दीकी observations के बीच की दूरी है। Maximum-margin classifier अपनी optimization constraints के अंतर्गत सबसे बड़ा संभव margin देने वाला separating hyperplane चुनता है।</p>
+<p><strong>Hard-Margin SVM:</strong><br>Hard-margin SVM यह मानता है कि training data को linear hyperplane द्वारा पूरी तरह अलग किया जा सकता है। यह प्रत्येक training observation को सही रूप से अलग रखने की शर्त के साथ margin को maximize करता है। यह formulation noise और overlapping classes के प्रति sensitive होता है।</p>
+<p><strong>Soft-Margin SVM:</strong><br>Soft-margin SVM कुछ observations को margin का उल्लंघन करने या गलत classify होने की अनुमति देता है। Slack variables इन violations को मापते हैं, जबकि regularization parameter C, बड़े margin और training errors के बीच संतुलन नियंत्रित करता है।</p>
+<p><strong>Optimization Objective:</strong><br>Minimize (1/2)||w||² + CΣᵢξᵢ</p>
+<p>प्रत्येक training observation i के लिए शर्तें yᵢ(w · xᵢ + b) ≥ 1 − ξᵢ और ξᵢ ≥ 0 हैं। यहाँ yᵢ class label है और ξᵢ slack variable है।</p>
+
+<h3>Making Kernels and Working in Feature Space</h3>
+<p>कुछ datasets को उनके original input space में straight line या linear hyperplane द्वारा प्रभावी रूप से अलग नहीं किया जा सकता। SVM इस समस्या को kernel function द्वारा हल कर सकता है। Kernel function transformed feature space में inner product को represent करता है, बिना transformed coordinates को स्पष्ट रूप से calculate किए।</p>
+<p><strong>Feature Mapping:</strong><br>Mapping φ(x), input vector x को ऐसे feature space में बदलता है जहाँ linear separator, original input space में non-linear boundary को represent कर सकता है।</p>
+<p><strong>Kernel Function:</strong><br>K(x, z) = φ(x) · φ(z)</p>
+<p>Kernel trick, SVM algorithm को kernel function के माध्यम से feature space में inner products का उपयोग करने देता है। इससे high-dimensional feature vectors को स्पष्ट रूप से construct करने की आवश्यकता कम हो सकती है।</p>
+<table>
+<thead>
+<tr><th>Kernel</th><th>General Form</th><th>Typical Use</th></tr>
+</thead>
+<tbody>
+<tr><td>Linear</td><td>K(x, z) = x · z</td><td>लगभग linearly separable data और high-dimensional sparse features</td></tr>
+<tr><td>Polynomial</td><td>K(x, z) = (γx · z + r)ᵈ</td><td>Interactions और polynomial decision boundaries</td></tr>
+<tr><td>Radial Basis Function (RBF)</td><td>K(x, z) = exp(−γ||x − z||²)</td><td>Flexible non-linear decision boundaries</td></tr>
+<tr><td>Sigmoid</td><td>K(x, z) = tanh(γx · z + r)</td><td>कुछ parameter settings में neural-network जैसी similarity function</td></tr>
+</tbody>
+</table>
+<p>Kernel का चयन और parameter values model performance को काफी प्रभावित कर सकते हैं। Features को उचित रूप से prepare करना चाहिए और parameters का चयन केवल training accuracy के बजाय validation द्वारा करना चाहिए।</p>
+
+<h3>SVM for Classification and Regression Problems</h3>
+<p><strong>SVM Classification:</strong><br>Classification में SVM ऐसी decision boundary सीखता है जो classes को बड़े margin के साथ अलग करती है। Linear kernel, original feature space में linear boundary बनाता है, जबकि non-linear kernels curved या अधिक complex boundaries बना सकते हैं।</p>
+<p>Multi-class problems में One-vs-One और One-vs-Rest सामान्य strategies हैं। One-vs-One में प्रत्येक pair of classes के लिए एक classifier train किया जाता है। One-vs-Rest में प्रत्येक class के लिए बाकी सभी classes के विरुद्ध एक classifier train किया जाता है।</p>
+<p><strong>Support Vector Regression (SVR):</strong><br>Support Vector Regression, continuous numerical values predict करने के लिए SVM principle का उपयोग करता है। यह predictions के आसपास ε-insensitive tube के भीतर errors की अनुमति देते हुए एक function fit करता है। ε से बड़े errors optimization loss में योगदान देते हैं।</p>
+<p><strong>SVR Objective (Conceptual):</strong><br>SVR ऐसा function बनाने का प्रयास करता है जो यथासंभव flat हो और ε-insensitive region के बाहर आने वाली prediction errors पर penalty लगाए। Regularization parameter C, model की flatness और बड़ी errors की penalty के बीच संतुलन नियंत्रित करता है।</p>
+<table>
+<thead>
+<tr><th>Aspect</th><th>SVM Classification</th><th>Support Vector Regression</th></tr>
+</thead>
+<tbody>
+<tr><td>Target</td><td>Discrete class label</td><td>Continuous numerical value</td></tr>
+<tr><td>Goal</td><td>उपयुक्त margin के साथ classes को अलग करना</td><td>ε-insensitive error tube के भीतर function fit करना</td></tr>
+<tr><td>Output</td><td>Predicted class</td><td>Predicted numerical value</td></tr>
+<tr><td>Important Parameters</td><td>C, kernel and kernel parameters</td><td>C, ε, kernel and kernel parameters</td></tr>
+</tbody>
+</table>
+<p><strong>Advantages:</strong><br>SVM high-dimensional feature spaces में प्रभावी ढंग से काम कर सकता है, kernels के माध्यम से non-linear decision boundaries support करता है और उचित parameters चुनने पर अच्छा generalization दे सकता है।</p>
+<p><strong>Limitations:</strong><br>बड़े datasets के लिए training computational रूप से महँगी हो सकती है। Performance kernel और parameter selection पर निर्भर करती है तथा resulting model को interpret करना कठिन हो सकता है। सामान्यतः feature scaling महत्वपूर्ण होती है।</p>
+
+<h2>Advanced Machine Learning Topics</h2>
+<p>Advanced Machine Learning में ऐसे methods शामिल हैं जो बड़े या unstructured datasets से complex patterns सीखते हैं। Neural Networks, Deep Learning और Natural Language Processing इसके महत्वपूर्ण क्षेत्र हैं, जिनका उपयोग image recognition, speech systems, language applications, forecasting और कई अन्य tasks में किया जाता है।</p>
+
+<h3>Neural Network Algorithms</h3>
+<p>Artificial Neural Network (ANN), biological neurons के networks से सरल रूप में प्रेरित एक machine learning model है। इसमें neurons कहलाने वाली interconnected processing units होती हैं, जिन्हें layers में व्यवस्थित किया जाता है। प्रत्येक neuron inputs प्राप्त करता है, weighted sum calculate करता है, activation function लागू करता है और result को अगली layer तक भेजता है।</p>
+<p><strong>Basic Structure:</strong><br>ANN में सामान्यतः एक input layer, एक या अधिक hidden layers और एक output layer होती है। Input layer features प्राप्त करती है, hidden layers intermediate representations सीखती हैं और output layer prediction देती है।</p>
+<p><strong>Weighted Sum:</strong><br>z = w · x + b</p>
+<p><strong>Activation:</strong><br>a = g(z), where g is an activation function.</p>
+<p>Activation functions non-linearity जोड़ते हैं, जिससे neural network ऐसे patterns सीख सकता है जिन्हें simple linear model द्वारा represent नहीं किया जा सकता।</p>
+<table>
+<thead>
+<tr><th>Activation Function</th><th>General Form</th><th>Common Role</th></tr>
+</thead>
+<tbody>
+<tr><td>Sigmoid</td><td>σ(z) = 1 / (1 + e⁻ᶻ)</td><td>कुछ networks में binary classification के लिए output probability</td></tr>
+<tr><td> tanh</td><td>tanh(z)</td><td>−1 और +1 के बीच outputs वाला hidden-layer activation</td></tr>
+<tr><td>ReLU</td><td>max(0, z)</td><td>सामान्य hidden-layer activation</td></tr>
+<tr><td>Softmax</td><td>exp(zᵢ) / Σⱼ exp(zⱼ)</td><td>Class scores को probability distribution में बदलता है</td></tr>
+</tbody>
+</table>
+<p><strong>Feedforward Process:</strong><br>Information, input layer से hidden layers होते हुए output layer तक जाती है। प्रत्येक layer weights, biases और activation functions लागू करती है।</p>
+<p><strong>Loss Function:</strong><br>Loss function, model की prediction और actual target के बीच अंतर मापता है। Network training के दौरान इस loss को minimize करने का प्रयास करता है।</p>
+<p><strong>Backpropagation:</strong><br>Backpropagation, output layer से पिछली layers की ओर chain rule लागू करके network parameters के संबंध में loss के gradients calculate करता है।</p>
+<p><strong>Optimization:</strong><br>Optimization algorithm, calculated gradients का उपयोग करके weights और biases update करता है। Gradient Descent और इसके variants, जैसे Stochastic Gradient Descent तथा Adam, सामान्यतः उपयोग किए जाते हैं।</p>
+<p><strong>Common Neural Network Types:</strong><br>Feedforward Neural Networks का उपयोग सामान्य prediction tasks में किया जाता है। Convolutional Neural Networks image और spatial data के लिए व्यापक रूप से उपयोग होते हैं। Recurrent Neural Networks और उनके variants sequences process करने के लिए बनाए गए हैं, जबकि अन्य architectures specialized tasks में उपयोग होते हैं।</p>
+
+<h3>Deep Learning Algorithms</h3>
+<p>Deep Learning, Machine Learning का एक subfield है जिसमें data की hierarchical representations सीखने के लिए multiple processing layers वाले neural networks का उपयोग किया जाता है। शुरुआती layers सरल patterns सीख सकती हैं, जबकि deeper layers उन्हें जोड़कर अधिक complex representations बना सकती हैं।</p>
+<p>Deep Learning raw या थोड़े processed data से उपयोगी features अपने आप सीख सकता है। इसके लिए अक्सर बड़े datasets, पर्याप्त computational resources और सावधानीपूर्वक model training की आवश्यकता होती है।</p>
+<table>
+<thead>
+<tr><th>Architecture</th><th>Basic Idea</th><th>Common Applications</th></tr>
+</thead>
+<tbody>
+<tr><td>Deep Feedforward Network</td><td>Complex mappings सीखने के लिए multiple fully connected layers का उपयोग करता है।</td><td>Classification और regression</td></tr>
+<tr><td>Convolutional Neural Network (CNN)</td><td>Local spatial patterns सीखने के लिए convolution operations का उपयोग करता है।</td><td>Image classification, object detection और image analysis</td></tr>
+<tr><td>Recurrent Neural Network (RNN)</td><td>Recurrent connections का उपयोग करके sequential information process करता है।</td><td>Sequence modelling और time-series tasks</td></tr>
+<tr><td>Long Short-Term Memory (LSTM)</td><td>Sequences में long-term dependencies model करने के लिए gates और memory cells का उपयोग करता है।</td><td>Time series, speech और sequence processing</td></tr>
+<tr><td>Autoencoder</td><td>Input data को compact representation में encode करना और फिर reconstruct करना सीखता है।</td><td>Dimensionality reduction, representation learning और anomaly detection</td></tr>
+<tr><td>Transformer</td><td>Sequence या data representation के elements के बीच relationships model करने के लिए attention mechanisms का उपयोग करता है।</td><td>Language models, translation और multimodal systems</td></tr>
+<tr><td>Generative Adversarial Network (GAN)</td><td>Competitive process में generator और discriminator को train करता है।</td><td>Image generation और data synthesis</td></tr>
+</tbody>
+</table>
+<p><strong>Training Challenges:</strong><br>Deep models में overfitting हो सकती है, उन्हें अधिक memory और processing power की आवश्यकता हो सकती है तथा उन्हें interpret करना कठिन हो सकता है। Regularization, dropout, data augmentation, early stopping और उपयुक्त validation जैसी techniques इन चुनौतियों को कम करने में मदद करती हैं।</p>
+<p><strong>Applications:</strong><br>Deep Learning का उपयोग medical image analysis, speech recognition, autonomous systems, recommendation, computer vision, language translation और generative applications में किया जाता है।</p>
+
+<h3>Natural Language Processing Algorithms</h3>
+<p>Natural Language Processing (NLP), Artificial Intelligence का एक क्षेत्र है जो computers को human language process, analyze और generate करने में सक्षम बनाता है। NLP में linguistic ideas, statistical methods और Machine Learning techniques का संयोजन होता है।</p>
+<p><strong>Text Preprocessing:</strong><br>Text preprocessing, raw text को analysis के योग्य format में बदलता है। सामान्य operations में sentence splitting, tokenization, normalization, punctuation handling और text को numerical representations में बदलना शामिल है। Task के अनुसार stemming और lemmatization का भी उपयोग किया जा सकता है।</p>
+<p><strong>Tokenization:</strong><br>Tokenization, text को sentences, words या subword tokens जैसी छोटी units में बाँटता है।</p>
+<p><strong>Stop-Word Handling:</strong><br>Stop-word removal से ऐसे frequent words कम किए जा सकते हैं जो किसी विशेष task में बहुत कम योगदान देते हैं। हालाँकि, "not" जैसे शब्द meaning के लिए महत्वपूर्ण हो सकते हैं, इसलिए इन्हें हटाने का निर्णय task के अनुसार होना चाहिए।</p>
+<p><strong>Stemming:</strong><br>Stemming, rule-based transformations का उपयोग करके words को उनके approximate root forms में बदलता है। इससे प्राप्त form आवश्यक नहीं कि dictionary का valid word हो।</p>
+<p><strong>Lemmatization:</strong><br>Lemmatization, vocabulary और grammatical role जैसी linguistic information का उपयोग करके किसी word को उसके dictionary base form में बदलता है।</p>
+<p><strong>Text Representation:</strong><br>Machine Learning algorithms को numerical input की आवश्यकता होती है। Text को Bag of Words, Term Frequency-Inverse Document Frequency (TF-IDF), word embeddings या contextual embeddings द्वारा represent किया जा सकता है।</p>
+<table>
+<thead>
+<tr><th>Representation</th><th>Basic Idea</th><th>Typical Use</th></tr>
+</thead>
+<tbody>
+<tr><td>Bag of Words</td><td>Represents a document using word occurrence counts and ignores most word-order information.</td><td>Basic document classification</td></tr>
+<tr><td>TF-IDF</td><td>Weights terms according to their frequency in a document and their rarity across documents.</td><td>Information retrieval and text classification</td></tr>
+<tr><td>Word Embeddings</td><td>Maps words into dense vectors that capture aspects of semantic and syntactic relationships.</td><td>Semantic similarity and NLP models</td></tr>
+<tr><td>Contextual Embeddings</td><td>Produces representations influenced by the surrounding context.</td><td>Modern language understanding tasks</td></tr>
+</tbody>
+</table>
+
+<h3>Common NLP Algorithms and Tasks</h3>
+<ul>
+<li><strong>Text Classification:</strong><br>Text को पहले से निर्धारित categories में assign करता है, जैसे spam detection, topic classification या sentiment categories। इसमें Naive Bayes, Logistic Regression, Support Vector Machines और neural networks जैसे algorithms उपयोग हो सकते हैं।</li>
+<li><strong>Sentiment Analysis:</strong><br>Text में व्यक्त opinion या emotional polarity की पहचान करता है, जिसे अक्सर positive, negative या neutral categories में बाँटा जाता है।</li>
+<li><strong>Named Entity Recognition (NER):</strong><br>People, organizations, locations, dates और अन्य निर्धारित entity types जैसी named entities की पहचान और classification करता है।</li>
+<li><strong>Part-of-Speech Tagging:</strong><br>Sentence के tokens को noun, verb, adjective और adverb जैसी grammatical categories assign करता है।</li>
+<li><strong>Machine Translation:</strong><br>Text को एक language से दूसरी language में automatically translate करता है। Modern systems सामान्यतः neural sequence-to-sequence या Transformer-based architectures का उपयोग करते हैं।</li>
+<li><strong>Text Summarization:</strong><br>Important information को सुरक्षित रखते हुए document का छोटा रूप तैयार करता है। Summarization extractive या abstractive हो सकता है।</li>
+<li><strong>Topic Modelling:</strong><br>Documents के collection में ऐसे word groups की पहचान करता है जो latent topics को दर्शाते हैं। Methods में Latent Dirichlet Allocation (LDA) तथा अन्य probabilistic या embedding-based approaches शामिल हैं।</li>
+<li><strong>Question Answering:</strong><br>Text, documents या knowledge source की information का उपयोग करके किसी question का answer खोजता या generate करता है।</li>
+<li><strong>Language Modelling:</strong><br>Tokens के sequence की probability का estimation करता है और text prediction, generation तथा अन्य language tasks में उपयोग किया जा सकता है।</li>
+</ul>
+<p><strong>Applications of NLP:</strong><br>NLP का उपयोग chatbots, virtual assistants, search engines, email filtering, translation systems, customer feedback analysis, document processing और speech-based applications में किया जाता है।</p>
+<p><strong>Challenges in NLP:</strong><br>Human language में ambiguity, context dependence, idioms, spelling variations, multiple languages और domain-specific vocabulary होती है। Models अपने training data में मौजूद biases को भी दर्शा सकते हैं। Reliable results के लिए अच्छी preprocessing, representative datasets और सावधानीपूर्वक evaluation महत्वपूर्ण हैं।</p>
+
+<h2>Comparison of Classification Techniques</h2>
+<table>
+<thead>
+<tr><th>Technique</th><th>Learning Approach</th><th>Main Principle</th><th>Important Consideration</th></tr>
+</thead>
+<tbody>
+<tr><td>Naive Bayes</td><td>Probabilistic supervised learning</td><td>Bayes' theorem और conditional feature independence का उपयोग करता है</td><td>Probability estimation और smoothing</td></tr>
+<tr><td>K-Nearest Neighbors</td><td>Instance-based supervised learning</td><td>पास के training examples के labels या values से prediction करता है</td><td>K का चयन, distance measure और feature scaling</td></tr>
+<tr><td>Support Vector Machine</td><td>Margin-based supervised learning</td><td>Maximum-margin decision boundary खोजता है; kernels non-linear boundaries को support करते हैं</td><td>Kernel selection, regularization और scaling</td></tr>
+<tr><td>Neural Networks</td><td>Layered representation learning</td><td>Activation functions और optimization से weighted transformations सीखता है</td><td>Architecture, data, training और regularization</td></tr>
+<tr><td>Deep Learning</td><td>Multi-layer neural representation learning</td><td>Multiple layers के माध्यम से hierarchical features सीखता है</td><td>Computational resources, data और overfitting</td></tr>
+<tr><td>NLP Algorithms</td><td>Task-dependent statistical और neural methods</td><td>Human language को process और model करता है</td><td>Text representation, context और language variation</td></tr>
+</tbody>
+</table>
+</body>
+</html>

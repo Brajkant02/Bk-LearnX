@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classification Techniques</title>
+</head>
+<body>
+<h1>Classification Techniques</h1>
+
+<h2>Introduction to Classification</h2>
+<p>Classification is a supervised machine learning technique used to assign data objects to predefined categories or classes. A classification model learns patterns from a labelled training dataset and uses those patterns to predict the class of new, unseen observations.</p>
+<p>Examples include classifying an email as spam or not spam, predicting whether a customer will leave a service, identifying diseases from medical data, and recognizing objects in images.</p>
+<p><strong>Training Data:</strong><br>Training data contains input features and their known class labels. The algorithm uses these examples to learn a relationship between the features and the target class.</p>
+<p><strong>Testing Data:</strong><br>Testing data contains observations that were not used to train the model. It is used to evaluate how well the trained classifier performs on unseen data.</p>
+<p><strong>Features:</strong><br>Features are the input attributes used by a classifier to make a prediction.</p>
+<p><strong>Class Label:</strong><br>A class label is the category that the model is expected to predict.</p>
+
+<h2>Naive Bayes Classifiers</h2>
+<p>Naive Bayes is a family of probabilistic classification algorithms based on Bayes' theorem. It predicts the class with the highest posterior probability after considering the observed feature values. The word "naive" refers to the simplifying assumption that features are conditionally independent of one another when the class is known.</p>
+<p>Bayes' theorem describes how the probability of a class changes after observing evidence.</p>
+<p><strong>Bayes' Theorem:</strong><br>P(C|X) = [P(X|C) × P(C)] / P(X)</p>
+<p>Here, P(C|X) is the posterior probability of class C given the feature information X, P(X|C) is the likelihood of observing X when the class is C, P(C) is the prior probability of class C, and P(X) is the evidence probability.</p>
+<p><strong>Classification Rule:</strong><br>Choose the class with the highest posterior probability. For multiple classes, the classifier calculates or compares the posterior probability for each possible class.</p>
+
+<h3>Model Assumptions</h3>
+<p>Naive Bayes uses a set of assumptions that make probability estimation simpler and computationally efficient.</p>
+<ul>
+<li><strong>Conditional Independence:</strong><br>Features are assumed to be conditionally independent given the class label. For example, after the class is known, the presence of one feature is assumed not to change the probability of another feature.</li>
+<li><strong>Training and Prediction Consistency:</strong><br>The training examples are assumed to represent the patterns that will occur in future observations.</li>
+<li><strong>Feature Representation:</strong><br>Features must be represented in a form suitable for the selected Naive Bayes variant, such as counts, binary indicators or continuous numerical values.</li>
+<li><strong>Probability-Based Decision:</strong><br>The class prediction is based on estimated prior and conditional probabilities.</li>
+</ul>
+<p>The conditional independence assumption is often unrealistic in real datasets. However, Naive Bayes can still perform well, especially when the features provide useful class-related information.</p>
+
+<h3>Probability Estimation</h3>
+<p>Naive Bayes estimates prior probabilities and likelihoods from the training data. The prior probability represents how frequently a class occurs, while the likelihood represents how frequently a feature value occurs within a particular class.</p>
+<p><strong>Prior Probability:</strong><br>P(C) = Number of training records in class C / Total number of training records</p>
+<p><strong>Likelihood for a Categorical Feature:</strong><br>P(Xᵢ = v | C) = Count of records in class C having value v / Count of records in class C</p>
+<p><strong>Posterior Probability:</strong><br>The posterior probability combines the prior probability with the likelihoods of the observed features. Under the naive conditional independence assumption, the unnormalized posterior is proportional to P(C) multiplied by the likelihood of each feature.</p>
+<p>For numerical features, the Gaussian Naive Bayes variant commonly assumes that feature values within each class follow a normal distribution. It estimates the mean and variance for each feature in each class and uses the Gaussian probability density to calculate likelihoods.</p>
+
+<h3>Required Data Processing</h3>
+<p>Data preparation improves the reliability of probability estimates and ensures that features are in a suitable format for the selected classifier.</p>
+<ul>
+<li><strong>Missing Values:</strong><br>Missing values should be examined and handled using a suitable method, such as imputation or removal when justified. Some implementations support missing values in particular ways, so the model's requirements should be checked.</li>
+<li><strong>Categorical Encoding:</strong><br>Categorical features may need to be converted into suitable representations. The encoding approach should match the selected Naive Bayes variant.</li>
+<li><strong>Text Processing:</strong><br>For text classification, common steps include tokenization, converting text into word counts or term-frequency features, and optionally removing uninformative tokens.</li>
+<li><strong>Numerical Features:</strong><br>Gaussian Naive Bayes can work directly with continuous numerical features. Discrete variants may require numerical values to be converted into counts or intervals.</li>
+<li><strong>Duplicate and Invalid Records:</strong><br>Duplicate records, inconsistent categories and invalid values should be checked because they can distort estimated probabilities.</li>
+<li><strong>Train-Test Separation:</strong><br>Split the dataset before learning preprocessing parameters to avoid information leakage from the test data into the training process.</li>
+</ul>
+
+<h3>M-Estimates and Smoothing</h3>
+<p>When a feature value does not appear in the training examples of a particular class, its estimated likelihood may become zero. In a Naive Bayes calculation, multiplying by zero can make the entire class probability zero. Smoothing methods reduce this problem by assigning a small non-zero probability to unseen values.</p>
+<p><strong>Laplace Smoothing:</strong><br>For a categorical feature with k possible values, Laplace smoothing adds one to each category count:</p>
+<p>P(Xᵢ = v | C) = (Count(v, C) + 1) / (Count(C) + k)</p>
+<p><strong>M-Estimate:</strong><br>The M-estimate is a more general smoothing method that adds a prior probability contribution to the observed count:</p>
+<p>P(Xᵢ = v | C) = (nᵥ + m × p) / (n + m)</p>
+<p>Here, nᵥ is the number of occurrences of value v in class C, n is the total number of observations in class C for the feature, p is the prior estimate of the probability of value v, and m is the equivalent sample size controlling the strength of the prior.</p>
+<p>A larger m gives more influence to the prior estimate, while a smaller m gives more influence to the observed data. Laplace smoothing is a special case of the M-estimate when a uniform prior is used and m equals the number of possible categories.</p>
+
+<h3>Feature Selection: Mutual Information</h3>
+<p>Feature selection identifies the input variables that provide useful information for predicting the target class. Removing irrelevant or redundant features can reduce model complexity, improve efficiency and sometimes improve generalization.</p>
+<p>Mutual Information measures how much information one variable provides about another. For a feature X and class variable C, it measures the reduction in uncertainty about C after observing X.</p>
+<p><strong>Mutual Information:</strong><br>I(X; C) = Σₓ Σ꜀ P(x, c) log [P(x, c) / (P(x)P(c))]</p>
+<p>A high mutual information value indicates that the feature and class label have a strong statistical relationship. A value of zero indicates statistical independence.</p>
+<p><strong>Feature Selection Process:</strong><br>Calculate the mutual information between each candidate feature and the class label, rank the features, and select the most informative features according to a chosen threshold or feature count.</p>
+<p>Mutual Information can detect non-linear statistical dependencies, but it does not by itself distinguish useful information from redundant information shared by multiple features. Feature selection should therefore be validated using an appropriate evaluation procedure.</p>
+
+<h3>Naive Bayes Classifier Variants</h3>
+<table>
+<thead>
+<tr><th>Variant</th><th>Feature Type</th><th>Basic Idea</th><th>Common Application</th></tr>
+</thead>
+<tbody>
+<tr><td>Gaussian Naive Bayes</td><td>Continuous numerical features</td><td>Assumes feature values within each class follow a Gaussian distribution.</td><td>Numerical measurements and sensor data</td></tr>
+<tr><td>Multinomial Naive Bayes</td><td>Counts or frequencies</td><td>Models feature counts, commonly using word counts.</td><td>Document and text classification</td></tr>
+<tr><td>Bernoulli Naive Bayes</td><td>Binary features</td><td>Models whether a feature is present or absent.</td><td>Binary text features and yes/no attributes</td></tr>
+<tr><td>Categorical Naive Bayes</td><td>Categorical features</td><td>Estimates probabilities for discrete category values.</td><td>Survey and category-based records</td></tr>
+</tbody>
+</table>
+<p><strong>Advantages:</strong><br>Naive Bayes is simple, fast, works well with high-dimensional data and can be effective for text classification. It can also work with relatively small training datasets.</p>
+<p><strong>Limitations:</strong><br>Its conditional independence assumption may not hold in real data. Probability estimates can be affected by sparse observations, and performance may decrease when important feature dependencies are ignored.</p>
+
+<h2>K-Nearest Neighbors</h2>
+<p>K-Nearest Neighbors (KNN) is a supervised, instance-based learning algorithm used for classification and regression. It predicts the output for a new observation by examining the K closest training observations according to a selected distance measure.</p>
+<p>For classification, the most common approach is majority voting among the nearest neighbors. For regression, the prediction is commonly the average of the target values of the nearest neighbors.</p>
+<p><strong>Basic Idea:</strong><br>Objects that are close to one another in the feature space are expected to have similar labels or target values. KNN stores the training examples and performs most of its work when a new query is received.</p>
+
+<h3>Computational Geometry</h3>
+<p>Computational geometry is the study of algorithms for geometric objects such as points, lines, polygons and regions. It provides concepts and data structures that can help organize spatial data and answer geometric queries efficiently.</p>
+<p>In KNN, each observation can be represented as a point in a multidimensional feature space. Finding the nearest neighbors is therefore a geometric search problem. For low-dimensional data, geometric structures can reduce the number of distance calculations required.</p>
+<p>As dimensionality increases, spatial search structures may become less effective. This is related to the curse of dimensionality, where distances become less discriminative and many points may appear similarly far apart.</p>
+
+<h3>Voronoi Diagrams</h3>
+<p>A Voronoi diagram divides a space into regions based on a set of representative points called sites. Every location inside a Voronoi cell is at least as close to its associated site as it is to any other site, under the chosen distance measure.</p>
+<p>For a set of training points, a Voronoi diagram describes the regions in which each point is the nearest representative. In a 1-nearest-neighbor classifier, each training observation can define a region where it is the closest training point. If training points have class labels, these regions help explain the classifier's decision boundaries.</p>
+<p><strong>Important Properties:</strong><br>Voronoi cells are formed by boundaries that are equidistant from neighboring sites. In two-dimensional Euclidean space, these boundaries are portions of perpendicular bisectors between pairs of sites.</p>
+
+<h3>Delaunay Triangulations</h3>
+<p>A Delaunay triangulation is a geometric structure related to a Voronoi diagram. It connects sites so that the circumcircle of each triangle contains no other site in its interior, assuming a general-position point set.</p>
+<p>The Delaunay triangulation is the geometric dual of the Voronoi diagram: two sites are connected by a Delaunay edge when their Voronoi cells share a boundary. It is useful for representing neighborhood relationships and supporting geometric algorithms.</p>
+<p><strong>Applications:</strong><br>Delaunay triangulations are used in mesh generation, interpolation, spatial analysis and some nearest-neighbor search methods. They are not required by every KNN implementation.</p>
+
+<h3>K-Nearest Neighbor Algorithm</h3>
+<p>The KNN algorithm follows a straightforward sequence of steps.</p>
+<ol>
+<li><strong>Choose K:</strong><br>Select the number of neighbors to consider.</li>
+<li><strong>Prepare the Data:</strong><br>Clean the data, encode categorical attributes appropriately and scale numerical features when the distance measure is sensitive to scale.</li>
+<li><strong>Calculate Distances:</strong><br>For a new query point, calculate its distance from the training observations using a selected distance measure.</li>
+<li><strong>Find Nearest Neighbors:</strong><br>Sort or partially select the observations and identify the K smallest distances.</li>
+<li><strong>Predict the Class:</strong><br>For classification, assign the class with the highest vote among the K neighbors. A distance-weighted vote can give closer neighbors greater influence.</li>
+<li><strong>Return the Result:</strong><br>Output the predicted class or, for regression, the estimated numerical value.</li>
+</ol>
+<p><strong>Example:</strong><br>Suppose K = 5 and the five nearest training observations have labels A, A, B, A and B. Class A receives three votes and Class B receives two votes. The query observation is therefore classified as Class A using ordinary majority voting.</p>
+
+<p><strong>Distance-Weighted Voting:</strong><br>Instead of giving every neighbor an equal vote, a classifier can assign a larger weight to closer observations. One common choice is a weight inversely proportional to distance, with suitable handling for a distance of zero.</p>
+
+<h3>Wilson Editing and Triangulations</h3>
+<p>Wilson editing, also known as Edited Nearest Neighbor (ENN), is a data-cleaning method that removes training observations whose class labels disagree with the labels predicted by their nearest neighbors. It is intended to reduce noisy or misplaced observations near class boundaries.</p>
+<p><strong>Basic Procedure:</strong><br>For each training observation, find its nearest neighbors using a selected neighborhood size. Predict its class from those neighbors and compare the prediction with its known label. If the prediction disagrees, remove the observation from the training set. The edited dataset can then be used by a classifier such as KNN.</p>
+<p>Wilson editing may smooth decision boundaries and reduce the effect of mislabeled examples. However, it can also remove valid observations from small or overlapping classes, so its effect should be checked using validation data.</p>
+<p><strong>Triangulations and Neighbor Relationships:</strong><br>Delaunay triangulation can represent local relationships between points in a geometric dataset. Its edges identify neighboring sites in the triangulation and are closely related to adjacency in the Voronoi diagram. Such relationships can help visualize local structure and support certain geometric neighborhood operations.</p>
+<p>Triangulation is not the same as Wilson editing. Wilson editing is a noise-reduction procedure based on neighbor-based label disagreement, whereas Delaunay triangulation is a geometric representation of relationships among points.</p>
+
+<h3>Aspects to Consider While Designing K-Nearest Neighbor</h3>
+<ul>
+<li><strong>Choice of K:</strong><br>A small K can be sensitive to noise, while a large K can smooth the decision boundary too much. Select K using validation or cross-validation.</li>
+<li><strong>Distance Measure:</strong><br>Euclidean distance is common for continuous numerical data. Manhattan, Minkowski, Hamming or other suitable measures may be more appropriate for different data types.</li>
+<li><strong>Feature Scaling:</strong><br>Features with large numeric ranges can dominate distance calculations. Standardization or normalization is often necessary.</li>
+<li><strong>Feature Selection:</strong><br>Irrelevant features can distort distances. Select useful features and consider dimensionality reduction when appropriate.</li>
+<li><strong>Voting Strategy:</strong><br>Choose between uniform majority voting and distance-weighted voting. Define a consistent policy for ties.</li>
+<li><strong>Class Imbalance:</strong><br>When one class is much more frequent than another, majority voting may favor the dominant class. Consider class-aware evaluation, weighting or resampling methods.</li>
+<li><strong>Missing and Categorical Values:</strong><br>Choose an appropriate imputation and encoding strategy. Do not apply ordinary Euclidean distance to category labels as if the labels were meaningful numerical quantities.</li>
+<li><strong>Computational Cost:</strong><br>Basic KNN may require distance calculations against many training observations for each prediction. Indexing structures, approximate search or efficient vectorized computation can help.</li>
+<li><strong>Memory Requirement:</strong><br>KNN generally stores the training data, so memory usage can become significant for large datasets.</li>
+<li><strong>High Dimensionality:</strong><br>In high-dimensional spaces, distances may become less informative. Feature selection, dimensionality reduction or a different model may be needed.</li>
+<li><strong>Evaluation:</strong><br>Evaluate the classifier using suitable metrics such as accuracy, precision, recall, F1-score and a confusion matrix. Use a validation strategy that avoids data leakage.</li>
+</ul>
+<p><strong>Advantages:</strong><br>KNN is easy to understand, makes few assumptions about the shape of the decision boundary and can handle multi-class classification naturally.</p>
+<p><strong>Limitations:</strong><br>Prediction can be slow on large datasets, memory usage can be high, and results depend strongly on the distance measure, feature scaling and choice of K.</p>
+
+<h2>Support Vector Machines</h2>
+<p>Support Vector Machine (SVM) is a supervised learning method used mainly for classification and also for regression. It finds a decision boundary, called a hyperplane, that separates classes while aiming to maximize the margin between the boundary and the closest training observations.</p>
+<p>The observations closest to the decision boundary are called support vectors. They play a central role in defining the position and orientation of the separating hyperplane.</p>
+
+<h3>Linear Learning Machines and Kernel Space</h3>
+<p>A linear learning machine makes predictions using a linear function of the input features. In binary classification, a linear decision function can be written as:</p>
+<p><strong>Decision Function:</strong><br>f(x) = w · x + b</p>
+<p>Here, w is the weight vector, x is the feature vector and b is the bias. The predicted class is determined by the sign of f(x), subject to the chosen label convention.</p>
+<p>A hyperplane is the set of points for which w · x + b = 0. The margin is the distance between this hyperplane and the nearest observations from the classes. A maximum-margin classifier selects the separating hyperplane with the largest possible margin under its optimization constraints.</p>
+<p><strong>Hard-Margin SVM:</strong><br>Hard-margin SVM assumes that the training data can be separated perfectly by a linear hyperplane. It maximizes the margin while requiring every training observation to be correctly separated. This formulation is sensitive to noise and overlapping classes.</p>
+<p><strong>Soft-Margin SVM:</strong><br>Soft-margin SVM allows some observations to violate the margin or be misclassified. Slack variables measure these violations, while the regularization parameter C controls the trade-off between a wider margin and training errors.</p>
+<p><strong>Optimization Objective:</strong><br>Minimize (1/2)||w||² + CΣᵢξᵢ</p>
+<p>Subject to yᵢ(w · xᵢ + b) ≥ 1 − ξᵢ and ξᵢ ≥ 0 for every training observation i. Here, yᵢ is the class label and ξᵢ is the slack variable.</p>
+
+<h3>Making Kernels and Working in Feature Space</h3>
+<p>Some datasets cannot be separated effectively using a straight line or a linear hyperplane in their original input space. SVM can address this problem by using a kernel function, which represents an inner product in a transformed feature space without necessarily calculating the transformed coordinates explicitly.</p>
+<p><strong>Feature Mapping:</strong><br>A mapping φ(x) transforms an input vector x into a feature space where a linear separator may represent a non-linear boundary in the original input space.</p>
+<p><strong>Kernel Function:</strong><br>K(x, z) = φ(x) · φ(z)</p>
+<p>The kernel trick allows an SVM algorithm to use inner products in feature space through a kernel function. This can avoid explicitly constructing high-dimensional feature vectors.</p>
+<table>
+<thead>
+<tr><th>Kernel</th><th>General Form</th><th>Typical Use</th></tr>
+</thead>
+<tbody>
+<tr><td>Linear</td><td>K(x, z) = x · z</td><td>Approximately linearly separable data and high-dimensional sparse features</td></tr>
+<tr><td>Polynomial</td><td>K(x, z) = (γx · z + r)ᵈ</td><td>Interactions and polynomial decision boundaries</td></tr>
+<tr><td>Radial Basis Function (RBF)</td><td>K(x, z) = exp(−γ||x − z||²)</td><td>Flexible non-linear decision boundaries</td></tr>
+<tr><td>Sigmoid</td><td>K(x, z) = tanh(γx · z + r)</td><td>A neural-network-like similarity function in certain parameter settings</td></tr>
+</tbody>
+</table>
+<p>Kernel choice and parameter values can strongly affect model performance. Features should be prepared appropriately, and parameters should be selected using validation rather than only training accuracy.</p>
+
+<h3>SVM for Classification and Regression Problems</h3>
+<p><strong>SVM Classification:</strong><br>For classification, SVM learns a decision boundary that separates classes with a large margin. A linear kernel creates a linear boundary in the original feature space, while non-linear kernels can create curved or more complex boundaries.</p>
+<p>For multi-class problems, common strategies include One-vs-One and One-vs-Rest. In One-vs-One, a classifier is trained for each pair of classes. In One-vs-Rest, one classifier is trained for each class against all remaining classes.</p>
+<p><strong>Support Vector Regression (SVR):</strong><br>Support Vector Regression applies the SVM principle to predict continuous numerical values. It fits a function while allowing errors within an ε-insensitive tube around the predictions. Errors larger than ε contribute to the optimization loss.</p>
+<p><strong>SVR Objective (Conceptual):</strong><br>SVR aims to produce a function that is as flat as possible while penalizing prediction errors that fall outside the ε-insensitive region. The regularization parameter C controls the trade-off between model flatness and the penalty for larger errors.</p>
+<table>
+<thead>
+<tr><th>Aspect</th><th>SVM Classification</th><th>Support Vector Regression</th></tr>
+</thead>
+<tbody>
+<tr><td>Target</td><td>Discrete class label</td><td>Continuous numerical value</td></tr>
+<tr><td>Goal</td><td>Separate classes with a suitable margin</td><td>Fit a function within an ε-insensitive error tube</td></tr>
+<tr><td>Output</td><td>Predicted class</td><td>Predicted numerical value</td></tr>
+<tr><td>Important Parameters</td><td>C, kernel and kernel parameters</td><td>C, ε, kernel and kernel parameters</td></tr>
+</tbody>
+</table>
+<p><strong>Advantages:</strong><br>SVM can work effectively in high-dimensional feature spaces, supports non-linear decision boundaries through kernels and can provide strong generalization when its parameters are selected appropriately.</p>
+<p><strong>Limitations:</strong><br>Training can be computationally expensive for large datasets. Performance depends on kernel and parameter selection, and the resulting model may be difficult to interpret. Feature scaling is generally important.</p>
+
+<h2>Advanced Machine Learning Topics</h2>
+<p>Advanced Machine Learning includes methods that learn complex patterns from large or unstructured datasets. Neural Networks, Deep Learning and Natural Language Processing are important areas used in image recognition, speech systems, language applications, forecasting and many other tasks.</p>
+
+<h3>Neural Network Algorithms</h3>
+<p>An Artificial Neural Network (ANN) is a machine learning model inspired in a simplified way by networks of biological neurons. It consists of interconnected processing units called neurons, organized into layers. Each neuron receives inputs, calculates a weighted sum, applies an activation function and passes the result to the next layer.</p>
+<p><strong>Basic Structure:</strong><br>An ANN commonly contains an input layer, one or more hidden layers and an output layer. The input layer receives features, hidden layers learn intermediate representations, and the output layer produces a prediction.</p>
+<p><strong>Weighted Sum:</strong><br>z = w · x + b</p>
+<p><strong>Activation:</strong><br>a = g(z), where g is an activation function.</p>
+<p>Activation functions introduce non-linearity, allowing a neural network to learn patterns that cannot be represented by a simple linear model.</p>
+<table>
+<thead>
+<tr><th>Activation Function</th><th>General Form</th><th>Common Role</th></tr>
+</thead>
+<tbody>
+<tr><td>Sigmoid</td><td>σ(z) = 1 / (1 + e⁻ᶻ)</td><td>Output probability for binary classification in some networks</td></tr>
+<tr><td> tanh</td><td>tanh(z)</td><td>Hidden-layer activation with outputs between −1 and +1</td></tr>
+<tr><td>ReLU</td><td>max(0, z)</td><td>Common hidden-layer activation</td></tr>
+<tr><td>Softmax</td><td>exp(zᵢ) / Σⱼ exp(zⱼ)</td><td>Converts class scores into a probability distribution</td></tr>
+</tbody>
+</table>
+<p><strong>Feedforward Process:</strong><br>Information moves from the input layer through the hidden layers to the output layer. Each layer applies weights, biases and activation functions.</p>
+<p><strong>Loss Function:</strong><br>A loss function measures the difference between the model's prediction and the actual target. The network attempts to minimize this loss during training.</p>
+<p><strong>Backpropagation:</strong><br>Backpropagation calculates gradients of the loss with respect to network parameters by applying the chain rule from the output layer toward earlier layers.</p>
+<p><strong>Optimization:</strong><br>An optimization algorithm updates weights and biases using the calculated gradients. Gradient Descent and its variants, such as Stochastic Gradient Descent and Adam, are commonly used.</p>
+<p><strong>Common Neural Network Types:</strong><br>Feedforward Neural Networks are used for general prediction tasks. Convolutional Neural Networks are widely used for image and spatial data. Recurrent Neural Networks and their variants are designed to process sequences, while other architectures are used for specialized tasks.</p>
+
+<h3>Deep Learning Algorithms</h3>
+<p>Deep Learning is a subfield of Machine Learning that uses neural networks with multiple processing layers to learn hierarchical representations of data. Early layers may learn simple patterns, while deeper layers can combine them into more complex representations.</p>
+<p>Deep Learning can automatically learn useful features from raw or lightly processed data. It often requires large datasets, substantial computational resources and careful model training.</p>
+<table>
+<thead>
+<tr><th>Architecture</th><th>Basic Idea</th><th>Common Applications</th></tr>
+</thead>
+<tbody>
+<tr><td>Deep Feedforward Network</td><td>Uses multiple fully connected layers to learn complex mappings.</td><td>Classification and regression</td></tr>
+<tr><td>Convolutional Neural Network (CNN)</td><td>Uses convolution operations to learn local spatial patterns.</td><td>Image classification, object detection and image analysis</td></tr>
+<tr><td>Recurrent Neural Network (RNN)</td><td>Processes sequential information using recurrent connections.</td><td>Sequence modelling and time-series tasks</td></tr>
+<tr><td>Long Short-Term Memory (LSTM)</td><td>Uses gates and memory cells to model longer-term dependencies in sequences.</td><td>Time series, speech and sequence processing</td></tr>
+<tr><td>Autoencoder</td><td>Learns to encode input data into a compact representation and reconstruct it.</td><td>Dimensionality reduction, representation learning and anomaly detection</td></tr>
+<tr><td>Transformer</td><td>Uses attention mechanisms to model relationships among elements in a sequence or data representation.</td><td>Language models, translation and multimodal systems</td></tr>
+<tr><td>Generative Adversarial Network (GAN)</td><td>Trains a generator and discriminator in a competitive process.</td><td>Image generation and data synthesis</td></tr>
+</tbody>
+</table>
+<p><strong>Training Challenges:</strong><br>Deep models may overfit, require significant memory and processing power, and be difficult to interpret. Techniques such as regularization, dropout, data augmentation, early stopping and suitable validation can help address these challenges.</p>
+<p><strong>Applications:</strong><br>Deep Learning is used in medical image analysis, speech recognition, autonomous systems, recommendation, computer vision, language translation and generative applications.</p>
+
+<h3>Natural Language Processing Algorithms</h3>
+<p>Natural Language Processing (NLP) is a field of Artificial Intelligence that enables computers to process, analyze and generate human language. NLP combines linguistic ideas, statistical methods and Machine Learning techniques.</p>
+<p><strong>Text Preprocessing:</strong><br>Text preprocessing converts raw text into a form suitable for analysis. Common operations include sentence splitting, tokenization, normalization, handling punctuation and converting text into numerical representations. Stemming and lemmatization may also be used depending on the task.</p>
+<p><strong>Tokenization:</strong><br>Tokenization divides text into smaller units such as sentences, words or subword tokens.</p>
+<p><strong>Stop-Word Handling:</strong><br>Stop-word removal may reduce frequent words that contribute little to a particular task. However, words such as "not" can be important for meaning, so removal should be task-dependent.</p>
+<p><strong>Stemming:</strong><br>Stemming reduces words to approximate root forms using rule-based transformations. The resulting form may not be a valid dictionary word.</p>
+<p><strong>Lemmatization:</strong><br>Lemmatization converts a word to its dictionary base form using linguistic information, such as vocabulary and grammatical role.</p>
+<p><strong>Text Representation:</strong><br>Machine Learning algorithms require numerical input. Text can be represented using Bag of Words, Term Frequency-Inverse Document Frequency (TF-IDF), word embeddings or contextual embeddings.</p>
+<table>
+<thead>
+<tr><th>Representation</th><th>Basic Idea</th><th>Typical Use</th></tr>
+</thead>
+<tbody>
+<tr><td>Bag of Words</td><td>Represents a document using word occurrence counts and ignores most word-order information.</td><td>Basic document classification</td></tr>
+<tr><td>TF-IDF</td><td>Weights terms according to their frequency in a document and their rarity across documents.</td><td>Information retrieval and text classification</td></tr>
+<tr><td>Word Embeddings</td><td>Maps words into dense vectors that capture aspects of semantic and syntactic relationships.</td><td>Semantic similarity and NLP models</td></tr>
+<tr><td>Contextual Embeddings</td><td>Produces representations influenced by the surrounding context.</td><td>Modern language understanding tasks</td></tr>
+</tbody>
+</table>
+
+<h3>Common NLP Algorithms and Tasks</h3>
+<ul>
+<li><strong>Text Classification:</strong><br>Assigns text to predefined categories, such as spam detection, topic classification or sentiment categories. Algorithms may include Naive Bayes, Logistic Regression, Support Vector Machines and neural networks.</li>
+<li><strong>Sentiment Analysis:</strong><br>Identifies the expressed opinion or emotional polarity in text, often categorized as positive, negative or neutral.</li>
+<li><strong>Named Entity Recognition (NER):</strong><br>Identifies and classifies named entities such as people, organizations, locations, dates and other defined entity types.</li>
+<li><strong>Part-of-Speech Tagging:</strong><br>Assigns grammatical categories such as noun, verb, adjective and adverb to tokens in a sentence.</li>
+<li><strong>Machine Translation:</strong><br>Automatically translates text from one language into another. Modern systems commonly use neural sequence-to-sequence or Transformer-based architectures.</li>
+<li><strong>Text Summarization:</strong><br>Produces a shorter representation of a document while preserving important information. Summarization can be extractive or abstractive.</li>
+<li><strong>Topic Modelling:</strong><br>Identifies groups of words that represent latent topics in a collection of documents. Methods include Latent Dirichlet Allocation (LDA) and other probabilistic or embedding-based approaches.</li>
+<li><strong>Question Answering:</strong><br>Finds or generates an answer to a question using information from text, documents or a knowledge source.</li>
+<li><strong>Language Modelling:</strong><br>Estimates the probability of a sequence of tokens and can be used for text prediction, generation and other language tasks.</li>
+</ul>
+<p><strong>Applications of NLP:</strong><br>NLP is used in chatbots, virtual assistants, search engines, email filtering, translation systems, customer feedback analysis, document processing and speech-based applications.</p>
+<p><strong>Challenges in NLP:</strong><br>Human language contains ambiguity, context dependence, idioms, spelling variations, multiple languages and domain-specific vocabulary. Models may also reflect biases present in their training data. Good preprocessing, representative datasets and careful evaluation are important for reliable results.</p>
+
+<h2>Comparison of Classification Techniques</h2>
+<table>
+<thead>
+<tr><th>Technique</th><th>Learning Approach</th><th>Main Principle</th><th>Important Consideration</th></tr>
+</thead>
+<tbody>
+<tr><td>Naive Bayes</td><td>Probabilistic supervised learning</td><td>Uses Bayes' theorem and conditional feature independence</td><td>Probability estimation and smoothing</td></tr>
+<tr><td>K-Nearest Neighbors</td><td>Instance-based supervised learning</td><td>Predicts using the labels or values of nearby training examples</td><td>Choice of K, distance measure and feature scaling</td></tr>
+<tr><td>Support Vector Machine</td><td>Margin-based supervised learning</td><td>Finds a maximum-margin decision boundary; kernels support non-linear boundaries</td><td>Kernel selection, regularization and scaling</td></tr>
+<tr><td>Neural Networks</td><td>Layered representation learning</td><td>Learns weighted transformations using activation functions and optimization</td><td>Architecture, data, training and regularization</td></tr>
+<tr><td>Deep Learning</td><td>Multi-layer neural representation learning</td><td>Learns hierarchical features through multiple layers</td><td>Computational resources, data and overfitting</td></tr>
+<tr><td>NLP Algorithms</td><td>Task-dependent statistical and neural methods</td><td>Processes and models human language</td><td>Text representation, context and language variation</td></tr>
+</tbody>
+</table>
+</body>
+</html>

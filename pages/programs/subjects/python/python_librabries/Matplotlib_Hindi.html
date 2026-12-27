@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matplotlib</title>
+</head>
+<body>
+<h1>Matplotlib</h1>
+
+<h2>Introduction to Matplotlib</h2>
+<p>Matplotlib एक लोकप्रिय Python library है जिसका उपयोग data visualization के लिए किया जाता है। यह data को graphical form में प्रस्तुत करने में सहायता करती है, जिससे patterns, trends, comparisons और relationships को आसानी से समझा जा सकता है। Matplotlib की सहायता से simple और advanced दोनों प्रकार के plots बनाए जा सकते हैं। इसका उपयोग सामान्यतः NumPy और Pandas के साथ किया जाता है।</p>
+<p>The <code>matplotlib.pyplot</code> module provides a collection of functions for creating and modifying plots. It is commonly imported using the alias <code>plt</code>.</p>
+<pre><code>import matplotlib.pyplot as plt
+import numpy as np</code></pre>
+<p>Matplotlib कई प्रकार के visualizations को support करता है, जिनमें line graphs, bar charts, histograms, scatter plots, pie charts और box plots शामिल हैं।</p>
+
+<h2>Parts of Figure</h2>
+<p>Matplotlib visualization कई components से मिलकर बनता है। इन components को समझने से plot के appearance और layout को नियंत्रित करना आसान होता है।</p>
+<ul>
+<li><strong>Figure:</strong><br>यह पूरा window या canvas होता है, जिसमें एक या एक से अधिक plots शामिल होते हैं।</li>
+<li><strong>Axes:</strong><br>Figure के अंदर का वह area जहाँ data plot किया जाता है। इसमें x-axis, y-axis, title, labels और plotted data शामिल होते हैं।</li>
+<li><strong>Axis:</strong><br>यह number line होती है, जो horizontal या vertical दिशा में data values दिखाती है। एक Axes object में सामान्यतः x-axis और y-axis होते हैं।</li>
+<li><strong>Title:</strong><br>यह text plot के उद्देश्य या विषय को दर्शाता है।</li>
+<li><strong>Axis Labels:</strong><br>यह text x-axis और y-axis पर दिखाई गई values का अर्थ बताता है।</li>
+<li><strong>Ticks and Tick Labels:</strong><br>Axis पर दिखाई देने वाले marks और उनसे संबंधित values को ticks और tick labels कहते हैं।</li>
+<li><strong>Legend:</strong><br>यह guide plot में दिखाई गई data series की पहचान कराती है।</li>
+<li><strong>Grid:</strong><br>ये reference lines plot से values का अनुमान लगाने में सहायता करती हैं।</li>
+<li><strong>Artist:</strong><br>यह Matplotlib का सामान्य object है, जो lines, text और shapes जैसे visual elements को draw करने के लिए जिम्मेदार होता है।</li>
+</ul>
+
+<h2>Types of Input to Plotting Functions</h2>
+<p>Matplotlib plotting functions अलग-अलग forms में input data स्वीकार करते हैं। सबसे सामान्य inputs Python sequences और NumPy arrays होते हैं।</p>
+<ul>
+<li><strong>Python Lists:</strong><br>Lists का उपयोग x-coordinates और y-coordinates देने के लिए किया जा सकता है।</li>
+<li><strong>Tuples:</strong><br>Tuples में भी plotting के लिए coordinate values store की जा सकती हैं।</li>
+<li><strong>NumPy Arrays:</strong><br>NumPy arrays का उपयोग सामान्यतः numerical data के लिए किया जाता है और ये mathematical operations को कुशलतापूर्वक करने में सहायता करते हैं।</li>
+<li><strong>Pandas Series:</strong><br>Pandas Series को values के sequence के रूप में plotting functions में pass किया जा सकता है।</li>
+<li><strong>Pandas DataFrame Columns:</strong><br>DataFrame के अलग-अलग columns को x-values या y-values के रूप में उपयोग किया जा सकता है।</li>
+</ul>
+<p>अधिकांश two-dimensional plots के लिए x और y inputs में values की संख्या compatible होनी चाहिए। प्रत्येक x-value को उससे संबंधित y-value के साथ जोड़ा जाता है।</p>
+<pre><code>import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4]
+y = [10, 15, 12, 20]
+
+plt.plot(x, y)
+plt.show()</code></pre>
+<p>If only one sequence is supplied to a plotting function such as <code>plot()</code>, Matplotlib uses the sequence positions as x-values and the supplied sequence as y-values.</p>
+
+<h2>Introduction to Pyplot</h2>
+<p><code>pyplot</code> is a module of Matplotlib that provides a simple interface for creating plots. It contains functions for creating a Figure, adding plots, setting titles and labels, changing plot properties, and displaying or saving a visualization.</p>
+<p>pyplot को import करने का सामान्य तरीका इस प्रकार है:</p>
+<pre><code>import matplotlib.pyplot as plt</code></pre>
+<p>Some commonly used pyplot functions are:</p>
+<table border="1">
+<thead><tr><th>Function</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>plt.figure()</code></td><td>एक नया Figure बनाता है।</td></tr>
+<tr><td><code>plt.plot()</code></td><td>एक line plot बनाता है।</td></tr>
+<tr><td><code>plt.bar()</code></td><td>एक bar chart बनाता है।</td></tr>
+<tr><td><code>plt.hist()</code></td><td>एक histogram बनाता है।</td></tr>
+<tr><td><code>plt.scatter()</code></td><td>एक scatter plot बनाता है।</td></tr>
+<tr><td><code>plt.pie()</code></td><td>एक pie chart बनाता है।</td></tr>
+<tr><td><code>plt.title()</code></td><td>वर्तमान plot का title set करता है।</td></tr>
+<tr><td><code>plt.xlabel()</code></td><td>x-axis का label set करता है।</td></tr>
+<tr><td><code>plt.ylabel()</code></td><td>y-axis का label set करता है।</td></tr>
+<tr><td><code>plt.legend()</code></td><td>एक legend display करता है।</td></tr>
+<tr><td><code>plt.grid()</code></td><td>Grid lines को display या hide करता है।</td></tr>
+<tr><td><code>plt.show()</code></td><td>Plot को display करता है।</td></tr>
+<tr><td><code>plt.savefig()</code></td><td>Plot को file में save करता है।</td></tr>
+</tbody>
+</table>
+<pre><code>import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr"]
+sales = [20, 35, 30, 45]
+
+plt.plot(months, sales)
+plt.title("Monthly Sales")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.grid(True)
+plt.show()</code></pre>
+
+<h2>Figure Class</h2>
+<p>The <code>Figure</code> class represents the complete figure or canvas on which plots are drawn. A Figure can contain one or more Axes objects. It controls the overall size, background, layout, and other properties of the visualization.</p>
+<p>A Figure can be created using <code>plt.figure()</code> or directly through the object-oriented interface.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+fig = plt.figure(figsize=(8, 5))
+ax = fig.add_subplot(1, 1, 1)
+
+ax.plot([1, 2, 3, 4], [5, 8, 6, 10])
+ax.set_title("Example Figure")
+
+plt.show()</code></pre>
+<p>Here, <code>figsize</code> specifies the width and height of the Figure in inches. The <code>add_subplot()</code> method adds an Axes object to the Figure.</p>
+
+<h2>Axes Class</h2>
+<p>The <code>Axes</code> class represents the rectangular region where data is displayed. It is the main object used for creating and customizing an individual plot. An Axes object contains the plotted data, x-axis, y-axis, title, labels, ticks, and legend.</p>
+<p>An Axes object can be created using <code>fig.add_subplot()</code> or <code>plt.subplots()</code>.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+
+ax.plot([1, 2, 3, 4], [2, 5, 4, 8])
+ax.set_title("Student Performance")
+ax.set_xlabel("Test")
+ax.set_ylabel("Marks")
+
+plt.show()</code></pre>
+<p>In this example, <code>fig</code> Figure object को refer करता है और <code>ax</code> refers to the Axes object. Methods beginning with <code>set_</code>, such as <code>set_title()</code> and <code>set_xlabel()</code>, are used to configure the Axes.</p>
+
+<h2>Different Types of Plots</h2>
+<p>Matplotlib अलग-अलग प्रकार की information प्रस्तुत करने के लिए विभिन्न plot types प्रदान करता है। सही plot का चुनाव data की प्रकृति और analysis के उद्देश्य पर निर्भर करता है।</p>
+
+<h3>Line Graph</h3>
+<p>Line graph उन data points को दर्शाता है जो straight lines से जुड़े होते हैं। इसका उपयोग सामान्यतः time जैसी continuous sequence में होने वाले changes या trends दिखाने के लिए किया जाता है।</p>
+<p>The <code>plot()</code> function is used to create a line graph.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+days = [1, 2, 3, 4, 5]
+temperature = [25, 27, 26, 30, 32]
+
+plt.plot(days, temperature, marker="o", label="Temperature")
+plt.title("Temperature During the Week")
+plt.xlabel("Day")
+plt.ylabel("Temperature")
+plt.legend()
+plt.grid(True)
+plt.show()</code></pre>
+<p>The <code>marker</code> argument displays a marker at each data point, while <code>label</code> provides the name used in the legend.</p>
+
+<h3>Bar Chart</h3>
+<p>Bar chart rectangular bars का उपयोग करके categorical data को दर्शाता है। प्रत्येक bar की length या height एक numerical value को represent करती है। Bar charts अलग-अलग categories की values की तुलना करने के लिए उपयोगी होते हैं।</p>
+<p>The <code>bar()</code> function creates a vertical bar chart, while <code>barh()</code> creates a horizontal bar chart.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+subjects = ["Python", "DBMS", "Networking", "OS"]
+marks = [85, 78, 90, 82]
+
+plt.bar(subjects, marks)
+plt.title("Marks in Different Subjects")
+plt.xlabel("Subjects")
+plt.ylabel("Marks")
+plt.show()</code></pre>
+
+<h3>Histogram</h3>
+<p>Histogram numerical data के frequency distribution को दर्शाता है। यह values की range को bins कहलाने वाले intervals में बाँटता है और प्रत्येक bin में observations की संख्या दिखाता है। Histogram data के distribution और spread को समझने में सहायता करता है।</p>
+<p>The <code>hist()</code> function is used to create a histogram.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+marks = [45, 50, 55, 60, 62, 65, 68, 70, 72, 75, 80, 85, 90]
+
+plt.hist(marks, bins=5, edgecolor="black")
+plt.title("Distribution of Marks")
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.show()</code></pre>
+<p>The <code>bins</code> argument controls the number or boundaries of intervals used to group the values.</p>
+
+<h3>Scatter Plot</h3>
+<p>Scatter plot individual data points को dots के रूप में दर्शाता है। यह दो numerical variables के बीच relationship या संभावित correlation की जाँच करने के लिए उपयोगी है।</p>
+<p>The <code>scatter()</code> function creates a scatter plot.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+hours = [1, 2, 3, 4, 5, 6]
+marks = [35, 40, 50, 55, 65, 75]
+
+plt.scatter(hours, marks)
+plt.title("Study Hours and Marks")
+plt.xlabel("Study Hours")
+plt.ylabel("Marks")
+plt.show()</code></pre>
+<p>प्रत्येक dot एक observation को दर्शाता है। उसकी position संबंधित x-value और y-value से निर्धारित होती है।</p>
+
+<h3>Pie Chart</h3>
+<p>Pie chart किसी whole के अलग-अलग parts को circle के slices के रूप में दर्शाता है। प्रत्येक slice total की तुलना में किसी category का proportion दिखाता है। Pie charts सामान्यतः तब उपयुक्त होते हैं जब categories की संख्या कम हो।</p>
+<p>The <code>pie()</code> function creates a pie chart.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+subjects = ["Python", "DBMS", "OS", "Networking"]
+study_time = [30, 25, 20, 25]
+
+plt.pie(study_time, labels=subjects, autopct="%1.1f%%")
+plt.title("Study Time Distribution")
+plt.show()</code></pre>
+<p>The <code>labels</code> argument displays category names, and <code>autopct</code> displays percentage values on the slices.</p>
+
+<h3>Box Chart</h3>
+<p>Box chart को सामान्यतः box plot या box-and-whisker plot कहा जाता है। यह numerical data के distribution का summary प्रस्तुत करता है। इसमें median, lower और upper quartiles, whiskers तथा संभावित outliers दिखाए जाते हैं।</p>
+<p>The <code>boxplot()</code> function creates a box plot.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+marks = [45, 50, 52, 55, 60, 62, 65, 68, 70, 75, 90]
+
+plt.boxplot(marks)
+plt.title("Distribution of Marks")
+plt.ylabel("Marks")
+plt.show()</code></pre>
+<p>Box interquartile range को दर्शाता है, जो first quartile से third quartile तक होता है। Box के अंदर की line median को दर्शाती है। Whiskers के बाहर के points, box plot rule के अनुसार संभावित outliers के रूप में दिखाई दे सकते हैं।</p>
+
+<h2>Multiplots</h2>
+<p>Multiplots की सहायता से एक ही Figure में कई plots display किए जा सकते हैं। इससे अलग-अलग datasets या एक ही data के अलग-अलग views की तुलना करना आसान होता है।</p>
+<p>The <code>plt.subplots()</code> function can create a Figure containing a grid of Axes objects. Its <code>nrows</code> and <code>ncols</code> arguments specify the number of rows and columns.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+
+axes[0].plot([1, 2, 3, 4], [2, 4, 3, 5])
+axes[0].set_title("Line Graph")
+
+axes[1].bar(["A", "B", "C"], [5, 7, 4])
+axes[1].set_title("Bar Chart")
+
+plt.tight_layout()
+plt.show()</code></pre>
+<p>In this example, the Figure contains two Axes arranged in one row and two columns. The <code>tight_layout()</code> function adjusts spacing to reduce overlap between plot elements.</p>
+
+<h2>The Lifecycle of Plot</h2>
+<p>Matplotlib plot का lifecycle उन सामान्य steps के क्रम को बताता है जिनका पालन visualization बनाने, customize करने, display करने और save करने के लिए किया जाता है। सामान्य workflow इस प्रकार है:</p>
+<ol>
+<li><strong>Import the Library:</strong><br>Import <code>matplotlib.pyplot</code> and any library needed to prepare the data.</li>
+<li><strong>Prepare the Data:</strong><br>उन values को create या load करें जिन्हें plot करना है।</li>
+<li><strong>Create a Figure and Axes:</strong><br>Use <code>plt.subplots()</code> or <code>plt.figure()</code> to create the plotting area.</li>
+<li><strong>Plot the Data:</strong><br>Call an Axes plotting method such as <code>plot()</code>, <code>bar()</code>, or <code>scatter()</code>.</li>
+<li><strong>Customize the Plot:</strong><br>Title, axis labels, legend, grid, annotations और अन्य आवश्यक formatting जोड़ें।</li>
+<li><strong>Adjust the Layout:</strong><br>Use layout methods such as <code>fig.tight_layout()</code> when needed.</li>
+<li><strong>Display or Save the Plot:</strong><br>Use <code>plt.show()</code> to display the plot or <code>fig.savefig()</code> to save it.</li>
+</ol>
+<pre><code>import matplotlib.pyplot as plt
+
+# Prepare data
+x = [1, 2, 3, 4]
+y = [10, 15, 13, 20]
+
+# Create Figure and Axes
+fig, ax = plt.subplots()
+
+# Plot data
+ax.plot(x, y, marker="o", label="Values")
+
+# Customize the plot
+ax.set_title("Sample Plot")
+ax.set_xlabel("X Values")
+ax.set_ylabel("Y Values")
+ax.legend()
+ax.grid(True)
+
+# Adjust and display
+fig.tight_layout()
+plt.show()
+
+# Save the figure when required
+# fig.savefig("sample_plot.png")</code></pre>
+
+<h2>Annotations</h2>
+<p>Annotations वे text labels या visual markers होते हैं जिन्हें महत्वपूर्ण points को highlight करने या अतिरिक्त information देने के लिए plot में जोड़ा जाता है। ये readers को data की specific values, events या features समझने में सहायता करते हैं।</p>
+<p>The <code>annotate()</code> method of an Axes object is commonly used to add an annotation. The <code>xy</code> argument specifies the point being highlighted, while <code>xytext</code> specifies the position of the annotation text.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+x = [1, 2, 3, 4, 5]
+y = [10, 15, 12, 20, 18]
+
+fig, ax = plt.subplots()
+ax.plot(x, y, marker="o")
+
+ax.annotate(
+    "Highest value",
+    xy=(4, 20),
+    xytext=(3, 23),
+    arrowprops={"arrowstyle": "->"}
+)
+
+ax.set_title("Plot with Annotation")
+ax.set_xlabel("X Values")
+ax.set_ylabel("Y Values")
+plt.show()</code></pre>
+<p>Annotations का उपयोग maximum या minimum values की पहचान करने, unusual observations समझाने या graph में महत्वपूर्ण events को दर्शाने के लिए किया जा सकता है।</p>
+
+<h2>Working with Images</h2>
+<p>Matplotlib can display image data stored in NumPy arrays. This is useful in image processing, scientific computing, and data analysis. The <code>matplotlib.pyplot</code> module provides the <code>imshow()</code> function for displaying image arrays.</p>
+
+<h3>Importing Image Data into NumPy Arrays</h3>
+<p>Image data can be loaded into a NumPy array using an image-reading function. One common method is <code>imread()</code> from <code>matplotlib.pyplot</code>. The returned array contains pixel values.</p>
+<pre><code>import matplotlib.pyplot as plt
+import numpy as np
+
+image_data = plt.imread("sample_image.png")
+
+print(type(image_data))
+print(image_data.shape)
+print(image_data.dtype)</code></pre>
+<p>Array का shape image पर निर्भर करता है। Grayscale image को सामान्यतः two-dimensional array के रूप में represent किया जाता है, जिसमें height और width होती हैं। Color image को सामान्यतः three-dimensional array के रूप में represent किया जाता है, जिसमें height, width और color channels होते हैं।</p>
+<p>उदाहरण के लिए, RGB image में तीन color channels होते हैं: red, green और blue। कुछ image formats में alpha channel भी होता है, जो transparency को represent करता है।</p>
+
+<h3>Plotting NumPy Arrays as Image</h3>
+<p>The <code>imshow()</code> function displays a two-dimensional or three-dimensional image array. A two-dimensional array can represent grayscale image data, while a three-dimensional array can represent color image data.</p>
+<pre><code>import matplotlib.pyplot as plt
+import numpy as np
+
+image_data = plt.imread("sample_image.png")
+
+plt.imshow(image_data)
+plt.title("Displayed Image")
+plt.axis("off")
+plt.show()</code></pre>
+<p>The <code>axis("off")</code> function hides the x-axis and y-axis marks so that only the image is displayed.</p>
+<p>NumPy array को सीधे create करके image के रूप में भी display किया जा सकता है। निम्न example एक simple two-dimensional array बनाता है और उसे grayscale color map का उपयोग करके display करता है।</p>
+<pre><code>import matplotlib.pyplot as plt
+import numpy as np
+
+image_data = np.array([
+    [0, 50, 100],
+    [150, 200, 255],
+    [100, 150, 200]
+])
+
+plt.imshow(image_data, cmap="gray", vmin=0, vmax=255)
+plt.title("Image from NumPy Array")
+plt.colorbar()
+plt.show()</code></pre>
+<p>In this example, <code>cmap="gray"</code> displays the values using shades of gray. The <code>vmin</code> and <code>vmax</code> arguments define the data values mapped to the minimum and maximum ends of the color map. The <code>colorbar()</code> function displays a scale for interpreting the image values.</p>
+
+</body>
+</html>

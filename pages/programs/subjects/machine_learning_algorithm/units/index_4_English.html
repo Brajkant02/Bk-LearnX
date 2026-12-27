@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clustering</title>
+</head>
+<body>
+  <h1>Clustering</h1>
+
+  <h2>Introduction to Clustering</h2>
+  <p>Clustering is an unsupervised machine learning technique used to divide a dataset into groups called clusters. Objects placed in the same cluster are more similar to one another than to objects placed in other clusters. The similarity between objects is commonly determined using a distance or similarity measure.</p>
+  <p>Unlike classification, clustering does not require predefined class labels. The algorithm examines the available data and discovers natural groupings or patterns within it.</p>
+
+  <h3>Purpose of Clustering</h3>
+  <ul>
+    <li>To discover hidden groups and patterns in data.</li>
+    <li>To organize a large dataset into meaningful groups.</li>
+    <li>To identify similarities and differences among data objects.</li>
+    <li>To support customer segmentation, document grouping, image analysis and anomaly detection.</li>
+  </ul>
+
+  <h3>Important Terms in Clustering</h3>
+  <ul>
+    <li><strong>Cluster:</strong><br>A collection of data objects that are similar to one another according to a selected measure.</li>
+    <li><strong>Centroid:</strong><br>The mean position of all data points in a cluster. It is commonly used by K-Means.</li>
+    <li><strong>Medoid:</strong><br>An actual data object that represents a cluster and has a relatively small total distance from the other objects in that cluster.</li>
+    <li><strong>Intra-cluster distance:</strong><br>The distance among objects belonging to the same cluster. A good clustering generally aims to keep this distance low.</li>
+    <li><strong>Inter-cluster distance:</strong><br>The distance between objects or groups belonging to different clusters. A good clustering generally aims to keep this distance high.</li>
+    <li><strong>Noise:</strong><br>Data points that do not fit clearly into any cluster.</li>
+  </ul>
+
+  <h2>Distance Measures</h2>
+  <p>Distance measures calculate how far apart two data objects are. They are important in distance-based clustering because the clustering result depends on how similarity or dissimilarity is measured. The appropriate measure depends on the type of data and the problem.</p>
+
+  <h3>Euclidean Distance</h3>
+  <p>Euclidean distance is the straight-line distance between two points in a two-dimensional or multidimensional space. It is commonly used for numerical data.</p>
+  <p>For two points A = (x<sub>1</sub>, y<sub>1</sub>) and B = (x<sub>2</sub>, y<sub>2</sub>):</p>
+  <p><strong>Formula:</strong><br>d(A, B) = √[(x<sub>2</sub> − x<sub>1</sub>)² + (y<sub>2</sub> − y<sub>1</sub>)²]</p>
+  <p>For n-dimensional data, the formula is:</p>
+  <p>d(A, B) = √[Σ<sub>i=1</sub><sup>n</sup>(a<sub>i</sub> − b<sub>i</sub>)²]</p>
+  <p><strong>Example:</strong><br>Let A = (2, 3) and B = (5, 7). The Euclidean distance is √[(5 − 2)² + (7 − 3)²] = √(9 + 16) = 5.</p>
+
+  <h3>Manhattan Distance</h3>
+  <p>Manhattan distance is the sum of the absolute differences between the corresponding coordinates of two points. It is also called City Block distance because it measures movement along grid-like paths.</p>
+  <p><strong>Formula:</strong><br>d(A, B) = Σ<sub>i=1</sub><sup>n</sup>|a<sub>i</sub> − b<sub>i</sub>|</p>
+  <p><strong>Example:</strong><br>For A = (2, 3) and B = (5, 7), Manhattan distance = |5 − 2| + |7 − 3| = 3 + 4 = 7.</p>
+
+  <h3>Minkowski Distance</h3>
+  <p>Minkowski distance is a generalized distance measure. By changing its parameter p, it can represent several commonly used distance measures.</p>
+  <p><strong>Formula:</strong><br>d(A, B) = [Σ<sub>i=1</sub><sup>n</sup>|a<sub>i</sub> − b<sub>i</sub>|<sup>p</sup>]<sup>1/p</sup></p>
+  <ul>
+    <li>When p = 1, it becomes Manhattan distance.</li>
+    <li>When p = 2, it becomes Euclidean distance.</li>
+    <li>Higher values of p give greater influence to larger coordinate differences.</li>
+  </ul>
+
+  <h3>Chebyshev Distance</h3>
+  <p>Chebyshev distance is the maximum absolute difference between corresponding coordinates of two points.</p>
+  <p><strong>Formula:</strong><br>d(A, B) = max<sub>i</sub>|a<sub>i</sub> − b<sub>i</sub>|</p>
+  <p><strong>Example:</strong><br>For A = (2, 3) and B = (5, 7), Chebyshev distance = max(3, 4) = 4.</p>
+
+  <h3>Hamming Distance</h3>
+  <p>Hamming distance counts the number of positions at which two equal-length strings or categorical vectors contain different values. It is useful for binary and categorical data.</p>
+  <p><strong>Example:</strong><br>For 10110 and 10011, the differing positions are the third and fifth positions. Therefore, the Hamming distance is 2.</p>
+
+  <h3>Cosine Distance</h3>
+  <p>Cosine similarity measures the cosine of the angle between two non-zero vectors. It is frequently used for text documents and high-dimensional data. Cosine distance is commonly defined as one minus cosine similarity.</p>
+  <p><strong>Formula:</strong><br>Cosine Similarity(A, B) = (A · B) / (||A|| × ||B||)</p>
+  <p><strong>Cosine Distance:</strong><br>1 − Cosine Similarity(A, B)</p>
+
+  <h3>Comparison of Distance Measures</h3>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Distance Measure</th>
+        <th>Basic Idea</th>
+        <th>Common Use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Euclidean</td><td>Straight-line distance</td><td>Numerical data and geometric clusters</td></tr>
+      <tr><td>Manhattan</td><td>Sum of absolute coordinate differences</td><td>Grid-like movement and numerical data</td></tr>
+      <tr><td>Minkowski</td><td>Generalized distance controlled by p</td><td>Flexible numerical distance calculation</td></tr>
+      <tr><td>Chebyshev</td><td>Maximum coordinate difference</td><td>Problems where the largest difference matters</td></tr>
+      <tr><td>Hamming</td><td>Count of differing positions</td><td>Binary and categorical vectors</td></tr>
+      <tr><td>Cosine</td><td>Difference in vector direction</td><td>Text and high-dimensional sparse data</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Selection and Preparation of Distance Measures</h3>
+  <p>Distance measures can produce different clustering results on the same dataset. Numerical features measured on different scales should often be standardized or normalized so that a feature with a large numeric range does not dominate the distance calculation. Categorical attributes require a suitable matching or categorical dissimilarity measure rather than blindly applying numerical distance formulas.</p>
+
+  <h2>Different Clustering Methods</h2>
+  <p>Clustering algorithms can be grouped according to the way they identify groups in a dataset. Three important approaches are distance-based clustering, density-based clustering and hierarchical clustering.</p>
+
+  <h3>Distance-Based Clustering</h3>
+  <p>Distance-based clustering forms groups by assigning objects to clusters according to their distance from a representative point or other cluster members. Objects that are close to one another are placed in the same cluster.</p>
+  <p>K-Means and K-Medoids are common examples. These methods are useful when clusters are reasonably compact and a suitable distance measure can be defined.</p>
+  <ul>
+    <li>The number of clusters may need to be specified in advance.</li>
+    <li>The result depends on the selected distance measure and initialization.</li>
+    <li>Feature scaling can strongly affect the result.</li>
+  </ul>
+
+  <h3>Density-Based Clustering</h3>
+  <p>Density-based clustering identifies clusters as areas containing a sufficiently high concentration of data points, separated by areas of lower point density. It can discover irregularly shaped clusters and identify noise points.</p>
+  <p>DBSCAN is a widely used density-based algorithm. It uses a neighborhood radius and a minimum number of points to decide whether a point belongs to a dense region.</p>
+
+  <h3>Hierarchical Clustering</h3>
+  <p>Hierarchical clustering creates a hierarchy of clusters. The result is commonly represented by a tree-like diagram called a dendrogram. It does not require the final number of clusters to be selected before the hierarchy is constructed; a cluster count can be chosen later by cutting the dendrogram at an appropriate level.</p>
+  <p>There are two main approaches: agglomerative clustering, which repeatedly merges smaller clusters, and divisive clustering, which repeatedly splits larger clusters.</p>
+
+  <h3>Comparison of Major Clustering Methods</h3>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>How Clusters Are Formed</th>
+        <th>Strength</th>
+        <th>Limitation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Distance-Based</td><td>Uses distances to assign objects to groups</td><td>Simple and effective for compact groups</td><td>Can be sensitive to scale, initialization and outliers</td></tr>
+      <tr><td>Density-Based</td><td>Finds connected dense regions</td><td>Can detect irregular shapes and noise</td><td>Parameter selection can be difficult when densities vary</td></tr>
+      <tr><td>Hierarchical</td><td>Repeatedly merges or splits clusters</td><td>Shows nested relationships through a dendrogram</td><td>Can be computationally expensive for large datasets</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Iterative Distance-Based Clustering</h2>
+  <p>Iterative distance-based clustering repeatedly assigns data objects to clusters and updates the cluster representatives until the assignments become stable or a stopping condition is reached. K-Means is a common example of this approach.</p>
+
+  <h3>K-Means Clustering</h3>
+  <p>K-Means divides a numerical dataset into K clusters. Each cluster is represented by its centroid, which is the mean of the data points assigned to that cluster. The algorithm attempts to minimize the sum of squared distances between each data point and its assigned centroid.</p>
+  <p><strong>Objective Function:</strong><br>J = Σ<sub>j=1</sub><sup>K</sup> Σ<sub>x∈C<sub>j</sub></sub> ||x − μ<sub>j</sub>||²</p>
+  <p>Here, K is the number of clusters, C<sub>j</sub> is the set of points in cluster j, and μ<sub>j</sub> is the centroid of that cluster.</p>
+
+  <h3>Steps of the K-Means Algorithm</h3>
+  <ol>
+    <li><strong>Choose K:</strong><br>Select the required number of clusters.</li>
+    <li><strong>Initialize Centroids:</strong><br>Select K initial centroid positions, often using random selection or K-Means++ initialization.</li>
+    <li><strong>Assign Data Points:</strong><br>Calculate the distance from each point to every centroid and assign the point to the nearest centroid.</li>
+    <li><strong>Update Centroids:</strong><br>Calculate the mean of the points in each cluster and use it as the new centroid.</li>
+    <li><strong>Repeat:</strong><br>Repeat the assignment and update steps until the assignments stop changing, centroid movement becomes sufficiently small, or a maximum number of iterations is reached.</li>
+  </ol>
+
+  <h3>Example of K-Means Clustering</h3>
+  <p>Consider a dataset containing the points (1, 2), (2, 1), (2, 3), (8, 8), (9, 8) and (8, 9). Suppose K = 2 and the initial centroids are (1, 2) and (8, 8). The first three points are close to the first centroid, while the last three points are close to the second centroid. After recalculating the means, the centroids become (5/3, 2) and (25/3, 25/3). Repeating the assignment and update process gives two compact groups for this simple dataset.</p>
+
+  <h3>Advantages and Limitations of K-Means</h3>
+  <ul>
+    <li><strong>Advantages:</strong><br>It is simple to understand, relatively fast on many numerical datasets and easy to implement.</li>
+    <li><strong>Advantages:</strong><br>It works well when clusters are compact, separated and reasonably similar in size.</li>
+    <li><strong>Limitations:</strong><br>The value of K must be selected before the algorithm is run.</li>
+    <li><strong>Limitations:</strong><br>Different initial centroids can produce different results, and the algorithm can converge to a local optimum.</li>
+    <li><strong>Limitations:</strong><br>It is sensitive to outliers and may perform poorly on clusters with strongly different sizes, densities or non-spherical shapes.</li>
+  </ul>
+
+  <h3>K-Means++ Initialization</h3>
+  <p>K-Means++ is an initialization technique designed to choose initial centroids that are spread out. It selects the first centroid randomly and then gives a higher probability of selecting points that are far from their nearest existing centroid. This often improves convergence and reduces the risk of poor initial choices.</p>
+
+  <h2>Dealing with Continuous and Categorical Values in K-Means</h2>
+  <p>Traditional K-Means is designed for numerical, continuous attributes because it calculates arithmetic means and commonly uses Euclidean distance. Categorical values do not have a meaningful arithmetic mean, so they cannot be handled directly in the same way.</p>
+
+  <h3>Handling Continuous Values</h3>
+  <p>Continuous attributes contain numerical measurements such as age, height, salary and temperature. K-Means can use these values after suitable data preparation.</p>
+  <ul>
+    <li><strong>Scaling:</strong><br>Standardization or normalization can bring features measured on different scales to comparable ranges.</li>
+    <li><strong>Missing Values:</strong><br>Missing numerical values should be handled using an appropriate imputation or data-cleaning method before clustering.</li>
+    <li><strong>Outliers:</strong><br>Extreme values should be examined because they can pull the centroid away from the main group of observations.</li>
+  </ul>
+
+  <h3>Handling Categorical Values</h3>
+  <p>Categorical attributes represent labels or groups, such as color, department, city or product type. Arithmetic operations such as calculating the mean of category labels are not meaningful.</p>
+  <ul>
+    <li><strong>One-Hot Encoding:</strong><br>Each category can be represented by a separate binary feature. However, ordinary Euclidean distance on encoded categories should be considered carefully because it may impose a particular geometry on the categories.</li>
+    <li><strong>Category Matching:</strong><br>A categorical dissimilarity can be based on whether two objects have the same or different category values.</li>
+    <li><strong>Mixed-Data Methods:</strong><br>Methods such as K-Prototypes combine numerical and categorical dissimilarities for datasets containing both types of attributes.</li>
+  </ul>
+
+  <h3>Why Ordinary K-Means Is Not Suitable for Pure Categorical Data</h3>
+  <p>K-Means updates a cluster representative by calculating the arithmetic mean of its members. For categories such as Red, Blue and Green, an arithmetic mean has no valid interpretation. K-Modes addresses this issue by using the mode of categorical attributes and a categorical dissimilarity measure.</p>
+
+  <h2>Constructing a Hierarchical Cluster</h2>
+  <p>Hierarchical clustering builds a nested structure of groups. The resulting hierarchy can be examined at different levels of detail. A dendrogram displays the order in which clusters are merged or divided and the distance or dissimilarity at which those operations occur.</p>
+
+  <h3>Agglomerative Hierarchical Clustering</h3>
+  <p>Agglomerative clustering is a bottom-up approach. Initially, each data object forms its own cluster. At every step, the two closest clusters are merged. The process continues until all objects are in one cluster or a selected stopping condition is met.</p>
+  <ol>
+    <li><strong>Start:</strong><br>Place every data object in a separate cluster.</li>
+    <li><strong>Calculate Distances:</strong><br>Calculate the distances between all pairs of clusters.</li>
+    <li><strong>Find the Closest Pair:</strong><br>Identify the two clusters with the smallest distance according to the selected linkage rule.</li>
+    <li><strong>Merge:</strong><br>Combine the selected clusters into a new cluster.</li>
+    <li><strong>Update:</strong><br>Update the distances between the new cluster and the remaining clusters.</li>
+    <li><strong>Continue:</strong><br>Repeat until the required hierarchy has been formed.</li>
+  </ol>
+
+  <h3>Divisive Hierarchical Clustering</h3>
+  <p>Divisive clustering is a top-down approach. Initially, all data objects are placed in one cluster. The algorithm repeatedly divides a cluster into smaller clusters until a stopping condition is reached, such as a desired number of clusters or a minimum cluster size.</p>
+
+  <h3>Linkage Methods</h3>
+  <p>Linkage determines how the distance between two clusters is calculated. Different linkage methods can produce different hierarchical structures.</p>
+  <ul>
+    <li><strong>Single Linkage:</strong><br>The distance between two clusters is the minimum distance between any pair of objects, with one object from each cluster.</li>
+    <li><strong>Complete Linkage:</strong><br>The distance between two clusters is the maximum distance between any pair of objects, with one object from each cluster.</li>
+    <li><strong>Average Linkage:</strong><br>The distance between two clusters is the average of all pairwise distances between their objects.</li>
+    <li><strong>Ward's Method:</strong><br>At each step, it merges the pair of clusters that produces the smallest increase in within-cluster sum of squares. It is commonly used with squared Euclidean distance.</li>
+  </ul>
+
+  <h3>Understanding a Dendrogram</h3>
+  <p>A dendrogram is a tree diagram used to visualize hierarchical clustering. The leaves represent individual observations, while branches show how observations or clusters are joined. The vertical position of a merge represents the dissimilarity level at which the merge occurs in the plotted dendrogram.</p>
+  <p>To obtain a particular number of clusters, a horizontal cut can be made across the dendrogram. The number of separate branches intersected by the cut gives the resulting number of clusters.</p>
+
+  <h3>Advantages and Limitations of Hierarchical Clustering</h3>
+  <ul>
+    <li><strong>Advantages:</strong><br>It provides a visual hierarchy and allows clusters to be examined at multiple levels.</li>
+    <li><strong>Advantages:</strong><br>The final number of clusters does not always need to be fixed before building the hierarchy.</li>
+    <li><strong>Limitations:</strong><br>Many implementations require substantial memory and computation for large datasets.</li>
+    <li><strong>Limitations:</strong><br>In standard agglomerative methods, an early merge is generally not undone later.</li>
+    <li><strong>Limitations:</strong><br>The result can change with the distance measure and linkage method.</li>
+  </ul>
+
+  <h2>K-Medoids Clustering</h2>
+  <p>K-Medoids is a partitioning clustering method similar to K-Means, but it represents each cluster using an actual data object called a medoid instead of the arithmetic mean. A medoid is selected so that the total dissimilarity between it and the other objects in its cluster is relatively small.</p>
+
+  <h3>Working of K-Medoids</h3>
+  <ol>
+    <li><strong>Choose K Medoids:</strong><br>Select K actual data objects as the initial medoids.</li>
+    <li><strong>Assign Objects:</strong><br>Assign each remaining object to its nearest medoid.</li>
+    <li><strong>Consider Swaps:</strong><br>Evaluate replacing a selected medoid with a non-medoid object.</li>
+    <li><strong>Calculate Cost:</strong><br>Calculate the total dissimilarity after a proposed swap.</li>
+    <li><strong>Accept Improvement:</strong><br>Keep a swap when it reduces the total cost.</li>
+    <li><strong>Stop:</strong><br>Repeat until no useful swap is found or another stopping condition is met.</li>
+  </ol>
+
+  <h3>K-Means and K-Medoids</h3>
+  <table border="1">
+    <thead>
+      <tr><th>Basis</th><th>K-Means</th><th>K-Medoids</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cluster Representative</td><td>Centroid calculated as a mean</td><td>Actual data object called a medoid</td></tr>
+      <tr><td>Data Type</td><td>Primarily numerical data</td><td>Can use numerical or other data with a suitable dissimilarity measure</td></tr>
+      <tr><td>Outlier Sensitivity</td><td>Generally more sensitive to outliers</td><td>Generally more robust because representatives are actual observations</td></tr>
+      <tr><td>Computation</td><td>Often efficient for large numerical datasets</td><td>Can be more computationally expensive, depending on the implementation</td></tr>
+      <tr><td>Representative Location</td><td>May not be an actual observation</td><td>Always an actual observation</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Advantages and Limitations of K-Medoids</h3>
+  <ul>
+    <li><strong>Advantages:</strong><br>It is generally less affected by extreme numerical values than K-Means.</li>
+    <li><strong>Advantages:</strong><br>It can work with different dissimilarity measures, including measures suitable for non-numerical data.</li>
+    <li><strong>Limitations:</strong><br>It can require more computation than K-Means, especially for large datasets.</li>
+    <li><strong>Limitations:</strong><br>The number of clusters K must generally be specified in advance.</li>
+  </ul>
+
+  <h2>K-Mode Clustering</h2>
+  <p>K-Mode is a clustering algorithm designed for categorical data. It extends the basic partitioning idea of K-Means by replacing numerical means with modes and using a categorical dissimilarity measure.</p>
+
+  <h3>Mode and Categorical Dissimilarity</h3>
+  <p>The mode of a categorical attribute is the category that occurs most frequently in a group. A simple matching dissimilarity counts the number of attributes whose category values differ between two objects.</p>
+  <p><strong>Simple Matching Dissimilarity:</strong><br>d(X, Y) = Σ<sub>j=1</sub><sup>m</sup> δ(x<sub>j</sub>, y<sub>j</sub>)</p>
+  <p>Here, δ(x<sub>j</sub>, y<sub>j</sub>) is 0 when the values match and 1 when they differ.</p>
+
+  <h3>Steps of the K-Mode Algorithm</h3>
+  <ol>
+    <li><strong>Choose K:</strong><br>Select the number of clusters.</li>
+    <li><strong>Initialize Modes:</strong><br>Select initial categorical modes or representative objects.</li>
+    <li><strong>Assign Objects:</strong><br>Assign each object to the cluster with the smallest categorical dissimilarity.</li>
+    <li><strong>Update Modes:</strong><br>For each cluster and attribute, select the most frequent category as the new mode.</li>
+    <li><strong>Repeat:</strong><br>Repeat assignment and mode updates until the clusters become stable or a stopping condition is reached.</li>
+  </ol>
+
+  <h3>Example of K-Mode</h3>
+  <p>Consider customer records containing two categorical attributes: Preferred Product and City. If most customers in one cluster prefer Product A and live in City X, the mode of that cluster is (Product A, City X). A customer is assigned to the cluster by comparing the number of attribute mismatches with its mode.</p>
+
+  <h3>Advantages and Limitations of K-Mode</h3>
+  <ul>
+    <li><strong>Advantages:</strong><br>It is designed specifically for categorical data and does not calculate meaningless numerical averages of category labels.</li>
+    <li><strong>Advantages:</strong><br>Its assignment and update process is conceptually similar to K-Means.</li>
+    <li><strong>Limitations:</strong><br>The number of clusters must generally be selected in advance.</li>
+    <li><strong>Limitations:</strong><br>Results depend on initialization and the selected categorical dissimilarity.</li>
+    <li><strong>Limitations:</strong><br>It does not directly model complex relationships among categories unless the dissimilarity method is adapted.</li>
+  </ul>
+
+  <h2>Density-Based Clustering</h2>
+  <p>Density-based clustering identifies groups by examining the local concentration of data points. Points in dense regions are connected to form clusters, while points in sparse regions may be treated as noise. This approach is useful when clusters have irregular shapes and the dataset contains outliers.</p>
+
+  <h3>DBSCAN</h3>
+  <p>DBSCAN stands for Density-Based Spatial Clustering of Applications with Noise. It is a popular density-based clustering algorithm that groups together points that are closely packed and marks points in low-density regions as noise.</p>
+
+  <h3>Important Parameters of DBSCAN</h3>
+  <ul>
+    <li><strong>Epsilon (ε):</strong><br>The maximum radius used to define the neighborhood around a point.</li>
+    <li><strong>MinPts:</strong><br>The minimum number of points required in the ε-neighborhood for a point to qualify as a core point. The point itself is included in the neighborhood count in the standard definition.</li>
+  </ul>
+
+  <h3>Types of Points in DBSCAN</h3>
+  <ul>
+    <li><strong>Core Point:</strong><br>A point whose ε-neighborhood contains at least MinPts points.</li>
+    <li><strong>Border Point:</strong><br>A point that has fewer than MinPts points in its own ε-neighborhood but lies within the neighborhood of a core point.</li>
+    <li><strong>Noise Point:</strong><br>A point that is neither a core point nor a border point of any cluster.</li>
+  </ul>
+
+  <h3>Steps of the DBSCAN Algorithm</h3>
+  <ol>
+    <li><strong>Select an Unvisited Point:</strong><br>Choose a data point that has not yet been processed.</li>
+    <li><strong>Find Its Neighborhood:</strong><br>Find all points within the distance ε of the selected point.</li>
+    <li><strong>Check Density:</strong><br>If the neighborhood contains fewer than MinPts points, mark the point as noise temporarily. It may later be included as a border point.</li>
+    <li><strong>Start a Cluster:</strong><br>If the point is a core point, create a new cluster.</li>
+    <li><strong>Expand the Cluster:</strong><br>Add its density-reachable neighbors and examine the neighborhoods of newly found core points.</li>
+    <li><strong>Continue:</strong><br>Process the remaining unvisited points until the dataset has been examined.</li>
+  </ol>
+
+  <h3>Advantages and Limitations of DBSCAN</h3>
+  <ul>
+    <li><strong>Advantages:</strong><br>It can discover clusters with irregular shapes.</li>
+    <li><strong>Advantages:</strong><br>It can identify noise and does not require the number of clusters to be specified in advance.</li>
+    <li><strong>Limitations:</strong><br>Choosing suitable ε and MinPts values can be difficult.</li>
+    <li><strong>Limitations:</strong><br>A single global density setting may not work well when clusters have very different densities.</li>
+    <li><strong>Limitations:</strong><br>Distance calculations and feature scaling can strongly affect its results, especially in high-dimensional data.</li>
+  </ul>
+
+  <h3>DBSCAN and K-Means</h3>
+  <table border="1">
+    <thead>
+      <tr><th>Basis</th><th>DBSCAN</th><th>K-Means</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cluster Formation</td><td>Based on dense neighborhoods</td><td>Based on distance from centroids</td></tr>
+      <tr><td>Number of Clusters</td><td>Not required in advance</td><td>Must generally be specified</td></tr>
+      <tr><td>Cluster Shape</td><td>Can find irregularly shaped clusters</td><td>Best suited to compact, roughly spherical clusters</td></tr>
+      <tr><td>Noise Handling</td><td>Can label isolated points as noise</td><td>Assigns every point to a cluster in standard use</td></tr>
+      <tr><td>Main Parameters</td><td>ε and MinPts</td><td>K and initialization settings</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Measures of Quality of Clustering</h2>
+  <p>Clustering quality measures evaluate how well a clustering solution groups similar objects together and separates dissimilar groups. Since clustering is usually unsupervised, quality can be evaluated using internal measures that rely on the data and cluster assignments, or external measures that compare the result with known reference labels.</p>
+
+  <h3>Within-Cluster Sum of Squares</h3>
+  <p>Within-Cluster Sum of Squares (WCSS), also called within-cluster sum of squared errors in common K-Means contexts, measures the sum of squared distances between each data point and its cluster centroid.</p>
+  <p><strong>Formula:</strong><br>WCSS = Σ<sub>j=1</sub><sup>K</sup> Σ<sub>x∈C<sub>j</sub></sub> ||x − μ<sub>j</sub>||²</p>
+  <p>A lower WCSS indicates that points are closer to their centroids. However, WCSS generally decreases as more clusters are added, so it should not be used alone to select K.</p>
+
+  <h3>Elbow Method</h3>
+  <p>The Elbow Method helps estimate a suitable number of clusters for algorithms such as K-Means. The algorithm is run for several values of K, and WCSS is plotted against K. The preferred value may be near the point where the rate of improvement begins to slow, creating an elbow-like bend in the curve.</p>
+
+  <h3>Silhouette Score</h3>
+  <p>The Silhouette Score measures how well an object fits within its assigned cluster compared with the nearest alternative cluster. For each object, it uses the average distance to points in its own cluster and the smallest average distance to points in another cluster.</p>
+  <p><strong>Formula:</strong><br>s = (b − a) / max(a, b)</p>
+  <p>Here, a is the average distance from the object to other points in its own cluster, and b is the smallest average distance from the object to points in another cluster.</p>
+  <ul>
+    <li>A score close to +1 indicates that the object is well matched to its own cluster.</li>
+    <li>A score around 0 indicates that the object lies near a cluster boundary.</li>
+    <li>A negative score indicates that the object may be closer to another cluster than to its assigned cluster.</li>
+  </ul>
+
+  <h3>Davies-Bouldin Index</h3>
+  <p>The Davies-Bouldin Index measures the average similarity between each cluster and its most similar other cluster. It considers within-cluster spread and the separation between cluster representatives. A lower value generally indicates more compact and better-separated clusters.</p>
+
+  <h3>Calinski-Harabasz Index</h3>
+  <p>The Calinski-Harabasz Index, also known as the Variance Ratio Criterion, compares between-cluster dispersion with within-cluster dispersion. A higher value generally indicates that clusters are compact internally and well separated from one another.</p>
+
+  <h3>External Quality Measures</h3>
+  <p>When reference class labels are available, external measures can compare the clustering assignments with those labels. These measures evaluate agreement with the reference grouping, but they require known labels and therefore are not available in every unsupervised clustering problem.</p>
+  <ul>
+    <li><strong>Adjusted Rand Index (ARI):</strong><br>Measures agreement between two partitions while adjusting for agreement expected by chance. A value near 1 indicates strong agreement, while a value near 0 indicates agreement similar to chance under the index's model.</li>
+    <li><strong>Normalized Mutual Information (NMI):</strong><br>Measures the shared information between the predicted clusters and reference labels, with normalization to support comparison.</li>
+    <li><strong>Purity:</strong><br>Measures the extent to which each cluster contains objects from a dominant reference class. It is easy to interpret but can increase when the number of clusters becomes very large.</li>
+  </ul>
+
+  <h3>Comparison of Clustering Quality Measures</h3>
+  <table border="1">
+    <thead>
+      <tr><th>Measure</th><th>Evaluation Basis</th><th>Preferred Direction</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>WCSS</td><td>Distance of points from their centroids</td><td>Lower, while considering the number of clusters</td></tr>
+      <tr><td>Silhouette Score</td><td>Within-cluster cohesion and nearest-cluster separation</td><td>Higher</td></tr>
+      <tr><td>Davies-Bouldin Index</td><td>Cluster spread and separation</td><td>Lower</td></tr>
+      <tr><td>Calinski-Harabasz Index</td><td>Between-cluster and within-cluster dispersion</td><td>Higher</td></tr>
+      <tr><td>Adjusted Rand Index</td><td>Agreement with reference labels</td><td>Higher, up to 1</td></tr>
+      <tr><td>Normalized Mutual Information</td><td>Shared information with reference labels</td><td>Higher</td></tr>
+      <tr><td>Purity</td><td>Dominant reference class in each cluster</td><td>Higher, with attention to cluster count</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Choosing a Suitable Quality Measure</h3>
+  <p>No single quality measure is best for every clustering problem. Internal measures are useful when reference labels are unavailable, while external measures are appropriate when reliable reference labels exist. The measure should match the data type, distance definition and intended use of the clusters. It is also useful to examine the clusters visually and consider whether they are meaningful for the application.</p>
+
+</body>
+</html>

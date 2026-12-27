@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Multiple Linear Regression and Non-Linear Regression</title>
+</head>
+<body>
+<h1>Multiple Linear Regression and Non-Linear Regression</h1>
+<p>Regression एक statistical और Machine Learning method है, जिसका उपयोग variables के बीच relationships को समझने और numerical outcomes की prediction करने के लिए किया जाता है। Multiple Linear Regression एक dependent variable और दो या दो से अधिक independent variables के बीच relationship का अध्ययन करता है। Non-Linear Regression ऐसे relationships को model करता है जिन्हें straight-line equation द्वारा पर्याप्त रूप से represent नहीं किया जा सकता।</p>
+<p>इस chapter में polynomial regression, regularization methods, Lasso, Ridge और Elastic Net, categorical variables, Logit function, classification error measures, ROC analysis तथा Logistic Regression को समझाया गया है। ये methods prediction models बनाने, overfitting को control करने, categorical information समझने और classification problems को solve करने में उपयोगी हैं।</p>
+<h2>Multiple Linear Regression</h2>
+<p>Multiple Linear Regression, Simple Linear Regression का विस्तारित रूप है। यह एक dependent variable और दो या दो से अधिक independent variables के बीच relationship को model करता है। इसमें अन्य predictors को constant रखते हुए प्रत्येक predictor के effect का estimation किया जाता है।</p>
+<h3>Multiple Linear Regression Model</h3>
+<p>Multiple Linear Regression model की general equation इस प्रकार है:</p>
+<p>Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> + ... + β<sub>p</sub>X<sub>p</sub> + ε</p>
+<ul>
+<li><strong>Y:</strong><br/>वह dependent variable जिसकी value की prediction की जाती है।</li>
+<li><strong>β<sub>0</sub>:</strong><br/>Regression model का intercept।</li>
+<li><strong>β<sub>1</sub>, β<sub>2</sub>, ..., β<sub>p</sub>:</strong><br/>वे regression coefficients जो प्रत्येक predictor से जुड़े effect को दर्शाते हैं।</li>
+<li><strong>X<sub>1</sub>, X<sub>2</sub>, ..., X<sub>p</sub>:</strong><br/>Independent variables या predictors।</li>
+<li><strong>ε:</strong><br/>Random error term।</li>
+<li><strong>p:</strong><br/>Independent variables की संख्या।</li>
+</ul>
+<h3>Example of Multiple Linear Regression</h3>
+<p>मान लीजिए कि एक college, study hours, attendance percentage और assignment marks का उपयोग करके student के final examination score की prediction करना चाहता है। यहाँ final score dependent variable है, जबकि study hours, attendance और assignment marks independent variables हैं।</p>
+<p>Score = β<sub>0</sub> + β<sub>1</sub>(Study Hours) + β<sub>2</sub>(Attendance) + β<sub>3</sub>(Assignment Marks) + ε</p>
+<p>यह model अन्य predictors को constant रखते हुए प्रत्येक predictor के contribution का estimation करता है। Estimated coefficients fitted relationship को समझाने में सहायता करते हैं, लेकिन वे अपने आप cause and effect को prove नहीं करते।</p>
+<h3>Assumptions of Multiple Linear Regression</h3>
+<ul>
+<li><strong>Linearity:</strong><br/>Dependent variable की expected value का model predictors और coefficients के साथ linear relationship होना चाहिए।</li>
+<li><strong>Independence of Errors:</strong><br/>Study design के अनुसार अलग-अलग observations के error terms independent होने चाहिए।</li>
+<li><strong>Constant Variance:</strong><br/>Fitted values या predictors की range में error term का variance लगभग constant होना चाहिए।</li>
+<li><strong>No Perfect Multicollinearity:</strong><br/>कोई भी independent variable अन्य predictors का exact linear combination नहीं होना चाहिए।</li>
+<li><strong>Normality for Classical Inference:</strong><br/>Exact small-sample t-tests और F-tests के लिए सामान्यतः errors का normally distributed होना assume किया जाता है। Ordinary Least Squares coefficients calculate करने के लिए यह assumption आवश्यक नहीं है।</li>
+<li><strong>Correct Model Specification:</strong><br/>Model में suitable predictors और appropriate functional form शामिल होने चाहिए।</li>
+</ul>
+<h3>Advantages and Limitations</h3>
+<table border="1">
+<thead>
+<tr><th>Advantages</th><th>Limitations</th></tr>
+</thead>
+<tbody>
+<tr><td>Outcome को explain करने के लिए multiple predictors का उपयोग करता है।</td><td>Multicollinearity से प्रभावित हो सकता है।</td></tr>
+<tr><td>प्रत्येक predictor के adjusted association का estimation कर सकता है।</td><td>Suitable model assumptions और specification पर निर्भर करता है।</td></tr>
+<tr><td>एक interpretable mathematical equation प्रदान करता है।</td><td>Relationship बहुत अधिक non-linear होने पर इसका performance कमजोर हो सकता है।</td></tr>
+<tr><td>Numerical prediction के लिए उपयोग किया जा सकता है।</td><td>बहुत अधिक irrelevant predictors शामिल करने पर overfit हो सकता है।</td></tr>
+</tbody>
+</table>
+<h2>Non-Linear Regression</h2>
+<p>Non-Linear Regression का उपयोग तब किया जाता है जब dependent variable और predictors के बीच relationship को parameters के संदर्भ में linear model द्वारा पर्याप्त रूप से represent नहीं किया जा सकता। यह curved patterns, saturation, exponential growth या decay तथा अन्य complex relationships को describe कर सकता है।</p>
+<h3>Meaning of Non-Linear Regression</h3>
+<p>Non-Linear Regression model में expected outcome को एक या अधिक parameters के non-linear function द्वारा represent किया जाता है। इसका general form है:</p>
+<p>Y = f(X, θ) + ε</p>
+<ul>
+<li><strong>Y:</strong><br/>Dependent variable.</li>
+<li><strong>X:</strong><br/>एक या अधिक independent variables।</li>
+<li><strong>f:</strong><br/>Relationship को describe करने वाला non-linear function।</li>
+<li><strong>θ:</strong><br/>वे unknown model parameters जिनका estimation किया जाना है।</li>
+<li><strong>ε:</strong><br/>Random error term.</li>
+</ul>
+<h3>Examples of Non-Linear Relationships</h3>
+<ul>
+<li><strong>Exponential Growth:</strong><br/>इसका उपयोग तब किया जाता है जब कोई quantity अपनी current value के proportional rate से बढ़ती है, जैसे कुछ population या investment growth patterns।</li>
+<li><strong>Exponential Decay:</strong><br/>इसका उपयोग ऐसी quantity को represent करने के लिए किया जाता है जो समय के साथ कम होती है, जैसे कुछ substances का decay।</li>
+<li><strong>Saturation:</strong><br/>इसका उपयोग तब किया जाता है जब outcome शुरुआत में तेजी से बढ़ता है और फिर एक upper limit के पास पहुँचता है।</li>
+<li><strong>Curved Relationships:</strong><br/>इसका उपयोग तब किया जाता है जब predictor range में outcome के change की rate अलग-अलग होती है।</li>
+</ul>
+<h3>Linear and Non-Linear Regression</h3>
+<table border="1">
+<thead>
+<tr><th>Basis</th><th>Linear Regression</th><th>Non-Linear Regression</th></tr>
+</thead>
+<tbody>
+<tr><td>Relationship</td><td>अपने parameters में linear relationship को model करता है।</td><td>अपने parameters में non-linear relationship को model करता है।</td></tr>
+<tr><td>Equation</td><td>अक्सर straight-line या predictors के linear combination का उपयोग करता है।</td><td>Exponential या saturation form जैसे non-linear function का उपयोग करता है।</td></tr>
+<tr><td>Estimation</td><td>Standard conditions में Ordinary Least Squares का direct matrix solution उपलब्ध होता है।</td><td>अक्सर iterative numerical optimization की आवश्यकता होती है।</td></tr>
+<tr><td>Complexity</td><td>आमतौर पर interpret और fit करना अधिक आसान होता है।</td><td>Function और starting values का सावधानीपूर्वक चयन करना पड़ सकता है।</td></tr>
+<tr><td>Example</td><td>Years of experience के आधार पर linear trend से salary की prediction करना।</td><td>ऐसी growth process को model करना जो maximum level के पास पहुँचती है।</td></tr>
+</tbody>
+</table>
+<h2>Polynomial Regression</h2>
+<p>Polynomial Regression एक regression technique है जो independent variable की powers को predictors के रूप में जोड़कर curved relationship को model करती है। Fitted curve input variable के संदर्भ में non-linear हो सकती है, लेकिन model अपने coefficients में linear रहता है। इसलिए polynomial features बनाने के बाद इसे linear regression methods से estimate किया जा सकता है।</p>
+<h3>Polynomial Regression Equation</h3>
+<p>Degree d के polynomial regression model को इस प्रकार लिखा जा सकता है:</p>
+<p>Y = β<sub>0</sub> + β<sub>1</sub>X + β<sub>2</sub>X<sup>2</sup> + ... + β<sub>d</sub>X<sup>d</sup> + ε</p>
+<ul>
+<li><strong>β<sub>0</sub>:</strong><br/>Intercept।</li>
+<li><strong>β<sub>1</sub>, β<sub>2</sub>, ..., β<sub>d</sub>:</strong><br/>Polynomial regression coefficients।</li>
+<li><strong>X:</strong><br/>Independent variable।</li>
+<li><strong>d:</strong><br/>Polynomial की degree।</li>
+<li><strong>ε:</strong><br/>Random error term.</li>
+</ul>
+<h3>Types of Polynomial Regression</h3>
+<ul>
+<li><strong>Linear Polynomial (Degree 1):</strong><br/>X का उपयोग करता है और straight-line relationship को represent करता है।</li>
+<li><strong>Quadratic Polynomial (Degree 2):</strong><br/>X और X² का उपयोग करता है और एक bend या turning point को represent कर सकता है।</li>
+<li><strong>Cubic Polynomial (Degree 3):</strong><br/>X, X² और X³ का उपयोग करता है और अधिक complex curves को represent कर सकता है।</li>
+<li><strong>Higher-Degree Polynomial:</strong><br/>अधिक complex patterns को represent करने के लिए X की additional powers का उपयोग करता है, लेकिन यह unstable हो सकता है या overfit कर सकता है।</li>
+</ul>
+<h3>Example of Polynomial Regression</h3>
+<p>मान लीजिए कि temperature और electricity consumption के बीच relationship curved है। Straight-line model इस pattern को पर्याप्त रूप से describe नहीं कर सकता। Quadratic model में squared temperature term शामिल किया जा सकता है:</p>
+<p>Consumption = β<sub>0</sub> + β<sub>1</sub>(Temperature) + β<sub>2</sub>(Temperature²) + ε</p>
+<p>Squared term fitted relationship को curve होने की अनुमति देता है। Coefficients का estimation observed data से किया जाता है।</p>
+<h3>Advantages and Limitations of Polynomial Regression</h3>
+<table border="1">
+<thead>
+<tr><th>Advantages</th><th>Limitations</th></tr>
+</thead>
+<tbody>
+<tr><td>Curved relationships को represent कर सकता है।</td><td>High-degree polynomials training data को overfit कर सकते हैं।</td></tr>
+<tr><td>Feature construction के बाद linear regression algorithms का उपयोग करके fit किया जा सकता है।</td><td>Observed data range के बाहर की predictions unreliable हो सकती हैं।</td></tr>
+<tr><td>Straight-line model का एक flexible extension प्रदान करता है।</td><td>Polynomial features आपस में highly correlated हो सकते हैं।</td></tr>
+<tr><td>Limited range में smooth trends को model करने के लिए उपयोगी है।</td><td>Polynomial degree चुनने के लिए validation आवश्यक है।</td></tr>
+</tbody>
+</table>
+<h2>Regularization Methods</h2>
+<p>Regularization एक technique है जिसका उपयोग regression और Machine Learning models में overfitting को कम करने के लिए किया जाता है। यह model के objective function में penalty term जोड़ती है, जिससे बहुत बड़े coefficient values को discourage किया जाता है। विशेष रूप से कई predictors या correlated features होने पर Regularization model की stability और generalization को बेहतर कर सकती है।</p>
+<h3>Need for Regularization</h3>
+<p>Regression model training data को बहुत closely fit कर सकता है, लेकिन new data पर खराब performance दे सकता है। इस समस्या को overfitting कहते हैं। Regularization बड़े coefficients पर penalty लगाकर model complexity को control करती है और कुछ methods में कुछ coefficients को exactly zero तक कम कर देती है।</p>
+<ul>
+<li><strong>Overfitting:</strong><br/>Model training data के noise या accidental patterns को सीख लेता है और नए data पर अच्छी तरह generalize नहीं करता।</li>
+<li><strong>Large Coefficients:</strong><br/>बहुत बड़े coefficient values model को input data के छोटे changes के प्रति sensitive बना सकते हैं।</li>
+<li><strong>Many Predictors:</strong><br/>जब model में कई predictors होते हैं, तब Regularization complexity को control करने में सहायता कर सकती है।</li>
+<li><strong>Correlated Predictors:</strong><br/>जब predictors में overlapping information होती है, तब Regularization stability को बेहतर कर सकती है।</li>
+</ul>
+<h3>Regularized Regression Objective</h3>
+<p>Ordinary Least Squares, squared residuals के sum को minimize करता है। Regularized regression इस objective में penalty जोड़ती है:</p>
+<p>Objective = RSS + λ × Penalty(β)</p>
+<ul>
+<li><strong>RSS:</strong><br/>Residual Sum of Squares, जो training data पर squared prediction errors को measure करता है।</li>
+<li><strong>λ (Lambda):</strong><br/>Regularization parameter जो penalty की strength को control करता है।</li>
+<li><strong>Penalty(β):</strong><br/>Regression coefficients का एक function; common implementations में intercept को penalty से बाहर रखा जाता है।</li>
+</ul>
+<h3>Role of the Regularization Parameter</h3>
+<ul>
+<li><strong>λ = 0:</strong><br/>Penalty हट जाती है और ordinary least squares objective प्राप्त होता है।</li>
+<li><strong>Small λ:</strong><br/>यह relatively weak penalty लगाता है और coefficients को उनके unregularized estimates के अधिक पास रहने देता है।</li>
+<li><strong>Large λ:</strong><br/>यह stronger penalty लगाता है और coefficient values को अधिक shrink करता है।</li>
+</ul>
+<p>λ की value सामान्यतः cross-validation द्वारा select की जाती है। Regularization लागू करने से पहले predictors को आमतौर पर standardize किया जाता है, ताकि अलग-अलग scales में मापे गए variables पर fair penalty लगे। सामान्यतः intercept पर penalty नहीं लगाई जाती।</p>
+<h2>Ridge Regression</h2>
+<p>Ridge Regression एक regularization method है जो Residual Sum of Squares में L2 penalty जोड़ती है। L2 penalty, regression coefficients के squares का sum होती है। यह coefficient values को zero की ओर shrink करती है, लेकिन सामान्यतः उन्हें exactly zero नहीं बनाती।</p>
+<h3>Ridge Regression Equation</h3>
+<p>Ridge Regression निम्न objective को minimize करती है:</p>
+<p>RSS + λΣβ<sub>j</sub><sup>2</sup></p>
+<p>यह summation predictor coefficients पर लागू होता है। सामान्यतः intercept को penalty से बाहर रखा जाता है।</p>
+<h3>Working of Ridge Regression</h3>
+<ul>
+<li><strong>Step 1:</strong><br/>Dataset तैयार करें और dependent variable तथा predictors की पहचान करें।</li>
+<li><strong>Step 2:</strong><br/>आवश्यकता के अनुसार predictor variables को standardize करें।</li>
+<li><strong>Step 3:</strong><br/>λ की एक संभावित value चुनें।</li>
+<li><strong>Step 4:</strong><br/>Residual error और L2 penalty के योग को minimize करके model fit करें।</li>
+<li><strong>Step 5:</strong><br/>Suitable λ value select करने के लिए cross-validation का उपयोग करें।</li>
+<li><strong>Step 6:</strong><br/>Final model का evaluation ऐसे data पर करें जिसका उपयोग fitting या tuning में नहीं हुआ है।</li>
+</ul>
+<h3>Characteristics of Ridge Regression</h3>
+<ul>
+<li>Regression coefficients के size को कम करता है।</li>
+<li>आमतौर पर सभी predictors को model में बनाए रखता है।</li>
+<li>Predictors highly correlated होने पर stability बेहतर कर सकता है।</li>
+<li>जब कई predictors थोड़ी-थोड़ी information contribute करते हैं, तब उपयोगी है।</li>
+<li>Automatic feature elimination नहीं करता, क्योंकि coefficients सामान्यतः exactly zero नहीं होते।</li>
+</ul>
+<h2>Lasso Regression</h2>
+<p>Lasso का पूरा नाम Least Absolute Shrinkage and Selection Operator है। यह एक regularization method है जो L1 penalty जोड़ती है। L1 penalty, regression coefficients के absolute values का sum होती है। Lasso कुछ coefficients को exactly zero तक shrink कर सकती है और इस प्रकार model fitting के दौरान feature selection भी करती है।</p>
+<h3>Lasso Regression Equation</h3>
+<p>Lasso Regression निम्न objective को minimize करती है:</p>
+<p>RSS + λΣ|β<sub>j</sub>|</p>
+<p>Penalty predictor coefficients पर लागू होती है, जबकि सामान्यतः intercept को इससे बाहर रखा जाता है।</p>
+<h3>Working of Lasso Regression</h3>
+<ul>
+<li><strong>Step 1:</strong><br/>Prepare the dataset and identify the target and predictor variables.</li>
+<li><strong>Step 2:</strong><br/>आवश्यकता के अनुसार predictor variables को standardize करें।</li>
+<li><strong>Step 3:</strong><br/>एक संभावित regularization parameter λ चुनें।</li>
+<li><strong>Step 4:</strong><br/>L1 penalty का उपयोग करके model fit करें।</li>
+<li><strong>Step 5:</strong><br/>λ select करने के लिए cross-validation का उपयोग करें।</li>
+<li><strong>Step 6:</strong><br/>Coefficients की जाँच करें; जिन predictors के coefficients zero होते हैं, वे fitted model से exclude हो जाते हैं।</li>
+</ul>
+<h3>Characteristics of Lasso Regression</h3>
+<ul>
+<li>कुछ coefficients को exactly zero तक कम कर सकता है।</li>
+<li>Automatic feature selection करता है।</li>
+<li>अधिक simple और interpretable model बना सकता है।</li>
+<li>कई predictors strongly correlated होने पर यह unstable हो सकता है; यह एक predictor को select करके अन्य को discard कर सकता है।</li>
+<li>जब केवल कुछ predictors के important होने की संभावना हो, तब उपयोगी हो सकता है।</li>
+</ul>
+<h2>Elastic Net Regression</h2>
+<p>Elastic Net एक regularization method है जो Lasso की L1 penalty और Ridge Regression की L2 penalty को combine करती है। यह coefficient shrinkage के साथ feature selection भी कर सकती है। यह विशेष रूप से तब उपयोगी है जब predictors की संख्या अधिक हो और वे strongly correlated हों।</p>
+<h3>Elastic Net Equation</h3>
+<p>Elastic Net का एक common objective है:</p>
+<p>RSS + λ[αΣ|β<sub>j</sub>| + (1 − α)Σβ<sub>j</sub><sup>2</sup>]</p>
+<ul>
+<li><strong>λ (Lambda):</strong><br/>Regularization की overall strength को control करता है।</li>
+<li><strong>α (Alpha):</strong><br/>L1 और L2 penalties के बीच balance को control करता है।</li>
+<li><strong>α = 1:</strong><br/>Lasso penalty के अनुरूप होता है।</li>
+<li><strong>α = 0:</strong><br/>Implementation की scaling convention के अनुसार Ridge penalty के अनुरूप होता है।</li>
+<li><strong>0 &lt; α &lt; 1:</strong><br/>Lasso और Ridge penalties को combine करता है।</li>
+</ul>
+<h3>Characteristics of Elastic Net</h3>
+<ul>
+<li>Feature selection और coefficient shrinkage को combine करता है।</li>
+<li>कई परिस्थितियों में Lasso की तुलना में correlated predictors के groups को अधिक प्रभावी ढंग से retain कर सकता है।</li>
+<li>α और λ parameters के माध्यम से flexibility प्रदान करता है।</li>
+<li>इसके regularization parameters की tuning आवश्यक होती है, जो सामान्यतः cross-validation द्वारा की जाती है।</li>
+<li>जब predictors की संख्या observations की तुलना में बहुत अधिक हो, तब उपयोगी हो सकता है।</li>
+</ul>
+<h3>Comparison of Ridge, Lasso and Elastic Net</h3>
+<table border="1">
+<thead>
+<tr><th>Basis</th><th>Ridge</th><th>Lasso</th><th>Elastic Net</th></tr>
+</thead>
+<tbody>
+<tr><td>Penalty</td><td>L2 penalty</td><td>L1 penalty</td><td>L1 और L2 penalties का combination</td></tr>
+<tr><td>Coefficient Effect</td><td>Coefficients को zero की ओर shrink करता है।</td><td>Coefficients को exactly zero तक shrink कर सकता है।</td><td>Can shrink coefficients and set some to zero.</td></tr>
+<tr><td>Feature Selection</td><td>आमतौर पर features को eliminate नहीं करता।</td><td>Feature selection करता है।</td><td>Feature selection करता है।</td></tr>
+<tr><td>Correlated Predictors</td><td>अक्सर correlated predictors के बीच effects को distribute करता है।</td><td>Correlated group में से एक predictor select कर सकता है।</td><td>Correlated predictors के grouped selection को बढ़ावा दे सकता है।</td></tr>
+<tr><td>Useful When</td><td>कई predictors के छोटे या moderate effects हों।</td><td>Predictors के छोटे subset के important होने की संभावना हो।</td><td>कई correlated predictors हों और feature selection उपयोगी हो।</td></tr>
+</tbody>
+</table>
+<h2>Categorical Variables in Regression</h2>
+<p>Categorical variables numerical measurements के बजाय groups या categories को represent करते हैं। इनके examples में product type, city, department, payment method और education level शामिल हैं। Regression models को सामान्यतः numerical input की आवश्यकता होती है, इसलिए categorical variables को अक्सर numerical indicator variables में convert किया जाता है।</p>
+<h3>Types of Categorical Variables</h3>
+<ul>
+<li><strong>Nominal Variables:</strong><br/>इन categories का कोई natural order नहीं होता। Examples में colour, city और product category शामिल हैं।</li>
+<li><strong>Ordinal Variables:</strong><br/>इन categories का meaningful order होता है, लेकिन categories के बीच distances आवश्यक नहीं कि equal हों। Examples में low, medium और high satisfaction शामिल हैं।</li>
+<li><strong>Binary Variables:</strong><br/>ऐसे variables जिनकी दो categories होती हैं, जैसे yes/no या present/absent।</li>
+</ul>
+<h3>Dummy Variable Encoding</h3>
+<p>Dummy Variable Encoding किसी category को binary indicator variable में convert करती है, जिसे सामान्यतः 0 या 1 code दिया जाता है। k categories वाले categorical variable के लिए intercept वाले regression model में सामान्यतः k − 1 dummy variables उपयोग किए जाते हैं। एक category को reference category के रूप में select किया जाता है।</p>
+<p>उदाहरण के लिए, मान लीजिए कि dataset में product की तीन categories हैं: Basic, Standard और Premium। Basic को reference category select किया जा सकता है और दो dummy variables बनाए जा सकते हैं:</p>
+<table border="1">
+<thead>
+<tr><th>Product Category</th><th>Standard</th><th>Premium</th></tr>
+</thead>
+<tbody>
+<tr><td>Basic</td><td>0</td><td>0</td></tr>
+<tr><td>Standard</td><td>1</td><td>0</td></tr>
+<tr><td>Premium</td><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+<h3>Interpretation of Dummy Variable Coefficients</h3>
+<p>Regression model में dummy variable का coefficient, अन्य predictors को constant रखते हुए, उस category और reference category के बीच estimated difference को represent करता है।</p>
+<p>उदाहरण के लिए, यदि Basic reference category है, तो Standard coefficient, Standard और Basic products के outcome के बीच estimated difference दर्शाता है। Premium coefficient, Premium और Basic products के बीच estimated difference दर्शाता है।</p>
+<h3>Dummy Variable Trap</h3>
+<p>Dummy Variable Trap तब होती है जब categorical feature के सभी k dummy variables को intercept के साथ model में शामिल कर लिया जाता है। प्रत्येक observation के लिए इनकी values का sum one होता है, जिससे perfect multicollinearity उत्पन्न होती है। इस समस्या से बचने के लिए सामान्यतः एक category को reference category के रूप में छोड़ दिया जाता है या appropriate alternative coding scheme उपयोग की जाती है।</p>
+<h3>Encoding Ordinal Variables</h3>
+<p>Ordinal variables को ordered integer codes से represent किया जा सकता है, जब उनका order meaningful हो और modelling assumptions suitable हों। हालांकि, 1, 2 और 3 जैसे numbers assign करने से categories के बीच equal spacing का संकेत मिल सकता है। जब equal spacing assume नहीं करनी हो, तब One-hot या अन्य contrast coding अधिक appropriate हो सकती है।</p>
+<h2>Logit Function and Interpretation</h2>
+<p>Logit function, 0 और 1 के बीच की probability को पूरी real number line पर मौजूद value में transform करता है। यह odds का natural logarithm होता है। Logistic Regression में Logit function का उपयोग linear predictor को binary outcome की probability से connect करने के लिए किया जाता है।</p>
+<h3>Probability and Odds</h3>
+<p>Probability किसी event के होने की संभावना को measure करती है। Odds, event के होने की probability की तुलना उसके न होने की probability से करते हैं।</p>
+<p>Odds = p / (1 − p)</p>
+<ul>
+<li><strong>p:</strong><br/>Event के होने की probability।</li>
+<li><strong>1 − p:</strong><br/>Event के न होने की probability।</li>
+</ul>
+<h3>Logit Function</h3>
+<p>Logit function को इस प्रकार define किया जाता है:</p>
+<p>Logit(p) = ln[p / (1 − p)]</p>
+<p>Logit function का output negative infinity से positive infinity तक कोई भी real value हो सकता है। 0.5 probability पर odds की value 1 और logit की value 0 होती है।</p>
+<h3>Interpretation of Logit Values</h3>
+<ul>
+<li><strong>Positive Logit:</strong><br/>यह दर्शाता है कि event की probability 0.5 से अधिक है।</li>
+<li><strong>Zero Logit:</strong><br/>यह दर्शाता है कि event की probability 0.5 के बराबर है।</li>
+<li><strong>Negative Logit:</strong><br/>यह दर्शाता है कि event की probability 0.5 से कम है।</li>
+</ul>
+<h3>Odds Ratio</h3>
+<p>Logistic Regression में coefficient β, अन्य predictors को constant रखते हुए, संबंधित predictor में one-unit increase पर log-odds में होने वाले change को represent करता है। Coefficient का exponential लेने पर odds ratio प्राप्त होता है:</p>
+<p>Odds Ratio = e<sup>β</sup></p>
+<ul>
+<li><strong>Odds Ratio greater than 1:</strong><br/>Predictor में one-unit increase होने पर event के odds बढ़ते हैं।</li>
+<li><strong>Odds Ratio equal to 1:</strong><br/>Predictor में one-unit increase होने पर odds में change नहीं होता।</li>
+<li><strong>Odds Ratio less than 1:</strong><br/>Predictor में one-unit increase होने पर event के odds कम होते हैं।</li>
+</ul>
+<p>Odds ratio, odds में होने वाले change को describe करता है, probability में direct change को नहीं। Probability में संबंधित change, starting probability और अन्य predictors की values पर निर्भर करता है।</p>
+<h2>Logistic Regression in Classification</h2>
+<p>Logistic Regression एक supervised Machine Learning algorithm है जिसका उपयोग मुख्य रूप से classification के लिए किया जाता है। यह किसी observation के एक particular class से संबंधित होने की probability estimate करता है। इसके नाम में Regression होने के बावजूद, इसका उपयोग सामान्यतः classification problems solve करने के लिए किया जाता है।</p>
+<h3>Logistic Regression Model</h3>
+<p>Binary classification problem के लिए Logistic Regression सबसे पहले linear predictor calculate करता है:</p>
+<p>z = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> + ... + β<sub>p</sub>X<sub>p</sub></p>
+<p>इसके बाद linear predictor को probability में convert करने के लिए Sigmoid function apply किया जाता है:</p>
+<p>p = 1 / (1 + e<sup>−z</sup>)</p>
+<ul>
+<li><strong>z:</strong><br/>Model predictors और coefficients का linear combination।</li>
+<li><strong>p:</strong><br/>Positive class की estimated probability।</li>
+<li><strong>e:</strong><br/>Natural logarithm का base।</li>
+</ul>
+<h3>Sigmoid Function</h3>
+<p>Sigmoid function किसी भी real-valued input को 0 और 1 के बीच की value में map करता है। इसकी S-shaped curve इसे estimated probabilities represent करने के लिए suitable बनाती है।</p>
+<p>जब z zero होता है, तब predicted probability 0.5 होती है। z बढ़ने पर probability 1 के पास पहुँचती है और z घटने पर probability 0 के पास पहुँचती है।</p>
+<h3>Classification Threshold</h3>
+<p>Probability estimate करने के बाद Logistic Regression class label assign करने के लिए decision threshold का उपयोग करता है। सामान्य default threshold 0.5 है, हालांकि threshold का चयन application और अलग-अलग प्रकार की errors की cost के अनुसार करना चाहिए।</p>
+<ul>
+<li><strong>Predicted Probability ≥ Threshold:</strong><br/>Observation को positive class के रूप में classify करें।</li>
+<li><strong>Predicted Probability &lt; Threshold:</strong><br/>Observation को negative class के रूप में classify करें।</li>
+</ul>
+<p>उदाहरण के लिए, email classification model किसी message के spam होने की probability estimate कर सकता है। यदि selected threshold 0.5 है और estimated probability 0.82 है, तो message को spam classify किया जाएगा। जब false positives और false negatives की costs अलग-अलग हों, तब कोई अन्य threshold select किया जा सकता है।</p>
+<h3>Types of Logistic Regression</h3>
+<ul>
+<li><strong>Binary Logistic Regression:</strong><br/>जब target variable की दो possible classes हों, जैसे yes/no या spam/not spam, तब इसका उपयोग किया जाता है।</li>
+<li><strong>Multinomial Logistic Regression:</strong><br/>जब target variable में दो से अधिक unordered classes हों, जैसे किसी product को कई categories में से एक में classify करना, तब इसका उपयोग किया जाता है।</li>
+<li><strong>Ordinal Logistic Regression:</strong><br/>जब target variable में दो से अधिक ordered categories हों, जैसे low, medium और high satisfaction, तब इसका उपयोग किया जाता है।</li>
+</ul>
+<h3>Applications of Logistic Regression</h3>
+<ul>
+<li>Email spam detection.</li>
+<li>Customer churn prediction.</li>
+<li>Loan default risk classification.</li>
+<li>Disease risk classification.</li>
+<li>Fraud detection.</li>
+<li>Customer response prediction.</li>
+</ul>
+<h3>Advantages and Limitations of Logistic Regression</h3>
+<table border="1">
+<thead>
+<tr><th>Advantages</th><th>Limitations</th></tr>
+</thead>
+<tbody>
+<tr><td>Interpretable probability estimates प्रदान करता है।</td><td>Feature engineering के बिना complex non-linear decision boundaries को capture नहीं कर सकता।</td></tr>
+<tr><td>कई सामान्य datasets पर इसे efficiently train किया जा सकता है।</td><td>Multicollinearity और influential observations से प्रभावित हो सकता है।</td></tr>
+<tr><td>Binary classification तथा multiple classes के लिए इसके extensions उपलब्ध हैं।</td><td>Categorical variables और missing values को suitable तरीके से handle करना आवश्यक है।</td></tr>
+<tr><td>Coefficients को log-odds और odds ratios के माध्यम से interpret किया जा सकता है।</td><td>Performance suitable features और model specification पर निर्भर करता है।</td></tr>
+</tbody>
+</table>
+<h2>Types of Error Measures and ROCR</h2>
+<p>Classification models तब errors करते हैं जब उनके predicted class labels, actual class labels से अलग होते हैं। Error measures classification model के performance का evaluation करने में सहायता करते हैं। ROCR एक R package है जिसका उपयोग classifier performance को visualize करने और अलग-अलग prediction thresholds पर True Positive Rate, False Positive Rate, Precision, Recall तथा ROC curves जैसे measures का analysis करने के लिए किया जाता है।</p>
+<h3>Confusion Matrix</h3>
+<p>Confusion Matrix, actual class labels की तुलना predicted class labels से करता है। Binary classification problem में इसके चार possible outcomes होते हैं:</p>
+<table border="1">
+<thead>
+<tr><th>Actual / Predicted</th><th>Predicted Positive</th><th>Predicted Negative</th></tr>
+</thead>
+<tbody>
+<tr><td>Actual Positive</td><td>True Positive (TP)</td><td>False Negative (FN)</td></tr>
+<tr><td>Actual Negative</td><td>False Positive (FP)</td><td>True Negative (TN)</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>True Positive (TP):</strong><br/>Model positive class की सही prediction करता है।</li>
+<li><strong>True Negative (TN):</strong><br/>Model negative class की सही prediction करता है।</li>
+<li><strong>False Positive (FP):</strong><br/>Model positive predict करता है, लेकिन actual class negative होती है। Common hypothesis-testing analogy में इसे Type I error भी कहा जाता है।</li>
+<li><strong>False Negative (FN):</strong><br/>Model negative predict करता है, लेकिन actual class positive होती है। Common hypothesis-testing analogy में इसे Type II error भी कहा जाता है।</li>
+</ul>
+<h3>Accuracy</h3>
+<p>Accuracy सभी predictions में से सही predictions के proportion को measure करती है।</p>
+<p>Accuracy = (TP + TN) / (TP + TN + FP + FN)</p>
+<p>Accuracy को समझना आसान है, लेकिन classes अत्यधिक imbalanced होने पर यह misleading हो सकती है। उदाहरण के लिए, प्रत्येक observation को majority class predict करने वाला model high accuracy प्राप्त कर सकता है, जबकि minority class की पहचान करने में असफल हो सकता है।</p>
+<h3>Error Rate</h3>
+<p>Error Rate गलत predictions के proportion को measure करता है।</p>
+<p>Error Rate = (FP + FN) / (TP + TN + FP + FN)</p>
+<p>Binary predictions के एक fixed set के लिए Error Rate, 1 − Accuracy के बराबर होता है।</p>
+<h3>Precision</h3>
+<p>Precision, predicted positive observations में से वास्तव में positive observations के proportion को measure करता है।</p>
+<p>Precision = TP / (TP + FP)</p>
+<p>High precision का अर्थ है कि model की positive predictions में false positives अपेक्षाकृत कम हैं। जब false positive predictions की cost अधिक हो, तब Precision महत्वपूर्ण होता है।</p>
+<h3>Recall or Sensitivity</h3>
+<p>Recall, जिसे Sensitivity या True Positive Rate भी कहते हैं, actual positive observations में से model द्वारा सही पहचाने गए observations के proportion को measure करता है।</p>
+<p>Recall = TP / (TP + FN)</p>
+<p>High recall का अर्थ है कि model बहुत कम actual positive cases को miss करता है। जब false negatives की cost अधिक हो, तब Recall महत्वपूर्ण होता है।</p>
+<h3>Specificity or True Negative Rate</h3>
+<p>Specificity, actual negative observations में से model द्वारा सही पहचाने गए observations के proportion को measure करती है।</p>
+<p>Specificity = TN / (TN + FP)</p>
+<p>High specificity का अर्थ है कि model actual negative cases के बड़े proportion को सही तरीके से reject करता है।</p>
+<h3>F1-Score</h3>
+<p>F1-Score, Precision और Recall का harmonic mean है। जब false positives और false negatives दोनों महत्वपूर्ण हों, तब यह एक combined measure प्रदान करता है।</p>
+<p>F1-Score = 2 × (Precision × Recall) / (Precision + Recall)</p>
+<p>जब Precision और Recall के बीच balance दिखाने के लिए एक single measure चाहिए, तब F1-Score उपयोगी होता है। इसमें True Negatives को directly शामिल नहीं किया जाता।</p>
+<h3>False Positive Rate</h3>
+<p>False Positive Rate, actual negative observations में से गलत तरीके से positive classify किए गए observations के proportion को measure करता है।</p>
+<p>FPR = FP / (FP + TN)</p>
+<p>False Positive Rate, 1 − Specificity के बराबर होता है।</p>
+<h3>False Negative Rate</h3>
+<p>False Negative Rate, actual positive observations में से गलत तरीके से negative classify किए गए observations के proportion को measure करता है।</p>
+<p>FNR = FN / (FN + TP)</p>
+<p>False Negative Rate, 1 − Recall के बराबर होता है।</p>
+<h3>ROC Curve</h3>
+<p>ROC का पूरा नाम Receiver Operating Characteristic है। ROC Curve अलग-अलग decision thresholds पर binary classifier के performance का graphical representation है। इसमें vertical axis पर True Positive Rate और horizontal axis पर False Positive Rate plot किया जाता है।</p>
+<ul>
+<li><strong>True Positive Rate (TPR):</strong><br/>Recall या Sensitivity के समान।</li>
+<li><strong>False Positive Rate (FPR):</strong><br/>Actual negative cases का वह proportion जिसे गलत तरीके से positive classify किया गया है।</li>
+<li><strong>Threshold:</strong><br/>Predicted probabilities को class labels में convert करने के लिए उपयोग किया जाने वाला probability cutoff।</li>
+</ul>
+<p>ROC curve केवल एक fixed threshold पर model का evaluation करने के बजाय अलग-अलग thresholds पर classification performance की तुलना करने में सहायता करता है।</p>
+<h3>Area Under the ROC Curve (AUC)</h3>
+<p>AUC का पूरा नाम Area Under the Curve है। यह ROC curve को एक single value में summarize करता है। सामान्यतः higher AUC यह दर्शाता है कि model positive observations को negative observations से ऊपर rank करने में बेहतर है।</p>
+<ul>
+<li><strong>AUC = 1.0:</strong><br/>Perfect ranking performance को दर्शाता है।</li>
+<li><strong>AUC = 0.5:</strong><br/>Standard binary setting में random guessing के बराबर ranking performance को दर्शाता है।</li>
+<li><strong>AUC below 0.5:</strong><br/>यह opposite direction में ranking का संकेत हो सकता है; score direction reverse करने से बेहतर result मिल सकता है।</li>
+</ul>
+<p>AUC ranking discrimination को measure करता है, probability calibration को नहीं। यह अपने आप best operating threshold की पहचान भी नहीं करता।</p>
+<h3>Precision-Recall Curve</h3>
+<p>Precision-Recall Curve अलग-अलग classification thresholds पर Precision को Recall के विरुद्ध plot करता है। यह विशेष रूप से तब उपयोगी है जब positive class rare हो या positive class पर performance मुख्य concern हो।</p>
+<h3>ROCR Package</h3>
+<p>ROCR binary classifiers के performance को visualize और analyze करने के लिए एक R package है। यह thresholds पर performance measures calculate करने के लिए prediction scores और actual class labels का उपयोग करता है। यह ROC curves, Precision-Recall curves, lift charts तथा अन्य performance visualizations generate कर सकता है।</p>
+<ul>
+<li><strong>Prediction Scores:</strong><br/>Observations के लिए model द्वारा generate किए गए scores या probabilities।</li>
+<li><strong>Actual Labels:</strong><br/>Predictions का evaluation करने के लिए उपयोग किए जाने वाले known class labels।</li>
+<li><strong>Performance Measures:</strong><br/>TPR, FPR, Precision, Recall तथा AUC-related visualizations जैसे measures।</li>
+<li><strong>Threshold Analysis:</strong><br/>Classification threshold बदलने पर model performance का evaluation।</li>
+</ul>
+<h3>Choosing an Appropriate Error Measure</h3>
+<table border="1">
+<thead>
+<tr><th>Measure</th><th>What It Evaluates</th><th>Useful When</th></tr>
+</thead>
+<tbody>
+<tr><td>Accuracy</td><td>सही predictions का overall proportion।</td><td>Class distribution उचित रूप से balanced हो और error costs समान हों।</td></tr>
+<tr><td>Precision</td><td>Positive predictions की correctness।</td><td>False positives की cost अधिक हो।</td></tr>
+<tr><td>Recall</td><td>Actual positive cases का coverage।</td><td>False negatives की cost अधिक हो।</td></tr>
+<tr><td>Specificity</td><td>Actual negative cases की सही पहचान।</td><td>Negative cases को सही reject करना महत्वपूर्ण हो।</td></tr>
+<tr><td>F1-Score</td><td>Precision और Recall के बीच balance।</td><td>False positives और false negatives दोनों महत्वपूर्ण हों।</td></tr>
+<tr><td>ROC-AUC</td><td>Classification thresholds पर ranking ability।</td><td>अलग-अलग thresholds पर binary classifiers की तुलना करनी हो।</td></tr>
+<tr><td>PR-AUC</td><td>Thresholds पर Precision-Recall performance।</td><td>Positive class rare हो या data highly imbalanced हो।</td></tr>
+</tbody>
+</table>
+<h2>Regression and Classification: Key Differences</h2>
+<p>Regression और classification दोनों supervised learning tasks हैं, लेकिन ये अलग-अलग प्रकार के outcomes predict करते हैं। Regression numerical values predict करता है, जबकि classification class membership या class probabilities predict करता है।</p>
+<table border="1">
+<thead>
+<tr><th>Basis</th><th>Regression</th><th>Classification</th></tr>
+</thead>
+<tbody>
+<tr><td>Output</td><td>Continuous numerical value।</td><td>Class label या class probability।</td></tr>
+<tr><td>Example</td><td>House price की prediction करना।</td><td>Email spam है या नहीं, इसकी prediction करना।</td></tr>
+<tr><td>Common Models</td><td>Linear, Multiple Linear, Polynomial, Ridge and Lasso Regression.</td><td>Logistic Regression, Decision Tree and other classifiers.</td></tr>
+<tr><td>Evaluation</td><td>MAE, MSE, RMSE and R-squared.</td><td>Accuracy, Precision, Recall, F1-Score and ROC-AUC.</td></tr>
+</tbody>
+</table>
+<h2>Practical Workflow for Model Building</h2>
+<p>A reliable modelling process includes data preparation, model selection, training, validation, and evaluation. The following steps provide a general workflow for regression and classification tasks:</p>
+<ol>
+<li>Problem को define करें और target variable की पहचान करें।</li>
+<li>Dataset, data types, missing values और unusual observations की जाँच करें।</li>
+<li>Model tuning से पहले training, validation और test data को अलग करें।</li>
+<li>Suitable method का उपयोग करके categorical variables को encode करें।</li>
+<li>Relationships को explore करें और आवश्यकता होने पर polynomial terms जैसे appropriate features construct करें।</li>
+<li>Multiple Linear Regression या Logistic Regression जैसे baseline model को fit करें।</li>
+<li>आवश्यकता के अनुसार Ridge, Lasso या Elastic Net जैसे regularization methods apply करें।</li>
+<li>Model settings और regularization parameters select करने के लिए cross-validation का उपयोग करें।</li>
+<li>Prediction task के लिए suitable measures का उपयोग करके model का evaluation करें।</li>
+<li>Regression के लिए residuals की जाँच करें या classification के लिए confusion matrix और threshold-based measures inspect करें।</li>
+<li>Final selected model का evaluation untouched test data पर करें।</li>
+<li>Results, assumptions, limitations और model के intended use की report तैयार करें।</li>
+</ol>
+<p>Feature scaling, feature selection, imputation और data-preparation के अन्य steps केवल training data से learn किए जाने चाहिए और फिर validation तथा test data पर apply किए जाने चाहिए। इससे data leakage को रोकने और model performance का अधिक reliable estimate प्राप्त करने में सहायता मिलती है।</p>
+</body>
+</html>

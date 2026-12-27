@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regression Techniques - Hindi</title>
+</head>
+<body>
+<h1>Regression Techniques</h1>
+
+<p>Regression एक statistical और Machine Learning technique है, जिसका उपयोग dependent variable तथा एक या अधिक independent variables के बीच relationship का अध्ययन करने के लिए किया जाता है। यह समझने में सहायता करता है कि input variables के values बदलने पर response variable में किस प्रकार बदलाव आता है। Regression का उपयोग prediction, forecasting और outcome को प्रभावित करने वाले factors की पहचान करने के लिए भी किया जाता है।</p>
+
+<p>Regression analysis में relationships का अनुमान लगाने, prediction errors मापने, statistical assumptions की जाँच करने और observed data पर model की fitting का मूल्यांकन करने की विधियाँ शामिल होती हैं। इसके प्रमुख concepts में covariance, correlation, linear और multivariate regression, residual analysis, feature selection, hypothesis testing, confidence intervals, R-squared तथा influential observations शामिल हैं।</p>
+
+<h2>Regression Basics</h2>
+
+<p>Regression analysis एक statistical method है, जो variables के बीच relationship का model बनाता है। जिस variable को model explain या predict करता है, उसे dependent variable कहते हैं। जिन variables की सहायता से इसका explanation या prediction किया जाता है, उन्हें independent variables या predictors कहते हैं।</p>
+
+<h3>Dependent and Independent Variables</h3>
+
+<ul>
+<li><strong>Dependent Variable:</strong><br>यह outcome या response variable होता है, जिसकी value को explain या predict किया जाता है। इसे सामान्यतः Y से दर्शाते हैं।</li>
+<li><strong>Independent Variable:</strong><br>यह वह variable है जिसका उपयोग dependent variable में होने वाले changes को explain या predict करने के लिए किया जाता है। इसे सामान्यतः X से दर्शाते हैं।</li>
+</ul>
+
+<p>उदाहरण के लिए, यदि कोई model घर के area के आधार पर उसकी price predict करता है, तो house price dependent variable और area independent variable होगा।</p>
+
+<h3>Purpose of Regression</h3>
+
+<p>Regression analysis का उपयोग कई उद्देश्यों के लिए किया जाता है:</p>
+
+<ul>
+<li>Variables के बीच relationship को समझना।</li>
+<li>Dependent variable की value predict करना।</li>
+<li>Outcome पर independent variables के effect को मापना।</li>
+<li>महत्वपूर्ण predictors की पहचान करना।</li>
+<li>Observed data में मौजूद patterns का मूल्यांकन और explanation करना।</li>
+<li>Forecasting के माध्यम से planning और decision-making में सहायता करना।</li>
+</ul>
+
+<h3>General Regression Model</h3>
+
+<p>General regression model, dependent variable को एक या अधिक independent variables तथा error term के function के रूप में व्यक्त करता है। Error term, outcome के उस भाग को दर्शाता है जिसे model में शामिल predictors explain नहीं कर पाते।</p>
+
+<p>Simple linear regression model के लिए:</p>
+
+<p>Y = β<sub>0</sub> + β<sub>1</sub>X + ε</p>
+
+<ul>
+<li><strong>Y:</strong><br>Dependent variable।</li>
+<li><strong>β<sub>0</sub>:</strong><br>Intercept, जो X के zero होने पर Y की expected value को दर्शाता है।</li>
+<li><strong>β<sub>1</sub>:</strong><br>Slope coefficient, जो X में one-unit की वृद्धि होने पर Y में expected change को दर्शाता है।</li>
+<li><strong>X:</strong><br>Independent variable।</li>
+<li><strong>ε:</strong><br>Random error term।</li>
+</ul>
+
+<h3>Regression and Correlation</h3>
+
+<p>Regression और correlation दोनों का उपयोग variables के बीच relationships का अध्ययन करने के लिए किया जाता है, लेकिन इनके उद्देश्य अलग-अलग हैं। Correlation, variables के बीच association की direction और strength को मापता है। Regression इस relationship का model बनाता है और एक या अधिक predictors के आधार पर dependent variable का अनुमान या prediction करने में सहायता करता है।</p>
+
+<table border="1">
+<thead>
+<tr>
+<th>आधार</th>
+<th>Correlation</th>
+<th>Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>उद्देश्य</td>
+<td>Association की strength और direction को मापता है।</td>
+<td>Relationship का model बनाता है और outcome predict करता है।</td>
+</tr>
+<tr>
+<td>Variables की भूमिका</td>
+<td>Dependent और independent roles निर्धारित नहीं करता।</td>
+<td>Dependent variable और predictors के बीच अंतर स्पष्ट करता है।</td>
+</tr>
+<tr>
+<td>परिणाम</td>
+<td>सामान्यतः correlation coefficient प्रदान करता है।</td>
+<td>Fitted equation और estimated coefficients प्रदान करता है।</td>
+</tr>
+<tr>
+<td>सीमा</td>
+<td>Pearson correlation की range −1 से +1 तक होती है।</td>
+<td>Regression coefficients इस range तक सीमित नहीं होते।</td>
+</tr>
+<tr>
+<td>व्याख्या</td>
+<td>Association को दर्शाता है, causation को नहीं।</td>
+<td>Modelled relationship को दर्शाता है; यह अपने आप causation स्थापित नहीं करता।</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Relationship Between Attributes Using Covariance and Correlation</h2>
+
+<p>Covariance और correlation ऐसे statistical measures हैं जिनसे समझा जाता है कि दो numerical attributes एक साथ किस प्रकार vary करते हैं। इनसे पता चलता है कि दो variables सामान्यतः एक साथ बढ़ते हैं, विपरीत directions में बदलते हैं या उनके बीच linear association बहुत कम है।</p>
+
+<h3>Covariance</h3>
+
+<p>Covariance दो variables के joint variation की direction को मापता है। यह बताता है कि एक variable की higher values सामान्यतः दूसरे variable की higher values के साथ आती हैं या lower values के साथ।</p>
+
+<p>Variables X और Y के बीच sample covariance का formula है:</p>
+
+<p>Cov(X, Y) = Σ[(X<sub>i</sub> − X̄)(Y<sub>i</sub> − Ȳ)] / (n − 1)</p>
+
+<ul>
+<li><strong> X<sub>i</sub> and Y<sub>i</sub>:</strong><br>Variables X और Y के individual observations।</li>
+<li><strong>X̄ and Ȳ:</strong><br>X और Y के sample means।</li>
+<li><strong>n:</strong><br>Paired observations की संख्या।</li>
+</ul>
+
+<h3>Interpretation of Covariance</h3>
+
+<ul>
+<li><strong>Positive Covariance:</strong><br>जब X अपने mean से अधिक होता है, तब Y भी सामान्यतः अपने mean से अधिक होता है। अर्थात दोनों variables सामान्यतः एक ही direction में move करते हैं।</li>
+<li><strong>Negative Covariance:</strong><br>जब X अपने mean से अधिक होता है, तब Y सामान्यतः अपने mean से कम होता है। अर्थात दोनों variables सामान्यतः विपरीत directions में move करते हैं।</li>
+<li><strong>Zero Covariance:</strong><br>Sample में कोई measured linear co-variation दिखाई नहीं देता। हालाँकि, zero covariance का अर्थ यह आवश्यक नहीं है कि variables independent हैं या उनके बीच कोई nonlinear relationship नहीं है।</li>
+</ul>
+
+<p>Covariance का magnitude variables की units और scales पर निर्भर करता है। इसलिए अलग-अलग variable pairs के relationships की strength की direct comparison के लिए यह सामान्यतः उपयुक्त नहीं होता।</p>
+
+<h3>Correlation</h3>
+
+<p>Correlation दो variables के बीच association की strength और direction को मापता है। Numerical variables के बीच linear relationship की strength मापने के लिए सामान्यतः Pearson's correlation coefficient का उपयोग किया जाता है। Covariance के विपरीत, correlation standardized होता है और इसकी कोई measurement unit नहीं होती।</p>
+
+<p>Pearson's correlation coefficient का formula है:</p>
+
+<p>r = Cov(X, Y) / (s<sub>X</sub> × s<sub>Y</sub>)</p>
+
+<ul>
+<li><strong>r:</strong><br>Pearson correlation coefficient।</li>
+<li><strong>Cov(X, Y):</strong><br>X और Y के बीच covariance।</li>
+<li><strong>s<sub>X</sub> and s<sub>Y</sub>:</strong><br>X और Y के sample standard deviations।</li>
+</ul>
+
+<h3>Interpretation of Correlation</h3>
+
+<ul>
+<li><strong>r = +1:</strong><br>Perfect positive linear correlation।</li>
+<li><strong>r close to +1:</strong><br>Strong positive linear relationship।</li>
+<li><strong>r = 0:</strong><br>कोई linear correlation नहीं है। फिर भी nonlinear relationship मौजूद हो सकता है।</li>
+<li><strong>r close to −1:</strong><br>Strong negative linear relationship।</li>
+<li><strong>r = −1:</strong><br>Perfect negative linear correlation।</li>
+</ul>
+
+<h3>Covariance and Correlation Comparison</h3>
+
+<table border="1">
+<thead>
+<tr>
+<th>आधार</th>
+<th>Covariance</th>
+<th>Correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>अर्थ</td>
+<td>Joint variation की direction को मापता है।</td>
+<td>Linear association की direction और strength को मापता है।</td>
+</tr>
+<tr>
+<td>सीमा</td>
+<td>किसी fixed range तक सीमित नहीं होता।</td>
+<td>Pearson correlation के लिए इसकी range −1 से +1 तक होती है।</td>
+</tr>
+<tr>
+<td>इकाइयाँ</td>
+<td>दोनों variables की units पर निर्भर करता है।</td>
+<td>इसकी कोई unit नहीं होती।</td>
+</tr>
+<tr>
+<td>तुलना</td>
+<td>अलग-अलग scales वाले variables में इसके magnitude की तुलना करना कठिन होता है।</td>
+<td>Standardized values के कारण linear associations की तुलना करना आसान होता है।</td>
+</tr>
+<tr>
+<td>उपयोग</td>
+<td>Covariance matrices जैसी statistical calculations में उपयोग किया जाता है।</td>
+<td>Linear relationships को describe और compare करने के लिए उपयोग किया जाता है।</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Important Note About Correlation</h3>
+
+<p>Correlation causation को prove नहीं करता। दो variables correlated हो सकते हैं क्योंकि एक variable दूसरे को affect करता है, दोनों किसी तीसरे variable से प्रभावित होते हैं या association केवल chance के कारण दिखाई देता है। Pattern को समझने तथा possible outliers या nonlinear relationships की पहचान करने के लिए scatter plot का अध्ययन करना चाहिए।</p>
+
+<h2>Relationship Between Multiple Variables: Regression</h2>
+
+<p>जब dependent variable का relationship एक से अधिक independent variables के साथ होता है, तब combined relationship का अध्ययन करने के लिए regression का उपयोग किया जा सकता है। Multiple-predictor regression, model में शामिल अन्य predictors को ध्यान में रखते हुए प्रत्येक predictor के contribution का अनुमान लगाने में सहायता करता है।</p>
+
+<h3>Simple Linear Regression</h3>
+
+<p>Simple Linear Regression, एक dependent variable और एक independent variable के बीच relationship को straight line के माध्यम से model करता है। जब दोनों variables के बीच relationship को linear form में उचित रूप से represent किया जा सके, तब यह उपयुक्त होता है।</p>
+
+<p>Simple linear regression का equation है:</p>
+
+<p>Ŷ = b<sub>0</sub> + b<sub>1</sub>X</p>
+
+<ul>
+<li><strong>Ŷ:</strong><br>Dependent variable की predicted value।</li>
+<li><strong>b<sub>0</sub>:</strong><br>Estimated intercept।</li>
+<li><strong>b<sub>1</sub>:</strong><br>Estimated slope coefficient।</li>
+<li><strong>X:</strong><br>Independent variable की value।</li>
+</ul>
+
+<p>Slope, X में one-unit की वृद्धि होने पर Y में predicted change को दर्शाता है। Intercept, X के zero होने पर predicted value होता है। हालाँकि, यदि zero data की meaningful range से बाहर है, तो इसका practical interpretation उपयोगी नहीं हो सकता।</p>
+
+<h3>Multivariate and Multiple Regression</h3>
+
+<p>सामान्य introductory regression terminology में Multiple Linear Regression ऐसे model को कहते हैं जिसमें एक dependent variable और दो या अधिक independent variables होते हैं। Multivariate Regression शब्द का उपयोग अक्सर ऐसे models के लिए किया जाता है जो दो या अधिक dependent variables predict करते हैं। कुछ fields में terminology अलग हो सकती है, इसलिए response variables और predictors की संख्या स्पष्ट रूप से बतानी चाहिए।</p>
+
+<p>p predictors वाले multiple linear regression model का formula है:</p>
+
+<p>Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> + ... + β<sub>p</sub>X<sub>p</sub> + ε</p>
+
+<ul>
+<li><strong>Y:</strong><br>Dependent variable।</li>
+<li><strong>β<sub>0</sub>:</strong><br>Intercept.</li>
+<li><strong>β<sub>1</sub>, β<sub>2</sub>, ..., β<sub>p</sub>:</strong><br>Regression coefficients।</li>
+<li><strong>X<sub>1</sub>, X<sub>2</sub>, ..., X<sub>p</sub>:</strong><br>Independent variables या predictors।</li>
+<li><strong>ε:</strong><br>Error term।</li>
+</ul>
+
+<p>प्रत्येक coefficient अपने corresponding predictor में one-unit की वृद्धि होने पर dependent variable में expected change को दर्शाता है, जबकि अन्य predictors को constant रखा जाता है।</p>
+
+<h3>Regression in Prediction</h3>
+
+<p>Regression model fit करने के बाद इसका उपयोग new observations के लिए dependent variable predict करने में किया जा सकता है। Model, predictors की input values और estimated regression coefficients की सहायता से predicted outcome calculate करता है।</p>
+
+<p>उदाहरण के लिए, house-price prediction model में area, bedrooms की संख्या और property की age को predictors के रूप में उपयोग किया जा सकता है। Model train होने के बाद किसी दूसरे house की price estimate करने के लिए इन feature values को input दिया जा सकता है।</p>
+
+<h3>Prediction and Interpretation</h3>
+
+<ul>
+<li><strong>Prediction:</strong><br>दिए गए predictor values के लिए outcome estimate करने हेतु fitted model का उपयोग करता है।</li>
+<li><strong>Coefficient Interpretation:</strong><br>Multiple regression model में अन्य predictors को constant रखते हुए किसी predictor और dependent variable के estimated relationship को समझाता है।</li>
+<li><strong>Interpolation:</strong><br>Training data में मौजूद predictor values की range के भीतर prediction करना।</li>
+<li><strong>Extrapolation:</strong><br>Observed predictor values की range से बाहर prediction करना। यह unreliable हो सकता है क्योंकि उपलब्ध data की सीमा के बाद model का relationship समान बना रहे, यह आवश्यक नहीं है।</li>
+</ul>
+
+<h2>Residual Analysis</h2>
+
+<p>Residual Analysis में observed values और regression model द्वारा predicted values के बीच differences का अध्ययन किया जाता है। इसका उपयोग model fit का मूल्यांकन करने तथा महत्वपूर्ण regression assumptions की उचित रूप से जाँच करने के लिए किया जाता है।</p>
+
+<h3>Residual</h3>
+
+<p>Residual, किसी observed value और उसकी corresponding predicted value के बीच का difference होता है। यह fitted dataset में किसी observation की prediction error को दर्शाता है।</p>
+
+<p>Residual = Observed Value − Predicted Value</p>
+
+<p>e<sub>i</sub> = y<sub>i</sub> − ŷ<sub>i</sub></p>
+
+<ul>
+<li><strong>y<sub>i</sub>:</strong><br>Observation i की observed value।</li>
+<li><strong>ŷ<sub>i</sub>:</strong><br>Observation i की predicted value।</li>
+<li><strong>e<sub>i</sub>:</strong><br>Observation i का residual।</li>
+</ul>
+
+<h3>Purpose of Residual Analysis</h3>
+
+<ul>
+<li>ऐसे patterns की पहचान करना जिन्हें regression model capture नहीं कर पाया।</li>
+<li>जाँचना कि relationship उचित रूप से linear है या नहीं।</li>
+<li>जाँचना कि residual variance लगभग constant है या नहीं।</li>
+<li>Unusual observations और possible outliers की पहचान करना।</li>
+<li>यह जाँचना कि residuals लगभग independent हैं या नहीं।</li>
+<li>जब statistical inference के लिए आवश्यक हो, तब normality की जाँच करना।</li>
+</ul>
+
+<h3>Residual Plot</h3>
+
+<p>Residual plot में vertical axis पर residuals और horizontal axis पर fitted values या किसी predictor को दर्शाया जाता है। एक उपयुक्त linear model में residuals सामान्यतः zero के आसपास randomly scattered होते हैं और उनमें कोई स्पष्ट systematic pattern नहीं दिखाई देता।</p>
+
+<ul>
+<li><strong>Random Scatter:</strong><br>यह संकेत देता है कि model ने मुख्य systematic relationship को capture कर लिया है।</li>
+<li><strong>Curved Pattern:</strong><br>यह संकेत दे सकता है कि relationship nonlinear है या कोई महत्वपूर्ण term model में शामिल नहीं है।</li>
+<li><strong>Funnel Shape:</strong><br>यह non-constant residual variance का संकेत हो सकता है, जिसे heteroscedasticity भी कहते हैं।</li>
+<li><strong>Clusters or Sequences:</strong><br>यह dependence, group effects या किसी missing explanatory variable का संकेत हो सकता है।</li>
+<li><strong>Isolated Large Residuals:</strong><br>यह unusual observations या possible outliers का संकेत हो सकता है।</li>
+</ul>
+
+<h3>Residuals and Model Fit</h3>
+
+<p>Small residuals बताते हैं कि उन observations के लिए predictions, observed values के करीब हैं। हालाँकि, residual size का मूल्यांकन residual patterns और appropriate performance measures के साथ करना चाहिए। किसी model की average error कम हो सकती है, फिर भी वह महत्वपूर्ण assumptions का उल्लंघन कर सकता है या new data पर खराब performance दे सकता है।</p>
+
+<h2>Identifying Significant Features</h2>
+
+<p>Significant features की पहचान करने का अर्थ है यह निर्धारित करना कि regression model में कौन-से independent variables, dependent variable के बारे में उपयोगी information प्रदान करते हैं। Feature significance का अध्ययन सामान्यतः coefficient estimates, standard errors, confidence intervals और hypothesis tests के माध्यम से किया जाता है।</p>
+
+<h3>Regression Coefficients</h3>
+
+<p>Regression coefficient, अन्य included predictors को constant रखते हुए किसी predictor और dependent variable के बीच relationship का अनुमान देता है। Coefficient का sign estimated relationship की direction बताता है, जबकि इसका magnitude variables की units और scale पर निर्भर करता है।</p>
+
+<ul>
+<li><strong>Positive Coefficient:</strong><br>यह दर्शाता है कि अन्य predictors को constant रखने पर predictor की higher values, dependent variable की higher predicted values से associated होती हैं।</li>
+<li><strong>Negative Coefficient:</strong><br>यह दर्शाता है कि अन्य predictors को constant रखने पर predictor की higher values, dependent variable की lower predicted values से associated होती हैं।</li>
+<li><strong>Coefficient Near Zero:</strong><br>यह fitted model में छोटे estimated linear association को दर्शाता है, लेकिन केवल इसी आधार पर यह तय नहीं किया जा सकता कि feature unimportant है।</li>
+</ul>
+
+<h3>Statistical Significance</h3>
+
+<p>किसी feature को statistically significant तब कहा जाता है जब चुने गए significance level के अनुसार zero coefficient वाली null hypothesis के विरुद्ध पर्याप्त मजबूत evidence मिलता है। छोटा p-value null hypothesis के विरुद्ध evidence देता है, लेकिन यह feature की practical importance को नहीं मापता।</p>
+
+<h3>Practical Significance</h3>
+
+<p>Practical significance यह देखती है कि estimated effect वास्तविक application में महत्वपूर्ण होने के लिए पर्याप्त बड़ा है या नहीं। कोई coefficient statistically significant हो सकता है, लेकिन उसका practical effect बहुत छोटा हो सकता है। इसके विपरीत, कोई estimated effect practically important हो सकता है, लेकिन dataset छोटा या noisy होने के कारण उसके बारे में uncertainty हो सकती है।</p>
+
+<h3>Methods for Identifying Useful Features</h3>
+
+<ul>
+<li><strong>Coefficient Tests:</strong><br>यह जाँचने के लिए t-tests या अन्य suitable statistical tests का उपयोग करें कि individual regression coefficients zero से अलग हैं या नहीं।</li>
+<li><strong>Confidence Intervals:</strong><br>प्रत्येक coefficient के plausible values की range देखें। जो interval zero को शामिल नहीं करता, वह समान model assumptions के अंतर्गत corresponding significance level पर two-sided test के अनुरूप होता है।</li>
+<li><strong>Model Comparison:</strong><br>Appropriate statistical test या information criterion का उपयोग करके feature या features के group के साथ और बिना वाले models की तुलना करें।</li>
+<li><strong>Domain Knowledge:</strong><br>Subject knowledge की सहायता से तय करें कि feature meaningful है, prediction के समय उपलब्ध होगा और उसे model में शामिल करना उचित है या नहीं।</li>
+<li><strong>Validation Performance:</strong><br>जाँचें कि feature को शामिल करने से उस data पर performance बेहतर होती है या नहीं जिसका उपयोग model fit करने में नहीं किया गया था।</li>
+</ul>
+
+<h2>Feature Reduction Using AIC</h2>
+
+<p>Akaike Information Criterion (AIC) एक model-selection measure है, जो goodness of fit और model complexity के बीच balance बनाता है। इसका उपयोग regression models की तुलना करने तथा कम parameters वाले उपयुक्त model का चयन करके feature reduction में सहायता लेने के लिए किया जाता है।</p>
+
+<h3>Akaike Information Criterion (AIC)</h3>
+
+<p>AIC, data उत्पन्न करने वाली unknown process की तुलना में किसी statistical model से जुड़ी relative information loss का अनुमान लगाता है। k estimated parameters और maximized likelihood L वाले model के लिए इसका एक सामान्य रूप है:</p>
+
+<p>AIC = 2k − 2 ln(L)</p>
+
+<ul>
+<li><strong>k:</strong><br>Estimated model parameters की संख्या; जहाँ लागू हो, इसमें variance parameter भी शामिल होता है।</li>
+<li><strong>L:</strong><br>Fitted model की maximum likelihood।</li>
+<li><strong>ln(L):</strong><br>Maximum likelihood का natural logarithm।</li>
+</ul>
+
+<p>कम AIC, compare किए जा रहे models में fit और complexity के बीच बेहतर relative trade-off को दर्शाता है, बशर्ते models समान response data पर comparable likelihood assumptions के साथ fit किए गए हों। AIC model quality का absolute measure नहीं देता।</p>
+
+<h3>Feature Reduction with AIC</h3>
+
+<p>AIC का उपयोग करके feature reduction में अलग-अलग predictor sets वाले models की तुलना की जाती है। Unnecessary predictors वाला model अधिक complex हो सकता है, जबकि fit में पर्याप्त improvement न मिले। AIC अतिरिक्त parameters के लिए penalty देता है और इसलिए fit में पर्याप्त improvement न होने पर simpler model को प्राथमिकता दे सकता है।</p>
+
+<p>सामान्य model-selection approaches में शामिल हैं:</p>
+
+<ul>
+<li><strong>Forward Selection:</strong><br>एक simple model से शुरुआत करता है और एक-एक करके predictors जोड़ता है। ऐसे predictors चुने जाते हैं जिनसे selection criterion बेहतर होता है।</li>
+<li><strong>Backward Elimination:</strong><br>अधिक predictors वाले model से शुरुआत करता है और selection criterion बेहतर होने पर predictors को हटाता है।</li>
+<li><strong>Stepwise Selection:</strong><br>Selection rule के अनुसार predictors जोड़ने या हटाने के लिए forward और backward steps को combine करता है।</li>
+</ul>
+
+<h3>Advantages and Limitations of AIC</h3>
+
+<table border="1">
+<thead>
+<tr>
+<th>लाभ</th>
+<th>सीमाएँ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model fit और model complexity के बीच balance बनाता है।</td>
+<td>Candidate models की तुलना केवल उपयुक्त और comparable likelihood conditions के अंतर्गत करता है।</td>
+</tr>
+<tr>
+<td>अधिक compact regression model के चयन में सहायता कर सकता है।</td>
+<td>यह guarantee नहीं करता कि selected model ही true model है।</td>
+</tr>
+<tr>
+<td>समान response data और compatible likelihoods का उपयोग करने वाले ऐसे models की भी तुलना कर सकता है जो आवश्यक रूप से nested नहीं हैं।</td>
+<td>जब predictors अत्यधिक correlated हों, तब stepwise selection unstable हो सकता है।</td>
+</tr>
+<tr>
+<td>Candidate models की तुलना के लिए एक स्पष्ट numerical criterion प्रदान करता है।</td>
+<td>Unseen data पर validation या subject-matter reasoning का विकल्प नहीं है।</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Multicollinearity</h2>
+
+<p>Multicollinearity तब होती है जब regression model के दो या अधिक independent variables के बीच strong linear relationship होता है। इससे प्रत्येक correlated predictor के individual contribution को अलग-अलग समझना कठिन हो जाता है और estimated regression coefficients की uncertainty बढ़ सकती है।</p>
+
+<h3>Causes of Multicollinearity</h3>
+
+<ul>
+<li>ऐसे variables शामिल करना जो समान characteristics को measure करते हैं।</li>
+<li>किसी variable के साथ उससे closely related derived variable का उपयोग करना।</li>
+<li>ऐसे predictors collect करना जो स्वाभाविक रूप से एक साथ बदलते हैं।</li>
+<li>उपयुक्त model construction के बिना unnecessary polynomial या interaction terms शामिल करना।</li>
+</ul>
+
+<h3>Effects of Multicollinearity</h3>
+
+<ul>
+<li>Regression coefficient estimates unstable हो सकते हैं।</li>
+<li>Coefficients के standard errors बढ़ सकते हैं।</li>
+<li>जबकि predictors collectively outcome को explain कर रहे हों, फिर भी individual predictors statistically insignificant दिखाई दे सकते हैं।</li>
+<li>Dataset में छोटे changes से coefficient estimates में बड़े changes हो सकते हैं।</li>
+<li>Individual predictor effects की interpretation कठिन हो जाती है।</li>
+</ul>
+
+<h3>Detecting Multicollinearity</h3>
+
+<ul>
+<li><strong>Correlation Matrix:</strong><br>Independent variables के बीच pairwise correlations की जाँच करें। High pairwise correlation समस्या का संकेत हो सकता है, हालाँकि multicollinearity कई predictors के combinations के कारण भी हो सकती है।</li>
+<li><strong>Variance Inflation Factor (VIF):</strong><br>यह मापता है कि अन्य predictors के साथ linear relationships के कारण estimated coefficient का variance कितना बढ़ गया है।</li>
+<li><strong>Tolerance:</strong><br>इसे 1/VIF के रूप में define किया जाता है। Low tolerance दर्शाता है कि किसी predictor को अन्य predictors द्वारा काफी हद तक explain किया जा सकता है।</li>
+<li><strong>Coefficient Instability:</strong><br>Model में छोटे changes के बाद coefficients में बड़े changes multicollinearity का संकेत दे सकते हैं।</li>
+</ul>
+
+<h3>Variance Inflation Factor (VIF)</h3>
+
+<p>Predictor j के लिए Variance Inflation Factor की गणना इस प्रकार की जाती है:</p>
+
+<p>VIF<sub>j</sub> = 1 / (1 − R<sub>j</sub><sup>2</sup>)</p>
+
+<p>यहाँ, R<sub>j</sub><sup>2</sup> को predictor j को अन्य independent variables पर regress करके प्राप्त किया जाता है। VIF = 1 का अर्थ है कि उस auxiliary regression में अन्य predictors के साथ कोई linear relationship नहीं है। बड़ी values अधिक variance inflation दर्शाती हैं। 5 या 10 जैसे thresholds को कभी-कभी warning guidelines के रूप में उपयोग किया जाता है, लेकिन प्रत्येक application के लिए कोई एक cutoff उपयुक्त नहीं होता।</p>
+
+<h3>Methods to Handle Multicollinearity</h3>
+
+<ul>
+<li>उचित कारण होने पर highly redundant predictors के pair या group में से किसी एक को हटाएँ।</li>
+<li>Related variables को combine करके meaningful index या component बनाएँ।</li>
+<li>सबसे relevant measurements चुनने के लिए domain knowledge का उपयोग करें।</li>
+<li>जहाँ संभव और उचित हो, अधिक data collect करें।</li>
+<li>जब मुख्य उद्देश्य prediction हो, तब Ridge Regression जैसी regularization methods का उपयोग करें।</li>
+<li>उपयुक्त होने पर Principal Component Analysis जैसी dimensionality reduction methods का उपयोग करें।</li>
+</ul>
+
+<h2>Non-normality and Heteroscedasticity</h2>
+
+<p>Regression analysis में coefficient estimation, statistical tests और confidence intervals के लिए error terms से संबंधित assumptions का उपयोग किया जाता है। Regression inference को प्रभावित करने वाली दो समस्याएँ residuals की non-normality और heteroscedasticity हैं।</p>
+
+<h3>Non-normality</h3>
+
+<p>Non-normality तब होती है जब regression error terms का distribution normal distribution से काफी अलग होता है। Ordinary Least Squares regression में coefficient estimates calculate करने के लिए normality आवश्यक नहीं है। हालाँकि, classical model assumptions के अंतर्गत exact small-sample t-tests और F-tests के लिए errors की normality का उपयोग किया जाता है।</p>
+
+<h3>Causes and Signs of Non-normality</h3>
+
+<ul>
+<li>अत्यधिक skewed outcome या error distributions।</li>
+<li>Extreme observations या outliers।</li>
+<li>गलत model form या छोड़े गए explanatory variables।</li>
+<li>अलग-अलग populations या groups का मिश्रण।</li>
+<li>ऐसे residual distributions जिनकी tails असामान्य रूप से heavy हों।</li>
+</ul>
+
+<h3>Detecting Non-normality</h3>
+
+<ul>
+<li><strong>Histogram:</strong><br>Residual distribution का shape दिखाता है।</li>
+<li><strong>Q-Q Plot:</strong><br>Residual quantiles की तुलना theoretical normal quantiles से करता है। Reference line से बड़े systematic deviations non-normality का संकेत दे सकते हैं।</li>
+<li><strong>Normality Tests:</strong><br>Shapiro-Wilk जैसे tests normality के विरुद्ध evidence का मूल्यांकन कर सकते हैं। हालाँकि, इनके results sample size पर निर्भर करते हैं और graphical examination का स्थान नहीं लेने चाहिए।</li>
+</ul>
+
+<h3>Handling Non-normality</h3>
+
+<ul>
+<li>Data-entry errors और unusual observations की जाँच करें।</li>
+<li>जाँचें कि regression model सही तरीके से specified है या नहीं।</li>
+<li>उचित होने पर response variable के suitable transformations पर विचार करें।</li>
+<li>जब classical assumptions संदिग्ध हों, तब robust या resampling-based inference का उपयोग करें।</li>
+<li>Response variable के type और distribution के अनुसार उपयुक्त model चुनें।</li>
+</ul>
+
+<h3>Heteroscedasticity</h3>
+
+<p>Heteroscedasticity तब होती है जब regression error term का variance सभी observations या predictors के अलग-अलग levels पर constant नहीं रहता। Residual plot में यह residuals के बदलते spread, जैसे funnel-shaped pattern, के रूप में दिखाई दे सकती है।</p>
+
+<p>इसके विपरीत, Homoscedasticity का अर्थ है कि fitted values या predictors की पूरी range में error variance लगभग constant रहता है।</p>
+
+<h3>Causes of Heteroscedasticity</h3>
+
+<ul>
+<li>Observations के बीच dependent variable के scale में variation।</li>
+<li>अलग-अलग variability वाले groups को combine करना।</li>
+<li>Omitted variables या incorrect functional form।</li>
+<li>ऐसा data जिसमें values का magnitude बढ़ने के साथ variability भी बढ़ती है।</li>
+</ul>
+
+<h3>Effects of Heteroscedasticity</h3>
+
+<ul>
+<li>Relevant exogeneity assumptions के अंतर्गत Ordinary Least Squares coefficient estimates unbiased रह सकते हैं, लेकिन वे linear unbiased estimators में efficient नहीं रहते।</li>
+<li>Conventional standard errors गलत हो सकते हैं।</li>
+<li>यदि confidence intervals और hypothesis tests inappropriate standard errors का उपयोग करते हैं, तो उनके results unreliable हो सकते हैं।</li>
+<li>अलग-अलग observations के लिए prediction uncertainty अलग हो सकती है।</li>
+</ul>
+
+<h3>Detecting Heteroscedasticity</h3>
+
+<ul>
+<li><strong>Residual Plot:</strong><br>Fitted values के साथ residual spread में systematic increase या decrease की जाँच करें।</li>
+<li><strong>Breusch-Pagan Test:</strong><br>यह test करता है कि residual variance एक या अधिक explanatory variables से related है या नहीं।</li>
+<li><strong>White Test:</strong><br>यह एक general test है, जो predictors और उनके combinations से संबंधित heteroscedasticity के forms को detect कर सकता है।</li>
+</ul>
+
+<h3>Handling Heteroscedasticity</h3>
+
+<ul>
+<li>उचित होने पर inference के लिए heteroscedasticity-consistent (robust) standard errors का उपयोग करें।</li>
+<li>Response variable के suitable transformation पर विचार करें।</li>
+<li>जब variance structure का उचित model बनाया जा सके, तब Weighted Least Squares का उपयोग करें।</li>
+<li>Missing predictors और regression model के functional form की समीक्षा करें।</li>
+<li>जब ordinary linear regression उपयुक्त न हो, तब response distribution के लिए designed model का उपयोग करें।</li>
+</ul>
+
+<h3>Non-normality and Heteroscedasticity Comparison</h3>
+
+<table border="1">
+<thead>
+<tr>
+<th>आधार</th>
+<th>Non-normality</th>
+<th>Heteroscedasticity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>अर्थ</td>
+<td>Error distribution normal नहीं होता।</td>
+<td>Error variance constant नहीं होता।</td>
+</tr>
+<tr>
+<td>प्रभाव</td>
+<td>Exact small-sample statistical inference को प्रभावित कर सकता है।</td>
+<td>Conventional standard errors और tests को unreliable बना सकता है।</td>
+</tr>
+<tr>
+<td>पहचान</td>
+<td>Histogram, Q-Q plot और normality tests।</td>
+<td>Residual plots और Breusch-Pagan जैसे tests।</td>
+</tr>
+<tr>
+<td>संभावित समाधान</td>
+<td>Model form, transformations तथा robust या resampling-based inference की समीक्षा करें।</td>
+<td>Robust standard errors, Weighted Least Squares या suitable transformations।</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Hypothesis Testing of Regression Model</h2>
+
+<p>Hypothesis Testing एक statistical procedure है, जिसका उपयोग regression coefficients या overall regression model से संबंधित दावों का मूल्यांकन करने के लिए किया जाता है। इससे यह निर्धारित करने में सहायता मिलती है कि observed relationship, specified null hypothesis के विरुद्ध पर्याप्त statistical evidence प्रदान करता है या नहीं।</p>
+
+<h3>Null and Alternative Hypotheses</h3>
+
+<p>Individual regression coefficient β<sub>j</sub>के लिए एक सामान्य two-sided hypothesis test इस प्रकार है:</p>
+
+<ul>
+<li><strong>Null Hypothesis (H<sub>0</sub>):</strong><br>β<sub>j</sub> = 0. Model में शामिल अन्य predictors को ध्यान में रखने के बाद यह predictor response में कोई linear contribution नहीं देता।</li>
+<li><strong>Alternative Hypothesis (H<sub>1</sub>):</strong><br>β<sub>j</sub> ≠ 0. Model में इस predictor का linear coefficient zero नहीं है।</li>
+</ul>
+
+<p>जब direction पहले से निर्धारित हो और उसका scientific justification हो, तब one-sided hypotheses का उपयोग किया जा सकता है।</p>
+
+<h3>t-Test for an Individual Regression Coefficient</h3>
+
+<p>किसी individual regression coefficient का hypothesized value, जो अक्सर zero होता है, से अलग होने की जाँच के लिए सामान्यतः t-test का उपयोग किया जाता है।</p>
+
+<p>t = (b<sub>j</sub> − β<sub>j,0</sub>) / SE(b<sub>j</sub>)</p>
+
+<ul>
+<li><strong>b<sub>j</sub>:</strong><br>Estimated regression coefficient।</li>
+<li><strong>β<sub>j,0</sub>:</strong><br>Null hypothesis द्वारा specified coefficient value, जो सामान्यतः zero होती है।</li>
+<li><strong>SE(b<sub>j</sub>):</strong><br>Coefficient का estimated standard error।</li>
+</ul>
+
+<p>Calculated t-statistic की तुलना appropriate t-distribution से की जाती है या इसके p-value की तुलना selected significance level से की जाती है।</p>
+
+<h3>F-Test for Overall Regression</h3>
+
+<p>F-test का उपयोग यह जाँचने के लिए किया जा सकता है कि regression coefficients का कोई group jointly zero है या नहीं। Predictors वाले model के standard overall test में null hypothesis कहती है कि सभी slope coefficients zero हैं, जबकि alternative hypothesis कहती है कि कम-से-कम एक slope coefficient non-zero है।</p>
+
+<ul>
+<li><strong>Null Hypothesis (H<sub>0</sub>):</strong><br>सभी slope coefficients zero के बराबर हैं।</li>
+<li><strong>Alternative Hypothesis (H<sub>1</sub>):</strong><br>कम-से-कम एक slope coefficient zero के बराबर नहीं है।</li>
+</ul>
+
+<p>F-statistic, relevant degrees of freedom को ध्यान में रखते हुए model द्वारा explained variation की तुलना unexplained variation से करता है।</p>
+
+<h3>Significance Level and p-Value</h3>
+
+<ul>
+<li><strong>Significance Level (α):</strong><br>Null hypothesis को reject करने के लिए पहले से चुनी गई threshold, जो introductory examples में सामान्यतः 0.05 होती है।</li>
+<li><strong>p-Value:</strong><br>Null hypothesis और model assumptions को सही मानने पर, observed test statistic जितना या उससे अधिक extreme test statistic प्राप्त होने की probability।</li>
+<li><strong>Decision:</strong><br>यदि p-value, α से कम या उसके बराबर है, तो null hypothesis reject कर दी जाती है। अन्यथा इसे reject करने के लिए पर्याप्त evidence नहीं होता।</li>
+</ul>
+
+<h3>Steps in Regression Hypothesis Testing</h3>
+
+<ol>
+<li>Null और alternative hypotheses लिखें।</li>
+<li>Result देखने से पहले significance level चुनें।</li>
+<li>Regression model fit करें और relevant test statistic calculate करें।</li>
+<li>p-value प्राप्त करें या statistic की तुलना critical value से करें।</li>
+<li>Null hypothesis को reject करें या reject करने में असफल रहें।</li>
+<li>Effect size और model assumptions को ध्यान में रखते हुए problem के context में result की interpretation करें।</li>
+</ol>
+
+<h3>Interpretation of Hypothesis Testing</h3>
+
+<p>Null hypothesis को reject करना, model assumptions के अंतर्गत उस hypothesis के विरुद्ध statistical evidence प्रदान करता है। इससे यह prove नहीं होता कि predictor outcome का कारण है या effect practically important है। Null hypothesis को reject न कर पाना यह prove नहीं करता कि coefficient बिल्कुल zero है।</p>
+
+<h2>Confidence Intervals of Slope</h2>
+
+<p>Confidence Interval, sample data से calculate की गई values की एक range होती है, जो unknown population parameter के बारे में uncertainty को दर्शाती है। Regression में slope का confidence interval, population slope coefficient की plausible values की range का अनुमान देता है।</p>
+
+<h3>Confidence Interval for a Slope Coefficient</h3>
+
+<p>Simple linear regression slope के लिए two-sided confidence interval सामान्यतः इस प्रकार लिखा जाता है:</p>
+
+<p>b<sub>1</sub> ± t<sub>α/2, df</sub> × SE(b<sub>1</sub>)</p>
+
+<ul>
+<li><strong>b<sub>1</sub>:</strong><br>Estimated slope coefficient।</li>
+<li><strong>t<sub>α/2, df</sub>:</strong><br>चुने गए confidence level और degrees of freedom के लिए t-distribution से प्राप्त critical value।</li>
+<li><strong>SE(b<sub>1</sub>):</strong><br>Estimated slope का standard error।</li>
+<li><strong>df:</strong><br>Degrees of freedom। Intercept वाले simple linear regression में df = n − 2 होता है।</li>
+</ul>
+
+<h3>Interpretation of a Slope Confidence Interval</h3>
+
+<p>95% confidence interval ऐसी method से प्राप्त होता है, जो अपनी assumptions के अंतर्गत repeated samples में 95% बार true population slope को contain करेगी। किसी एक calculated interval के लिए इस range को 95% confidence level पर population slope की plausible values के रूप में describe किया जाता है।</p>
+
+<ul>
+<li>यदि interval में zero शामिल है, तो corresponding two-sided significance level पर data non-zero slope के लिए पर्याप्त evidence प्रदान नहीं करता।</li>
+<li>यदि interval में zero शामिल नहीं है, तो समान assumptions के अंतर्गत matching two-sided significance level पर slope statistically zero से अलग है।</li>
+<li>Narrower interval slope estimate में अधिक precision दर्शाता है।</li>
+<li>Wider interval slope के बारे में अधिक uncertainty दर्शाता है।</li>
+</ul>
+
+<h3>Factors Affecting the Confidence Interval</h3>
+
+<ul>
+<li>Sample size।</li>
+<li>Predictor values में variation।</li>
+<li>Residual variability।</li>
+<li>चुना गया confidence level।</li>
+<li>Model specification और statistical assumptions की validity।</li>
+</ul>
+
+<h2>R-Squared and Goodness of Fit</h2>
+
+<p>Goodness of Fit यह बताता है कि regression model observed data को कितनी अच्छी तरह represent करता है। R-squared (R<sup>2</sup>) एक commonly used measure है, जो sample में dependent variable के variation के उस proportion को दर्शाता है जिसे fitted model explain करता है।</p>
+
+<h3>R-Squared</h3>
+
+<p>Intercept वाले standard regression model में R-squared की गणना सामान्यतः इस प्रकार की जाती है:</p>
+
+<p>R<sup>2</sup> = 1 − (SSE / SST)</p>
+
+<ul>
+<li><strong>SSE:</strong><br>Sum of Squared Errors, जिसे residual sum of squares भी कहते हैं।</li>
+<li><strong>SST:</strong><br>Total Sum of Squares, जो sample mean के आसपास total variation को दर्शाता है।</li>
+</ul>
+
+<p>Intercept वाले least squares regression के usual decomposition के अनुसार, R-squared को fitted model द्वारा explained total variation के proportion के रूप में भी व्यक्त किया जा सकता है।</p>
+
+<h3>Interpretation of R-Squared</h3>
+
+<ul>
+<li><strong>R<sup>2</sup> = 0:</strong><br>Standard definition के अनुसार, mean-only baseline की तुलना में model sample variation का कोई भाग explain नहीं करता।</li>
+<li><strong>R<sup>2</sup> = 1:</strong><br>Fitted values, dependent variable के sample variation का पूरा भाग explain करती हैं।</li>
+<li><strong>Higher R-Squared:</strong><br>यह दर्शाता है कि sample variation का बड़ा proportion model द्वारा explain किया जा रहा है, लेकिन केवल इससे यह prove नहीं होता कि model appropriate है या new data पर अच्छी prediction करता है।</li>
+<li><strong>Lower R-Squared:</strong><br>यह दर्शाता है कि sample variation का छोटा proportion model द्वारा explain किया जा रहा है। जिन fields में outcomes स्वाभाविक रूप से variable होते हैं, वहाँ lower value भी उपयोगी हो सकती है।</li>
+</ul>
+
+<h3>Adjusted R-Squared</h3>
+
+<p>Adjusted R-squared, model में predictors की संख्या और sample size को ध्यान में रखते हुए R-squared को modify करता है। Ordinary R-squared के विपरीत, यदि अतिरिक्त predictor model को उसकी बढ़ी हुई complexity के अनुपात में पर्याप्त improve नहीं करता, तो Adjusted R-squared कम हो सकता है।</p>
+
+<p>Adjusted R<sup>2</sup> = 1 − [(1 − R<sup>2</sup>)(n − 1) / (n − p − 1)]</p>
+
+<ul>
+<li><strong>n:</strong><br>Observations की संख्या।</li>
+<li><strong>p:</strong><br>Intercept को छोड़कर independent variables की संख्या।</li>
+</ul>
+
+<h3>Goodness-of-Fit Measures</h3>
+
+<p>Regression model का मूल्यांकन करने के लिए केवल R-squared का उपयोग नहीं करना चाहिए। अन्य measures prediction errors और model performance के बारे में अतिरिक्त information प्रदान करते हैं।</p>
+
+<ul>
+<li><strong>Mean Absolute Error (MAE):</strong><br>Observed और predicted values के बीच absolute differences का average।</li>
+<li><strong>Mean Squared Error (MSE):</strong><br>Observed और predicted values के बीच squared differences का average।</li>
+<li><strong>Root Mean Squared Error (RMSE):</strong><br>MSE का square root, जिसे dependent variable की समान units में व्यक्त किया जाता है।</li>
+<li><strong>Residual Analysis:</strong><br>यह जाँचता है कि residual patterns model की समस्याओं या violated assumptions का संकेत देते हैं या नहीं।</li>
+<li><strong>Validation Performance:</strong><br>यह मापता है कि model उस data पर कितना अच्छा perform करता है जिसका उपयोग उसे fit करने में नहीं किया गया।</li>
+</ul>
+
+<h3>Limitations of R-Squared</h3>
+
+<ul>
+<li>High R-squared यह prove नहीं करता कि relationship causal है।</li>
+<li>High R-squared unseen data पर अच्छी predictions की guarantee नहीं देता।</li>
+<li>Intercept वाले ordinary least squares model में predictors जोड़ने से training R-squared कम नहीं हो सकता, भले ही जोड़े गए predictors उपयोगी न हों।</li>
+<li>R-squared यह नहीं बताता कि regression assumptions satisfy हो रही हैं या नहीं।</li>
+<li>अलग-अलग response variables या काफी अलग datasets के R-squared values की direct comparison नहीं करनी चाहिए।</li>
+</ul>
+
+<h2>Influential Observations – Leverage</h2>
+
+<p>Influential observation ऐसा data point होता है जिसकी उपस्थिति fitted regression model पर महत्वपूर्ण effect डालती है, जैसे coefficient estimates, fitted values या conclusions में बदलाव। Influential observations की जाँच आवश्यक है क्योंकि वे regression results को काफी प्रभावित कर सकते हैं।</p>
+
+<h3>Outliers and Influential Observations</h3>
+
+<p>Outlier ऐसा observation होता है जो data के सामान्य pattern की तुलना में unusual होता है। Large residual वाला point response direction में unusual होता है। हालाँकि, प्रत्येक outlier automatically influential नहीं होता और कोई observation तब भी influential हो सकता है जब उसका residual बहुत बड़ा न हो।</p>
+
+<h3>Leverage</h3>
+
+<p>Leverage यह मापता है कि किसी observation की predictor values, predictor values के overall distribution की तुलना में कितनी unusual हैं। High leverage वाला observation predictor space में unusual position पर होता है और fitted regression line या surface को अपनी ओर खींच सकता है।</p>
+
+<p>Linear regression model में leverage values, hat matrix के diagonal elements होते हैं:</p>
+
+<p>H = X(X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup></p>
+
+<p>h<sub>ii</sub> = diagonal element of H for observation i</p>
+
+<ul>
+<li><strong>H:</strong><br>Hat matrix।</li>
+<li><strong>X:</strong><br>Design matrix, जिसमें model predictors शामिल होते हैं; यदि model में intercept है, तो intercept column भी शामिल होता है।</li>
+<li><strong>h<sub>ii</sub>:</strong><br>Observation i की leverage value।</li>
+</ul>
+
+<h3>Properties of Leverage</h3>
+
+<ul>
+<li>Usual full-rank least squares hat matrix के लिए leverage values zero से one के बीच होती हैं।</li>
+<li>Leverage values का sum, estimated regression parameters की संख्या के बराबर होता है।</li>
+<li>Unusual predictor combinations वाले observations की leverage सामान्यतः अधिक होती है।</li>
+<li>केवल high leverage का अर्थ यह नहीं है कि observation influential है; residual का size भी महत्वपूर्ण होता है।</li>
+</ul>
+
+<h3>Identifying High-Leverage Observations</h3>
+
+<p>Predictor space में unusual observations की पहचान करने के लिए leverage values का अध्ययन किया जा सकता है। एक सामान्य screening guideline के अनुसार 2k/n या 3k/n से अधिक values की जाँच की जाती है, जहाँ k estimated parameters की संख्या है जिसमें intercept भी शामिल है और n sample size है। ये केवल guidelines हैं, universal decision rules नहीं।</p>
+
+<h3>Influence Diagnostics</h3>
+
+<ul>
+<li><strong>Leverage:</strong><br>Unusual predictor values वाले observations की पहचान करता है।</li>
+<li><strong>Studentized Residuals:</strong><br>Estimated variability की तुलना में unusually large residuals वाले observations की पहचान करने में सहायता करते हैं।</li>
+<li><strong>Cook's Distance:</strong><br>यह मापता है कि किसी observation को हटाने पर fitted model में कितना बदलाव आएगा।</li>
+<li><strong>DFBETAs:</strong><br>किसी observation को हटाने पर individual regression coefficient में होने वाले change को उसके standard error के अनुसार scale करके मापते हैं।</li>
+<li><strong>Residual-versus-Leverage Plot:</strong><br>Potentially influential observations की पहचान के लिए residual size और leverage को एक साथ दर्शाता है।</li>
+</ul>
+
+<h3>Cook's Distance</h3>
+
+<p>Cook's Distance एक diagnostic measure है, जो fitted regression model पर किसी observation के influence को summarize करता है। बड़ी values दर्शाती हैं कि observation हटाने पर fitted model में अधिक बदलाव आएगा। इसे diagnostic signal के रूप में समझना चाहिए, न कि data point delete करने के automatic instruction के रूप में।</p>
+
+<h3>Handling Influential Observations</h3>
+
+<ul>
+<li>Observation में data-entry या measurement errors की जाँच करें।</li>
+<li>जाँचें कि observation किसी अलग population या group से संबंधित है या नहीं।</li>
+<li>जाँचें कि observation valid है और study population के लिए महत्वपूर्ण है या नहीं।</li>
+<li>Sensitivity analysis के रूप में observation के साथ और उसके बिना model results की तुलना करें।</li>
+<li>यदि influential points underlying data process का हिस्सा हैं, तो robust regression या अधिक suitable model पर विचार करें।</li>
+<li>केवल result बदलने के कारण किसी observation को remove न करें; किसी भी exclusion को document करें और उसका justification दें।</li>
+</ul>
+
+<h2>Regression Model Evaluation Workflow</h2>
+
+<p>Regression analysis में model fitting, diagnostic checks, statistical inference और validation को शामिल करना चाहिए। निम्न workflow एक structured approach प्रदान करता है:</p>
+
+<ol>
+<li>Dependent variable define करें और candidate independent variables की पहचान करें।</li>
+<li>Summary statistics, scatter plots, covariance और correlation का उपयोग करके relationships का अध्ययन करें।</li>
+<li>Simple linear या multiple linear regression जैसे suitable regression model को fit करें।</li>
+<li>Regression coefficients का अध्ययन करें और potentially useful features की पहचान करें।</li>
+<li>जब feature reduction उचित हो, तब AIC जैसी model-selection methods का उपयोग करें।</li>
+<li>Predictors के बीच multicollinearity की जाँच करें।</li>
+<li>Linearity, variance patterns, independence और distributional assumptions की जाँच के लिए residual analysis करें।</li>
+<li>जब statistical inference आवश्यक हो, तब hypotheses test करें और confidence intervals calculate करें।</li>
+<li>R-squared और complementary error measures का उपयोग करके goodness of fit का मूल्यांकन करें।</li>
+<li>Unusual observations के लिए leverage और influence diagnostics की जाँच करें।</li>
+<li>Suitable validation data या cross-validation का उपयोग करके predictive performance का मूल्यांकन करें।</li>
+<li>Problem के context में results की interpretation करें और limitations को स्पष्ट रूप से report करें।</li>
+</ol>
+
+</body>
+</html>

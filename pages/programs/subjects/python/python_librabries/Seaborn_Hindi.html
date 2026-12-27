@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seaborn</title>
+</head>
+<body>
+<h1>Seaborn</h1>
+
+<h2>Introduction and Features of Seaborn</h2>
+<p>Seaborn एक Python data visualization library है, जो Matplotlib के ऊपर built है। यह आकर्षक और जानकारीपूर्ण statistical graphics बनाने के लिए high-level interface प्रदान करती है। Seaborn, Pandas DataFrames के साथ अच्छी तरह काम करता है और datasets में relationships, distributions तथा patterns को visualize करना आसान बनाता है।</p>
+<p>Seaborn internally plots को render करने के लिए Matplotlib का उपयोग करता है, लेकिन कई सामान्य statistical visualizations के लिए simpler functions और default styles प्रदान करता है।</p>
+<p>Seaborn की मुख्य features निम्नलिखित हैं:</p>
+<ul>
+<li><strong>High-Level Interface:</strong><br>यह कम code के साथ complex statistical visualizations बनाने के लिए simple functions प्रदान करता है।</li>
+<li><strong>Attractive Themes:</strong><br>यह built-in themes और styles प्रदान करता है, जो plots के appearance को बेहतर बनाते हैं।</li>
+<li><strong>Statistical Visualization:</strong><br>यह distribution plots, regression plots, categorical plots और matrix plots जैसे visualizations को support करता है।</li>
+<li><strong>Pandas Integration:</strong><br>यह सीधे Pandas DataFrames के साथ काम करता है और data variables की पहचान करने के लिए column names का उपयोग कर सकता है।</li>
+<li><strong>Color Palettes:</strong><br>यह color palettes प्रदान करता है, जो categories और numerical values को स्पष्ट रूप से represent करने में सहायता करती हैं।</li>
+<li><strong>Multiple Plot Layouts:</strong><br>यह data के subsets की तुलना करने के लिए plots को grids में arrange करने की सुविधा देता है।</li>
+<li><strong>Matplotlib Compatibility:</strong><br>Seaborn plots को Matplotlib functions का उपयोग करके आगे customize किया जा सकता है।</li>
+</ul>
+<p>Seaborn can be installed using the following command:</p>
+<pre><code>pip install seaborn</code></pre>
+<p>It is commonly imported with the alias <code>sns</code>.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd</code></pre>
+
+<h2>Seaborn vs Matplotlib</h2>
+<p>Seaborn और Matplotlib, data visualization के लिए उपयोग की जाने वाली Python libraries हैं। Matplotlib एक general-purpose plotting framework प्रदान करता है, जबकि Seaborn statistical data visualization पर केंद्रित higher-level interface प्रदान करता है।</p>
+<table border="1">
+<thead>
+<tr><th>Basis</th><th>Seaborn</th><th>Matplotlib</th></tr>
+</thead>
+<tbody>
+<tr><td>Library Type</td><td>High-level statistical visualization library।</td><td>General-purpose plotting library।</td></tr>
+<tr><td>Built On</td><td>Matplotlib के ऊपर built है।</td><td>Core plotting framework प्रदान करता है।</td></tr>
+<tr><td>Ease of Use</td><td>सामान्य statistical plots के लिए सुविधाजनक functions प्रदान करता है।</td><td>Plot की detailed configuration के लिए अक्सर अधिक code की आवश्यकता होती है।</td></tr>
+<tr><td>Default Appearance</td><td>आकर्षक default themes और color palettes प्रदान करता है।</td><td>Basic default styles प्रदान करता है जिन्हें customize किया जा सकता है।</td></tr>
+<tr><td>Data Input</td><td>Pandas DataFrames और column names के साथ विशेष रूप से अच्छी तरह काम करता है।</td><td>सामान्यतः lists, arrays और अन्य data structures के साथ काम करता है।</td></tr>
+<tr><td>Statistical Plots</td><td>Statistical visualization के लिए high-level functions शामिल हैं।</td><td>Statistical plots बना सकता है, लेकिन अधिक elements को manually configure करने की आवश्यकता हो सकती है।</td></tr>
+<tr><td>Customization</td><td>Customization को support करता है और Matplotlib की functionality का उपयोग कर सकता है।</td><td>Plot elements पर detailed control प्रदान करता है।</td></tr>
+<tr><td>Typical Use</td><td>Datasets में distributions, relationships और patterns का अध्ययन करना।</td><td>General, specialized और highly customized visualizations बनाना।</td></tr>
+</tbody>
+</table>
+<p>जब किसी statistical plot को कम code वाले function call से बनाया जा सकता है, तब Seaborn उपयोगी होता है। जब individual visual elements पर detailed control की आवश्यकता होती है, तब Matplotlib उपयोगी होता है। दोनों libraries का उपयोग एक साथ भी किया जा सकता है।</p>
+
+<h2>Figure Aesthetic</h2>
+<p>Figure aesthetics का अर्थ plot के visual appearance और presentation से है। इसमें background, grid, font, colors और overall style शामिल होते हैं। Seaborn consistent visual styles set करने और visualizations की readability बेहतर बनाने के लिए functions प्रदान करता है।</p>
+<p>The <code>set_theme()</code> function can be used to configure the overall theme. Seaborn also provides <code>set_style()</code> for selecting an axes style and <code>set_context()</code> for adjusting plot elements according to the intended display context.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.set_theme(style="whitegrid")
+
+tips = sns.load_dataset("tips")
+sns.scatterplot(data=tips, x="total_bill", y="tip")
+
+plt.title("Bill Amount and Tip")
+plt.show()</code></pre>
+<p>Common Seaborn styles include:</p>
+<ul>
+<li><strong>darkgrid:</strong><br>Grid lines के साथ dark background का उपयोग करता है।</li>
+<li><strong>whitegrid:</strong><br>Grid lines के साथ white background का उपयोग करता है।</li>
+<li><strong>dark:</strong><br>Prominent grid lines के बिना dark background का उपयोग करता है।</li>
+<li><strong>white:</strong><br>साधारण white background का उपयोग करता है।</li>
+<li><strong>ticks:</strong><br>Axis ticks के साथ clean background का उपयोग करता है।</li>
+</ul>
+<p>The <code>set_context()</code> function supports contexts such as <code>paper</code>, <code>notebook</code>, <code>talk</code>, and <code>poster</code>. These contexts adjust the relative sizes of plot elements for different display requirements.</p>
+
+<h2>Color Palette</h2>
+<p>Color palette, colors का एक collection होता है जिसका उपयोग visualization में data को represent करने के लिए किया जाता है। Seaborn color combinations चुनने या बनाने के लिए कई built-in palettes और functions प्रदान करता है। उपयुक्त colors categories को अलग पहचानने और numerical patterns को समझने में सहायता करते हैं।</p>
+<p>The <code>color_palette()</code> function returns a color palette. The <code>palette</code> parameter can also be used in many Seaborn plotting functions.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.set_theme()
+sns.set_palette("pastel")
+
+tips = sns.load_dataset("tips")
+sns.countplot(data=tips, x="day")
+
+plt.title("Count by Day")
+plt.show()</code></pre>
+<p>Some commonly used Seaborn palettes are:</p>
+<ul>
+<li><strong>deep:</strong><br>General categorical data के लिए उपयुक्त balanced palette।</li>
+<li><strong>muted:</strong><br>Softer colors का उपयोग करता है।</li>
+<li><strong>bright:</strong><br>Categories को अलग पहचानने के लिए vivid colors का उपयोग करता है।</li>
+<li><strong>pastel:</strong><br>Light और soft colors का उपयोग करता है।</li>
+<li><strong>dark:</strong><br>Darker color tones का उपयोग करता है।</li>
+<li><strong>colorblind:</strong><br>Color-vision deficiencies वाले कई viewers के लिए categories को बेहतर तरीके से अलग पहचानने हेतु बनाया गया है।</li>
+<li><strong>viridis:</strong><br>Numerical values को represent करने के लिए उपयुक्त sequential palette।</li>
+<li><strong>coolwarm:</strong><br>Central point के आसपास distributed values के लिए उपयोगी diverging palette।</li>
+</ul>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+palette = sns.color_palette("viridis", 6)
+
+sns.palplot(palette)
+plt.show()</code></pre>
+<p>The number argument in <code>color_palette()</code> can be used to request a specific number of colors from a palette.</p>
+
+<h2>Seaborn Plotting Functions</h2>
+<p>Seaborn relationships, categorical data, distributions और grids में arranged data को visualize करने के लिए plotting functions प्रदान करता है। निम्नलिखित functions का उपयोग data analysis में सामान्यतः किया जाता है।</p>
+
+<h3>relplot()</h3>
+<p>The <code>relplot()</code> function is a figure-level function used to visualize relationships between two numerical variables. It can create scatter plots or line plots and supports grouping data by additional variables using parameters such as <code>hue</code>, <code>size</code>, and <code>style</code>.</p>
+<p>The <code>kind</code> parameter determines the type of relationship plot. Its common values are <code>"scatter"</code> and <code>"line"</code>.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+tips = sns.load_dataset("tips")
+
+sns.relplot(
+    data=tips,
+    x="total_bill",
+    y="tip",
+    hue="smoker",
+    style="sex",
+    kind="scatter"
+)
+
+plt.show()</code></pre>
+<p>In this example, the x-axis represents the total bill and the y-axis represents the tip. The <code>hue</code> and <code>style</code> parameters distinguish observations using additional categorical variables.</p>
+
+<h3>catplot()</h3>
+<p>The <code>catplot()</code> function is a figure-level function used to visualize the relationship between a categorical variable and a numerical variable. It can create different categorical plots by changing the <code>kind</code> parameter.</p>
+<p>Common values of <code>kind</code> include <code>"strip"</code>, <code>"swarm"</code>, <code>"box"</code>, <code>"violin"</code>, <code>"boxen"</code>, <code>"point"</code>, <code>"bar"</code>, and <code>"count"</code>.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+tips = sns.load_dataset("tips")
+
+sns.catplot(
+    data=tips,
+    x="day",
+    y="total_bill",
+    kind="box"
+)
+
+plt.title("Total Bill by Day")
+plt.show()</code></pre>
+<p>This example creates a box plot for the total bill across different days. The <code>catplot()</code> function can also divide the data into separate panels using parameters such as <code>row</code> and <code>col</code>.</p>
+
+<h3>Histogram</h3>
+<p>A histogram displays the frequency distribution of numerical data by dividing values into intervals called bins. Seaborn provides the <code>histplot()</code> function to create histograms. It can also display a density estimate when the <code>kde</code> parameter is enabled.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+tips = sns.load_dataset("tips")
+
+sns.histplot(
+    data=tips,
+    x="total_bill",
+    bins=10,
+    kde=True
+)
+
+plt.title("Distribution of Total Bill")
+plt.xlabel("Total Bill")
+plt.ylabel("Frequency")
+plt.show()</code></pre>
+<p>The <code>bins</code> parameter controls the intervals used to group values. The <code>kde=True</code> option adds a Kernel Density Estimate curve to the histogram.</p>
+
+<h3>Bar Plot</h3>
+<p>A bar plot displays an estimated numerical value for each category using rectangular bars. Seaborn provides the <code>barplot()</code> function. By default, it estimates the mean of the numerical variable for each category and displays an uncertainty interval.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+tips = sns.load_dataset("tips")
+
+sns.barplot(
+    data=tips,
+    x="day",
+    y="total_bill",
+    errorbar="sd"
+)
+
+plt.title("Average Bill by Day")
+plt.xlabel("Day")
+plt.ylabel("Total Bill")
+plt.show()</code></pre>
+<p>The <code>x</code> parameter identifies the categorical variable and the <code>y</code> parameter identifies the numerical variable. The <code>errorbar</code> parameter controls the uncertainty interval shown around the estimate.</p>
+
+<h3>Box Plot</h3>
+<p>A box plot summarizes the distribution of numerical data across one or more categories. It displays the median, quartiles, whiskers, and possible outliers. Seaborn provides the <code>boxplot()</code> function for creating box plots.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+tips = sns.load_dataset("tips")
+
+sns.boxplot(
+    data=tips,
+    x="day",
+    y="total_bill"
+)
+
+plt.title("Bill Distribution by Day")
+plt.xlabel("Day")
+plt.ylabel("Total Bill")
+plt.show()</code></pre>
+<p>Box interquartile range को represent करता है और box के अंदर की line median को दर्शाती है। Whiskers के बाहर के points box plot rule के अनुसार संभावित outliers के रूप में दिखाई दे सकते हैं।</p>
+
+<h3>FacetGrid</h3>
+<p><code>FacetGrid</code> is a Seaborn class used to create a grid of plots based on the values of one or more categorical variables. It is useful for comparing the same relationship or distribution across different subsets of a dataset.</p>
+<p>The <code>FacetGrid()</code> function creates the grid. The <code>map()</code> method applies a plotting function to each subset of data. The <code>row</code> and <code>col</code> parameters determine how the subsets are arranged.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+tips = sns.load_dataset("tips")
+
+grid = sns.FacetGrid(
+    tips,
+    col="time",
+    row="smoker"
+)
+
+grid.map_dataframe(
+    sns.scatterplot,
+    x="total_bill",
+    y="tip"
+)
+
+plt.show()</code></pre>
+<p>इस example में meal time और smoker category के combinations के लिए अलग-अलग scatter plots बनाए जाते हैं। इससे groups के बीच relationships की तुलना करना आसान होता है।</p>
+
+<h3>PairGrid</h3>
+<p><code>PairGrid</code> is a Seaborn class used to create a grid of plots showing pairwise relationships between selected variables in a dataset. It allows different plotting functions to be applied to the diagonal, upper triangle, and lower triangle of the grid.</p>
+<p>The <code>PairGrid()</code> function creates the grid. Methods such as <code>map_diag()</code>, <code>map_upper()</code>, and <code>map_lower()</code> specify which plots should appear in different parts of the grid.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+iris = sns.load_dataset("iris")
+
+grid = sns.PairGrid(
+    iris,
+    vars=["sepal_length", "sepal_width", "petal_length"]
+)
+
+grid.map_diag(sns.histplot)
+grid.map_offdiag(sns.scatterplot)
+
+plt.show()</code></pre>
+<p>इस example में diagonal पर histograms और grid की अन्य positions पर scatter plots display किए जाते हैं। PairGrid कई numerical variables के बीच relationships को explore करने के लिए उपयोगी है।</p>
+
+<h3>HeatMap</h3>
+<p>A heatmap is a graphical representation of data in which individual values are represented by colors. It is commonly used to display matrices, correlation tables, and patterns in numerical data. Seaborn provides the <code>heatmap()</code> function to create heatmaps.</p>
+<p>The <code>annot</code> parameter can display numerical values inside cells, while <code>cmap</code> specifies the color map used to represent the values.</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+tips = sns.load_dataset("tips")
+
+numeric_data = tips.select_dtypes(include="number")
+correlation = numeric_data.corr()
+
+sns.heatmap(
+    correlation,
+    annot=True,
+    cmap="coolwarm"
+)
+
+plt.title("Correlation Heatmap")
+plt.show()</code></pre>
+<p>In this example, a correlation matrix is calculated from the numerical columns of the dataset and displayed as a heatmap. The <code>annot=True</code> option writes correlation values inside the cells, and <code>cmap="coolwarm"</code> sets the color scheme.</p>
+
+</body>
+</html>

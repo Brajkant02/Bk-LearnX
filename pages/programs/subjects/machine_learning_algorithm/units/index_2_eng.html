@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regression Techniques</title>
+</head>
+<body>
+<h1>Regression Techniques</h1>
+
+<p>Regression is a statistical and Machine Learning technique used to study the relationship between a dependent variable and one or more independent variables. It helps explain how a response variable changes when the values of input variables change. Regression is also widely used for prediction, forecasting, and identifying the factors that influence an outcome.</p>
+
+<p>Regression analysis provides methods for estimating relationships, measuring prediction errors, testing statistical assumptions, and evaluating how well a model fits observed data. Important concepts include covariance, correlation, linear and multivariate regression, residual analysis, feature selection, hypothesis testing, confidence intervals, R-squared, and influential observations.</p>
+
+<h2>Regression Basics</h2>
+
+<p>Regression analysis is a statistical method that models the relationship between variables. The variable that a model attempts to explain or predict is called the dependent variable, while the variables used to explain or predict it are called independent variables or predictors.</p>
+
+<h3>Dependent and Independent Variables</h3>
+
+<ul>
+<li><strong>Dependent Variable:</strong><br>The outcome or response variable whose value is being explained or predicted. It is commonly represented by Y.</li>
+<li><strong>Independent Variable:</strong><br>A variable used to explain or predict changes in the dependent variable. It is commonly represented by X.</li>
+</ul>
+
+<p>For example, if a model predicts a house price using its area, the house price is the dependent variable and the area is an independent variable.</p>
+
+<h3>Purpose of Regression</h3>
+
+<p>Regression analysis is used for several purposes:</p>
+
+<ul>
+<li>To understand the relationship between variables.</li>
+<li>To predict the value of a dependent variable.</li>
+<li>To measure the effect of independent variables on an outcome.</li>
+<li>To identify important predictors.</li>
+<li>To evaluate and explain patterns in observed data.</li>
+<li>To support planning and decision-making through forecasting.</li>
+</ul>
+
+<h3>General Regression Model</h3>
+
+<p>A general regression model expresses the dependent variable as a function of one or more independent variables and an error term. The error term represents the part of the outcome that is not explained by the predictors in the model.</p>
+
+<p>For a simple linear regression model:</p>
+
+<p>Y = β<sub>0</sub> + β<sub>1</sub>X + ε</p>
+
+<ul>
+<li><strong>Y:</strong><br>Dependent variable.</li>
+<li><strong>β<sub>0</sub>:</strong><br>Intercept, representing the expected value of Y when X is zero.</li>
+<li><strong>β<sub>1</sub>:</strong><br>Slope coefficient, representing the expected change in Y for a one-unit increase in X.</li>
+<li><strong>X:</strong><br>Independent variable.</li>
+<li><strong>ε:</strong><br>Random error term.</li>
+</ul>
+
+<h3>Regression and Correlation</h3>
+
+<p>Regression and correlation are both used to study relationships between variables, but they serve different purposes. Correlation measures the direction and strength of association between variables. Regression models the relationship and can be used to estimate or predict the dependent variable from one or more predictors.</p>
+
+<table border="1">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Correlation</th>
+<th>Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Measures the strength and direction of association.</td>
+<td>Models the relationship and predicts an outcome.</td>
+</tr>
+<tr>
+<td>Variable Roles</td>
+<td>Does not assign dependent and independent roles.</td>
+<td>Distinguishes the dependent variable from predictors.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Usually produces a correlation coefficient.</td>
+<td>Produces a fitted equation and estimated coefficients.</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>Pearson correlation ranges from −1 to +1.</td>
+<td>Regression coefficients are not restricted to this range.</td>
+</tr>
+<tr>
+<td>Interpretation</td>
+<td>Describes association, not causation.</td>
+<td>Describes a modelled relationship; it does not establish causation by itself.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Relationship Between Attributes Using Covariance and Correlation</h2>
+
+<p>Covariance and correlation are statistical measures used to understand how two numerical attributes vary together. They help identify whether two variables tend to increase together, move in opposite directions, or show little linear association.</p>
+
+<h3>Covariance</h3>
+
+<p>Covariance measures the direction of the joint variation between two variables. It indicates whether higher values of one variable tend to occur with higher or lower values of another variable.</p>
+
+<p>The sample covariance between variables X and Y is:</p>
+
+<p>Cov(X, Y) = Σ[(X<sub>i</sub> − X̄)(Y<sub>i</sub> − Ȳ)] / (n − 1)</p>
+
+<ul>
+<li><strong> X<sub>i</sub> and Y<sub>i</sub>:</strong><br>Individual observations of variables X and Y.</li>
+<li><strong>X̄ and Ȳ:</strong><br>Sample means of X and Y.</li>
+<li><strong>n:</strong><br>Number of paired observations.</li>
+</ul>
+
+<h3>Interpretation of Covariance</h3>
+
+<ul>
+<li><strong>Positive Covariance:</strong><br>When X is above its mean, Y tends to be above its mean as well. The variables generally move in the same direction.</li>
+<li><strong>Negative Covariance:</strong><br>When X is above its mean, Y tends to be below its mean. The variables generally move in opposite directions.</li>
+<li><strong>Zero Covariance:</strong><br>There is no measured linear co-variation in the sample. However, a zero covariance does not necessarily mean that the variables are independent or have no nonlinear relationship.</li>
+</ul>
+
+<p>The magnitude of covariance depends on the units and scales of the variables, so it is not usually suitable for directly comparing the strength of relationships across different pairs of variables.</p>
+
+<h3>Correlation</h3>
+
+<p>Correlation measures the strength and direction of association between two variables. Pearson's correlation coefficient is commonly used to measure the strength of a linear relationship between numerical variables. Unlike covariance, correlation is standardized and has no measurement units.</p>
+
+<p>Pearson's correlation coefficient is:</p>
+
+<p>r = Cov(X, Y) / (s<sub>X</sub> × s<sub>Y</sub>)</p>
+
+<ul>
+<li><strong>r:</strong><br>Pearson correlation coefficient.</li>
+<li><strong>Cov(X, Y):</strong><br>Covariance between X and Y.</li>
+<li><strong>s<sub>X</sub> and s<sub>Y</sub>:</strong><br>Sample standard deviations of X and Y.</li>
+</ul>
+
+<h3>Interpretation of Correlation</h3>
+
+<ul>
+<li><strong>r = +1:</strong><br>Perfect positive linear correlation.</li>
+<li><strong>r close to +1:</strong><br>Strong positive linear relationship.</li>
+<li><strong>r = 0:</strong><br>No linear correlation. A nonlinear relationship may still exist.</li>
+<li><strong>r close to −1:</strong><br>Strong negative linear relationship.</li>
+<li><strong>r = −1:</strong><br>Perfect negative linear correlation.</li>
+</ul>
+
+<h3>Covariance and Correlation Comparison</h3>
+
+<table border="1">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Covariance</th>
+<th>Correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>Measures the direction of joint variation.</td>
+<td>Measures the direction and strength of linear association.</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>Not restricted to a fixed range.</td>
+<td>Ranges from −1 to +1 for Pearson correlation.</td>
+</tr>
+<tr>
+<td>Units</td>
+<td>Depends on the units of both variables.</td>
+<td>Unit-free.</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>Magnitude is difficult to compare across differently scaled variables.</td>
+<td>Standardized values make linear associations easier to compare.</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>Used in statistical calculations such as covariance matrices.</td>
+<td>Used to describe and compare linear relationships.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Important Note About Correlation</h3>
+
+<p>Correlation does not prove causation. Two variables may be correlated because one affects the other, because both are affected by another variable, or because the association occurs by chance. A scatter plot should be examined to understand the pattern and identify possible outliers or nonlinear relationships.</p>
+
+<h2>Relationship Between Multiple Variables: Regression</h2>
+
+<p>When a dependent variable is related to more than one independent variable, regression can be used to study the combined relationship. Multiple-predictor regression helps estimate the contribution of each predictor while accounting for the other predictors included in the model.</p>
+
+<h3>Simple Linear Regression</h3>
+
+<p>Simple Linear Regression models the relationship between one dependent variable and one independent variable using a straight line. It is suitable when a linear relationship is a reasonable approximation of the relationship between the two variables.</p>
+
+<p>The simple linear regression equation is:</p>
+
+<p>Ŷ = b<sub>0</sub> + b<sub>1</sub>X</p>
+
+<ul>
+<li><strong>Ŷ:</strong><br>Predicted value of the dependent variable.</li>
+<li><strong>b<sub>0</sub>:</strong><br>Estimated intercept.</li>
+<li><strong>b<sub>1</sub>:</strong><br>Estimated slope coefficient.</li>
+<li><strong>X:</strong><br>Value of the independent variable.</li>
+</ul>
+
+<p>The slope describes the predicted change in Y for a one-unit increase in X. The intercept is the predicted value when X equals zero, although this value may not have a practical interpretation if zero is outside the meaningful range of the data.</p>
+
+<h3>Multivariate and Multiple Regression</h3>
+
+<p>In common introductory regression terminology, Multiple Linear Regression refers to a model with one dependent variable and two or more independent variables. The term Multivariate Regression is often used for models that predict two or more dependent variables. In some fields, terminology varies, so the number of response variables and predictors should be stated clearly.</p>
+
+<p>A multiple linear regression model with p predictors is:</p>
+
+<p>Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> + ... + β<sub>p</sub>X<sub>p</sub> + ε</p>
+
+<ul>
+<li><strong>Y:</strong><br>Dependent variable.</li>
+<li><strong>β<sub>0</sub>:</strong><br>Intercept.</li>
+<li><strong>β<sub>1</sub>, β<sub>2</sub>, ..., β<sub>p</sub>:</strong><br>Regression coefficients.</li>
+<li><strong>X<sub>1</sub>, X<sub>2</sub>, ..., X<sub>p</sub>:</strong><br>Independent variables or predictors.</li>
+<li><strong>ε:</strong><br>Error term.</li>
+</ul>
+
+<p>Each coefficient represents the expected change in the dependent variable for a one-unit increase in its corresponding predictor, holding the other predictors constant.</p>
+
+<h3>Regression in Prediction</h3>
+
+<p>After a regression model has been fitted, it can be used to predict the dependent variable for new observations. The model uses the input values of the predictors and the estimated regression coefficients to calculate a predicted outcome.</p>
+
+<p>For example, a house-price prediction model may use area, number of bedrooms, and age of the property as predictors. Once the model is trained, these feature values can be supplied to estimate the price of another house.</p>
+
+<h3>Prediction and Interpretation</h3>
+
+<ul>
+<li><strong>Prediction:</strong><br>Uses the fitted model to estimate an outcome for given predictor values.</li>
+<li><strong>Coefficient Interpretation:</strong><br>Explains the estimated relationship between a predictor and the dependent variable, while holding other predictors constant in a multiple regression model.</li>
+<li><strong>Interpolation:</strong><br>Prediction within the range of predictor values represented in the training data.</li>
+<li><strong>Extrapolation:</strong><br>Prediction outside the observed range of predictor values. It can be unreliable because the model relationship may not continue beyond the available data.</li>
+</ul>
+
+<h2>Residual Analysis</h2>
+
+<p>Residual Analysis is the examination of the differences between observed values and the values predicted by a regression model. It is used to evaluate model fit and check whether important regression assumptions are reasonably satisfied.</p>
+
+<h3>Residual</h3>
+
+<p>A residual is the difference between an observed value and its corresponding predicted value. It represents the prediction error for an observation in the fitted dataset.</p>
+
+<p>Residual = Observed Value − Predicted Value</p>
+
+<p>e<sub>i</sub> = y<sub>i</sub> − ŷ<sub>i</sub></p>
+
+<ul>
+<li><strong>y<sub>i</sub>:</strong><br>Observed value for observation i.</li>
+<li><strong>ŷ<sub>i</sub>:</strong><br>Predicted value for observation i.</li>
+<li><strong>e<sub>i</sub>:</strong><br>Residual for observation i.</li>
+</ul>
+
+<h3>Purpose of Residual Analysis</h3>
+
+<ul>
+<li>To identify patterns not captured by the regression model.</li>
+<li>To examine whether the relationship is reasonably linear.</li>
+<li>To check whether residual variance is approximately constant.</li>
+<li>To identify unusual observations and possible outliers.</li>
+<li>To assess whether residuals are approximately independent.</li>
+<li>To examine normality when statistical inference requires it.</li>
+</ul>
+
+<h3>Residual Plot</h3>
+
+<p>A residual plot displays residuals on the vertical axis against fitted values or a predictor on the horizontal axis. A suitable linear model often produces residuals scattered randomly around zero without a clear systematic pattern.</p>
+
+<ul>
+<li><strong>Random Scatter:</strong><br>Suggests that the model has captured the main systematic relationship.</li>
+<li><strong>Curved Pattern:</strong><br>May indicate that the relationship is nonlinear or that an important term is missing.</li>
+<li><strong>Funnel Shape:</strong><br>May indicate non-constant residual variance, also called heteroscedasticity.</li>
+<li><strong>Clusters or Sequences:</strong><br>May indicate dependence, group effects, or a missing explanatory variable.</li>
+<li><strong>Isolated Large Residuals:</strong><br>May indicate unusual observations or possible outliers.</li>
+</ul>
+
+<h3>Residuals and Model Fit</h3>
+
+<p>Small residuals indicate that predictions are close to observed values for those observations. However, residual size should be considered together with residual patterns and appropriate performance measures. A model can have a small average error but still violate important assumptions or perform poorly on new data.</p>
+
+<h2>Identifying Significant Features</h2>
+
+<p>Identifying significant features means determining which independent variables provide useful information about the dependent variable in a regression model. Feature significance is commonly examined using coefficient estimates, standard errors, confidence intervals, and hypothesis tests.</p>
+
+<h3>Regression Coefficients</h3>
+
+<p>A regression coefficient estimates the relationship between a predictor and the dependent variable, holding other included predictors constant. The sign of a coefficient indicates the direction of the estimated relationship, while its magnitude depends on the units and scale of the variables.</p>
+
+<ul>
+<li><strong>Positive Coefficient:</strong><br>Indicates that higher values of the predictor are associated with higher predicted values of the dependent variable, holding other predictors constant.</li>
+<li><strong>Negative Coefficient:</strong><br>Indicates that higher values of the predictor are associated with lower predicted values of the dependent variable, holding other predictors constant.</li>
+<li><strong>Coefficient Near Zero:</strong><br>Indicates a small estimated linear association in the fitted model, but does not by itself establish that the feature is unimportant.</li>
+</ul>
+
+<h3>Statistical Significance</h3>
+
+<p>A feature is often described as statistically significant when the evidence against the null hypothesis of a zero coefficient is sufficiently strong under a chosen significance level. A small p-value is evidence against the null hypothesis, but it does not measure the practical importance of the feature.</p>
+
+<h3>Practical Significance</h3>
+
+<p>Practical significance considers whether the estimated effect is large enough to matter in the real application. A coefficient may be statistically significant but have a very small practical effect. Conversely, an estimated effect may be practically important but uncertain because the dataset is small or noisy.</p>
+
+<h3>Methods for Identifying Useful Features</h3>
+
+<ul>
+<li><strong>Coefficient Tests:</strong><br>Use t-tests or other suitable statistical tests to examine whether individual regression coefficients differ from zero.</li>
+<li><strong>Confidence Intervals:</strong><br>Examine the range of plausible values for each coefficient. An interval that excludes zero corresponds to a two-sided test at the matching significance level under the same model assumptions.</li>
+<li><strong>Model Comparison:</strong><br>Compare models with and without a feature or group of features using an appropriate statistical test or information criterion.</li>
+<li><strong>Domain Knowledge:</strong><br>Use subject knowledge to decide whether a feature is meaningful, available at prediction time, and appropriate to include.</li>
+<li><strong>Validation Performance:</strong><br>Check whether including the feature improves performance on data not used to fit the model.</li>
+</ul>
+
+<h2>Feature Reduction Using AIC</h2>
+
+<p>Akaike Information Criterion (AIC) is a model-selection measure that balances goodness of fit against model complexity. It can be used to compare regression models and support feature reduction by selecting a model that provides a suitable fit with fewer parameters.</p>
+
+<h3>Akaike Information Criterion (AIC)</h3>
+
+<p>AIC estimates the relative information loss associated with a statistical model compared with the unknown process that generated the data. For a model with k estimated parameters and maximized likelihood L, a common form is:</p>
+
+<p>AIC = 2k − 2 ln(L)</p>
+
+<ul>
+<li><strong>k:</strong><br>Number of estimated model parameters, including the variance parameter where applicable.</li>
+<li><strong>L:</strong><br>Maximum likelihood of the fitted model.</li>
+<li><strong>ln(L):</strong><br>Natural logarithm of the maximum likelihood.</li>
+</ul>
+
+<p>A lower AIC indicates a better relative trade-off between fit and complexity among the models being compared, provided the models are fitted to the same response data using comparable likelihood assumptions. AIC does not provide an absolute measure of model quality.</p>
+
+<h3>Feature Reduction with AIC</h3>
+
+<p>Feature reduction using AIC involves comparing models with different sets of predictors. A model with unnecessary predictors may be more complex without providing enough improvement in fit. AIC penalizes additional parameters and can therefore favour a simpler model when the improvement in fit is not sufficient.</p>
+
+<p>Common model-selection approaches include:</p>
+
+<ul>
+<li><strong>Forward Selection:</strong><br>Starts with a simple model and adds predictors one at a time, choosing additions that improve the selection criterion.</li>
+<li><strong>Backward Elimination:</strong><br>Starts with a model containing a larger set of predictors and removes predictors while the selection criterion improves.</li>
+<li><strong>Stepwise Selection:</strong><br>Combines forward and backward steps to add or remove predictors according to a selection rule.</li>
+</ul>
+
+<h3>Advantages and Limitations of AIC</h3>
+
+<table border="1">
+<thead>
+<tr>
+<th>Advantages</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Balances model fit and model complexity.</td>
+<td>Only compares candidate models under appropriate comparable likelihood conditions.</td>
+</tr>
+<tr>
+<td>Can support selection of a more compact regression model.</td>
+<td>Does not guarantee that the selected model is the true model.</td>
+</tr>
+<tr>
+<td>Can compare models that are not necessarily nested when they use the same response data and compatible likelihoods.</td>
+<td>Stepwise selection can be unstable when predictors are highly correlated.</td>
+</tr>
+<tr>
+<td>Provides a clear numerical criterion for comparing candidate models.</td>
+<td>Does not replace validation on unseen data or subject-matter reasoning.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Multicollinearity</h2>
+
+<p>Multicollinearity occurs when two or more independent variables in a regression model are strongly linearly related. It makes it difficult to separate the individual contribution of each correlated predictor and can increase the uncertainty of estimated regression coefficients.</p>
+
+<h3>Causes of Multicollinearity</h3>
+
+<ul>
+<li>Including variables that measure similar characteristics.</li>
+<li>Using a variable together with a closely related derived variable.</li>
+<li>Collecting predictors that naturally move together.</li>
+<li>Including unnecessary polynomial or interaction terms without suitable model construction.</li>
+</ul>
+
+<h3>Effects of Multicollinearity</h3>
+
+<ul>
+<li>Regression coefficient estimates may become unstable.</li>
+<li>Standard errors of coefficients may increase.</li>
+<li>Individual predictors may appear statistically insignificant even when the predictors collectively explain the outcome.</li>
+<li>Small changes in the dataset may cause large changes in coefficient estimates.</li>
+<li>Interpretation of individual predictor effects becomes difficult.</li>
+</ul>
+
+<h3>Detecting Multicollinearity</h3>
+
+<ul>
+<li><strong>Correlation Matrix:</strong><br>Examine pairwise correlations among independent variables. High pairwise correlation can indicate a problem, although multicollinearity can also involve combinations of several predictors.</li>
+<li><strong>Variance Inflation Factor (VIF):</strong><br>Measures how much the variance of an estimated coefficient is inflated because of linear relationships with other predictors.</li>
+<li><strong>Tolerance:</strong><br>Defined as 1/VIF. A low tolerance indicates that a predictor is strongly explained by the other predictors.</li>
+<li><strong>Coefficient Instability:</strong><br>Large changes in coefficients after small changes to the model may suggest multicollinearity.</li>
+</ul>
+
+<h3>Variance Inflation Factor (VIF)</h3>
+
+<p>For predictor j, the Variance Inflation Factor is calculated as:</p>
+
+<p>VIF<sub>j</sub> = 1 / (1 − R<sub>j</sub><sup>2</sup>)</p>
+
+<p>Here, R<sub>j</sub><sup>2</sup> is obtained by regressing predictor j on the other independent variables. A VIF of 1 indicates no linear relationship with the other predictors in that auxiliary regression. Larger values indicate greater variance inflation. Thresholds such as 5 or 10 are sometimes used as warning guidelines, but no single cutoff is appropriate for every application.</p>
+
+<h3>Methods to Handle Multicollinearity</h3>
+
+<ul>
+<li>Remove one of a pair or group of highly redundant predictors when justified.</li>
+<li>Combine related variables into a meaningful index or component.</li>
+<li>Use domain knowledge to choose the most relevant measurements.</li>
+<li>Collect more data when possible and appropriate.</li>
+<li>Use regularization methods such as Ridge Regression when prediction is the main objective.</li>
+<li>Use dimensionality reduction methods such as Principal Component Analysis when suitable.</li>
+</ul>
+
+<h2>Non-normality and Heteroscedasticity</h2>
+
+<p>Regression analysis uses assumptions about the error terms to support coefficient estimation, statistical tests, and confidence intervals. Two issues that may affect regression inference are non-normality of residuals and heteroscedasticity.</p>
+
+<h3>Non-normality</h3>
+
+<p>Non-normality occurs when the distribution of the regression error terms differs substantially from a normal distribution. In ordinary least squares regression, normality is not required for the coefficient estimates to be calculated. However, normality of errors is often used for exact small-sample t-tests and F-tests under the classical model assumptions.</p>
+
+<h3>Causes and Signs of Non-normality</h3>
+
+<ul>
+<li>Strongly skewed outcome or error distributions.</li>
+<li>Extreme observations or outliers.</li>
+<li>Incorrect model form or omitted explanatory variables.</li>
+<li>Mixtures of different populations or groups.</li>
+<li>Residual distributions with unusually heavy tails.</li>
+</ul>
+
+<h3>Detecting Non-normality</h3>
+
+<ul>
+<li><strong>Histogram:</strong><br>Displays the shape of the residual distribution.</li>
+<li><strong>Q-Q Plot:</strong><br>Compares residual quantiles with theoretical normal quantiles. Large systematic departures from the reference line may indicate non-normality.</li>
+<li><strong>Normality Tests:</strong><br>Tests such as Shapiro-Wilk can assess evidence against normality, although their results depend on sample size and should not replace graphical examination.</li>
+</ul>
+
+<h3>Handling Non-normality</h3>
+
+<ul>
+<li>Check for data-entry errors and unusual observations.</li>
+<li>Review whether the regression model is correctly specified.</li>
+<li>Consider suitable transformations of the response variable when justified.</li>
+<li>Use robust or resampling-based inference when classical assumptions are doubtful.</li>
+<li>Choose a model appropriate for the type and distribution of the response variable.</li>
+</ul>
+
+<h3>Heteroscedasticity</h3>
+
+<p>Heteroscedasticity occurs when the variance of the regression error term is not constant across observations or across levels of the predictors. In a residual plot, it may appear as a changing spread of residuals, such as a funnel-shaped pattern.</p>
+
+<p>In contrast, Homoscedasticity means that the error variance is approximately constant across the range of fitted values or predictors.</p>
+
+<h3>Causes of Heteroscedasticity</h3>
+
+<ul>
+<li>Variation in the scale of the dependent variable across observations.</li>
+<li>Combining groups with different levels of variability.</li>
+<li>Omitted variables or an incorrect functional form.</li>
+<li>Data containing values whose variability increases with their magnitude.</li>
+</ul>
+
+<h3>Effects of Heteroscedasticity</h3>
+
+<ul>
+<li>Ordinary Least Squares coefficient estimates may remain unbiased under the relevant exogeneity assumptions, but they are no longer efficient among linear unbiased estimators.</li>
+<li>Conventional standard errors may be incorrect.</li>
+<li>Confidence intervals and hypothesis tests may become unreliable if they use inappropriate standard errors.</li>
+<li>Prediction uncertainty may differ across observations.</li>
+</ul>
+
+<h3>Detecting Heteroscedasticity</h3>
+
+<ul>
+<li><strong>Residual Plot:</strong><br>Look for a systematic increase or decrease in residual spread across fitted values.</li>
+<li><strong>Breusch-Pagan Test:</strong><br>Tests whether residual variance is related to one or more explanatory variables.</li>
+<li><strong>White Test:</strong><br>A general test that can detect forms of heteroscedasticity related to predictors and their combinations.</li>
+</ul>
+
+<h3>Handling Heteroscedasticity</h3>
+
+<ul>
+<li>Use heteroscedasticity-consistent (robust) standard errors for inference when appropriate.</li>
+<li>Consider a suitable transformation of the response variable.</li>
+<li>Use Weighted Least Squares when the variance structure can be reasonably modelled.</li>
+<li>Review missing predictors and the functional form of the regression model.</li>
+<li>Use a model designed for the response distribution when ordinary linear regression is unsuitable.</li>
+</ul>
+
+<h3>Non-normality and Heteroscedasticity Comparison</h3>
+
+<table border="1">
+<thead>
+<tr>
+<th>Basis</th>
+<th>Non-normality</th>
+<th>Heteroscedasticity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>Error distribution is not normal.</td>
+<td>Error variance is not constant.</td>
+</tr>
+<tr>
+<td>Concern</td>
+<td>Can affect exact small-sample statistical inference.</td>
+<td>Can make conventional standard errors and tests unreliable.</td>
+</tr>
+<tr>
+<td>Detection</td>
+<td>Histogram, Q-Q plot, and normality tests.</td>
+<td>Residual plots and tests such as Breusch-Pagan.</td>
+</tr>
+<tr>
+<td>Possible Response</td>
+<td>Review model form, transformations, robust or resampling-based inference.</td>
+<td>Robust standard errors, Weighted Least Squares, or suitable transformations.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Hypothesis Testing of Regression Model</h2>
+
+<p>Hypothesis Testing is a statistical procedure used to evaluate claims about regression coefficients or the overall regression model. It helps determine whether the observed relationship provides sufficient statistical evidence against a specified null hypothesis.</p>
+
+<h3>Null and Alternative Hypotheses</h3>
+
+<p>For an individual regression coefficient β<sub>j</sub>, a common two-sided hypothesis test is:</p>
+
+<ul>
+<li><strong>Null Hypothesis (H<sub>0</sub>):</strong><br>β<sub>j</sub> = 0. The predictor has no linear contribution to the response after accounting for the other included predictors in the model.</li>
+<li><strong>Alternative Hypothesis (H<sub>1</sub>):</strong><br>β<sub>j</sub> ≠ 0. The predictor has a non-zero linear coefficient in the model.</li>
+</ul>
+
+<p>One-sided hypotheses may be used when a direction was specified in advance and is scientifically justified.</p>
+
+<h3>t-Test for an Individual Regression Coefficient</h3>
+
+<p>A t-test is commonly used to test whether an individual regression coefficient differs from a hypothesized value, often zero.</p>
+
+<p>t = (b<sub>j</sub> − β<sub>j,0</sub>) / SE(b<sub>j</sub>)</p>
+
+<ul>
+<li><strong>b<sub>j</sub>:</strong><br>Estimated regression coefficient.</li>
+<li><strong>β<sub>j,0</sub>:</strong><br>Coefficient value specified by the null hypothesis, commonly zero.</li>
+<li><strong>SE(b<sub>j</sub>):</strong><br>Estimated standard error of the coefficient.</li>
+</ul>
+
+<p>The calculated t-statistic is compared with an appropriate t-distribution, or its p-value is compared with the selected significance level.</p>
+
+<h3>F-Test for Overall Regression</h3>
+
+<p>An F-test can be used to examine whether a group of regression coefficients is jointly equal to zero. In a standard overall test for a model with predictors, the null hypothesis states that all slope coefficients are zero, while the alternative states that at least one slope coefficient is non-zero.</p>
+
+<ul>
+<li><strong>Null Hypothesis (H<sub>0</sub>):</strong><br>All slope coefficients are equal to zero.</li>
+<li><strong>Alternative Hypothesis (H<sub>1</sub>):</strong><br>At least one slope coefficient is not equal to zero.</li>
+</ul>
+
+<p>The F-statistic compares the variation explained by the model with the unexplained variation, taking the relevant degrees of freedom into account.</p>
+
+<h3>Significance Level and p-Value</h3>
+
+<ul>
+<li><strong>Significance Level (α):</strong><br>The preselected threshold for rejecting the null hypothesis, commonly 0.05 in introductory examples.</li>
+<li><strong>p-Value:</strong><br>The probability, assuming the null hypothesis and model assumptions are true, of obtaining a test statistic at least as extreme as the observed one.</li>
+<li><strong>Decision:</strong><br>If the p-value is less than or equal to α, the null hypothesis is rejected. Otherwise, there is insufficient evidence to reject it.</li>
+</ul>
+
+<h3>Steps in Regression Hypothesis Testing</h3>
+
+<ol>
+<li>State the null and alternative hypotheses.</li>
+<li>Select a significance level before examining the result.</li>
+<li>Fit the regression model and calculate the relevant test statistic.</li>
+<li>Obtain the p-value or compare the statistic with a critical value.</li>
+<li>Reject or fail to reject the null hypothesis.</li>
+<li>Interpret the result in the context of the problem, considering effect size and model assumptions.</li>
+</ol>
+
+<h3>Interpretation of Hypothesis Testing</h3>
+
+<p>Rejecting a null hypothesis provides statistical evidence against that hypothesis under the model assumptions. It does not prove that a predictor causes the outcome, nor does it establish that the effect is practically important. Failing to reject the null hypothesis does not prove that the coefficient is exactly zero.</p>
+
+<h2>Confidence Intervals of Slope</h2>
+
+<p>A Confidence Interval is a range of values calculated from sample data that provides a measure of uncertainty about an unknown population parameter. In regression, a confidence interval for the slope estimates a range of plausible values for the population slope coefficient.</p>
+
+<h3>Confidence Interval for a Slope Coefficient</h3>
+
+<p>For a simple linear regression slope, a two-sided confidence interval is commonly written as:</p>
+
+<p>b<sub>1</sub> ± t<sub>α/2, df</sub> × SE(b<sub>1</sub>)</p>
+
+<ul>
+<li><strong>b<sub>1</sub>:</strong><br>Estimated slope coefficient.</li>
+<li><strong>t<sub>α/2, df</sub>:</strong><br>Critical value from the t-distribution for the chosen confidence level and degrees of freedom.</li>
+<li><strong>SE(b<sub>1</sub>):</strong><br>Standard error of the estimated slope.</li>
+<li><strong>df:</strong><br>Degrees of freedom. In simple linear regression with an intercept, df is n − 2.</li>
+</ul>
+
+<h3>Interpretation of a Slope Confidence Interval</h3>
+
+<p>A 95% confidence interval is produced by a method that, under its assumptions, would contain the true population slope in 95% of repeated samples. For an individual calculated interval, it is common to describe the range as plausible values for the population slope at the 95% confidence level.</p>
+
+<ul>
+<li>If the interval contains zero, the data do not provide sufficient evidence of a non-zero slope at the corresponding two-sided significance level.</li>
+<li>If the interval does not contain zero, the slope is statistically different from zero at the matching two-sided significance level under the same assumptions.</li>
+<li>A narrower interval indicates greater precision in the slope estimate.</li>
+<li>A wider interval indicates greater uncertainty about the slope.</li>
+</ul>
+
+<h3>Factors Affecting the Confidence Interval</h3>
+
+<ul>
+<li>Sample size.</li>
+<li>Variation in the predictor values.</li>
+<li>Residual variability.</li>
+<li>Chosen confidence level.</li>
+<li>Model specification and validity of statistical assumptions.</li>
+</ul>
+
+<h2>R-Squared and Goodness of Fit</h2>
+
+<p>Goodness of Fit describes how well a regression model represents the observed data. R-squared (R<sup>2</sup>) is a commonly used measure that describes the proportion of variation in the dependent variable accounted for by the fitted model in the sample.</p>
+
+<h3>R-Squared</h3>
+
+<p>For a standard regression model with an intercept, R-squared is commonly calculated as:</p>
+
+<p>R<sup>2</sup> = 1 − (SSE / SST)</p>
+
+<ul>
+<li><strong>SSE:</strong><br>Sum of Squared Errors, also called the residual sum of squares.</li>
+<li><strong>SST:</strong><br>Total Sum of Squares, representing the total variation around the sample mean.</li>
+</ul>
+
+<p>R-squared can also be expressed as the proportion of total variation explained by the fitted model, using the usual decomposition for least squares regression with an intercept.</p>
+
+<h3>Interpretation of R-Squared</h3>
+
+<ul>
+<li><strong>R<sup>2</sup> = 0:</strong><br>The model explains none of the sample variation relative to the mean-only baseline under the standard definition.</li>
+<li><strong>R<sup>2</sup> = 1:</strong><br>The fitted values explain all sample variation in the dependent variable.</li>
+<li><strong>Higher R-Squared:</strong><br>Indicates a larger proportion of sample variation is accounted for by the model, but does not by itself prove that the model is appropriate or predicts new data well.</li>
+<li><strong>Lower R-Squared:</strong><br>Indicates that a smaller proportion of sample variation is accounted for by the model. A lower value may still be useful in fields where outcomes are inherently variable.</li>
+</ul>
+
+<h3>Adjusted R-Squared</h3>
+
+<p>Adjusted R-squared modifies R-squared to account for the number of predictors in the model and the sample size. Unlike ordinary R-squared, it can decrease when an additional predictor does not improve the model enough to justify the added complexity.</p>
+
+<p>Adjusted R<sup>2</sup> = 1 − [(1 − R<sup>2</sup>)(n − 1) / (n − p − 1)]</p>
+
+<ul>
+<li><strong>n:</strong><br>Number of observations.</li>
+<li><strong>p:</strong><br>Number of independent variables, excluding the intercept.</li>
+</ul>
+
+<h3>Goodness-of-Fit Measures</h3>
+
+<p>R-squared should not be used alone to evaluate a regression model. Other measures provide complementary information about prediction errors and model performance.</p>
+
+<ul>
+<li><strong>Mean Absolute Error (MAE):</strong><br>The average of the absolute differences between observed and predicted values.</li>
+<li><strong>Mean Squared Error (MSE):</strong><br>The average of the squared differences between observed and predicted values.</li>
+<li><strong>Root Mean Squared Error (RMSE):</strong><br>The square root of MSE, expressed in the same units as the dependent variable.</li>
+<li><strong>Residual Analysis:</strong><br>Examines whether residual patterns indicate model problems or violated assumptions.</li>
+<li><strong>Validation Performance:</strong><br>Measures how well the model performs on data not used to fit it.</li>
+</ul>
+
+<h3>Limitations of R-Squared</h3>
+
+<ul>
+<li>A high R-squared does not prove that the relationship is causal.</li>
+<li>A high R-squared does not guarantee good predictions on unseen data.</li>
+<li>Adding predictors to an ordinary least squares model with an intercept cannot reduce its training R-squared, even if the added predictors are not useful.</li>
+<li>R-squared does not indicate whether regression assumptions are satisfied.</li>
+<li>R-squared values from different response variables or substantially different datasets may not be directly comparable.</li>
+</ul>
+
+<h2>Influential Observations – Leverage</h2>
+
+<p>An influential observation is a data point whose presence has a substantial effect on the fitted regression model, such as changing coefficient estimates, fitted values, or conclusions. Influential observations deserve examination because they can strongly affect regression results.</p>
+
+<h3>Outliers and Influential Observations</h3>
+
+<p>An outlier is an observation that is unusual compared with the pattern of the data. A point with a large residual is unusual in the response direction. However, an outlier is not automatically influential, and an observation can be influential even if its residual is not especially large.</p>
+
+<h3>Leverage</h3>
+
+<p>Leverage measures how unusual an observation's predictor values are compared with the overall distribution of predictor values. An observation with high leverage has an unusual position in the predictor space and may have the ability to pull the fitted regression line or surface toward itself.</p>
+
+<p>For a linear regression model, the leverage values are the diagonal elements of the hat matrix:</p>
+
+<p>H = X(X<sup>T</sup>X)<sup>−1</sup>X<sup>T</sup></p>
+
+<p>h<sub>ii</sub> = diagonal element of H for observation i</p>
+
+<ul>
+<li><strong>H:</strong><br>Hat matrix.</li>
+<li><strong>X:</strong><br>Design matrix containing the model predictors, including an intercept column when the model has an intercept.</li>
+<li><strong>h<sub>ii</sub>:</strong><br>Leverage value for observation i.</li>
+</ul>
+
+<h3>Properties of Leverage</h3>
+
+<ul>
+<li>Leverage values range from zero to one for the usual full-rank least squares hat matrix.</li>
+<li>The sum of leverage values equals the number of estimated regression parameters.</li>
+<li>Observations with unusual predictor combinations tend to have higher leverage.</li>
+<li>High leverage alone does not mean that an observation is influential; the residual size also matters.</li>
+</ul>
+
+<h3>Identifying High-Leverage Observations</h3>
+
+<p>Leverage values can be examined to identify observations that are unusual in predictor space. A common screening guideline is to investigate values greater than 2k/n or 3k/n, where k is the number of estimated parameters including the intercept and n is the sample size. These are guidelines rather than universal decision rules.</p>
+
+<h3>Influence Diagnostics</h3>
+
+<ul>
+<li><strong>Leverage:</strong><br>Identifies observations with unusual predictor values.</li>
+<li><strong>Studentized Residuals:</strong><br>Help identify observations with unusually large residuals relative to their estimated variability.</li>
+<li><strong>Cook's Distance:</strong><br>Measures how much the fitted model would change if an observation were removed.</li>
+<li><strong>DFBETAs:</strong><br>Measure the change in an individual regression coefficient when an observation is removed, scaled by its standard error.</li>
+<li><strong>Residual-versus-Leverage Plot:</strong><br>Displays residual size and leverage together to help identify potentially influential observations.</li>
+</ul>
+
+<h3>Cook's Distance</h3>
+
+<p>Cook's Distance is a diagnostic measure that summarizes the influence of an observation on the fitted regression model. Larger values indicate that removing the observation would lead to a greater change in the fitted model. It should be interpreted as a diagnostic signal rather than an automatic instruction to delete a data point.</p>
+
+<h3>Handling Influential Observations</h3>
+
+<ul>
+<li>Check the observation for data-entry or measurement errors.</li>
+<li>Investigate whether the observation belongs to a different population or group.</li>
+<li>Examine whether the observation is valid and important to the study population.</li>
+<li>Compare model results with and without the observation as a sensitivity analysis.</li>
+<li>Consider robust regression or a more suitable model if influential points are part of the underlying data process.</li>
+<li>Do not remove an observation only because it changes the result; document and justify any exclusion.</li>
+</ul>
+
+<h2>Regression Model Evaluation Workflow</h2>
+
+<p>A regression analysis should combine model fitting, diagnostic checks, statistical inference, and validation. The following workflow provides a structured approach:</p>
+
+<ol>
+<li>Define the dependent variable and identify candidate independent variables.</li>
+<li>Explore relationships using summary statistics, scatter plots, covariance, and correlation.</li>
+<li>Fit a suitable regression model, such as simple linear or multiple linear regression.</li>
+<li>Examine regression coefficients and identify potentially useful features.</li>
+<li>Use model-selection methods such as AIC when feature reduction is appropriate.</li>
+<li>Check multicollinearity among predictors.</li>
+<li>Perform residual analysis to examine linearity, variance patterns, independence, and distributional assumptions.</li>
+<li>Test hypotheses and calculate confidence intervals when statistical inference is required.</li>
+<li>Evaluate goodness of fit using R-squared and complementary error measures.</li>
+<li>Inspect leverage and influence diagnostics for unusual observations.</li>
+<li>Evaluate predictive performance using suitable validation data or cross-validation.</li>
+<li>Interpret the results in the context of the problem and report limitations clearly.</li>
+</ol>
+
+</body>
+</html>

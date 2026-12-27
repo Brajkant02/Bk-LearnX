@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiple Linear Regression and Non-Linear Regression</title>
+</head>
+<body>
+<h1>Multiple Linear Regression and Non-Linear Regression</h1>
+
+<p>Regression is a statistical and Machine Learning method used to understand relationships between variables and predict numerical outcomes. Multiple Linear Regression studies the relationship between one dependent variable and two or more independent variables. Non-Linear Regression models relationships that cannot be represented adequately by a straight-line equation.</p>
+
+<p>This chapter explains polynomial regression, regularization methods, Lasso, Ridge and Elastic Net, categorical variables, the Logit function, classification error measures, ROC analysis, and Logistic Regression. These methods are useful for building prediction models, controlling overfitting, understanding categorical information, and solving classification problems.</p>
+
+<h2>Multiple Linear Regression</h2>
+
+<p>Multiple Linear Regression is an extension of Simple Linear Regression. It models the relationship between one dependent variable and two or more independent variables. It estimates the effect of each predictor while keeping the other predictors constant.</p>
+
+<h3>Multiple Linear Regression Model</h3>
+
+<p>The general equation of a multiple linear regression model is:</p>
+
+<p>Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> + ... + β<sub>p</sub>X<sub>p</sub> + ε</p>
+
+<ul>
+<li><strong>Y:</strong><br>The dependent variable whose value is predicted.</li>
+<li><strong>β<sub>0</sub>:</strong><br>The intercept of the regression model.</li>
+<li><strong>β<sub>1</sub>, β<sub>2</sub>, ..., β<sub>p</sub>:</strong><br>Regression coefficients representing the effect associated with each predictor.</li>
+<li><strong>X<sub>1</sub>, X<sub>2</sub>, ..., X<sub>p</sub>:</strong><br>Independent variables or predictors.</li>
+<li><strong>ε:</strong><br>The random error term.</li>
+<li><strong>p:</strong><br>The number of independent variables.</li>
+</ul>
+
+<h3>Example of Multiple Linear Regression</h3>
+
+<p>Suppose a college wants to predict a student's final examination score using study hours, attendance percentage, and assignment marks. The final score is the dependent variable, while study hours, attendance, and assignment marks are independent variables.</p>
+
+<p>Score = β<sub>0</sub> + β<sub>1</sub>(Study Hours) + β<sub>2</sub>(Attendance) + β<sub>3</sub>(Assignment Marks) + ε</p>
+
+<p>The model estimates the contribution of each predictor while the other predictors are held constant. The estimated coefficients can help explain the fitted relationship, but they do not automatically prove cause and effect.</p>
+
+<h3>Assumptions of Multiple Linear Regression</h3>
+
+<ul>
+<li><strong>Linearity:</strong><br>The expected value of the dependent variable has a linear relationship with the model predictors and coefficients.</li>
+<li><strong>Independence of Errors:</strong><br>Error terms should be independent across observations, according to the study design.</li>
+<li><strong>Constant Variance:</strong><br>The variance of the error term should be approximately constant across the range of fitted values or predictors.</li>
+<li><strong>No Perfect Multicollinearity:</strong><br>No independent variable should be an exact linear combination of the other predictors.</li>
+<li><strong>Normality for Classical Inference:</strong><br>Normally distributed errors are commonly assumed for exact small-sample t-tests and F-tests. This assumption is not required to calculate ordinary least squares coefficients.</li>
+<li><strong>Correct Model Specification:</strong><br>The model should include suitable predictors and an appropriate functional form.</li>
+</ul>
+
+<h3>Advantages and Limitations</h3>
+
+<table border="1">
+<thead>
+<tr><th>Advantages</th><th>Limitations</th></tr>
+</thead>
+<tbody>
+<tr><td>Uses multiple predictors to explain an outcome.</td><td>Can be affected by multicollinearity.</td></tr>
+<tr><td>Can estimate the adjusted association of each predictor.</td><td>Depends on suitable model assumptions and specification.</td></tr>
+<tr><td>Provides an interpretable mathematical equation.</td><td>May perform poorly when the relationship is strongly non-linear.</td></tr>
+<tr><td>Can be used for numerical prediction.</td><td>Can overfit when too many irrelevant predictors are included.</td></tr>
+</tbody>
+</table>
+
+<h2>Non-Linear Regression</h2>
+
+<p>Non-Linear Regression is used when the relationship between the dependent variable and predictors cannot be represented adequately by a linear model in its parameters. It can describe curved patterns, saturation, exponential growth or decay, and other complex relationships.</p>
+
+<h3>Meaning of Non-Linear Regression</h3>
+
+<p>In a non-linear regression model, the expected outcome is represented by a non-linear function of one or more parameters. A general form is:</p>
+
+<p>Y = f(X, θ) + ε</p>
+
+<ul>
+<li><strong>Y:</strong><br>Dependent variable.</li>
+<li><strong>X:</strong><br>One or more independent variables.</li>
+<li><strong>f:</strong><br>A non-linear function describing the relationship.</li>
+<li><strong>θ:</strong><br>Unknown model parameters to be estimated.</li>
+<li><strong>ε:</strong><br>Random error term.</li>
+</ul>
+
+<h3>Examples of Non-Linear Relationships</h3>
+
+<ul>
+<li><strong>Exponential Growth:</strong><br>Used when a quantity increases at a rate proportional to its current value, such as certain population or investment growth patterns.</li>
+<li><strong>Exponential Decay:</strong><br>Used to represent a quantity that decreases over time, such as the decay of some substances.</li>
+<li><strong>Saturation:</strong><br>Used when an outcome increases quickly at first and then approaches an upper limit.</li>
+<li><strong>Curved Relationships:</strong><br>Used when the rate of change in the outcome varies across the predictor range.</li>
+</ul>
+
+<h3>Linear and Non-Linear Regression</h3>
+
+<table border="1">
+<thead>
+<tr><th>Basis</th><th>Linear Regression</th><th>Non-Linear Regression</th></tr>
+</thead>
+<tbody>
+<tr><td>Relationship</td><td>Models a linear relationship in its parameters.</td><td>Models a non-linear relationship in its parameters.</td></tr>
+<tr><td>Equation</td><td>Often uses a straight-line or linear combination of predictors.</td><td>Uses a non-linear function such as exponential or saturation form.</td></tr>
+<tr><td>Estimation</td><td>Ordinary Least Squares has a direct matrix solution under standard conditions.</td><td>Often requires iterative numerical optimization.</td></tr>
+<tr><td>Complexity</td><td>Usually simpler to interpret and fit.</td><td>May require careful choice of function and starting values.</td></tr>
+<tr><td>Example</td><td>Predicting salary from years of experience with a linear trend.</td><td>Modelling a growth process that approaches a maximum level.</td></tr>
+</tbody>
+</table>
+
+<h2>Polynomial Regression</h2>
+
+<p>Polynomial Regression is a regression technique that models a curved relationship by adding powers of an independent variable as predictors. Although the fitted curve can be non-linear in the input variable, the model remains linear in its coefficients. Therefore, polynomial regression can be estimated using linear regression methods after creating the polynomial features.</p>
+
+<h3>Polynomial Regression Equation</h3>
+
+<p>A polynomial regression model of degree d can be written as:</p>
+
+<p>Y = β<sub>0</sub> + β<sub>1</sub>X + β<sub>2</sub>X<sup>2</sup> + ... + β<sub>d</sub>X<sup>d</sup> + ε</p>
+
+<ul>
+<li><strong>β<sub>0</sub>:</strong><br>Intercept.</li>
+<li><strong>β<sub>1</sub>, β<sub>2</sub>, ..., β<sub>d</sub>:</strong><br>Polynomial regression coefficients.</li>
+<li><strong>X:</strong><br>Independent variable.</li>
+<li><strong>d:</strong><br>Degree of the polynomial.</li>
+<li><strong>ε:</strong><br>Random error term.</li>
+</ul>
+
+<h3>Types of Polynomial Regression</h3>
+
+<ul>
+<li><strong>Linear Polynomial (Degree 1):</strong><br>Uses X and represents a straight-line relationship.</li>
+<li><strong>Quadratic Polynomial (Degree 2):</strong><br>Uses X and X² and can represent a single bend or turning point.</li>
+<li><strong>Cubic Polynomial (Degree 3):</strong><br>Uses X, X², and X³ and can represent more complex curves.</li>
+<li><strong>Higher-Degree Polynomial:</strong><br>Uses additional powers of X to represent more complex patterns, but may become unstable or overfit.</li>
+</ul>
+
+<h3>Example of Polynomial Regression</h3>
+
+<p>Suppose the relationship between temperature and electricity consumption is curved. A straight-line model may not describe the pattern adequately. A quadratic model can include a squared temperature term:</p>
+
+<p>Consumption = β<sub>0</sub> + β<sub>1</sub>(Temperature) + β<sub>2</sub>(Temperature²) + ε</p>
+
+<p>The squared term allows the fitted relationship to bend. The coefficients are estimated from the observed data.</p>
+
+<h3>Advantages and Limitations of Polynomial Regression</h3>
+
+<table border="1">
+<thead>
+<tr><th>Advantages</th><th>Limitations</th></tr>
+</thead>
+<tbody>
+<tr><td>Can represent curved relationships.</td><td>High-degree polynomials can overfit training data.</td></tr>
+<tr><td>Can be fitted using linear regression algorithms after feature construction.</td><td>Predictions outside the observed data range can be unreliable.</td></tr>
+<tr><td>Provides a flexible extension of a straight-line model.</td><td>Polynomial features can be highly correlated.</td></tr>
+<tr><td>Useful for modelling smooth trends over a limited range.</td><td>Choosing the polynomial degree requires validation.</td></tr>
+</tbody>
+</table>
+
+<h2>Regularization Methods</h2>
+
+<p>Regularization is a technique used to reduce overfitting in regression and Machine Learning models. It adds a penalty term to the model's objective function so that very large coefficient values are discouraged. Regularization can improve model stability and generalization, especially when there are many predictors or correlated features.</p>
+
+<h3>Need for Regularization</h3>
+
+<p>A regression model may fit the training data very closely but perform poorly on new data. This problem is called overfitting. Regularization controls model complexity by penalizing large coefficients and, in some methods, reducing some coefficients to exactly zero.</p>
+
+<ul>
+<li><strong>Overfitting:</strong><br>The model learns noise or accidental patterns in the training data and does not generalize well.</li>
+<li><strong>Large Coefficients:</strong><br>Very large coefficient values can make a model sensitive to small changes in input data.</li>
+<li><strong>Many Predictors:</strong><br>When a model contains many predictors, regularization can help control complexity.</li>
+<li><strong>Correlated Predictors:</strong><br>Regularization can improve stability when predictors contain overlapping information.</li>
+</ul>
+
+<h3>Regularized Regression Objective</h3>
+
+<p>Ordinary Least Squares minimizes the sum of squared residuals. Regularized regression adds a penalty to this objective:</p>
+
+<p>Objective = RSS + λ × Penalty(β)</p>
+
+<ul>
+<li><strong>RSS:</strong><br>Residual Sum of Squares, measuring the squared prediction errors on the training data.</li>
+<li><strong>λ (Lambda):</strong><br>Regularization parameter controlling the strength of the penalty.</li>
+<li><strong>Penalty(β):</strong><br>A function of the regression coefficients, excluding the intercept in common implementations.</li>
+</ul>
+
+<h3>Role of the Regularization Parameter</h3>
+
+<ul>
+<li><strong>λ = 0:</strong><br>The penalty is removed, giving the ordinary least squares objective.</li>
+<li><strong>Small λ:</strong><br>Applies a relatively weak penalty and allows coefficients to remain closer to their unregularized estimates.</li>
+<li><strong>Large λ:</strong><br>Applies a stronger penalty, shrinking coefficient values more heavily.</li>
+</ul>
+
+<p>The value of λ is commonly selected using cross-validation. Predictors are generally standardized before applying regularization so that variables measured on different scales are penalized fairly. The intercept is usually not penalized.</p>
+
+<h2>Ridge Regression</h2>
+
+<p>Ridge Regression is a regularization method that adds an L2 penalty, which is the sum of the squared regression coefficients, to the Residual Sum of Squares. It shrinks coefficient values toward zero but generally does not make them exactly zero.</p>
+
+<h3>Ridge Regression Equation</h3>
+
+<p>Ridge Regression minimizes the following objective:</p>
+
+<p>RSS + λΣβ<sub>j</sub><sup>2</sup></p>
+
+<p>The summation is applied to the predictor coefficients. The intercept is generally excluded from the penalty.</p>
+
+<h3>Working of Ridge Regression</h3>
+
+<ul>
+<li><strong>Step 1:</strong><br>Prepare the dataset and identify the dependent variable and predictors.</li>
+<li><strong>Step 2:</strong><br>Standardize predictor variables when appropriate.</li>
+<li><strong>Step 3:</strong><br>Choose a candidate value of λ.</li>
+<li><strong>Step 4:</strong><br>Fit the model by minimizing the residual error plus the L2 penalty.</li>
+<li><strong>Step 5:</strong><br>Use cross-validation to select a suitable λ value.</li>
+<li><strong>Step 6:</strong><br>Evaluate the final model on data not used for fitting or tuning.</li>
+</ul>
+
+<h3>Characteristics of Ridge Regression</h3>
+
+<ul>
+<li>Reduces the size of regression coefficients.</li>
+<li>Usually retains all predictors in the model.</li>
+<li>Can improve stability when predictors are highly correlated.</li>
+<li>Is useful when many predictors contribute small amounts of information.</li>
+<li>Does not perform automatic feature elimination because coefficients are generally not exactly zero.</li>
+</ul>
+
+<h2>Lasso Regression</h2>
+
+<p>Lasso stands for Least Absolute Shrinkage and Selection Operator. It is a regularization method that adds an L1 penalty, calculated as the sum of the absolute values of the regression coefficients. Lasso can shrink some coefficients exactly to zero and therefore performs feature selection as part of model fitting.</p>
+
+<h3>Lasso Regression Equation</h3>
+
+<p>Lasso Regression minimizes the following objective:</p>
+
+<p>RSS + λΣ|β<sub>j</sub>|</p>
+
+<p>The penalty is applied to the predictor coefficients, while the intercept is generally excluded.</p>
+
+<h3>Working of Lasso Regression</h3>
+
+<ul>
+<li><strong>Step 1:</strong><br>Prepare the dataset and identify the target and predictor variables.</li>
+<li><strong>Step 2:</strong><br>Standardize predictor variables when appropriate.</li>
+<li><strong>Step 3:</strong><br>Choose a candidate regularization parameter λ.</li>
+<li><strong>Step 4:</strong><br>Fit the model using the L1 penalty.</li>
+<li><strong>Step 5:</strong><br>Use cross-validation to select λ.</li>
+<li><strong>Step 6:</strong><br>Examine the coefficients; predictors with zero coefficients are excluded from the fitted model.</li>
+</ul>
+
+<h3>Characteristics of Lasso Regression</h3>
+
+<ul>
+<li>Can reduce some coefficients exactly to zero.</li>
+<li>Performs automatic feature selection.</li>
+<li>Can produce a simpler and more interpretable model.</li>
+<li>Can be unstable when several predictors are strongly correlated; it may select one predictor and discard others.</li>
+<li>May be useful when only a smaller number of predictors are expected to be important.</li>
+</ul>
+
+<h2>Elastic Net Regression</h2>
+
+<p>Elastic Net is a regularization method that combines the L1 penalty of Lasso and the L2 penalty of Ridge Regression. It can perform feature selection while also providing coefficient shrinkage. It is especially useful when predictors are numerous and strongly correlated.</p>
+
+<h3>Elastic Net Equation</h3>
+
+<p>A common Elastic Net objective is:</p>
+
+<p>RSS + λ[αΣ|β<sub>j</sub>| + (1 − α)Σβ<sub>j</sub><sup>2</sup>]</p>
+
+<ul>
+<li><strong>λ (Lambda):</strong><br>Controls the overall strength of regularization.</li>
+<li><strong>α (Alpha):</strong><br>Controls the balance between L1 and L2 penalties.</li>
+<li><strong>α = 1:</strong><br>Corresponds to the Lasso penalty.</li>
+<li><strong>α = 0:</strong><br>Corresponds to the Ridge penalty, subject to the implementation's scaling convention.</li>
+<li><strong>0 &lt; α &lt; 1:</strong><br>Combines Lasso and Ridge penalties.</li>
+</ul>
+
+<h3>Characteristics of Elastic Net</h3>
+
+<ul>
+<li>Combines feature selection and coefficient shrinkage.</li>
+<li>Can retain groups of correlated predictors more effectively than Lasso in many settings.</li>
+<li>Provides flexibility through the α and λ parameters.</li>
+<li>Requires tuning of its regularization parameters, usually through cross-validation.</li>
+<li>Can be useful when the number of predictors is large compared with the number of observations.</li>
+</ul>
+
+<h3>Comparison of Ridge, Lasso and Elastic Net</h3>
+
+<table border="1">
+<thead>
+<tr><th>Basis</th><th>Ridge</th><th>Lasso</th><th>Elastic Net</th></tr>
+</thead>
+<tbody>
+<tr><td>Penalty</td><td>L2 penalty</td><td>L1 penalty</td><td>Combination of L1 and L2 penalties</td></tr>
+<tr><td>Coefficient Effect</td><td>Shrinks coefficients toward zero.</td><td>Can shrink coefficients exactly to zero.</td><td>Can shrink coefficients and set some to zero.</td></tr>
+<tr><td>Feature Selection</td><td>Does not usually eliminate features.</td><td>Performs feature selection.</td><td>Performs feature selection.</td></tr>
+<tr><td>Correlated Predictors</td><td>Often distributes effects across correlated predictors.</td><td>May select one predictor from a correlated group.</td><td>Can encourage grouped selection of correlated predictors.</td></tr>
+<tr><td>Useful When</td><td>Many predictors have small or moderate effects.</td><td>A smaller subset of predictors is expected to be important.</td><td>There are many correlated predictors and feature selection is useful.</td></tr>
+</tbody>
+</table>
+
+<h2>Categorical Variables in Regression</h2>
+
+<p>Categorical variables represent groups or categories rather than numerical measurements. Examples include gender categories, product type, city, department, payment method, and education level. Regression models generally require numerical input, so categorical variables are commonly converted into numerical indicator variables.</p>
+
+<h3>Types of Categorical Variables</h3>
+
+<ul>
+<li><strong>Nominal Variables:</strong><br>Categories have no natural order. Examples include colour, city, and product category.</li>
+<li><strong>Ordinal Variables:</strong><br>Categories have a meaningful order, but the distances between categories are not necessarily equal. Examples include low, medium, and high satisfaction.</li>
+<li><strong>Binary Variables:</strong><br>Variables with two categories, such as yes/no or present/absent.</li>
+</ul>
+
+<h3>Dummy Variable Encoding</h3>
+
+<p>Dummy Variable Encoding converts a category into a binary indicator variable, usually coded as 0 or 1. For a categorical variable with k categories, a regression model with an intercept commonly uses k − 1 dummy variables. One category is selected as the reference category.</p>
+
+<p>For example, suppose a dataset contains three product categories: Basic, Standard, and Premium. Basic can be selected as the reference category, and two dummy variables can be created:</p>
+
+<table border="1">
+<thead>
+<tr><th>Product Category</th><th>Standard</th><th>Premium</th></tr>
+</thead>
+<tbody>
+<tr><td>Basic</td><td>0</td><td>0</td></tr>
+<tr><td>Standard</td><td>1</td><td>0</td></tr>
+<tr><td>Premium</td><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+
+<h3>Interpretation of Dummy Variable Coefficients</h3>
+
+<p>In a regression model, the coefficient of a dummy variable represents the estimated difference between that category and the reference category, while holding the other predictors constant.</p>
+
+<p>For example, if Basic is the reference category, the Standard coefficient represents the estimated difference in the outcome between Standard and Basic products. The Premium coefficient represents the estimated difference between Premium and Basic products.</p>
+
+<h3>Dummy Variable Trap</h3>
+
+<p>The Dummy Variable Trap occurs when all k dummy variables for a categorical feature are included together with an intercept. Their values add up to one for every observation, creating perfect multicollinearity. This problem is commonly avoided by omitting one category as the reference category or by using an appropriate alternative coding scheme.</p>
+
+<h3>Encoding Ordinal Variables</h3>
+
+<p>Ordinal variables may be represented using ordered integer codes when the ordering is meaningful and the modelling assumptions are suitable. However, assigning numbers such as 1, 2, and 3 can imply equal spacing between categories. One-hot or other contrast coding may be more appropriate when equal spacing should not be assumed.</p>
+
+<h2>Logit Function and Interpretation</h2>
+
+<p>The Logit function transforms a probability between 0 and 1 into a value on the entire real number line. It is the natural logarithm of the odds. The Logit function is used in Logistic Regression to connect a linear predictor to the probability of a binary outcome.</p>
+
+<h3>Probability and Odds</h3>
+
+<p>Probability measures the chance that an event occurs. Odds compare the probability that an event occurs with the probability that it does not occur.</p>
+
+<p>Odds = p / (1 − p)</p>
+
+<ul>
+<li><strong>p:</strong><br>Probability that the event occurs.</li>
+<li><strong>1 − p:</strong><br>Probability that the event does not occur.</li>
+</ul>
+
+<h3>Logit Function</h3>
+
+<p>The Logit function is defined as:</p>
+
+<p>Logit(p) = ln[p / (1 − p)]</p>
+
+<p>The output of the Logit function can take any real value from negative infinity to positive infinity. A probability of 0.5 gives odds of 1 and a logit value of 0.</p>
+
+<h3>Interpretation of Logit Values</h3>
+
+<ul>
+<li><strong>Positive Logit:</strong><br>Indicates that the event probability is greater than 0.5.</li>
+<li><strong>Zero Logit:</strong><br>Indicates that the event probability is equal to 0.5.</li>
+<li><strong>Negative Logit:</strong><br>Indicates that the event probability is less than 0.5.</li>
+</ul>
+
+<h3>Odds Ratio</h3>
+
+<p>In Logistic Regression, a coefficient β represents a change in log-odds for a one-unit increase in the corresponding predictor, holding other predictors constant. Exponentiating the coefficient gives an odds ratio:</p>
+
+<p>Odds Ratio = e<sup>β</sup></p>
+
+<ul>
+<li><strong>Odds Ratio greater than 1:</strong><br>The odds of the event increase for a one-unit increase in the predictor.</li>
+<li><strong>Odds Ratio equal to 1:</strong><br>The odds do not change for a one-unit increase in the predictor.</li>
+<li><strong>Odds Ratio less than 1:</strong><br>The odds of the event decrease for a one-unit increase in the predictor.</li>
+</ul>
+
+<p>An odds ratio describes a change in odds, not a direct change in probability. The corresponding change in probability depends on the starting probability and the values of the other predictors.</p>
+
+<h2>Logistic Regression in Classification</h2>
+
+<p>Logistic Regression is a supervised Machine Learning algorithm mainly used for classification. It estimates the probability that an observation belongs to a particular class. Although its name includes Regression, it is commonly used to solve classification problems.</p>
+
+<h3>Logistic Regression Model</h3>
+
+<p>For a binary classification problem, Logistic Regression first calculates a linear predictor:</p>
+
+<p>z = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> + ... + β<sub>p</sub>X<sub>p</sub></p>
+
+<p>It then applies the Sigmoid function to convert the linear predictor into a probability:</p>
+
+<p>p = 1 / (1 + e<sup>−z</sup>)</p>
+
+<ul>
+<li><strong>z:</strong><br>Linear combination of the model predictors and coefficients.</li>
+<li><strong>p:</strong><br>Estimated probability of the positive class.</li>
+<li><strong>e:</strong><br>Base of the natural logarithm.</li>
+</ul>
+
+<h3>Sigmoid Function</h3>
+
+<p>The Sigmoid function maps any real-valued input to a value strictly between 0 and 1. Its S-shaped curve makes it suitable for representing estimated probabilities.</p>
+
+<p>When z is zero, the predicted probability is 0.5. As z increases, the probability approaches 1. As z decreases, the probability approaches 0.</p>
+
+<h3>Classification Threshold</h3>
+
+<p>After estimating a probability, Logistic Regression uses a decision threshold to assign a class label. A common default threshold is 0.5, although the threshold should be selected according to the application and the cost of different types of errors.</p>
+
+<ul>
+<li><strong>Predicted Probability ≥ Threshold:</strong><br>Classify the observation as the positive class.</li>
+<li><strong>Predicted Probability &lt; Threshold:</strong><br>Classify the observation as the negative class.</li>
+</ul>
+
+<p>For example, an email classification model may estimate the probability that a message is spam. If the selected threshold is 0.5 and the estimated probability is 0.82, the message is classified as spam. A different threshold may be selected when false positives or false negatives have different costs.</p>
+
+<h3>Types of Logistic Regression</h3>
+
+<ul>
+<li><strong>Binary Logistic Regression:</strong><br>Used when the target variable has two possible classes, such as yes/no or spam/not spam.</li>
+<li><strong>Multinomial Logistic Regression:</strong><br>Used when the target variable has more than two unordered classes, such as classifying a product into one of several categories.</li>
+<li><strong>Ordinal Logistic Regression:</strong><br>Used when the target variable has more than two ordered categories, such as low, medium, and high satisfaction.</li>
+</ul>
+
+<h3>Applications of Logistic Regression</h3>
+
+<ul>
+<li>Email spam detection.</li>
+<li>Customer churn prediction.</li>
+<li>Loan default risk classification.</li>
+<li>Disease risk classification.</li>
+<li>Fraud detection.</li>
+<li>Customer response prediction.</li>
+</ul>
+
+<h3>Advantages and Limitations of Logistic Regression</h3>
+
+<table border="1">
+<thead>
+<tr><th>Advantages</th><th>Limitations</th></tr>
+</thead>
+<tbody>
+<tr><td>Produces interpretable probability estimates.</td><td>May not capture complex non-linear decision boundaries without feature engineering.</td></tr>
+<tr><td>Efficient to train on many common datasets.</td><td>Can be affected by multicollinearity and influential observations.</td></tr>
+<tr><td>Supports binary and extensions for multiple classes.</td><td>Requires suitable handling of categorical variables and missing values.</td></tr>
+<tr><td>Coefficients can be interpreted using log-odds and odds ratios.</td><td>Performance depends on suitable features and model specification.</td></tr>
+</tbody>
+</table>
+
+<h2>Types of Error Measures and ROCR</h2>
+
+<p>Classification models make errors when their predicted class labels differ from the actual class labels. Error measures help evaluate the performance of a classification model. ROCR is an R package used to visualize classifier performance and analyze measures such as True Positive Rate, False Positive Rate, Precision, Recall, and ROC curves across different prediction thresholds.</p>
+
+<h3>Confusion Matrix</h3>
+
+<p>A Confusion Matrix compares actual class labels with predicted class labels. For a binary classification problem, it contains four possible outcomes:</p>
+
+<table border="1">
+<thead>
+<tr><th>Actual / Predicted</th><th>Predicted Positive</th><th>Predicted Negative</th></tr>
+</thead>
+<tbody>
+<tr><td>Actual Positive</td><td>True Positive (TP)</td><td>False Negative (FN)</td></tr>
+<tr><td>Actual Negative</td><td>False Positive (FP)</td><td>True Negative (TN)</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><strong>True Positive (TP):</strong><br>The model correctly predicts the positive class.</li>
+<li><strong>True Negative (TN):</strong><br>The model correctly predicts the negative class.</li>
+<li><strong>False Positive (FP):</strong><br>The model predicts positive, but the actual class is negative. This is also called a Type I error in a common hypothesis-testing analogy.</li>
+<li><strong>False Negative (FN):</strong><br>The model predicts negative, but the actual class is positive. This is also called a Type II error in a common hypothesis-testing analogy.</li>
+</ul>
+
+<h3>Accuracy</h3>
+
+<p>Accuracy measures the proportion of all predictions that are correct.</p>
+
+<p>Accuracy = (TP + TN) / (TP + TN + FP + FN)</p>
+
+<p>Accuracy is easy to understand, but it can be misleading when the classes are highly imbalanced. For example, a model that predicts the majority class for every observation may achieve high accuracy while failing to identify the minority class.</p>
+
+<h3>Error Rate</h3>
+
+<p>Error Rate measures the proportion of predictions that are incorrect.</p>
+
+<p>Error Rate = (FP + FN) / (TP + TN + FP + FN)</p>
+
+<p>For a fixed set of binary predictions, Error Rate is equal to 1 − Accuracy.</p>
+
+<h3>Precision</h3>
+
+<p>Precision measures the proportion of predicted positive observations that are actually positive.</p>
+
+<p>Precision = TP / (TP + FP)</p>
+
+<p>High precision means that the model produces relatively few false positives among its positive predictions. Precision is important when false positive predictions are costly.</p>
+
+<h3>Recall or Sensitivity</h3>
+
+<p>Recall, also called Sensitivity or True Positive Rate, measures the proportion of actual positive observations correctly identified by the model.</p>
+
+<p>Recall = TP / (TP + FN)</p>
+
+<p>High recall means that the model misses relatively few actual positive cases. Recall is important when false negatives are costly.</p>
+
+<h3>Specificity or True Negative Rate</h3>
+
+<p>Specificity measures the proportion of actual negative observations correctly identified by the model.</p>
+
+<p>Specificity = TN / (TN + FP)</p>
+
+<p>High specificity means that the model correctly rejects a large proportion of actual negative cases.</p>
+
+<h3>F1-Score</h3>
+
+<p>F1-Score is the harmonic mean of Precision and Recall. It provides a combined measure when both false positives and false negatives are important.</p>
+
+<p>F1-Score = 2 × (Precision × Recall) / (Precision + Recall)</p>
+
+<p>F1-Score is useful when a single measure is needed to balance Precision and Recall. It does not include True Negatives directly.</p>
+
+<h3>False Positive Rate</h3>
+
+<p>False Positive Rate measures the proportion of actual negative observations incorrectly classified as positive.</p>
+
+<p>FPR = FP / (FP + TN)</p>
+
+<p>False Positive Rate is equal to 1 − Specificity.</p>
+
+<h3>False Negative Rate</h3>
+
+<p>False Negative Rate measures the proportion of actual positive observations incorrectly classified as negative.</p>
+
+<p>FNR = FN / (FN + TP)</p>
+
+<p>False Negative Rate is equal to 1 − Recall.</p>
+
+<h3>ROC Curve</h3>
+
+<p>ROC stands for Receiver Operating Characteristic. A ROC Curve is a graphical representation of a binary classifier's performance at different decision thresholds. It plots the True Positive Rate on the vertical axis against the False Positive Rate on the horizontal axis.</p>
+
+<ul>
+<li><strong>True Positive Rate (TPR):</strong><br>Same as Recall or Sensitivity.</li>
+<li><strong>False Positive Rate (FPR):</strong><br>Proportion of actual negative cases incorrectly classified as positive.</li>
+<li><strong>Threshold:</strong><br>The probability cutoff used to convert predicted probabilities into class labels.</li>
+</ul>
+
+<p>A ROC curve helps compare classification performance across thresholds rather than evaluating the model at only one fixed threshold.</p>
+
+<h3>Area Under the ROC Curve (AUC)</h3>
+
+<p>AUC stands for Area Under the Curve. It summarizes the ROC curve into a single value. A higher AUC generally indicates better ability to rank positive observations above negative observations.</p>
+
+<ul>
+<li><strong>AUC = 1.0:</strong><br>Represents perfect ranking performance.</li>
+<li><strong>AUC = 0.5:</strong><br>Represents ranking performance equivalent to random guessing under the standard binary setting.</li>
+<li><strong>AUC below 0.5:</strong><br>May indicate ranking in the opposite direction; reversing the score direction can produce a better result.</li>
+</ul>
+
+<p>AUC measures ranking discrimination, not probability calibration. It also does not identify the best operating threshold by itself.</p>
+
+<h3>Precision-Recall Curve</h3>
+
+<p>A Precision-Recall Curve plots Precision against Recall across different classification thresholds. It is particularly useful when the positive class is rare or when performance on the positive class is the main concern.</p>
+
+<h3>ROCR Package</h3>
+
+<p>ROCR is an R package for visualizing and analyzing the performance of binary classifiers. It uses prediction scores and actual class labels to calculate performance measures across thresholds. It can generate ROC curves, Precision-Recall curves, lift charts, and other performance visualizations.</p>
+
+<ul>
+<li><strong>Prediction Scores:</strong><br>Model-generated scores or probabilities for observations.</li>
+<li><strong>Actual Labels:</strong><br>The known class labels used to evaluate the predictions.</li>
+<li><strong>Performance Measures:</strong><br>Measures such as TPR, FPR, Precision, Recall, and AUC-related visualizations.</li>
+<li><strong>Threshold Analysis:</strong><br>Evaluation of model performance as the classification threshold changes.</li>
+</ul>
+
+<h3>Choosing an Appropriate Error Measure</h3>
+
+<table border="1">
+<thead>
+<tr><th>Measure</th><th>What It Evaluates</th><th>Useful When</th></tr>
+</thead>
+<tbody>
+<tr><td>Accuracy</td><td>Overall proportion of correct predictions.</td><td>Class distribution is reasonably balanced and error costs are similar.</td></tr>
+<tr><td>Precision</td><td>Correctness of positive predictions.</td><td>False positives are costly.</td></tr>
+<tr><td>Recall</td><td>Coverage of actual positive cases.</td><td>False negatives are costly.</td></tr>
+<tr><td>Specificity</td><td>Correct identification of actual negative cases.</td><td>Correct rejection of negative cases is important.</td></tr>
+<tr><td>F1-Score</td><td>Balance between Precision and Recall.</td><td>Both false positives and false negatives matter.</td></tr>
+<tr><td>ROC-AUC</td><td>Ranking ability across classification thresholds.</td><td>Comparing binary classifiers across thresholds.</td></tr>
+<tr><td>PR-AUC</td><td>Precision-Recall performance across thresholds.</td><td>Positive class is rare or highly imbalanced.</td></tr>
+</tbody>
+</table>
+
+<h2>Regression and Classification: Key Differences</h2>
+
+<p>Regression and classification are supervised learning tasks, but they predict different types of outcomes. Regression predicts numerical values, while classification predicts class membership or class probabilities.</p>
+
+<table border="1">
+<thead>
+<tr><th>Basis</th><th>Regression</th><th>Classification</th></tr>
+</thead>
+<tbody>
+<tr><td>Output</td><td>Continuous numerical value.</td><td>Class label or class probability.</td></tr>
+<tr><td>Example</td><td>Predicting house price.</td><td>Predicting whether an email is spam.</td></tr>
+<tr><td>Common Models</td><td>Linear, Multiple Linear, Polynomial, Ridge and Lasso Regression.</td><td>Logistic Regression, Decision Tree and other classifiers.</td></tr>
+<tr><td>Evaluation</td><td>MAE, MSE, RMSE and R-squared.</td><td>Accuracy, Precision, Recall, F1-Score and ROC-AUC.</td></tr>
+</tbody>
+</table>
+
+<h2>Practical Workflow for Model Building</h2>
+
+<p>A reliable modelling process includes data preparation, model selection, training, validation, and evaluation. The following steps provide a general workflow for regression and classification tasks:</p>
+
+<ol>
+<li>Define the problem and identify the target variable.</li>
+<li>Inspect the dataset, data types, missing values, and unusual observations.</li>
+<li>Separate training, validation, and test data before model tuning.</li>
+<li>Encode categorical variables using a suitable method.</li>
+<li>Explore relationships and construct appropriate features, such as polynomial terms when justified.</li>
+<li>Fit a baseline model such as Multiple Linear Regression or Logistic Regression.</li>
+<li>Apply regularization methods such as Ridge, Lasso, or Elastic Net when appropriate.</li>
+<li>Use cross-validation to select model settings and regularization parameters.</li>
+<li>Evaluate the model using measures suitable for the prediction task.</li>
+<li>Inspect residuals for regression or the confusion matrix and threshold-based measures for classification.</li>
+<li>Evaluate the final selected model on the untouched test data.</li>
+<li>Report results, assumptions, limitations, and the intended use of the model.</li>
+</ol>
+
+<p>Feature scaling, feature selection, imputation, and other data-preparation steps should be learned from the training data only and then applied to validation and test data. This helps prevent data leakage and produces a more reliable estimate of model performance.</p>
+
+</body>
+</html>

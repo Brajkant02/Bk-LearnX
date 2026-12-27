@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NumPy</title>
+</head>
+<body>
+<h1>NumPy</h1>
+<h2>Introduction</h2>
+
+<h3>Introduction to NumPy</h3>
+<p>NumPy stands for Numerical Python. It is an open-source Python library used for numerical and scientific computing. Its main data structure is the multidimensional <strong>ndarray</strong>, which stores numerical data and supports efficient operations on complete arrays. NumPy is widely used in data analysis, scientific computing, machine learning, engineering and image processing.</p>
+<h3>Features of NumPy</h3>
+<ul>
+<li><strong>Multidimensional Arrays:</strong><br>Supports one-dimensional, two-dimensional and higher-dimensional arrays.</li>
+<li><strong>Fast Computation:</strong><br>Vectorized operations and optimized compiled code make many calculations efficient.</li>
+<li><strong>Mathematical Functions:</strong><br>Provides arithmetic, trigonometric, exponential and logarithmic functions.</li>
+<li><strong>Broadcasting:</strong><br>Allows operations between arrays of compatible shapes.</li>
+<li><strong>Array Manipulation:</strong><br>Provides functions to reshape, join, split, transpose and rearrange arrays.</li>
+<li><strong>Linear Algebra:</strong><br>The numpy.linalg module provides matrix and linear algebra functions.</li>
+<li><strong>Integration:</strong><br>Works with many Python libraries used in data science and scientific applications.</li>
+</ul>
+<h3>Installing and Importing NumPy</h3>
+<p>Install NumPy using pip. It is commonly imported with the alias np.</p>
+<pre>pip install numpy
+
+import numpy as np
+arr = np.array([10, 20, 30, 40])
+print(arr)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[10 20 30 40]</pre>
+
+<h2>Ndarray Object</h2>
+
+<h3>Meaning of ndarray</h3>
+<p>The ndarray stands for N-dimensional array. It is NumPy's main data structure and stores elements of a common data type in one or more dimensions. It can represent a vector, matrix or multidimensional numerical data.</p>
+<h3>Dimensions of ndarray</h3>
+<ul>
+<li><strong>Zero-Dimensional Array:</strong><br>Contains a single value and is also called a scalar array.</li>
+<li><strong>One-Dimensional Array:</strong><br>Contains a sequence of values along one axis, similar to a vector.</li>
+<li><strong>Two-Dimensional Array:</strong><br>Contains rows and columns and is commonly used to represent a table or matrix.</li>
+<li><strong>Multidimensional Array:</strong><br>Contains three or more dimensions and can represent complex numerical data.</li>
+</ul>
+<p>The ndim attribute returns the number of dimensions of an array.</p>
+<pre>import numpy as np
+a = np.array(25)
+b = np.array([10, 20, 30])
+c = np.array([[1, 2], [3, 4]])
+print(a.ndim, b.ndim, c.ndim)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>0 1 2</pre>
+<h3>Important Characteristics of ndarray</h3>
+<ul>
+<li><strong>Homogeneous Elements:</strong><br>A standard ndarray stores elements using a common data type.</li>
+<li><strong>Fixed Size:</strong><br>The number of elements is fixed when the array is created; size-changing operations produce a new array.</li>
+<li><strong>Indexing:</strong><br>Elements can be accessed using zero-based indexes.</li>
+<li><strong>Multiple Dimensions:</strong><br>An array can have one or more axes.</li>
+<li><strong>Vectorized Computation:</strong><br>Operations can be applied to whole arrays without explicit Python loops.</li>
+</ul>
+
+<h2>Creating ndarrays</h2>
+
+<h3>Creating an Array Using array()</h3>
+<p>The numpy.array() function creates an ndarray from a Python sequence such as a list or tuple.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30])
+b = np.array([[1, 2], [3, 4]])
+print(a)
+print(b)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[10 20 30]
+[[1 2]
+ [3 4]]</pre>
+<h3>Common Array-Creation Functions</h3>
+<table>
+<tr><th>Function</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>array()</td><td>Creates an array from sequence data.</td><td>np.array([1, 2, 3])</td></tr>
+<tr><td>zeros()</td><td>Creates an array filled with zeros.</td><td>np.zeros((2, 3))</td></tr>
+<tr><td>ones()</td><td>Creates an array filled with ones.</td><td>np.ones((2, 2))</td></tr>
+<tr><td>arange()</td><td>Creates values in a range; stop is excluded.</td><td>np.arange(1, 10, 2)</td></tr>
+<tr><td>linspace()</td><td>Creates evenly spaced values; endpoint included by default.</td><td>np.linspace(0, 10, 5)</td></tr>
+<tr><td>eye()</td><td>Creates a 2-D array with ones on a diagonal.</td><td>np.eye(3)</td></tr>
+<tr><td>full()</td><td>Creates an array filled with a given value.</td><td>np.full((2, 2), 7)</td></tr>
+<tr><td>empty()</td><td>Allocates an array without initializing its values.</td><td>np.empty(3)</td></tr>
+</table>
+<h3>Examples of Array Creation</h3>
+<pre>import numpy as np
+print(np.zeros(4))
+print(np.ones((2, 2), dtype=int))
+print(np.arange(1, 6))
+print(np.linspace(0, 1, 3))
+print(np.eye(3, dtype=int))
+print(np.full((2, 2), 7))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[0. 0. 0. 0.]
+[[1 1]
+ [1 1]]
+[1 2 3 4 5]
+[0.  0.5 1. ]
+[[1 0 0]
+ [0 1 0]
+ [0 0 1]]
+[[7 7]
+ [7 7]]</pre>
+<p>The values in an empty() array are uninitialized and unpredictable. Assign values before using them.</p>
+
+<h2>DataTypes for ndarrays</h2>
+
+<h3>Meaning of Data Type</h3>
+<p>A data type specifies the kind of value stored in an array. The dtype attribute identifies the data type. NumPy arrays normally contain elements of one common data type.</p>
+<h3>Common NumPy Data Types</h3>
+<table>
+<tr><th>Data Type</th><th>Description</th><th>Example</th></tr>
+<tr><td>int32 / int64</td><td>Signed integer values.</td><td>10, -25</td></tr>
+<tr><td>uint8 / uint32</td><td>Non-negative integer values.</td><td>0, 25, 255</td></tr>
+<tr><td>float32 / float64</td><td>Floating-point values.</td><td>3.14, 5.5</td></tr>
+<tr><td>complex64 / complex128</td><td>Complex numbers.</td><td>2+3j</td></tr>
+<tr><td>bool_</td><td>Boolean values.</td><td>True, False</td></tr>
+<tr><td>str_</td><td>String values.</td><td>NumPy</td></tr>
+<tr><td>object_</td><td>References to Python objects.</td><td>Python objects</td></tr>
+</table>
+<h3>Specifying Data Type</h3>
+<p>Use the dtype parameter while creating an array to specify its element type.</p>
+<pre>import numpy as np
+a = np.array([1, 2, 3], dtype=float)
+print(a)
+print(a.dtype)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[1. 2. 3.]
+float64</pre>
+<h3>Changing Data Type Using astype()</h3>
+<p>The astype() method returns a new array after converting values to the requested type. Converting floating-point values to integers discards the fractional part; it does not round to the nearest integer.</p>
+<pre>import numpy as np
+a = np.array([1.2, 2.8, 3.5])
+b = a.astype(int)
+print(b)
+print(b.dtype)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[1 2 3]
+int64</pre>
+
+<h2>Array Attributes of NumPy</h2>
+
+<h3>Meaning of Array Attributes</h3>
+<p>Array attributes provide information about an array's dimensions, shape, number of elements, data type and memory use.</p>
+<table>
+<tr><th>Attribute</th><th>Description</th></tr>
+<tr><td>ndim</td><td>Number of dimensions or axes.</td></tr>
+<tr><td>shape</td><td>Tuple containing the size along each dimension.</td></tr>
+<tr><td>size</td><td>Total number of elements.</td></tr>
+<tr><td>dtype</td><td>Data type of the array elements.</td></tr>
+<tr><td>itemsize</td><td>Size in bytes of one element.</td></tr>
+<tr><td>nbytes</td><td>Total bytes occupied by the array elements.</td></tr>
+</table>
+<h3>Examples of Array Attributes</h3>
+<pre>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int32)
+print(a.ndim)
+print(a.shape)
+print(a.size)
+print(a.dtype)
+print(a.itemsize)
+print(a.nbytes)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>2
+(2, 3)
+6
+int32
+4
+24</pre>
+
+<h2>Indexing and Slicing</h2>
+
+<h3>Array Indexing</h3>
+<p>Indexing accesses an individual element by its position. NumPy uses zero-based indexing: the first element has index 0. Negative indexes count from the end.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40, 50])
+print(a[0])
+print(a[2])
+print(a[-1])</pre>
+<p><strong>Output:</strong><br></p>
+<pre>10
+30
+50</pre>
+<h3>Indexing in Two-Dimensional Arrays</h3>
+<p>For a two-dimensional array, specify row and column indexes as array[row, column].</p>
+<pre>import numpy as np
+a = np.array([[10, 20, 30], [40, 50, 60]])
+print(a[0, 1])
+print(a[1, 2])</pre>
+<p><strong>Output:</strong><br></p>
+<pre>20
+60</pre>
+<h3>Array Slicing</h3>
+<p>Slicing selects a portion of an array. Its general form is array[start:stop:step]. The start is included and the stop is excluded.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40, 50, 60])
+print(a[1:4])
+print(a[:3])
+print(a[::2])
+print(a[::-1])</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[20 30 40]
+[10 20 30]
+[10 30 50]
+[60 50 40 30 20 10]</pre>
+<h3>Slicing in Two-Dimensional Arrays</h3>
+<p>Rows and columns can be sliced separately. A colon selects all elements along that axis.</p>
+<pre>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+print(a[0:2, 1:3])
+print(a[:, 0])
+print(a[1, :])</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[[2 3]
+ [5 6]]
+[1 4 7]
+[4 5 6]</pre>
+<h3>Boolean Indexing</h3>
+<p>Boolean indexing selects elements that satisfy a condition. The condition creates a Boolean array, and positions containing True are selected.</p>
+<pre>import numpy as np
+a = np.array([10, 15, 20, 25, 30])
+print(a[a > 20])</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[25 30]</pre>
+
+<h2>Iterating over Array</h2>
+
+<h3>Meaning of Array Iteration</h3>
+<p>Iteration means visiting array elements one by one using a loop. The returned items depend on the number of dimensions.</p>
+<h3>Iterating over a One-Dimensional Array</h3>
+<pre>import numpy as np
+a = np.array([10, 20, 30])
+for x in a:
+    print(x)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>10
+20
+30</pre>
+<h3>Iterating over a Two-Dimensional Array</h3>
+<p>A direct for loop over a 2-D array returns one row during each iteration.</p>
+<pre>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+for row in a:
+    print(row)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[1 2 3]
+[4 5 6]</pre>
+<h3>Iterating Using nditer()</h3>
+<p>numpy.nditer() visits every element of a multidimensional array without requiring nested loops.</p>
+<pre>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+for x in np.nditer(a):
+    print(x)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>1
+2
+3
+4
+5
+6</pre>
+<h3>Iterating Using ndenumerate()</h3>
+<p>numpy.ndenumerate() returns each element together with its index. It is useful when both position and value are required.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30])
+for index, value in np.ndenumerate(a):
+    print(index, value)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>(0,) 10
+(1,) 20
+(2,) 30</pre>
+
+<h2>Array Manipulation</h2>
+
+<h3>Meaning of Array Manipulation</h3>
+<p>Array manipulation means changing the shape, structure or arrangement of array elements. NumPy provides functions to reshape, flatten, transpose, join, split, insert, delete and append data.</p>
+<h3>Reshaping an Array</h3>
+<p>reshape() changes the shape without changing the data. The total number of elements must remain the same.</p>
+<pre>import numpy as np
+a = np.array([1, 2, 3, 4, 5, 6])
+print(a.reshape(2, 3))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[[1 2 3]
+ [4 5 6]]</pre>
+<h3>Flattening an Array</h3>
+<p>flatten() returns a one-dimensional copy. Changes to the returned copy do not affect the original array.</p>
+<pre>import numpy as np
+a = np.array([[1, 2], [3, 4]])
+print(a.flatten())</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[1 2 3 4]</pre>
+<h3>Raveling an Array</h3>
+<p>ravel() returns a flattened one-dimensional array. It returns a view when possible; otherwise, it returns a copy.</p>
+<pre>import numpy as np
+a = np.array([[1, 2], [3, 4]])
+print(np.ravel(a))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[1 2 3 4]</pre>
+<h3>Transposing an Array</h3>
+<p>transpose() rearranges axes. For a 2-D array, rows become columns and columns become rows. The T attribute is a convenient transpose operation.</p>
+<pre>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.T)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[[1 4]
+ [2 5]
+ [3 6]]</pre>
+<h3>Joining Arrays</h3>
+<p>concatenate(), hstack() and vstack() combine arrays along different directions. Shapes must be compatible along the other dimensions.</p>
+<pre>import numpy as np
+a = np.array([1, 2])
+b = np.array([3, 4])
+print(np.concatenate((a, b)))
+print(np.vstack((a, b)))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[1 2 3 4]
+[[1 2]
+ [3 4]]</pre>
+<h3>Splitting Arrays</h3>
+<p>split() divides an array into multiple sub-arrays. Equal splitting requires the array length to be divisible by the requested number of sections.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40, 50, 60])
+print(np.split(a, 3))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[array([10, 20]), array([30, 40]), array([50, 60])]</pre>
+<h3>Inserting and Deleting Elements</h3>
+<p>insert() and delete() return new arrays with elements inserted or removed at specified positions. They do not modify the original array.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40])
+print(np.insert(a, 2, 25))
+print(np.delete(a, 1))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[10 20 25 30 40]
+[10 30 40]</pre>
+<h3>Appending Elements</h3>
+<p>append() returns a new array with values added at the end. If axis is omitted, input arrays are flattened before appending.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30])
+print(np.append(a, [40, 50]))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[10 20 30 40 50]</pre>
+
+<h2>Mathematical Functions</h2>
+
+<h3>Meaning of Mathematical Functions</h3>
+<p>NumPy provides vectorized mathematical functions that operate on individual values or complete arrays. They include trigonometric, exponential, logarithmic, rounding, absolute-value and square-root functions.</p>
+<h3>Trigonometric Functions</h3>
+<p>sin(), cos() and tan() calculate sine, cosine and tangent. Their input values are in radians.</p>
+<pre>import numpy as np
+a = np.array([0, np.pi / 2, np.pi])
+print(np.sin(a))
+print(np.cos(a))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[0.0000000e+00 1.0000000e+00 1.2246468e-16]
+[ 1.000000e+00  6.123234e-17 -1.000000e+00]</pre>
+<h3>Exponential and Logarithmic Functions</h3>
+<p>exp() calculates e raised to each element. log() calculates the natural logarithm, while log10() calculates the base-10 logarithm.</p>
+<pre>import numpy as np
+a = np.array([1, 2, 3])
+print(np.exp(a))
+print(np.log(a))
+print(np.log10(a))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[ 2.71828183  7.3890561  20.08553692]
+[0.         0.69314718 1.09861229]
+[0.         0.30103    0.47712125]</pre>
+<h3>Rounding Functions</h3>
+<p>round() rounds values to a specified number of decimal places. floor() returns the greatest integer less than or equal to a value; ceil() returns the smallest integer greater than or equal to a value.</p>
+<pre>import numpy as np
+a = np.array([1.2, 2.7, 3.5])
+print(np.round(a))
+print(np.floor(a))
+print(np.ceil(a))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[1. 3. 4.]
+[1. 2. 3.]
+[2. 3. 4.]</pre>
+<h3>Absolute and Square Root Functions</h3>
+<p>abs() or absolute() returns the non-negative magnitude. sqrt() calculates the square root of each element.</p>
+<pre>import numpy as np
+print(np.abs(np.array([-4, -9, 16])))
+print(np.sqrt(np.array([4, 9, 16])))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[ 4  9 16]
+[2. 3. 4.]</pre>
+
+<h2>Arithmetic Operations</h2>
+
+<h3>Meaning of Arithmetic Operations</h3>
+<p>NumPy performs arithmetic operations directly on arrays. For compatible shapes, operations are applied element by element. The * operator is element-wise multiplication, while @ is used for matrix multiplication.</p>
+<h3>Addition</h3>
+<pre>import numpy as np
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+print(a + b)
+print(np.add(a, b))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[11 22 33]
+[11 22 33]</pre>
+<h3>Subtraction</h3>
+<pre>import numpy as np
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+print(a - b)
+print(np.subtract(a, b))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[ 9 18 27]
+[ 9 18 27]</pre>
+<h3>Multiplication</h3>
+<p>The * operator and multiply() perform element-wise multiplication of corresponding elements.</p>
+<pre>import numpy as np
+a = np.array([2, 3, 4])
+b = np.array([5, 6, 7])
+print(a * b)
+print(np.multiply(a, b))</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[10 18 28]
+[10 18 28]</pre>
+<h3>Division</h3>
+<p>The / operator and divide() perform element-wise division. Division by zero in floating-point arrays can produce infinity or NaN and a warning.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30])
+b = np.array([2, 4, 5])
+print(a / b)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[5. 5. 6.]</pre>
+<h3>Power and Modulus</h3>
+<p>The ** operator raises elements to a power. The % operator returns the remainder after division.</p>
+<pre>import numpy as np
+a = np.array([2, 3, 4])
+b = np.array([2, 2, 3])
+print(a ** b)
+print(a % b)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[ 4  9 64]
+[0 1 1]</pre>
+<h3>Broadcasting</h3>
+<p>Broadcasting allows operations between arrays of compatible shapes, including an array and a scalar. Comparing dimensions from the right, dimensions are compatible when they are equal or one of them is 1. Missing leading dimensions are treated as 1.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30])
+print(a + 5)</pre>
+<p><strong>Output:</strong><br></p>
+<pre>[15 25 35]</pre>
+
+<h2>Statistical Functions</h2>
+
+<h3>Meaning of Statistical Functions</h3>
+<p>Statistical functions summarize and analyze numerical data. NumPy provides functions for calculating sum, mean, median, minimum, maximum, standard deviation, variance and percentiles.</p>
+<h3>Sum Function</h3>
+<p>sum() calculates the total of array elements. The axis parameter can calculate totals along a selected dimension.</p>
+<pre>import numpy as np
+print(np.sum([10, 20, 30, 40]))</pre>
+<p><strong>Output:</strong><br></p><pre>100</pre>
+<h3>Mean Function</h3>
+<p>mean() calculates the arithmetic average by dividing the sum of values by the number of values.</p>
+<pre>import numpy as np
+print(np.mean([10, 20, 30, 40]))</pre>
+<p><strong>Output:</strong><br></p><pre>25.0</pre>
+<h3>Median Function</h3>
+<p>median() returns the middle value after sorting. For an even number of values, it returns the average of the two middle values.</p>
+<pre>import numpy as np
+print(np.median([10, 30, 20, 40, 50]))</pre>
+<p><strong>Output:</strong><br></p><pre>30.0</pre>
+<h3>Minimum and Maximum Functions</h3>
+<p>min() returns the smallest value and max() returns the largest value.</p>
+<pre>import numpy as np
+a = np.array([15, 5, 25, 10, 20])
+print(np.min(a))
+print(np.max(a))</pre>
+<p><strong>Output:</strong><br></p><pre>5
+25</pre>
+<h3>Standard Deviation Function</h3>
+<p>std() measures how far values are spread around the mean. By default, NumPy calculates population standard deviation using ddof=0.</p>
+<pre>import numpy as np
+print(np.std([10, 20, 30, 40, 50]))</pre>
+<p><strong>Output:</strong><br></p><pre>14.142135623730951</pre>
+<h3>Variance Function</h3>
+<p>var() calculates variance. With the default ddof=0, it is the mean of squared deviations from the mean.</p>
+<pre>import numpy as np
+print(np.var([10, 20, 30, 40, 50]))</pre>
+<p><strong>Output:</strong><br></p><pre>200.0</pre>
+<h3>Percentile Function</h3>
+<p>percentile() calculates the value below which a specified percentage of observations falls.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40, 50])
+print(np.percentile(a, 50))
+print(np.percentile(a, 25))</pre>
+<p><strong>Output:</strong><br></p><pre>30.0
+20.0</pre>
+
+<h2>Sort Search and Counting Functions</h2>
+
+<h3>Sorting an Array</h3>
+<p>sort() returns a sorted copy of an array. The default order for numerical values is ascending.</p>
+<pre>import numpy as np
+a = np.array([40, 10, 30, 20])
+print(np.sort(a))</pre>
+<p><strong>Output:</strong><br></p><pre>[10 20 30 40]</pre>
+<h3>Sorting in Descending Order</h3>
+<p>A numerical array can be sorted in ascending order and then reversed using [::-1].</p>
+<pre>import numpy as np
+a = np.array([40, 10, 30, 20])
+print(np.sort(a)[::-1])</pre>
+<p><strong>Output:</strong><br></p><pre>[40 30 20 10]</pre>
+<h3>argsort() Function</h3>
+<p>argsort() returns the indexes that would arrange the array in sorted order, rather than returning the sorted values.</p>
+<pre>import numpy as np
+a = np.array([40, 10, 30, 20])
+print(np.argsort(a))</pre>
+<p><strong>Output:</strong><br></p><pre>[1 3 2 0]</pre>
+<h3>Searching Using where()</h3>
+<p>where() returns the indexes at which a condition is True. It can also choose values from two alternatives based on a condition.</p>
+<pre>import numpy as np
+a = np.array([10, 25, 30, 15, 40])
+print(np.where(a > 20))</pre>
+<p><strong>Output:</strong><br></p><pre>(array([1, 2, 4]),)</pre>
+<h3>Searching Using searchsorted()</h3>
+<p>searchsorted() finds the insertion position for a value in a sorted array so that the order is maintained. By default, it returns the left insertion position.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40])
+print(np.searchsorted(a, 25))</pre>
+<p><strong>Output:</strong><br></p><pre>2</pre>
+<h3>Counting Non-Zero Elements</h3>
+<p>count_nonzero() counts elements that are not equal to zero. It can also count along a selected axis.</p>
+<pre>import numpy as np
+a = np.array([0, 10, 0, 20, 30])
+print(np.count_nonzero(a))</pre>
+<p><strong>Output:</strong><br></p><pre>3</pre>
+<h3>Unique Values</h3>
+<p>unique() returns unique elements in sorted order by default. Optional arguments can return counts and indexes.</p>
+<pre>import numpy as np
+a = np.array([10, 20, 10, 30, 20, 40])
+print(np.unique(a))</pre>
+<p><strong>Output:</strong><br></p><pre>[10 20 30 40]</pre>
+
+<h2>Matrix Library</h2>
+
+<h3>Introduction to Matrix Library</h3>
+<p>NumPy provides the numpy.matlib submodule, commonly called the matrix library. It contains functions for creating matrix objects. A matrix object is a specialized two-dimensional array type.</p>
+<p>In modern NumPy programming, regular ndarray objects are generally recommended. The matrix class has special operator behaviour and is not recommended for most new code, but matlib functions remain available for compatibility and matrix-oriented tasks.</p>
+<h3>Importing the Matrix Library</h3>
+<pre>import numpy as np
+import numpy.matlib as mat</pre>
+<h3>Creating a Matrix Using matrix()</h3>
+<p>matlib.matrix() creates a matrix object from array-like data. A matrix object is always two-dimensional.</p>
+<pre>import numpy.matlib as mat
+a = mat.matrix([[1, 2], [3, 4]])
+print(a)</pre>
+<p><strong>Output:</strong><br></p><pre>[[1 2]
+ [3 4]]</pre>
+<h3>Creating a Matrix Using zeros() and ones()</h3>
+<p>matlib.zeros() creates a matrix filled with zeros, while matlib.ones() creates a matrix filled with ones.</p>
+<pre>import numpy.matlib as mat
+print(mat.zeros((2, 2), dtype=int))
+print(mat.ones((2, 2), dtype=int))</pre>
+<p><strong>Output:</strong><br></p><pre>[[0 0]
+ [0 0]]
+[[1 1]
+ [1 1]]</pre>
+<h3>Creating an Identity Matrix</h3>
+<p>matlib.eye() creates a matrix with ones on the main diagonal and zeros elsewhere.</p>
+<pre>import numpy.matlib as mat
+print(mat.eye(3, dtype=int))</pre>
+<p><strong>Output:</strong><br></p><pre>[[1 0 0]
+ [0 1 0]
+ [0 0 1]]</pre>
+<h3>Creating a Random Matrix</h3>
+<p>matlib.rand() creates a matrix of random values from a uniform distribution over [0, 1). Values differ between executions unless a random seed is fixed.</p>
+<pre>import numpy.matlib as mat
+a = mat.rand(2, 2)
+print(a)</pre>
+<p><strong>Output:</strong><br></p><pre>[[random value random value]
+ [random value random value]]</pre>
+
+<h2>numpy.linalg Module</h2>
+
+<h3>Introduction to numpy.linalg</h3>
+<p>The numpy.linalg module provides linear algebra functions for NumPy arrays. Linear algebra is used in scientific computing, engineering, statistics, machine learning and data analysis. The module includes determinant, inverse, rank, eigenvalue, equation-solving and norm functions.</p>
+<h3>det() Function</h3>
+<p>numpy.linalg.det() calculates the determinant of a square matrix. A non-zero determinant indicates that the matrix is invertible.</p>
+<pre>import numpy as np
+a = np.array([[1, 2], [3, 4]])
+print(np.linalg.det(a))</pre>
+<p><strong>Output:</strong><br></p><pre>-2.0000000000000004</pre>
+<h3>inv() Function</h3>
+<p>numpy.linalg.inv() calculates the inverse of a non-singular square matrix. A matrix with determinant zero has no inverse.</p>
+<pre>import numpy as np
+a = np.array([[1, 2], [3, 4]])
+print(np.linalg.inv(a))</pre>
+<p><strong>Output:</strong><br></p><pre>[[-2.   1. ]
+ [ 1.5 -0.5]]</pre>
+<h3>matrix_rank() Function</h3>
+<p>matrix_rank() calculates the rank of a matrix, which is the number of linearly independent rows or columns.</p>
+<pre>import numpy as np
+a = np.array([[1, 2], [2, 4]])
+print(np.linalg.matrix_rank(a))</pre>
+<p><strong>Output:</strong><br></p><pre>1</pre>
+<h3>eig() Function</h3>
+<p>eig() calculates the eigenvalues and right eigenvectors of a square matrix. It returns an array of eigenvalues and a matrix whose columns are the corresponding eigenvectors.</p>
+<pre>import numpy as np
+a = np.array([[2, 0], [0, 3]])
+values, vectors = np.linalg.eig(a)
+print(values)
+print(vectors)</pre>
+<p><strong>Output:</strong><br></p><pre>[2. 3.]
+[[1. 0.]
+ [0. 1.]]</pre>
+<h3>solve() Function</h3>
+<p>solve() solves a system of linear equations Ax = b, where A is a square coefficient matrix and b contains known values. It returns the solution when a unique solution exists.</p>
+<pre>import numpy as np
+a = np.array([[2, 1], [1, 1]])
+b = np.array([5, 3])
+print(np.linalg.solve(a, b))</pre>
+<p><strong>Output:</strong><br></p><pre>[2. 1.]</pre>
+<h3>norm() Function</h3>
+<p>norm() calculates the norm of a vector or matrix. For a one-dimensional array, the default is the Euclidean or L2 norm.</p>
+<pre>import numpy as np
+a = np.array([3, 4])
+print(np.linalg.norm(a))</pre>
+<p><strong>Output:</strong><br></p><pre>5.0</pre>
+<h3>Transpose and Matrix Multiplication</h3>
+<p>The T attribute or transpose() method transposes an array. Matrix multiplication uses the @ operator or numpy.matmul(). It is different from element-wise multiplication using *.</p>
+<pre>import numpy as np
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+print(a.T)
+print(a @ b)</pre>
+<p><strong>Output:</strong><br></p><pre>[[1 3]
+ [2 4]]
+[[19 22]
+ [43 50]]</pre>
+<h3>Importance of numpy.linalg</h3>
+<ul>
+<li><strong>Scientific Computing:</strong><br>Supports mathematical operations used in science and engineering.</li>
+<li><strong>Data Analysis:</strong><br>Provides matrix calculations used in statistical and analytical methods.</li>
+<li><strong>Machine Learning:</strong><br>Linear algebra operations are used in many machine learning algorithms.</li>
+<li><strong>Solving Equations:</strong><br>Provides functions for solving systems of linear equations.</li>
+<li><strong>Matrix Analysis:</strong><br>Calculates determinants, inverses, ranks, eigenvalues and norms.</li>
+</ul>
+
+</body>
+</html>
