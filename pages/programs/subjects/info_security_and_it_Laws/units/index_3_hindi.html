@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptography and Public Key Infrastructure - Hindi</title>
+</head>
+<body>
+<h1>Cryptography and Public Key Infrastructure</h1>
+
+<h2>Introduction to Cryptography</h2>
+<p>Cryptography information को सुरक्षित रखने की science और technique है। इसमें readable data को unreadable form में बदला जाता है, ताकि केवल authorized users ही उसे समझ सकें। यह data के storage और communication के दौरान confidentiality, integrity, authenticity और security बनाए रखने में मदद करती है।</p>
+<p>Original readable message को plaintext कहा जाता है। Encryption में algorithm और key की सहायता से plaintext को ciphertext में बदला जाता है। Decryption में required key का उपयोग करके ciphertext को वापस plaintext में बदला जाता है।</p>
+<h3>Basic Terms Used in Cryptography</h3>
+<ul>
+<li><strong>Plaintext:</strong><br>वह original readable message या information जिसे सुरक्षित रखना आवश्यक है।</li>
+<li><strong>Ciphertext:</strong><br>Original message का unreadable या encrypted form।</li>
+<li><strong>Encryption:</strong><br>Algorithm और key का उपयोग करके plaintext को ciphertext में बदलने की process।</li>
+<li><strong>Decryption:</strong><br>Ciphertext को वापस plaintext में बदलने की process।</li>
+<li><strong>Key:</strong><br>वह value जिसका उपयोग cryptographic algorithm में encryption या decryption को control करने के लिए किया जाता है।</li>
+<li><strong>Cipher:</strong><br>Encryption और decryption करने के लिए उपयोग की जाने वाली method या algorithm।</li>
+</ul>
+<h3>Objectives of Cryptography</h3>
+<ul>
+<li><strong>Confidentiality:</strong><br>यह सुनिश्चित करता है कि information केवल authorized users को ही उपलब्ध हो।</li>
+<li><strong>Integrity:</strong><br>यह सुनिश्चित करता है कि information में बिना authorization के बदलाव न किया जाए।</li>
+<li><strong>Authentication:</strong><br>यह user, device या communication करने वाले पक्ष की identity verify करने में मदद करता है।</li>
+<li><strong>Non-repudiation:</strong><br>यह evidence प्रदान करता है कि कोई विशेष action या message किसी specific party से संबंधित था।</li>
+</ul>
+<h3>Cryptography</h3>
+<p>Cryptography mathematical techniques और algorithms का उपयोग करके information को सुरक्षित रखने का study और practice है। यह data को ऐसे form में बदलती है जिसे unauthorized लोग समझ नहीं सकते।</p>
+<h3>Cryptanalysis</h3>
+<p>Cryptanalysis cryptographic systems का analysis करने और उन्हें break करने का study है, ताकि key का authorized access न होने पर भी original message या secret key प्राप्त करने के तरीकों का पता लगाया जा सके। इसका उपयोग cryptographic systems की weaknesses पहचानने और उनकी security का evaluation करने के लिए भी किया जाता है।</p>
+<h3>Cryptology</h3>
+<p>Cryptology एक व्यापक field है, जिसमें Cryptography और Cryptanalysis दोनों शामिल हैं। Cryptography information को सुरक्षित रखने की methods design करने पर focus करती है, जबकि Cryptanalysis उन methods का analysis करके उनकी weaknesses खोजने पर focus करती है।</p>
+<h3>Difference Between Cryptography, Cryptanalysis and Cryptology</h3>
+<table border="1">
+<tr><th>आधार</th><th>Cryptography</th><th>Cryptanalysis</th><th>Cryptology</th></tr>
+<tr><td>अर्थ</td><td>Cryptographic techniques का उपयोग करके information को सुरक्षित रखने का study।</td><td>Cryptographic techniques का analysis करने और उन्हें break करने का study।</td><td>Cryptography और Cryptanalysis का समग्र study।</td></tr>
+<tr><td>मुख्य उद्देश्य</td><td>Information को unauthorized access से सुरक्षित रखना।</td><td>Secret key के बिना weaknesses खोजना या information recover करने के तरीके ढूँढ़ना।</td><td>Cryptographic systems के निर्माण और analysis दोनों को समझना।</td></tr>
+<tr><td>मुख्य focus</td><td>Encryption methods और security protocols को design करना।</td><td>Ciphertext, algorithms और keys का analysis करना।</td><td>Coded information की protection और analysis दोनों।</td></tr>
+</table>
+
+<h2>Substitution and Transposition Techniques</h2>
+<p>Classical encryption techniques को सामान्यतः Substitution और Transposition techniques में बाँटा जाता है। Substitution में characters को दूसरे characters से replace किया जाता है, जबकि Transposition में original characters की positions को rearrange किया जाता है।</p>
+<h3>Substitution Techniques</h3>
+<p>Substitution cipher में plaintext के प्रत्येक letter या letters के group को किसी fixed rule या key के अनुसार दूसरे letter या group से replace किया जाता है।</p>
+<h3>Caesar Cipher</h3>
+<p>Caesar cipher एक simple substitution cipher है, जिसमें प्रत्येक letter को alphabet में निश्चित positions तक आगे shift किया जाता है। यदि shift value 3 है, तो A की जगह D, B की जगह E और C की जगह F आता है। Alphabet के अंत में पहुँचने पर क्रम फिर शुरुआत से जारी होता है।</p>
+<ul>
+<li><strong>Plaintext:</strong><br>HELLO</li>
+<li><strong>Shift value:</strong><br>3</li>
+<li><strong>Ciphertext:</strong><br>KHOOR</li>
+</ul>
+<p><strong>Encryption:</strong><br>E(x) = (x + k) mod 26</p>
+<p><strong>Decryption:</strong><br>D(x) = (x - k) mod 26</p>
+<p>यहाँ x letter की numerical position को और k shift key को दर्शाता है।</p>
+<h3>Monoalphabetic Substitution Cipher</h3>
+<p>Monoalphabetic substitution cipher में पूरी encryption process के दौरान एक fixed substitution alphabet का उपयोग किया जाता है। प्रत्येक plaintext letter को हमेशा उसी ciphertext letter से replace किया जाता है। इसका key space Caesar cipher से बड़ा होता है, लेकिन इसमें letters की frequency का pattern बना रहता है, इसलिए frequency analysis द्वारा इस पर attack किया जा सकता है।</p>
+<h3>Polyalphabetic Substitution Cipher</h3>
+<p>Polyalphabetic substitution cipher में एक से अधिक substitution alphabets का उपयोग किया जाता है। Character की position और key के अनुसार substitution बदल सकता है। Vigenere cipher इसका एक प्रसिद्ध example है। इसमें keyword के आधार पर alphabet shifts की sequence निर्धारित होती है। यदि key छोटी हो या repeat होती हो, तो traditional polyalphabetic ciphers पर भी attack किया जा सकता है। इसलिए ये modern security के लिए suitable नहीं हैं।</p>
+<h3>Transposition Techniques</h3>
+<p>Transposition cipher में message के characters की positions बदलकर उसे encrypt किया जाता है। इसमें original characters वही रहते हैं, लेकिन उनका order rearrange हो जाता है।</p>
+<h3>Rail Fence Technique</h3>
+<p>Rail Fence technique एक transposition cipher है। इसमें plaintext characters को rails कहलाने वाली निश्चित rows में zigzag pattern के अनुसार diagonally लिखा जाता है। इसके बाद ciphertext प्राप्त करने के लिए rows को एक-एक करके पढ़ा जाता है।</p>
+<ul>
+<li><strong>Encryption process:</strong><br>Rails की संख्या चुनें, message को zigzag pattern में लिखें और प्रत्येक rail को left से right पढ़ें।</li>
+<li><strong>Decryption process:</strong><br>Zigzag pattern को दोबारा बनाएँ, ciphertext characters को उनकी positions पर रखें और characters को original zigzag order में पढ़ें।</li>
+<li><strong>Limitation:</strong><br>इसमें security कमजोर होती है, क्योंकि rails की अलग-अलग arrangements को test किया जा सकता है।</li>
+</ul>
+<h3>Simple Columnar Transposition</h3>
+<p>Simple columnar transposition cipher में plaintext को rectangular table में row by row लिखा जाता है। Ciphertext प्राप्त करने के लिए columns को key या selected column sequence द्वारा निर्धारित order में पढ़ा जाता है।</p>
+<ul>
+<li><strong>Encryption process:</strong><br>Columns की संख्या या columnar key चुनें, plaintext को row by row लिखें और selected order के अनुसार columns को पढ़ें।</li>
+<li><strong>Decryption process:</strong><br>Column order निर्धारित करें, ciphertext characters को सही columns में रखें और table को row by row पढ़ें।</li>
+<li><strong>Limitation:</strong><br>Characters में बदलाव नहीं होता, इसलिए statistical analysis और message की length से संबंधित information attacker की मदद कर सकती है।</li>
+</ul>
+<h3>Difference Between Substitution and Transposition Techniques</h3>
+<table border="1">
+<tr><th>आधार</th><th>Substitution</th><th>Transposition</th></tr>
+<tr><td>कार्य</td><td>Replaces plaintext characters.</td><td>Rearranges character positions.</td></tr>
+<tr><td>Character की पहचान</td><td>Character identities are changed.</td><td>Original characters are retained.</td></tr>
+<tr><td>क्रम</td><td>Generally retained.</td><td>Changed.</td></tr>
+<tr><td>Examples</td><td>Caesar and monoalphabetic ciphers.</td><td>Rail Fence and simple columnar ciphers.</td></tr>
+</table>
+<h3>Steganography</h3>
+<p>Steganography वह technique है जिसमें secret information को किसी सामान्य दिखाई देने वाली file, message, image, audio, video या अन्य medium के अंदर छिपाया जाता है, ताकि hidden information के अस्तित्व का आसानी से पता न चले। उदाहरण के लिए, किसी image के pixel data के अंदर secret message छिपाया जा सकता है।</p>
+<ul>
+<li><strong>Cover object:</strong><br>वह original file या medium जिसका उपयोग secret information छिपाने के लिए किया जाता है।</li>
+<li><strong>Secret message:</strong><br>वह information जिसे छिपाना होता है।</li>
+<li><strong>Stego object:</strong><br>वह final file या medium जिसमें hidden message मौजूद होता है।</li>
+<li><strong>Steganography key:</strong><br>एक optional key जिसका उपयोग information को छिपाने या extract करने के तरीके को control करने के लिए किया जाता है।</li>
+</ul>
+<h3>Common Types of Steganography</h3>
+<ul>
+<li><strong>Image steganography:</strong><br>Digital images के अंदर information छिपाता है। इसके लिए अक्सर pixel values में छोटे बदलाव किए जाते हैं।</li>
+<li><strong>Audio steganography:</strong><br>Audio signals या sound files के अंदर information छिपाता है।</li>
+<li><strong>Video steganography:</strong><br>Video frames या video file के अन्य parts में information छिपाता है।</li>
+<li><strong>Text steganography:</strong><br>Selected text patterns, spacing या character arrangements के माध्यम से information छिपाता है।</li>
+<li><strong>Network steganography:</strong><br>Network protocols या communication traffic के अंदर information छिपाता है।</li>
+</ul>
+<p>Cryptography information के meaning को छिपाती है, जबकि Steganography information के अस्तित्व को छिपाने का प्रयास करती है। दोनों का एक साथ भी उपयोग किया जा सकता है: पहले message को encrypt किया जा सकता है और फिर उसे किसी दूसरी file के अंदर छिपाया जा सकता है।</p>
+
+<h2>Hashing</h2>
+<h3>Concept of Hashing</h3>
+<p>Hashing किसी भी length के input data को fixed-length value में convert करती है, जिसे hash value, hash code या message digest कहा जाता है। इसमें hash function नामक mathematical algorithm का उपयोग होता है। Hashing का उपयोग data integrity check करने, password verifiers store करने और digital signatures को support करने के लिए किया जाता है।</p>
+<h3>Characteristics of a Cryptographic Hash Function</h3>
+<ul>
+<li><strong>Deterministic:</strong><br>एक ही algorithm का उपयोग करने पर समान input हमेशा समान hash value generate करता है।</li>
+<li><strong>Fixed-length output:</strong><br>Input की length बदलने पर भी output का size fixed रहता है।</li>
+<li><strong>Preimage resistance:</strong><br>किसी hash value के दिए होने पर ऐसा input खोजना computationally कठिन होना चाहिए जो वही hash value generate करे।</li>
+<li><strong>Second-preimage resistance:</strong><br>एक input दिए होने पर ऐसा दूसरा input खोजना कठिन होना चाहिए जिसकी hash value समान हो।</li>
+<li><strong>Collision resistance:</strong><br>ऐसे कोई भी दो अलग-अलग inputs खोजना कठिन होना चाहिए जिनकी hash value समान हो।</li>
+<li><strong>Avalanche effect:</strong><br>Input में छोटा-सा बदलाव करने पर hash value में बड़ा बदलाव आना चाहिए।</li>
+</ul>
+<h3>Working of Hashing</h3>
+<ol>
+<li>Sender या system उस data को select करता है जिसका hash बनाना है।</li>
+<li>Data को hash function में दिया जाता है।</li>
+<li>Hash function input को process करके fixed-length digest generate करता है।</li>
+<li>बाद में integrity verification के लिए digest को store या transmit किया जाता है।</li>
+<li>Receiver प्राप्त data का hash calculate करता है और उसकी तुलना trusted digest से करता है। यदि दोनों values match करती हैं, तो यह evidence मिलता है कि data में बदलाव नहीं हुआ है। इसके लिए secure algorithm और trusted digest source आवश्यक हैं।</li>
+</ol>
+<h3>Applications of Hashing</h3>
+<ul>
+<li><strong>Data integrity:</strong><br>Files और messages में accidental या unauthorized changes का पता लगाने में मदद करता है।</li>
+<li><strong>Password storage:</strong><br>Plaintext passwords के बजाय password verifiers store करने के लिए salts के साथ dedicated password-hashing algorithms का उपयोग किया जाता है।</li>
+<li><strong>Digital signatures:</strong><br>Digital-signature operation से पहले सामान्यतः hash digest calculate किया जाता है।</li>
+<li><strong>File verification:</strong><br>Hash values यह जाँचने में मदद करती हैं कि downloaded file trusted reference से match करती है या नहीं।</li>
+<li><strong>Message authentication:</strong><br>HMAC message integrity और authentication प्रदान करने के लिए secret key तथा hash function का उपयोग करता है।</li>
+</ul>
+<h3>Common Hash Algorithms</h3>
+<ul>
+<li><strong>MD5:</strong><br>यह 128-bit digest generate करता है। Collision-resistant security के लिए इसे cryptographically broken माना जाता है।</li>
+<li><strong>SHA-1:</strong><br>यह 160-bit digest generate करता है। Collision attacks के विरुद्ध इसे अब secure नहीं माना जाता।</li>
+<li><strong>SHA-256:</strong><br>यह SHA-2 family का algorithm है, जो 256-bit digest generate करता है और modern security applications में व्यापक रूप से उपयोग होता है।</li>
+<li><strong>SHA-3:</strong><br>यह hash functions की एक family है, जिसकी internal construction SHA-2 से अलग है।</li>
+</ul>
+<h3>Hashing and Encryption</h3>
+<table border="1">
+<tr><th>आधार</th><th>Hashing</th><th>Encryption</th></tr>
+<tr><td>उद्देश्य</td><td>मुख्यतः integrity से संबंधित कार्यों के लिए digest generate करता है।</td><td>Required key के बिना information को unreadable बनाकर confidentiality सुरक्षित करता है।</td></tr>
+<tr><td>Reversibility</td><td>इसे one-way process के रूप में design किया जाता है।</td><td>इसे decryption के माध्यम से reversible बनाया जाता है।</td></tr>
+<tr><td>Output</td><td>किसी दिए गए algorithm के लिए fixed-length digest।</td><td>Ciphertext की length scheme और input पर निर्भर करती है।</td></tr>
+<tr><td>Key का उपयोग</td><td>Basic hash function में secret key नहीं होती; HMAC एक keyed construction है।</td><td>एक या अधिक cryptographic keys का उपयोग करता है।</td></tr>
+<tr><td>Examples</td><td>SHA-256 and SHA-3.</td><td>AES and RSA encryption schemes.</td></tr>
+</table>
+
+<h2>Symmetric and Asymmetric Cryptography</h2>
+<h3>Introduction to Symmetric Cryptography</h3>
+<p>Symmetric cryptography में encryption और decryption दोनों के लिए एक ही secret key का उपयोग होता है। Sender और receiver दोनों के पास यह secret key होनी चाहिए और इसे unauthorized users से सुरक्षित रखना आवश्यक है। Symmetric encryption सामान्यतः तेज होती है और बड़ी मात्रा में data encrypt करने के लिए suitable है, लेकिन key को securely share करना एक बड़ी चुनौती है।</p>
+<h3>Working of Symmetric Encryption</h3>
+<ol>
+<li>Sender और receiver secure key-establishment process के माध्यम से shared secret key प्राप्त करते हैं।</li>
+<li>Sender plaintext और secret key को encryption algorithm में देता है।</li>
+<li>Algorithm ciphertext generate करता है।</li>
+<li>Ciphertext को receiver के पास भेजा जाता है।</li>
+<li>Receiver उसी secret key और decryption algorithm का उपयोग करके plaintext वापस प्राप्त करता है।</li>
+</ol>
+<h3>Data Encryption Standard (DES) Algorithm</h3>
+<p>Data Encryption Standard (DES) एक symmetric-key block cipher है। यह data को 64-bit blocks में encrypt करता है और 56-bit effective key का उपयोग करता है। सामान्यतः बताई जाने वाली 64-bit key में आठ parity bits शामिल होते हैं, जिन्हें key bits के रूप में उपयोग नहीं किया जाता। DES, Feistel network पर आधारित है और इसमें processing के 16 rounds होते हैं। इसकी 56-bit key modern security के लिए बहुत छोटी है, इसलिए DES obsolete है और current data की protection के लिए इसका उपयोग नहीं करना चाहिए। Modern systems में सामान्यतः AES का उपयोग किया जाता है।</p>
+<h3>Main Features of DES</h3>
+<ul>
+<li><strong>Type:</strong><br>Symmetric-key block cipher।</li>
+<li><strong>Block size:</strong><br>64 bits.</li>
+<li><strong>Effective key size:</strong><br>56 bits.</li>
+<li><strong>Number of rounds:</strong><br>16 rounds.</li>
+<li><strong>Structure:</strong><br>Feistel network.</li>
+<li><strong>Security status:</strong><br>Modern security के लिए obsolete है, क्योंकि इसकी key size brute-force search के प्रति vulnerable है।</li>
+</ul>
+<h3>Working of DES Algorithm</h3>
+<ol>
+<li><strong>Initial permutation:</strong><br>64-bit plaintext block को fixed initial permutation के अनुसार rearrange किया जाता है।</li>
+<li><strong>Division:</strong><br>Block को दो 32-bit halves में बाँटा जाता है, जिन्हें left half और right half कहा जाता है।</li>
+<li><strong>Sixteen rounds:</strong><br>प्रत्येक Feistel round में right half को expand किया जाता है, round key के साथ combine किया जाता है, substitution boxes से process किया जाता है और rearrange किया जाता है। इसके result को XOR की सहायता से left half के साथ combine किया जाता है।</li>
+<li><strong>Final permutation:</strong><br>Rounds और final arrangement के बाद algorithm एक 64-bit ciphertext block generate करता है।</li>
+</ol>
+<p>DES decryption में encryption वाली ही basic structure का उपयोग होता है, लेकिन round keys को reverse order में apply किया जाता है।</p>
+<h3>Diffie-Hellman Key Exchange Algorithm</h3>
+<p>Diffie-Hellman एक public-key key-exchange method है, जो दो parties को insecure communication channel पर shared secret establish करने की सुविधा देता है। यह message को सीधे encrypt या decrypt नहीं करता। इस shared secret से symmetric encryption key derive की जा सकती है।</p>
+<p>Basic exchange में दोनों parties public parameters पर सहमत होती हैं: एक बड़ा prime number p और एक generator g। प्रत्येक party एक private value चुनती है, public value calculate करती है, public values exchange करती है और independently समान shared secret calculate करती है।</p>
+<h3>Steps of Diffie-Hellman Key Exchange</h3>
+<ol>
+<li>दोनों parties एक बड़े prime number p और generator g पर publicly सहमत होती हैं।</li>
+<li>Party A private number a चुनती है और A = g<sup>a</sup> mod p.</li>
+<li>Party B private number b चुनती है और B = g<sup>b</sup> mod p.</li>
+<li>दोनों parties अपनी public values A और B exchange करती हैं।</li>
+<li>Party A shared secret K = B calculate करती है।<sup>a</sup> mod p.</li>
+<li>Party B shared secret K = A calculate करती है।<sup>b</sup> mod p.</li>
+<li>दोनों calculations से समान shared secret प्राप्त होता है, जिसका उपयोग key-derivation process में किया जा सकता है।</li>
+</ol>
+<p>Diffie-Hellman की security, secure parameters के साथ relevant discrete logarithm problem को solve करने की कठिनाई पर निर्भर करती है। Basic unauthenticated Diffie-Hellman parties की identities verify नहीं करता और man-in-the-middle attack के प्रति vulnerable होता है। Practical protocols इसे digital signatures या certificates जैसी authentication methods के साथ combine करते हैं।</p>
+<h3>Problem of Key Distribution</h3>
+<p>Key distribution वह process है जिसमें आवश्यक users या systems को cryptographic keys securely उपलब्ध कराई जाती हैं। Symmetric cryptography में दोनों parties के पास समान secret key होनी चाहिए। यदि key intercept या disclose हो जाती है, तो unauthorized व्यक्ति protected information decrypt कर सकता है। Users की संख्या बढ़ने पर keys को create, deliver, store, update और revoke करना अधिक complex हो जाता है।</p>
+<ul>
+<li><strong>Secure delivery:</strong><br>Secret key attackers के सामने expose हुए बिना intended users तक पहुँचनी चाहिए।</li>
+<li><strong>Key secrecy:</strong><br>Keys को unauthorized disclosure से सुरक्षित रखना आवश्यक है।</li>
+<li><strong>Scalability:</strong><br>बहुत से users के लिए अलग-अलग keys manage करना कठिन हो सकता है।</li>
+<li><strong>Key replacement:</strong><br>Compromised या expired keys को securely replace करना आवश्यक है।</li>
+<li><strong>Authentication:</strong><br>Users को विश्वास होना चाहिए कि key सही party के साथ share की गई है।</li>
+</ul>
+<h3>Methods of Key Distribution</h3>
+<ul>
+<li><strong>Physical delivery:</strong><br>Key को किसी trusted person या physically protected channel के माध्यम से deliver किया जा सकता है।</li>
+<li><strong>Trusted third party:</strong><br>कोई trusted authority keys generate या distribute कर सकती है।</li>
+<li><strong>Key encryption key:</strong><br>पहले से shared key का उपयोग दूसरी key की delivery को protect करने के लिए किया जा सकता है।</li>
+<li><strong>Public-key techniques:</strong><br>Public-key cryptography symmetric keys को establish या transport करने में मदद कर सकती है।</li>
+<li><strong>Diffie-Hellman key exchange:</strong><br>यदि exchange को properly authenticate किया गया हो, तो दो parties insecure channel पर shared secret establish कर सकती हैं।</li>
+</ul>
+<h3>Introduction to Asymmetric Key Cryptography</h3>
+<p>Asymmetric cryptography को public-key cryptography भी कहा जाता है। इसमें mathematically related keys की एक pair होती है: Public Key और Private Key। Public Key को share किया जा सकता है, जबकि Private Key को secret रखना आवश्यक है। Algorithm के अनुसार recipient की Public Key का उपयोग encryption के लिए और corresponding Private Key का उपयोग decryption के लिए किया जा सकता है। Digital signatures में Private Key signature create करती है और Public Key उसे verify करती है।</p>
+<h3>Working of Asymmetric Cryptography</h3>
+<ol>
+<li>User, Public Key और Private Key की एक pair generate करता है।</li>
+<li>Public Key को share किया जाता है, जबकि Private Key को securely store किया जाता है।</li>
+<li>Confidentiality के लिए sender supported encryption scheme में recipient की Public Key का उपयोग करता है।</li>
+<li>Recipient protected information को decrypt करने के लिए corresponding Private Key का उपयोग करता है।</li>
+<li>Digital signature के लिए signer data या उसके digest को sign करने हेतु अपनी Private Key का उपयोग करता है।</li>
+<li>Receiver signature verify करने के लिए signer की Public Key का उपयोग करता है।</li>
+</ol>
+<p>Asymmetric cryptography सामान्यतः symmetric encryption से धीमी होती है। Practical systems में parties को authenticate करने या keys establish करने के लिए asymmetric methods और बड़ी मात्रा में data protect करने के लिए symmetric encryption का उपयोग किया जाता है।</p>
+<h3>Digital Signature</h3>
+<p>Digital signature एक cryptographic mechanism है, जिसका उपयोग digital data की authenticity और integrity verify करने के लिए किया जाता है। यह evidence देता है कि data को किसी particular Public Key से associated Private Key का उपयोग करके sign किया गया था। जब signing key properly controlled हो और identity तथा key के बीच relationship reliably establish हो, तब यह non-repudiation को support कर सकता है।</p>
+<h3>Working of a Digital Signature</h3>
+<ol>
+<li>Sender original message या document तैयार करता है।</li>
+<li>Cryptographic hash function message का digest generate करता है।</li>
+<li>Sender का digital-signature algorithm, digest से associated signature create करने के लिए sender की Private Key का उपयोग करता है।</li>
+<li>Sender message और उसकी digital signature receiver को भेजता है।</li>
+<li>Receiver प्राप्त message से एक नया digest calculate करता है।</li>
+<li>Receiver signature verify करने के लिए sender की Public Key और signature-verification algorithm का उपयोग करता है।</li>
+<li>यदि verification सफल होता है और Public Key को claimed sender की key के रूप में trusted माना जाता है, तो यह authenticity और integrity का evidence प्रदान करता है।</li>
+</ol>
+<h3>Advantages of Digital Signature</h3>
+<ul>
+<li><strong>Authentication:</strong><br>यह verify करने में मदद करता है कि message को claimed signer से associated Private Key द्वारा sign किया गया था।</li>
+<li><strong>Integrity:</strong><br>Signing के बाद signed data में किए गए बदलावों का पता लगाने में मदद करता है।</li>
+<li><strong>Non-repudiation support:</strong><br>Reliable identity verification, Private Key की protection और लागू legal rules के अधीन यह signing का evidence प्रदान कर सकता है।</li>
+<li><strong>Paperless process:</strong><br>Secure electronic documents और digital transactions को support करता है।</li>
+</ul>
+<h3>Key Escrow</h3>
+<p>Key escrow एक ऐसी arrangement है जिसमें cryptographic key की copy या उस key को recover करने की capability किसी trusted third party के पास defined conditions के अंतर्गत रखी जाती है। यह उस स्थिति में recovery में मदद कर सकती है जब authorized user key का access खो दे या किसी particular policy के अंतर्गत legally authorized process को access की आवश्यकता हो।</p>
+<p>Key escrow से security, privacy और governance संबंधी concerns उत्पन्न होते हैं। यदि escrowed keys expose या misuse हो जाएँ, तो protected information compromise हो सकती है। इसलिए escrow systems में strict access controls, secure storage, auditing और clear authorization procedures आवश्यक हैं।</p>
+<ul>
+<li><strong>Key holder:</strong><br>वह user या organization जो cryptographic key का owner है या उसका उपयोग करता है।</li>
+<li><strong>Escrow agent:</strong><br>वह trusted organization या authority जिसके पास escrowed key या recovery material रखा जाता है।</li>
+<li><strong>Recovery conditions:</strong><br>वे पहले से निर्धारित परिस्थितियाँ जिनमें key release या use की जा सकती है।</li>
+<li><strong>Security requirement:</strong><br>Escrow material को मजबूत security प्रदान की जानी चाहिए और उसके access को control तथा audit करना आवश्यक है।</li>
+</ul>
+<h3>Symmetric and Asymmetric Cryptography</h3>
+<table border="1">
+<tr><th>आधार</th><th>Symmetric Cryptography</th><th>Asymmetric Cryptography</th></tr>
+<tr><td>Keys used</td><td>Encryption और decryption के लिए समान shared secret key।</td><td>आपस में related Public Key और Private Key की pair।</td></tr>
+<tr><td>Key distribution</td><td>Secret key को securely share करना एक बड़ी चुनौती है।</td><td>Public Keys को openly distribute किया जा सकता है, लेकिन उनकी authenticity verify करना आवश्यक है।</td></tr>
+<tr><td>गति</td><td>सामान्यतः तेज और bulk data के लिए suitable।</td><td>सामान्यतः धीमी और अधिक computational resources की आवश्यकता वाली।</td></tr>
+<tr><td>Common uses</td><td>File encryption, disk encryption और network-session data protection।</td><td>Key establishment, authentication और digital signatures।</td></tr>
+<tr><td>Examples</td><td>AES and DES (obsolete).</td><td>RSA, elliptic-curve cryptography, and Diffie-Hellman key exchange.</td></tr>
+</table>
+
+<h2>Public Key Encryption and Public Key Infrastructure</h2>
+<h3>Basics of Public Key Encryption</h3>
+<p>Public key encryption में intended recipient की Public Key का उपयोग करके information को protect किया जाता है। Recipient corresponding Private Key को secret रखता है और protected information decrypt करने के लिए उसका उपयोग करता है। Practical systems में public-key cryptography को अक्सर symmetric encryption के साथ combine किया जाता है: public-key methods temporary session key establish या protect करते हैं, जबकि symmetric algorithm actual data encrypt करता है।</p>
+<h3>Public Key Infrastructure (PKI)</h3>
+<p>Public Key Infrastructure (PKI), hardware, software, policies, procedures और trusted organizations का एक framework है। इसका उपयोग digital certificates और Public Keys को create, manage, distribute, verify, renew और revoke करने के लिए किया जाता है। PKI users और systems को secure communication तथा digital signatures में उपयोग होने वाली Public Keys पर trust establish करने में मदद करता है।</p>
+<p>Digital certificate किसी identity, जैसे person, organization, server या device को एक Public Key से bind करता है। Certificate पर Certificate Authority (CA) या trusted certificate chain में किसी अन्य issuer द्वारा digitally sign किया जाता है।</p>
+<h3>Main Components of PKI</h3>
+<ul>
+<li><strong>Certificate Authority (CA):</strong><br>एक trusted entity जो certificates issue और digitally sign करती है तथा अपनी policies के अनुसार certificate status manage करती है।</li>
+<li><strong>Registration Authority (RA):</strong><br>एक entity जो certificate applicants की identity या eligibility verify करती है और CA की ओर से registration functions perform करती है।</li>
+<li><strong>Digital certificate:</strong><br>एक electronic document जो identity को Public Key से bind करता है। इसमें subject, issuer, validity period, Public Key और CA signature जैसी information होती है।</li>
+<li><strong>Public and private keys:</strong><br>Mathematically related keys की pair। Private Key को protect करना आवश्यक है, जबकि Public Key distribute की जा सकती है।</li>
+<li><strong>Certificate repository:</strong><br>एक directory या service जहाँ certificates और उनसे संबंधित information publish तथा retrieve की जा सकती है।</li>
+<li><strong>Certificate revocation information:</strong><br>ऐसी information जो relying parties को यह निर्धारित करने देती है कि कोई certificate revoke किया गया है या नहीं।</li>
+<li><strong>Certificate policy and practice statement:</strong><br>वे documents जो PKI द्वारा follow किए जाने वाले rules, responsibilities और procedures का वर्णन करते हैं।</li>
+</ul>
+<h3>Digital Certificates</h3>
+<p>Digital certificate एक electronic credential है जो identity को Public Key से associate करता है। यह सामान्यतः X.509 certificate format पर आधारित होता है। Certificate को उसका issuer digitally sign करता है, ताकि users verify कर सकें कि इसके contents में बदलाव नहीं किया गया है और इसे stated issuer ने ही issue किया है।</p>
+<h3>Information Contained in a Digital Certificate</h3>
+<ul>
+<li><strong>Version:</strong><br>X.509 certificate format के version की पहचान करता है।</li>
+<li><strong>Serial number:</strong><br>Issuing CA द्वारा certificate की पहचान के लिए दिया गया unique number।</li>
+<li><strong>Signature algorithm:</strong><br>उस algorithm की पहचान करता है जिसका उपयोग issuer certificate sign करने के लिए करता है।</li>
+<li><strong>Issuer:</strong><br>CA या certificate issuer की पहचान करता है।</li>
+<li><strong>Validity period:</strong><br>वह date और time बताता है जब से certificate valid होता है और कब expire होता है।</li>
+<li><strong>Subject:</strong><br>उस person, organization, server या अन्य entity की पहचान करता है जिसके लिए certificate issue किया गया है।</li>
+<li><strong>Subject public key information:</strong><br>इसमें Public Key होती है और उस algorithm की पहचान होती है जिसके साथ इसका उपयोग किया जाता है।</li>
+<li><strong>Extensions:</strong><br>इसमें subject alternative names, key usage, extended key usage और certificate constraints जैसी information हो सकती है।</li>
+<li><strong>Digital signature:</strong><br>Certificate data पर issuer का signature, जिसे issuer की Public Key से verify किया जा सकता है।</li>
+</ul>
+<h3>Certificate Authority (CA)</h3>
+<p>Certificate Authority एक trusted organization या service है जो digital certificates issue और digitally sign करती है। यह अपनी policies के अनुसार certificate requests verify करती है और identity तथा Public Key के बीच trusted link प्रदान करती है।</p>
+<ul>
+<li><strong>Identity validation:</strong><br>यह जाँचता है कि applicant certificate type के अनुसार identity या domain-validation rules को पूरा करता है।</li>
+<li><strong>Certificate issuance:</strong><br>Approved applicants के लिए certificates create और digitally sign करता है।</li>
+<li><strong>Certificate renewal:</strong><br>Policy के अनुसार replacement certificates issue करता है।</li>
+<li><strong>Certificate revocation:</strong><br>जब certificate की information trustworthy नहीं रहती या policy इसकी माँग करती है, तब certificate revoke करता है।</li>
+<li><strong>Trust management:</strong><br>CA signing keys और certificate services को securely maintain करता है।</li>
+</ul>
+<h3>Registration Authority (RA)</h3>
+<p>Registration Authority, Certificate Authority के लिए identity verification और registration tasks perform करती है। यह applicable certificate policy के अनुसार applicant की information और supporting documents check करती है। Successful verification के बाद यह CA द्वारा certificate issue करने के लिए request forward या approve करती है। सामान्यतः RA स्वयं certificate sign और issue नहीं करती।</p>
+<h3>Difference Between Certificate Authority and Registration Authority</h3>
+<table border="1">
+<tr><th>आधार</th><th>Certificate Authority (CA)</th><th>Registration Authority (RA)</th></tr>
+<tr><td>मुख्य भूमिका</td><td>Digital certificates issue और digitally sign करती है।</td><td>Applicant की identity verify करती है और registration tasks perform करती है।</td></tr>
+<tr><td>Certificate signing</td><td>Certificates sign करने के लिए अपनी CA Private Key का उपयोग करती है।</td><td>सामान्यतः certificates sign या issue नहीं करती।</td></tr>
+<tr><td>जिम्मेदारी</td><td>Policy के अनुसार certificate issuance, renewal और revocation manage करती है।</td><td>Applicants को check करती है और approved requests forward करती है।</td></tr>
+<tr><td>PKI में स्थिति</td><td>Certificate issue करने वाली trusted authority के रूप में कार्य करती है।</td><td>CA की identity-validation process में सहायता करती है।</td></tr>
+</table>
+<h3>Steps for Obtaining a Digital Certificate</h3>
+<ol>
+<li><strong>Key pair generation:</strong><br>Applicant Public Key और Private Key की pair generate करता है। Private Key applicant के control में रहनी चाहिए और इसे securely protect करना आवश्यक है।</li>
+<li><strong>Certificate Signing Request (CSR):</strong><br>Applicant एक CSR create करता है, जिसमें Public Key और required identity information होती है। सामान्यतः CSR को corresponding Private Key से sign किया जाता है, ताकि यह demonstrate हो सके कि applicant के पास वह key मौजूद है।</li>
+<li><strong>Submission of application:</strong><br>Applicant CSR तथा required identity या domain information को CA या उसकी RA के पास submit करता है।</li>
+<li><strong>Identity verification:</strong><br>RA या CA certificate type और policy के अनुसार applicant की identity या relevant domain पर उसके control को verify करती है।</li>
+<li><strong>Approval:</strong><br>यदि verification सफल होता है, तो certificate request approve कर दी जाती है।</li>
+<li><strong>Certificate issuance:</strong><br>CA digital certificate create करती है और उसे अपनी CA Private Key से sign करती है।</li>
+<li><strong>Certificate delivery and installation:</strong><br>Certificate applicant को deliver किया जाता है और संबंधित application, server, device या user environment में install किया जाता है।</li>
+<li><strong>Certificate validation:</strong><br>आवश्यकतानुसार certificate chain, validity period, intended use, identity information और revocation status check किए जाते हैं।</li>
+</ol>
+<h3>Steps for Verifying Authenticity and Integrity of a Certificate</h3>
+<p>Certificate verification में जाँचा जाता है कि digital certificate valid, trusted, सही तरीके से issue किया गया है और अपने intended purpose के लिए suitable है या नहीं। केवल certificate मौजूद होने या उसकी dates valid दिखाई देने के कारण उस पर trust नहीं करना चाहिए।</p>
+<ol>
+<li><strong>Obtain the certificate:</strong><br>उस server, user, device या अन्य source से certificate प्राप्त करें जिसकी identity verify करनी है।</li>
+<li><strong>Check the issuer:</strong><br>उस CA की पहचान करें जिसने certificate issue किया है और निर्धारित करें कि वह trusted certificate chain का हिस्सा है या नहीं।</li>
+<li><strong>Verify the issuer's signature:</strong><br>Certificate पर digital signature verify करने के लिए issuer की Public Key का उपयोग करें। इससे confirm करने में मदद मिलती है कि signing के बाद certificate data में बदलाव नहीं किया गया है।</li>
+<li><strong>Build and validate the certificate chain:</strong><br>End-entity certificate से intermediate CA certificates होते हुए trusted root CA तक पूरी chain check करें। प्रत्येक level पर signatures और applicable constraints verify करें।</li>
+<li><strong>Check the validity period:</strong><br>Confirm करें कि current date और time certificate की not-before तथा not-after dates के बीच आते हैं।</li>
+<li><strong>Check the subject identity:</strong><br>Website certificate के लिए verify करें कि requested domain, उचित Subject Alternative Name (SAN) entry से match करता है। अन्य certificate types के लिए संबंधित identity fields check करें।</li>
+<li><strong>Check certificate purpose:</strong><br>Verify करें कि key usage, extended key usage और अन्य extensions intended operation की अनुमति देते हैं।</li>
+<li><strong>Check revocation status:</strong><br>Validation policy और availability के अनुसार applicable revocation information, जैसे Certificate Revocation Lists (CRLs) या Online Certificate Status Protocol (OCSP), का उपयोग करें।</li>
+<li><strong>Apply trust and policy rules:</strong><br>Confirm करें कि certificate relying system की security requirements को पूरा करता है और उस system द्वारा root CA trusted है।</li>
+<li><strong>Accept or reject:</strong><br>Certificate को तभी accept करें जब सभी required checks सफल हों। यदि कोई required check fail हो, तो certificate reject करें या validation error report करें।</li>
+</ol>
+<h3>Certificate Revocation</h3>
+<p>Certificate revocation में digital certificate को उसकी normal validity period समाप्त होने से पहले invalid घोषित किया जाता है। यदि उसकी Private Key compromise हो जाए, subject information गलत हो जाए या certificate गलत तरीके से issue हुआ हो, तो उसे revoke करना पड़ सकता है।</p>
+<ul>
+<li><strong>Certificate Revocation List (CRL):</strong><br>CA द्वारा publish की गई digitally signed list, जिसमें उस CA द्वारा revoke किए गए certificates की पहचान होती है।</li>
+<li><strong>Online Certificate Status Protocol (OCSP):</strong><br>एक protocol जो relying party को OCSP responder से किसी particular certificate का status request करने की सुविधा देता है।</li>
+<li><strong>Reason for revocation:</strong><br>इसमें key compromise, CA compromise, subject information में बदलाव या policy द्वारा निर्धारित अन्य कारण शामिल हो सकते हैं।</li>
+</ul>
+<h3>Advantages of Public Key Infrastructure</h3>
+<ul>
+<li><strong>Trusted identity:</strong><br>Users और systems को Public Keys को verified identities के साथ associate करने में मदद करता है।</li>
+<li><strong>Secure communication:</strong><br>Authenticated key establishment और secure communication protocols को support करता है।</li>
+<li><strong>Digital signatures:</strong><br>Signed electronic information की authenticity और integrity verify करने में सहायता करता है।</li>
+<li><strong>Scalability:</strong><br>बड़ी organizations में certificates और Public Keys manage करने का structured तरीका प्रदान करता है।</li>
+<li><strong>Certificate lifecycle management:</strong><br>Certificate issuance, renewal, validation और revocation को support करता है।</li>
+</ul>
+<h3>Limitations and Challenges of PKI</h3>
+<ul>
+<li><strong>Complex management:</strong><br>बड़े PKI environments में certificate policies, CA systems, keys और certificate lifecycles का सावधानीपूर्वक management आवश्यक होता है।</li>
+<li><strong>Private-key compromise:</strong><br>यदि Private Key चोरी हो जाए या उसका misuse हो, तो attacker उसके owner की impersonation कर सकता है या key का गलत उपयोग कर सकता है।</li>
+<li><strong>Trust dependency:</strong><br>Users को CA hierarchy और identity-verification processes पर trust करना आवश्यक है।</li>
+<li><strong>Revocation challenges:</strong><br>Revocation information हमेशा तुरंत उपलब्ध नहीं होती या सभी systems द्वारा consistently check नहीं की जाती।</li>
+<li><strong>Operational cost:</strong><br>PKI को establish और maintain करने के लिए skilled staff, secure systems और लगातार resources की आवश्यकता होती है।</li>
+</ul>
+</body>
+</html>

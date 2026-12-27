@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptography and Public Key Infrastructure</title>
+</head>
+<body>
+<h1>Cryptography and Public Key Infrastructure</h1>
+
+<h2>Introduction to Cryptography</h2>
+<p>Cryptography is the science and technique of protecting information by converting readable data into an unreadable form so that only authorized users can understand it. It helps maintain confidentiality, integrity, authenticity, and security during storage and communication.</p>
+<p>The original readable message is called plaintext. Encryption converts plaintext into ciphertext using an algorithm and a key. Decryption converts ciphertext back into plaintext using the required key.</p>
+<h3>Basic Terms Used in Cryptography</h3>
+<ul>
+<li><strong>Plaintext:</strong><br>The original readable message or information that needs protection.</li>
+<li><strong>Ciphertext:</strong><br>The unreadable or encrypted form of the original message.</li>
+<li><strong>Encryption:</strong><br>The process of converting plaintext into ciphertext using an algorithm and a key.</li>
+<li><strong>Decryption:</strong><br>The process of converting ciphertext back into plaintext.</li>
+<li><strong>Key:</strong><br>A value used by a cryptographic algorithm to control encryption or decryption.</li>
+<li><strong>Cipher:</strong><br>A method or algorithm used to perform encryption and decryption.</li>
+</ul>
+<h3>Objectives of Cryptography</h3>
+<ul>
+<li><strong>Confidentiality:</strong><br>Ensures that information is available only to authorized users.</li>
+<li><strong>Integrity:</strong><br>Ensures that information is not changed without authorization.</li>
+<li><strong>Authentication:</strong><br>Helps verify the identity of a user, device, or communicating party.</li>
+<li><strong>Non-repudiation:</strong><br>Provides evidence that a particular action or message was associated with a specific party.</li>
+</ul>
+<h3>Cryptography</h3>
+<p>Cryptography is the study and practice of securing information using mathematical techniques and algorithms. It protects data by transforming it into a form that cannot be understood by unauthorized people.</p>
+<h3>Cryptanalysis</h3>
+<p>Cryptanalysis is the study of analyzing and breaking cryptographic systems to recover the original message or secret key without authorized access to the key. It is also used to identify weaknesses and evaluate cryptographic security.</p>
+<h3>Cryptology</h3>
+<p>Cryptology is the broader field that includes both cryptography and cryptanalysis. Cryptography focuses on designing methods to protect information, whereas cryptanalysis focuses on analyzing those methods and discovering weaknesses.</p>
+<h3>Difference Between Cryptography, Cryptanalysis and Cryptology</h3>
+<table border="1">
+<tr><th>Basis</th><th>Cryptography</th><th>Cryptanalysis</th><th>Cryptology</th></tr>
+<tr><td>Meaning</td><td>Study of protecting information using cryptographic techniques.</td><td>Study of analyzing and breaking cryptographic techniques.</td><td>Overall study of cryptography and cryptanalysis.</td></tr>
+<tr><td>Main objective</td><td>Protect information from unauthorized access.</td><td>Discover weaknesses or recover information without the secret key.</td><td>Understand both the creation and analysis of cryptographic systems.</td></tr>
+<tr><td>Focus</td><td>Designing encryption methods and security protocols.</td><td>Analyzing ciphertext, algorithms, and keys.</td><td>Both protection and analysis of coded information.</td></tr>
+</table>
+
+<h2>Substitution and Transposition Techniques</h2>
+<p>Classical encryption techniques are commonly divided into substitution and transposition techniques. Substitution replaces characters with other characters, while transposition rearranges the positions of the original characters.</p>
+<h3>Substitution Techniques</h3>
+<p>A substitution cipher replaces each letter or group of letters in plaintext with another letter or group according to a fixed rule or key.</p>
+<h3>Caesar Cipher</h3>
+<p>The Caesar cipher is a simple substitution cipher in which each letter is shifted by a fixed number of positions in the alphabet. With a shift of 3, A becomes D, B becomes E, and C becomes F. The alphabet wraps around at the end.</p>
+<ul>
+<li><strong>Plaintext:</strong><br>HELLO</li>
+<li><strong>Shift value:</strong><br>3</li>
+<li><strong>Ciphertext:</strong><br>KHOOR</li>
+</ul>
+<p><strong>Encryption:</strong><br>E(x) = (x + k) mod 26</p>
+<p><strong>Decryption:</strong><br>D(x) = (x - k) mod 26</p>
+<p>Here, x represents the numerical position of a letter and k represents the shift key.</p>
+<h3>Monoalphabetic Substitution Cipher</h3>
+<p>A monoalphabetic substitution cipher uses one fixed substitution alphabet throughout encryption. Each plaintext letter is always replaced by the same ciphertext letter. Although its key space is larger than that of the Caesar cipher, it preserves letter-frequency patterns and can be attacked using frequency analysis.</p>
+<h3>Polyalphabetic Substitution Cipher</h3>
+<p>A polyalphabetic substitution cipher uses more than one substitution alphabet. The substitution can change according to the character position and key. The Vigenere cipher is a well-known example. It uses a keyword to determine a sequence of alphabet shifts. Traditional polyalphabetic ciphers can still be attacked when the key is short or repeated and are not suitable for modern security.</p>
+<h3>Transposition Techniques</h3>
+<p>A transposition cipher encrypts a message by changing the positions of its characters. It retains the original characters but rearranges their order.</p>
+<h3>Rail Fence Technique</h3>
+<p>The Rail Fence technique is a transposition cipher. Plaintext characters are written diagonally in a zigzag pattern across a fixed number of rows called rails. The rows are then read one by one to produce ciphertext.</p>
+<ul>
+<li><strong>Encryption process:</strong><br>Choose the number of rails, write the message in a zigzag pattern, and read each rail from left to right.</li>
+<li><strong>Decryption process:</strong><br>Reconstruct the zigzag pattern, place ciphertext characters in their positions, and read the characters in the original zigzag order.</li>
+<li><strong>Limitation:</strong><br>It provides weak security because possible rail arrangements can be tested.</li>
+</ul>
+<h3>Simple Columnar Transposition</h3>
+<p>In a simple columnar transposition cipher, plaintext is written row by row into a rectangular table. The columns are read in an order determined by a key or selected column sequence to produce ciphertext.</p>
+<ul>
+<li><strong>Encryption process:</strong><br>Select the number of columns or a columnar key, write plaintext row by row, and read the columns according to the selected order.</li>
+<li><strong>Decryption process:</strong><br>Determine the column order, place ciphertext characters into the correct columns, and read the table row by row.</li>
+<li><strong>Limitation:</strong><br>The characters remain unchanged, so statistical analysis and message-length information may help an attacker.</li>
+</ul>
+<h3>Difference Between Substitution and Transposition Techniques</h3>
+<table border="1">
+<tr><th>Basis</th><th>Substitution</th><th>Transposition</th></tr>
+<tr><td>Operation</td><td>Replaces plaintext characters.</td><td>Rearranges character positions.</td></tr>
+<tr><td>Character identity</td><td>Character identities are changed.</td><td>Original characters are retained.</td></tr>
+<tr><td>Order</td><td>Generally retained.</td><td>Changed.</td></tr>
+<tr><td>Examples</td><td>Caesar and monoalphabetic ciphers.</td><td>Rail Fence and simple columnar ciphers.</td></tr>
+</table>
+<h3>Steganography</h3>
+<p>Steganography is the technique of hiding secret information inside an ordinary-looking file, message, image, audio, video, or other medium so that the existence of the hidden information is not easily noticed. For example, a secret message may be hidden inside the pixel data of an image.</p>
+<ul>
+<li><strong>Cover object:</strong><br>The original file or medium used to hide secret information.</li>
+<li><strong>Secret message:</strong><br>The information intended to be hidden.</li>
+<li><strong>Stego object:</strong><br>The resulting file or medium that contains the hidden message.</li>
+<li><strong>Steganography key:</strong><br>An optional key used to control how information is hidden or extracted.</li>
+</ul>
+<h3>Common Types of Steganography</h3>
+<ul>
+<li><strong>Image steganography:</strong><br>Hides information inside digital images, often by making small changes to pixel values.</li>
+<li><strong>Audio steganography:</strong><br>Hides information inside audio signals or sound files.</li>
+<li><strong>Video steganography:</strong><br>Hides information within video frames or other parts of a video file.</li>
+<li><strong>Text steganography:</strong><br>Hides information through selected text patterns, spacing, or character arrangements.</li>
+<li><strong>Network steganography:</strong><br>Conceals information within network protocols or communication traffic.</li>
+</ul>
+<p>Cryptography hides the meaning of information, whereas steganography attempts to hide the existence of the information. Both can be used together: a message may first be encrypted and then hidden inside another file.</p>
+
+<h2>Hashing</h2>
+<h3>Concept of Hashing</h3>
+<p>Hashing converts input data of any length into a fixed-length value called a hash value, hash code, or message digest. It uses a mathematical algorithm known as a hash function. Hashing is commonly used to check data integrity, store password verifiers, and support digital signatures.</p>
+<h3>Characteristics of a Cryptographic Hash Function</h3>
+<ul>
+<li><strong>Deterministic:</strong><br>The same input always produces the same hash value when the same algorithm is used.</li>
+<li><strong>Fixed-length output:</strong><br>The output has a fixed size even when the input length changes.</li>
+<li><strong>Preimage resistance:</strong><br>Given a hash value, it should be computationally difficult to find an input that produces it.</li>
+<li><strong>Second-preimage resistance:</strong><br>Given one input, it should be difficult to find a different input with the same hash value.</li>
+<li><strong>Collision resistance:</strong><br>It should be difficult to find any two different inputs with the same hash value.</li>
+<li><strong>Avalanche effect:</strong><br>A small change in input should produce a significantly different hash value.</li>
+</ul>
+<h3>Working of Hashing</h3>
+<ol>
+<li>The sender or system selects the data.</li>
+<li>The data is supplied to a hash function.</li>
+<li>The function processes the input and generates a fixed-length digest.</li>
+<li>The digest is stored or transmitted for later integrity verification.</li>
+<li>The receiver calculates the hash of the received data and compares it with a trusted digest. A match provides evidence that the data has not changed, assuming a secure algorithm and trusted digest source.</li>
+</ol>
+<h3>Applications of Hashing</h3>
+<ul>
+<li><strong>Data integrity:</strong><br>Helps detect accidental or unauthorized changes to files and messages.</li>
+<li><strong>Password storage:</strong><br>Dedicated password-hashing algorithms with salts are used to store password verifiers instead of plaintext passwords.</li>
+<li><strong>Digital signatures:</strong><br>A hash digest is commonly calculated before a digital-signature operation.</li>
+<li><strong>File verification:</strong><br>Hash values help check whether a downloaded file matches a trusted reference.</li>
+<li><strong>Message authentication:</strong><br>HMAC uses a secret key and a hash function to provide message integrity and authentication.</li>
+</ul>
+<h3>Common Hash Algorithms</h3>
+<ul>
+<li><strong>MD5:</strong><br>Produces a 128-bit digest. It is cryptographically broken for collision-resistant security uses.</li>
+<li><strong>SHA-1:</strong><br>Produces a 160-bit digest. It is no longer considered secure against collision attacks.</li>
+<li><strong>SHA-256:</strong><br>A SHA-2 algorithm that produces a 256-bit digest and is widely used in modern security applications.</li>
+<li><strong>SHA-3:</strong><br>A family of hash functions based on a different internal construction from SHA-2.</li>
+</ul>
+<h3>Hashing and Encryption</h3>
+<table border="1">
+<tr><th>Basis</th><th>Hashing</th><th>Encryption</th></tr>
+<tr><td>Purpose</td><td>Generates a digest mainly for integrity-related uses.</td><td>Protects confidentiality by making information unreadable without the required key.</td></tr>
+<tr><td>Reversibility</td><td>Designed to be one-way.</td><td>Designed to be reversible through decryption.</td></tr>
+<tr><td>Output</td><td>Fixed-length digest for a given algorithm.</td><td>Ciphertext length depends on the scheme and input.</td></tr>
+<tr><td>Key use</td><td>A basic hash function has no secret key; HMAC is keyed.</td><td>Uses one or more cryptographic keys.</td></tr>
+<tr><td>Examples</td><td>SHA-256 and SHA-3.</td><td>AES and RSA encryption schemes.</td></tr>
+</table>
+
+<h2>Symmetric and Asymmetric Cryptography</h2>
+<h3>Introduction to Symmetric Cryptography</h3>
+<p>Symmetric cryptography uses the same secret key for encryption and decryption. The sender and receiver must both possess the secret key and protect it from unauthorized users. Symmetric encryption is generally fast and suitable for large amounts of data, but securely sharing the key is a major challenge.</p>
+<h3>Working of Symmetric Encryption</h3>
+<ol>
+<li>The sender and receiver obtain a shared secret key through a secure key-establishment process.</li>
+<li>The sender enters plaintext and the secret key into the encryption algorithm.</li>
+<li>The algorithm produces ciphertext.</li>
+<li>The ciphertext is sent to the receiver.</li>
+<li>The receiver uses the same secret key with the decryption algorithm to recover plaintext.</li>
+</ol>
+<h3>Data Encryption Standard (DES) Algorithm</h3>
+<p>Data Encryption Standard (DES) is a symmetric-key block cipher. It encrypts data in 64-bit blocks and uses a 56-bit effective key. The commonly quoted 64-bit key includes eight parity bits, which are not used as key bits. DES is based on a Feistel network and performs 16 rounds of processing. Its 56-bit key is too short for modern security, so DES is obsolete and should not be used to protect current data. Modern systems generally use AES.</p>
+<h3>Main Features of DES</h3>
+<ul>
+<li><strong>Type:</strong><br>Symmetric-key block cipher.</li>
+<li><strong>Block size:</strong><br>64 bits.</li>
+<li><strong>Effective key size:</strong><br>56 bits.</li>
+<li><strong>Number of rounds:</strong><br>16 rounds.</li>
+<li><strong>Structure:</strong><br>Feistel network.</li>
+<li><strong>Security status:</strong><br>Obsolete for modern security because its key size is vulnerable to brute-force search.</li>
+</ul>
+<h3>Working of DES Algorithm</h3>
+<ol>
+<li><strong>Initial permutation:</strong><br>The 64-bit plaintext block is rearranged according to a fixed initial permutation.</li>
+<li><strong>Division:</strong><br>The block is divided into two 32-bit halves, called the left half and the right half.</li>
+<li><strong>Sixteen rounds:</strong><br>In each Feistel round, the right half is expanded, combined with a round key, processed through substitution boxes, and rearranged. The result is combined with the left half using XOR.</li>
+<li><strong>Final permutation:</strong><br>After the rounds and final arrangement, the algorithm produces a 64-bit ciphertext block.</li>
+</ol>
+<p>DES decryption uses the same basic structure as encryption, but applies the round keys in reverse order.</p>
+<h3>Diffie-Hellman Key Exchange Algorithm</h3>
+<p>Diffie-Hellman is a public-key key-exchange method that allows two parties to establish a shared secret over an insecure communication channel. It does not directly encrypt or decrypt the message. The shared secret can be used to derive a symmetric encryption key.</p>
+<p>In a basic exchange, both parties agree on public parameters: a large prime number p and a generator g. Each party selects a private value, calculates a public value, exchanges public values, and independently calculates the same shared secret.</p>
+<h3>Steps of Diffie-Hellman Key Exchange</h3>
+<ol>
+<li>Both parties publicly agree on a large prime number p and a generator g.</li>
+<li>Party A selects private number a and calculates A = g<sup>a</sup> mod p.</li>
+<li>Party B selects private number b and calculates B = g<sup>b</sup> mod p.</li>
+<li>Both parties exchange their public values A and B.</li>
+<li>Party A calculates the shared secret K = B<sup>a</sup> mod p.</li>
+<li>Party B calculates the shared secret K = A<sup>b</sup> mod p.</li>
+<li>Both calculations produce the same shared secret, which can be used in a key-derivation process.</li>
+</ol>
+<p>The security of Diffie-Hellman depends on the difficulty of the relevant discrete logarithm problem with secure parameters. Basic unauthenticated Diffie-Hellman does not verify the parties' identities and is vulnerable to a man-in-the-middle attack. Practical protocols combine it with authentication, such as digital signatures or certificates.</p>
+<h3>Problem of Key Distribution</h3>
+<p>Key distribution is the process of securely providing cryptographic keys to the users or systems that need them. In symmetric cryptography, both parties must possess the same secret key. If the key is intercepted or disclosed, an unauthorized person may decrypt protected information. As the number of users increases, creating, delivering, storing, updating, and revoking keys becomes more complex.</p>
+<ul>
+<li><strong>Secure delivery:</strong><br>The secret key must reach intended users without exposure to attackers.</li>
+<li><strong>Key secrecy:</strong><br>Keys must be protected against unauthorized disclosure.</li>
+<li><strong>Scalability:</strong><br>Managing separate keys for many users can become difficult.</li>
+<li><strong>Key replacement:</strong><br>Compromised or expired keys must be replaced securely.</li>
+<li><strong>Authentication:</strong><br>Users must be confident that the key is shared with the correct party.</li>
+</ul>
+<h3>Methods of Key Distribution</h3>
+<ul>
+<li><strong>Physical delivery:</strong><br>A key may be delivered through a trusted person or physically protected channel.</li>
+<li><strong>Trusted third party:</strong><br>A trusted authority may generate or distribute keys.</li>
+<li><strong>Key encryption key:</strong><br>A previously shared key can protect the delivery of another key.</li>
+<li><strong>Public-key techniques:</strong><br>Public-key cryptography can help establish or transport symmetric keys.</li>
+<li><strong>Diffie-Hellman key exchange:</strong><br>Two parties can establish a shared secret over an insecure channel if the exchange is properly authenticated.</li>
+</ul>
+<h3>Introduction to Asymmetric Key Cryptography</h3>
+<p>Asymmetric cryptography, also called public-key cryptography, uses a pair of mathematically related keys: a public key and a private key. The public key can be shared, while the private key must remain secret. Depending on the algorithm, a recipient's public key can be used for encryption and the corresponding private key for decryption. For digital signatures, the private key creates the signature and the public key verifies it.</p>
+<h3>Working of Asymmetric Cryptography</h3>
+<ol>
+<li>A user generates a public-key and private-key pair.</li>
+<li>The public key is shared, while the private key is stored securely.</li>
+<li>For confidentiality, a sender uses the recipient's public key in the supported encryption scheme.</li>
+<li>The recipient uses the corresponding private key to decrypt the protected information.</li>
+<li>For a digital signature, the signer uses their private key to sign data or its digest.</li>
+<li>The receiver uses the signer's public key to verify the signature.</li>
+</ol>
+<p>Asymmetric cryptography is generally slower than symmetric encryption. Practical systems commonly use asymmetric methods to authenticate parties or establish keys and symmetric encryption to protect bulk data.</p>
+<h3>Digital Signature</h3>
+<p>A digital signature is a cryptographic mechanism used to verify the authenticity and integrity of digital data. It provides evidence that the data was signed using the private key associated with a particular public key. It can support non-repudiation when the signing key is properly controlled and the identity-to-key relationship is reliably established.</p>
+<h3>Working of a Digital Signature</h3>
+<ol>
+<li>The sender prepares the original message or document.</li>
+<li>A cryptographic hash function generates a digest of the message.</li>
+<li>The sender's digital-signature algorithm uses the sender's private key to create a signature associated with the digest.</li>
+<li>The sender sends the message and its digital signature to the receiver.</li>
+<li>The receiver calculates a new digest from the received message.</li>
+<li>The receiver uses the sender's public key and the signature-verification algorithm to verify the signature.</li>
+<li>If verification succeeds and the public key is trusted as belonging to the claimed sender, it provides evidence of authenticity and integrity.</li>
+</ol>
+<h3>Advantages of Digital Signature</h3>
+<ul>
+<li><strong>Authentication:</strong><br>Helps verify that a message was signed using the private key associated with the claimed signer.</li>
+<li><strong>Integrity:</strong><br>Helps detect changes made to signed data after signing.</li>
+<li><strong>Non-repudiation support:</strong><br>Can provide evidence of signing, subject to reliable identity verification, private-key protection, and applicable legal rules.</li>
+<li><strong>Paperless process:</strong><br>Supports secure electronic documents and digital transactions.</li>
+</ul>
+<h3>Key Escrow</h3>
+<p>Key escrow is an arrangement in which a copy of a cryptographic key, or the ability to recover that key, is held by a trusted third party under defined conditions. It can support recovery when an authorized user loses access to a key or when a legally authorized process requires access under a particular policy.</p>
+<p>Key escrow raises security, privacy, and governance concerns. If escrowed keys are exposed or misused, protected information may be compromised. Escrow systems therefore require strict access controls, secure storage, auditing, and clear authorization procedures.</p>
+<ul>
+<li><strong>Key holder:</strong><br>The user or organization that owns or uses the cryptographic key.</li>
+<li><strong>Escrow agent:</strong><br>The trusted organization or authority that holds the escrowed key or recovery material.</li>
+<li><strong>Recovery conditions:</strong><br>The predefined circumstances under which the key may be released or used.</li>
+<li><strong>Security requirement:</strong><br>Escrow material must be strongly protected and access must be controlled and audited.</li>
+</ul>
+<h3>Symmetric and Asymmetric Cryptography</h3>
+<table border="1">
+<tr><th>Basis</th><th>Symmetric Cryptography</th><th>Asymmetric Cryptography</th></tr>
+<tr><td>Keys used</td><td>Same shared secret key for encryption and decryption.</td><td>Related public-key and private-key pair.</td></tr>
+<tr><td>Key distribution</td><td>Secure sharing of the secret key is a major challenge.</td><td>Public keys can be distributed openly, but authenticity must be verified.</td></tr>
+<tr><td>Speed</td><td>Generally faster and suitable for bulk data.</td><td>Generally slower and more computationally demanding.</td></tr>
+<tr><td>Common uses</td><td>File encryption, disk encryption, and network-session data protection.</td><td>Key establishment, authentication, and digital signatures.</td></tr>
+<tr><td>Examples</td><td>AES and DES (obsolete).</td><td>RSA, elliptic-curve cryptography, and Diffie-Hellman key exchange.</td></tr>
+</table>
+
+<h2>Public Key Encryption and Public Key Infrastructure</h2>
+<h3>Basics of Public Key Encryption</h3>
+<p>Public key encryption protects information using the public key of the intended recipient. The recipient keeps the corresponding private key secret and uses it to decrypt the protected information. In practical systems, public-key cryptography is often combined with symmetric encryption: public-key methods establish or protect a temporary session key, while a symmetric algorithm encrypts the actual data.</p>
+<h3>Public Key Infrastructure (PKI)</h3>
+<p>Public Key Infrastructure (PKI) is a framework of hardware, software, policies, procedures, and trusted organizations used to create, manage, distribute, verify, renew, and revoke digital certificates and public keys. PKI helps users and systems establish trust in public keys used for secure communication and digital signatures.</p>
+<p>A digital certificate binds an identity, such as a person, organization, server, or device, to a public key. The certificate is digitally signed by a Certificate Authority (CA), or by another issuer in a trusted certificate chain.</p>
+<h3>Main Components of PKI</h3>
+<ul>
+<li><strong>Certificate Authority (CA):</strong><br>A trusted entity that issues and digitally signs certificates and manages certificate status according to its policies.</li>
+<li><strong>Registration Authority (RA):</strong><br>An entity that verifies the identity or eligibility of certificate applicants and performs registration functions on behalf of a CA.</li>
+<li><strong>Digital certificate:</strong><br>An electronic document that binds an identity to a public key and contains information such as the subject, issuer, validity period, public key, and CA signature.</li>
+<li><strong>Public and private keys:</strong><br>A mathematically related key pair. The private key must be protected, while the public key can be distributed.</li>
+<li><strong>Certificate repository:</strong><br>A directory or service where certificates and related information can be published and retrieved.</li>
+<li><strong>Certificate revocation information:</strong><br>Information that allows relying parties to determine whether a certificate has been revoked.</li>
+<li><strong>Certificate policy and practice statement:</strong><br>Documents describing the rules, responsibilities, and procedures followed by a PKI.</li>
+</ul>
+<h3>Digital Certificates</h3>
+<p>A digital certificate is an electronic credential that associates an identity with a public key. It is commonly based on the X.509 certificate format. A certificate is digitally signed by its issuer so users can verify that its contents have not been altered and that it was issued by the stated issuer.</p>
+<h3>Information Contained in a Digital Certificate</h3>
+<ul>
+<li><strong>Version:</strong><br>Identifies the X.509 certificate format version.</li>
+<li><strong>Serial number:</strong><br>A unique number assigned by the issuing CA to identify the certificate.</li>
+<li><strong>Signature algorithm:</strong><br>Identifies the algorithm used by the issuer to sign the certificate.</li>
+<li><strong>Issuer:</strong><br>Identifies the CA or certificate issuer.</li>
+<li><strong>Validity period:</strong><br>Specifies the date and time from which the certificate is valid and when it expires.</li>
+<li><strong>Subject:</strong><br>Identifies the person, organization, server, or other entity to which the certificate is issued.</li>
+<li><strong>Subject public key information:</strong><br>Contains the public key and identifies the algorithm with which it is used.</li>
+<li><strong>Extensions:</strong><br>May specify subject alternative names, key usage, extended key usage, and certificate constraints.</li>
+<li><strong>Digital signature:</strong><br>The issuer's signature over the certificate data, verifiable using the issuer's public key.</li>
+</ul>
+<h3>Certificate Authority (CA)</h3>
+<p>A Certificate Authority is a trusted organization or service that issues and digitally signs digital certificates. It verifies certificate requests according to its policies and provides a trusted link between an identity and a public key.</p>
+<ul>
+<li><strong>Identity validation:</strong><br>Checks that the applicant meets the identity or domain-validation rules for the certificate type.</li>
+<li><strong>Certificate issuance:</strong><br>Creates and digitally signs certificates for approved applicants.</li>
+<li><strong>Certificate renewal:</strong><br>Issues replacement certificates according to policy.</li>
+<li><strong>Certificate revocation:</strong><br>Revokes certificates when their information is no longer trustworthy or policy requires it.</li>
+<li><strong>Trust management:</strong><br>Maintains CA signing keys and certificate services securely.</li>
+</ul>
+<h3>Registration Authority (RA)</h3>
+<p>A Registration Authority performs identity verification and registration tasks for a Certificate Authority. It checks the applicant's information and supporting documents according to the applicable certificate policy. After successful verification, it forwards or approves the request for certificate issuance by the CA. An RA generally does not sign and issue the certificate itself.</p>
+<h3>Difference Between Certificate Authority and Registration Authority</h3>
+<table border="1">
+<tr><th>Basis</th><th>Certificate Authority (CA)</th><th>Registration Authority (RA)</th></tr>
+<tr><td>Main role</td><td>Issues and digitally signs digital certificates.</td><td>Verifies applicant identity and performs registration tasks.</td></tr>
+<tr><td>Certificate signing</td><td>Uses its CA private key to sign certificates.</td><td>Normally does not sign or issue certificates.</td></tr>
+<tr><td>Responsibility</td><td>Manages certificate issuance, renewal, and revocation according to policy.</td><td>Checks applicants and forwards approved requests.</td></tr>
+<tr><td>Position in PKI</td><td>Acts as the certificate-issuing trust authority.</td><td>Supports the CA's identity-validation process.</td></tr>
+</table>
+<h3>Steps for Obtaining a Digital Certificate</h3>
+<ol>
+<li><strong>Key pair generation:</strong><br>The applicant generates a public-key and private-key pair. The private key should remain under the applicant's control and be protected securely.</li>
+<li><strong>Certificate Signing Request (CSR):</strong><br>The applicant creates a CSR containing the public key and required identity information. The CSR is normally signed using the corresponding private key to demonstrate possession of that key.</li>
+<li><strong>Submission of application:</strong><br>The applicant submits the CSR and required identity or domain information to the CA or its RA.</li>
+<li><strong>Identity verification:</strong><br>The RA or CA verifies the applicant's identity or control of the relevant domain according to the certificate type and policy.</li>
+<li><strong>Approval:</strong><br>If verification is successful, the certificate request is approved.</li>
+<li><strong>Certificate issuance:</strong><br>The CA creates the digital certificate and signs it using the CA's private key.</li>
+<li><strong>Certificate delivery and installation:</strong><br>The certificate is delivered to the applicant and installed in the relevant application, server, device, or user environment.</li>
+<li><strong>Certificate validation:</strong><br>The certificate chain, validity period, intended use, identity information, and revocation status are checked as appropriate.</li>
+</ol>
+<h3>Steps for Verifying Authenticity and Integrity of a Certificate</h3>
+<p>Certificate verification checks whether a digital certificate is valid, trusted, correctly issued, and suitable for its intended purpose. A certificate should not be trusted merely because it is present or because its dates appear valid.</p>
+<ol>
+<li><strong>Obtain the certificate:</strong><br>Receive the certificate from the server, user, device, or other source whose identity needs to be verified.</li>
+<li><strong>Check the issuer:</strong><br>Identify the CA that issued the certificate and determine whether it belongs to a trusted certificate chain.</li>
+<li><strong>Verify the issuer's signature:</strong><br>Use the issuer's public key to verify the digital signature on the certificate. This helps confirm that certificate data has not been altered after signing.</li>
+<li><strong>Build and validate the certificate chain:</strong><br>Check the chain from the end-entity certificate through intermediate CA certificates to a trusted root CA. Verify signatures and applicable constraints at each level.</li>
+<li><strong>Check the validity period:</strong><br>Confirm that the current date and time fall within the certificate's not-before and not-after dates.</li>
+<li><strong>Check the subject identity:</strong><br>For a website certificate, verify that the requested domain matches an appropriate Subject Alternative Name (SAN) entry. For other certificate types, check the relevant identity fields.</li>
+<li><strong>Check certificate purpose:</strong><br>Verify that key usage, extended key usage, and other extensions permit the intended operation.</li>
+<li><strong>Check revocation status:</strong><br>Use applicable revocation information, such as Certificate Revocation Lists (CRLs) or the Online Certificate Status Protocol (OCSP), according to validation policy and availability.</li>
+<li><strong>Apply trust and policy rules:</strong><br>Confirm that the certificate meets the relying system's security requirements and that the root CA is trusted by that system.</li>
+<li><strong>Accept or reject:</strong><br>Accept the certificate only if all required checks succeed. Reject it or report a validation error if a required check fails.</li>
+</ol>
+<h3>Certificate Revocation</h3>
+<p>Certificate revocation declares a digital certificate invalid before the end of its normal validity period. A certificate may need to be revoked if its private key is compromised, its subject information becomes incorrect, or it was issued improperly.</p>
+<ul>
+<li><strong>Certificate Revocation List (CRL):</strong><br>A digitally signed list published by a CA that identifies certificates revoked by that CA.</li>
+<li><strong>Online Certificate Status Protocol (OCSP):</strong><br>A protocol that allows a relying party to request the status of a particular certificate from an OCSP responder.</li>
+<li><strong>Reason for revocation:</strong><br>May include key compromise, CA compromise, change in subject information, or other policy-defined reasons.</li>
+</ul>
+<h3>Advantages of Public Key Infrastructure</h3>
+<ul>
+<li><strong>Trusted identity:</strong><br>Helps users and systems associate public keys with verified identities.</li>
+<li><strong>Secure communication:</strong><br>Supports authenticated key establishment and secure communication protocols.</li>
+<li><strong>Digital signatures:</strong><br>Supports verification of authenticity and integrity of signed electronic information.</li>
+<li><strong>Scalability:</strong><br>Provides a structured way to manage certificates and public keys across large organizations.</li>
+<li><strong>Certificate lifecycle management:</strong><br>Supports certificate issuance, renewal, validation, and revocation.</li>
+</ul>
+<h3>Limitations and Challenges of PKI</h3>
+<ul>
+<li><strong>Complex management:</strong><br>Large PKI environments require careful management of certificate policies, CA systems, keys, and certificate lifecycles.</li>
+<li><strong>Private-key compromise:</strong><br>If a private key is stolen or misused, an attacker may impersonate its owner or misuse the key.</li>
+<li><strong>Trust dependency:</strong><br>Users must trust the CA hierarchy and identity-verification processes.</li>
+<li><strong>Revocation challenges:</strong><br>Revocation information may not always be immediately available or checked consistently.</li>
+<li><strong>Operational cost:</strong><br>Establishing and maintaining PKI requires skilled staff, secure systems, and ongoing resources.</li>
+</ul>
+</body>
+</html>
