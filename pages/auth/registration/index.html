@@ -1012,6 +1012,7 @@
   </script>
 
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../../../assets/shared/config.js"></script>
 
   <script>
@@ -1126,47 +1127,52 @@
             'Creating account…';
 
 
-          const response =
-            await fetch(
-              BK_CONFIG.API_BASE_URL +
-              '/api/register',
-              {
-                method: 'POST',
+          if (!window.BK_SUPABASE) {
+            throw new Error("Authentication service is not ready. Please refresh the page.");
+          }
 
-                headers: {
-                  'Content-Type':
-                    'application/json'
-                },
+          const { data, error } = await window.BK_SUPABASE.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: name,
+                phone,
+                college,
+                branch,
+                semester
+              },
+              emailRedirectTo: new URL('../login/index.html', window.location.href).href
+            }
+          });
 
-                body: JSON.stringify({
-                  name,
-                  email,
-                  phone,
-                  college,
-                  branch,
-                  semester,
-                  password,
-                  confirmPassword
-                })
-              }
-            );
+          if (error) throw error;
 
-
-          const result =
-            await response.json();
-
-
-          if (!response.ok) {
-
+          if (!data.session?.access_token) {
             messageEl.textContent =
-              result.message ||
-              'Registration failed.';
-
+              'Account created. Please verify your email, then log in.';
+            messageEl.style.color = 'var(--success)';
             return;
           }
 
+          const syncResponse = await fetch(
+            BK_CONFIG.API_BASE_URL + '/api/auth/sync',
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + data.session.access_token
+              }
+            }
+          );
 
-          messageEl.textContent =
+          const syncResult = await syncResponse.json().catch(() => ({}));
+
+          if (!syncResponse.ok) {
+            throw new Error(syncResult.message || 'Account created, but student profile sync failed. Please log in after verifying your email.');
+          }
+
+                    messageEl.textContent =
             'Registration successful! Redirecting to login…';
 
           messageEl.style.color =
