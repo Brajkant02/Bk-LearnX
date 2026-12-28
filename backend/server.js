@@ -1687,17 +1687,34 @@ app.post(
 
 function mailTransport() {
 
-  return nodemailer.createTransport({
+  const smtpHost = process.env.SMTP_HOST;
+  const smtpPort = Number(process.env.SMTP_PORT || 587);
 
-    service: "gmail",
+  if (smtpHost) {
+    const smtpUser = process.env.SMTP_USER || process.env.EMAIL_USER;
+    const smtpPassword = process.env.SMTP_PASSWORD || process.env.EMAIL_APP_PASSWORD;
 
-    auth: {
-
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_APP_PASSWORD
-
+    if (!smtpUser || !smtpPassword) {
+      throw new Error("SMTP_USER and SMTP_PASSWORD are required when SMTP_HOST is configured.");
     }
 
+    return nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
+      auth: {
+        user: smtpUser,
+        pass: smtpPassword
+      }
+    });
+  }
+
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_APP_PASSWORD
+    }
   });
 
 }
@@ -1725,8 +1742,10 @@ app.post(
     }
 
     if (
-      !process.env.EMAIL_USER ||
-      !process.env.EMAIL_APP_PASSWORD
+      process.env.SMTP_HOST
+        ? !(process.env.SMTP_USER || process.env.EMAIL_USER) ||
+          !(process.env.SMTP_PASSWORD || process.env.EMAIL_APP_PASSWORD)
+        : !process.env.EMAIL_USER || !process.env.EMAIL_APP_PASSWORD
     ) {
 
       return res.status(500).json({
@@ -1781,7 +1800,7 @@ app.post(
       await mailTransport().sendMail({
 
         from:
-          `BK LearnX <${process.env.EMAIL_USER}>`,
+          (process.env.EMAIL_FROM || `BK LearnX <${process.env.EMAIL_USER || process.env.SMTP_USER}>`),
 
         to: user.email,
 
@@ -2634,7 +2653,7 @@ async function startServer() {
       "MySQL connected successfully."
     );
 
-    await setupDatabase();m
+    await setupDatabase();
 
     app.listen(
     PORT,
