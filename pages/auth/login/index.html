@@ -1228,11 +1228,15 @@
               throw new Error(result.message || "Unable to load your student profile.");
             }
 
-            if (!result.token) {
+            if (!result.token || !result.user) {
               throw new Error("Student session was not created.");
             }
 
-                        /*
+            // Keep the existing portal session contract used by student pages.
+            localStorage.setItem("bk_token", result.token);
+            localStorage.setItem("bk_user", JSON.stringify(result.user));
+
+            /*
                 ==================================
                 LOGIN SUCCESS
                 ==================================
@@ -1252,7 +1256,10 @@
           } catch (error) {
             console.error("BK LearnX Login Error:", error);
 
-            showMessage("Unable to connect to the server.");
+            showMessage(
+              error?.message || "Unable to complete login. Please try again.",
+              "red"
+            );
           } finally {
             loginButton.disabled = false;
 
