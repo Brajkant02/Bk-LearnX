@@ -35,36 +35,56 @@
       <p style="margin-top:18px"><a href="../login/index.html">← Back to Login</a></p>
     </form>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../../../assets/shared/config.js"></script>
   <script>
-    const resetToken = sessionStorage.getItem('bk_password_reset_token');
-    if (!resetToken) {
-      document.getElementById('resetForm').hidden = true;
-      location.replace('../forgot-password/index.html');
-    }
+    const resetForm = document.getElementById('resetForm');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+    const submitBtn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msg');
 
-    resetForm.addEventListener('submit', async (event) => {
+    resetForm.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!resetToken) return;
-      if (password.value !== confirmPassword.value) {
+
+      if (passwordInput.value.length < 8) {
+        msg.textContent = 'Password kam se kam 8 characters ka hona chahiye.';
+        return;
+      }
+
+      if (passwordInput.value !== confirmInput.value) {
         msg.textContent = 'Passwords do not match.';
         return;
       }
+
+      if (!window.BK_SUPABASE) {
+        msg.textContent = 'Authentication service is not ready. Please refresh the page.';
+        return;
+      }
+
       submitBtn.disabled = true;
       msg.textContent = 'Updating password...';
+
       try {
-        const response = await fetch(BK_CONFIG.API_BASE_URL + '/api/reset-password', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token: resetToken, password: password.value })
+        const { data: sessionData, error: sessionError } =
+          await window.BK_SUPABASE.auth.getSession();
+
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) {
+          throw new Error('Reset link invalid or expired. Please request a new password reset email.');
+        }
+
+        const { error } = await window.BK_SUPABASE.auth.updateUser({
+          password: passwordInput.value
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.message || 'Reset failed');
-        sessionStorage.removeItem('bk_password_reset_token');
-        msg.textContent = data.message + ' Redirecting to login...';
-        setTimeout(() => location.href = '../login/index.html', 1500);
+
+        if (error) throw error;
+
+        await window.BK_SUPABASE.auth.signOut();
+        msg.textContent = 'Password updated successfully. Redirecting to login...';
+        setTimeout(() => location.href = '../login/index.html', 1200);
       } catch (error) {
-        msg.textContent = error.message || 'Backend server connect nahi hua.';
+        msg.textContent = error.message || 'Password reset failed.';
       } finally {
         submitBtn.disabled = false;
       }
