@@ -991,7 +991,8 @@
 
     <!-- CONFIG -->
 
-    <script src="../../../assets/shared/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../../assets/shared/config.js"></script>
 
     <script>
       (() => {
@@ -1195,79 +1196,43 @@
                 ==================================
                 */
 
-            const response = await fetch(
-              BK_CONFIG.API_BASE_URL + "/api/login",
+            if (!window.BK_SUPABASE) {
+              throw new Error("Authentication service is not ready. Please refresh the page.");
+            }
+
+            const { data: authData, error: authError } =
+              await window.BK_SUPABASE.auth.signInWithPassword({
+                email,
+                password
+              });
+
+            if (authError) throw authError;
+            if (!authData.session?.access_token) {
+              throw new Error("Login session was not created. Please verify your email.");
+            }
+
+            const syncResponse = await fetch(
+              BK_CONFIG.API_BASE_URL + "/api/auth/sync",
               {
                 method: "POST",
-
                 headers: {
                   "Content-Type": "application/json",
-                },
-
-                body: JSON.stringify({
-                  email: email,
-                  password: password,
-                }),
-              },
+                  Authorization: "Bearer " + authData.session.access_token
+                }
+              }
             );
 
-            /*
-                ==================================
-                READ RESPONSE
-                ==================================
-                */
+            const result = await syncResponse.json().catch(() => ({}));
 
-            let result = {};
-
-            try {
-              result = await response.json();
-            } catch {
-              result = {};
+            if (!syncResponse.ok) {
+              throw new Error(result.message || "Unable to load your student profile.");
             }
-
-            /*
-                ==================================
-                LOGIN FAILED
-                ==================================
-                */
-
-            if (!response.ok) {
-              showMessage(result.message || "Invalid email or password.");
-
-              return;
-            }
-
-            /*
-                ==================================
-                TOKEN CHECK
-                ==================================
-                */
 
             if (!result.token) {
-              showMessage("Login failed: authentication token not received.");
-
-              return;
+              throw new Error("Student session was not created.");
             }
 
-            /*
-                ==================================
-                SAVE TOKEN
-                ==================================
-                */
-
-            localStorage.setItem("bk_token", result.token);
-
-            /*
-                ==================================
-                SAVE USER
-                ==================================
-                */
-
-            if (result.user) {
-              localStorage.setItem("bk_user", JSON.stringify(result.user));
-            }
-
-            /*
+                        /*
                 ==================================
                 LOGIN SUCCESS
                 ==================================
