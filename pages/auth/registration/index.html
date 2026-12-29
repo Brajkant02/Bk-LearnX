@@ -1035,10 +1035,8 @@
             .value
             .trim();
 
-        const email =
-          document.getElementById('registerEmail')
-            .value
-            .trim();
+        const emailInput = event.currentTarget.elements.namedItem('registerEmail');
+        const email = String(emailInput?.value ?? '').trim();
 
         const phone =
           document.getElementById('registerPhone')
@@ -1189,8 +1187,9 @@
 
         } catch (error) {
 
+          console.error('BK LearnX registration error:', error);
           messageEl.textContent =
-            'Unable to connect to the server. Please try again.';
+            error?.message || 'Unable to complete registration. Please try again.';
 
         } finally {
 
