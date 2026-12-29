@@ -2652,9 +2652,12 @@ async function startServer() {
       "Server startup failed:"
     );
 
-    console.error(
-      error.message
-    );
+    console.error("Startup error details:", {
+      message: error?.message || "No error message",
+      code: error?.code || null,
+      errno: error?.errno || null,
+      sqlState: error?.sqlState || null
+    });
 
     process.exit(1);
 
