@@ -2634,7 +2634,7 @@ async function startServer() {
       "MySQL connected successfully."
     );
 
-    await setupDatabase();m
+    await setupDatabase();
 
     app.listen(
     PORT,
