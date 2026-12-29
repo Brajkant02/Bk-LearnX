@@ -43,6 +43,34 @@ async function setupDatabase() {
   try {
 
     await connection.query(`
+            CREATE TABLE IF NOT EXISTS users (
+                id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                name VARCHAR(100) NOT NULL,
+                email VARCHAR(150) NOT NULL,
+                password VARCHAR(255) NOT NULL,
+                phone VARCHAR(30) DEFAULT NULL,
+                college VARCHAR(150) DEFAULT NULL,
+                branch VARCHAR(100) NOT NULL,
+                semester VARCHAR(50) NOT NULL,
+                role VARCHAR(30) NOT NULL DEFAULT 'student',
+                status VARCHAR(30) NOT NULL DEFAULT 'active',
+                provider VARCHAR(50) NOT NULL DEFAULT 'password',
+                profile_image MEDIUMTEXT DEFAULT NULL,
+                registeredAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                lastLoginAt DATETIME DEFAULT NULL,
+                lastLogoutAt DATETIME DEFAULT NULL,
+                passwordResetOtpHash VARCHAR(255) DEFAULT NULL,
+                passwordResetOtpExpiresAt DATETIME DEFAULT NULL,
+                passwordResetOtpAttempts INT NOT NULL DEFAULT 0,
+                resetToken VARCHAR(255) DEFAULT NULL,
+                resetExpiresAt DATETIME DEFAULT NULL,
+                UNIQUE KEY unique_users_email (email),
+                INDEX idx_users_role (role),
+                INDEX idx_users_branch_semester (branch, semester)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        `);
+
+    await connection.query(`
             CREATE TABLE IF NOT EXISTS activity (
                 id BIGINT AUTO_INCREMENT PRIMARY KEY,
                 user_id INT NOT NULL,
