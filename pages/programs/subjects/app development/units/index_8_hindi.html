@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chapter 8 - Storage and Content Provider</title>
+</head>
+<body>
+<h1>Storage and Content Provider</h1>
+<h2>Supported Storage in Android</h2>
+<h3>Android Storage का परिचय</h3>
+<p>Android applications को data save और retrieve करने के लिए अलग-अलग storage options प्रदान करता है। सही storage method का चुनाव data के type, size, privacy requirements और इस बात पर निर्भर करता है कि data को दूसरी applications के साथ share करना है या अलग-अलग devices के बीच synchronize करना है।</p>
+<p>Android में सामान्य storage options में Internal Storage, External Storage, SharedPreferences और Network Storage शामिल हैं। Applications structured data को locally store करने के लिए SQLite जैसे databases का भी उपयोग कर सकती हैं।</p>
+<h3>Internal Storage</h3>
+<p>Internal Storage device की internal memory में किसी application को दिया गया private storage area होता है। Application के Internal Storage में save की गई files सामान्यतः केवल उसी application द्वारा access की जा सकती हैं। अन्य applications इन files को सीधे access नहीं कर सकतीं, जब तक कि data को किसी उचित mechanism के माध्यम से share न किया जाए।</p>
+<p>Internal app-specific storage में रखी गई files application uninstall होने पर remove हो जाती हैं। यह storage private application files, configuration files और ऐसे data के लिए उपयोगी है जिसे दूसरी applications को सीधे दिखाई नहीं देना चाहिए।</p>
+<h3>Internal Storage की विशेषताएँ</h3>
+<ul>
+<li>यह default रूप से application के लिए private होता है।</li>
+<li>दूसरी applications इसकी files को सीधे access नहीं कर सकतीं।</li>
+<li>Application की अपनी internal files access करने के लिए storage permission की आवश्यकता नहीं होती।</li>
+<li>Application uninstall होने पर app-specific internal files remove हो जाती हैं।</li>
+<li>यह sensitive या private application data के लिए उपयुक्त है।</li>
+</ul>
+<h3>Internal Storage में File लिखना</h3>
+<p>The following Kotlin example writes text to a file in the application's internal storage using openFileOutput() .</p>
+<div class="code"><pre><code>val fileName = "student.txt"
+val data = "Name: Rahul"
+
+openFileOutput(fileName, MODE_PRIVATE).use { output -&gt;
+    output.write(data.toByteArray())
+}</code></pre></div>
+<p>MODE_PRIVATE creates or replaces the file so that it remains private to the application.</p>
+<h3>Internal Storage से File पढ़ना</h3>
+<p>The openFileInput() method is used to read a file stored in the application's internal storage.</p>
+<div class="code"><pre><code>val fileName = "student.txt"
+
+val data = openFileInput(fileName)
+    .bufferedReader()
+    .use { it.readText() }
+
+Log.d("FileData", data)</code></pre></div>
+<p>The file is opened, its text is read, and the file resource is closed automatically by the use block.</p>
+<h3>External Storage</h3>
+<p>External Storage ऐसे files के लिए storage को दर्शाता है जिन्हें application की private internal directory के बाहर भी access किया जा सकता है। Device के अनुसार यह built-in shared storage या removable storage के रूप में उपलब्ध हो सकता है। Modern Android devices में removable SD card के बजाय सामान्यतः emulated shared storage का उपयोग होता है।</p>
+<p>Android, app-specific external directories और shared media या documents के बीच अंतर करता है। App-specific external files सामान्यतः application के लिए private होती हैं और application uninstall होने पर remove हो जाती हैं। Supported APIs के माध्यम से shared files को users और दूसरी applications के लिए उपलब्ध कराया जा सकता है।</p>
+<h3>External Storage की विशेषताएँ</h3>
+<ul>
+<li>यह images, videos और documents जैसी बड़ी files के लिए अधिक space प्रदान कर सकता है।</li>
+<li>App-specific external files, private internal files से अलग store की जाती हैं।</li>
+<li>Shared files को users और दूसरी applications के लिए उपलब्ध कराया जा सकता है।</li>
+<li>Storage की availability device और storage state के अनुसार अलग हो सकती है।</li>
+<li>Modern Android shared files तक व्यापक access को सीमित करने के लिए Scoped Storage का उपयोग करता है।</li>
+</ul>
+<h3>App-Specific External Storage</h3>
+<p>An application can use its app-specific external directory for files that do not need to be shared. The getExternalFilesDir() method provides the directory for this purpose.</p>
+<div class="code"><pre><code>val file = File(
+    getExternalFilesDir(null),
+    "notes.txt"
+)
+
+file.writeText("Android external app-specific storage")</code></pre></div>
+<p>Modern Android versions में app-specific external storage के लिए सामान्यतः storage permission की आवश्यकता नहीं होती। Application uninstall होने पर इस directory की files remove हो जाती हैं।</p>
+<h3>Shared Storage और Scoped Storage</h3>
+<p>Shared Storage का उपयोग ऐसी files के लिए किया जाता है जिन्हें users सुरक्षित रखना या दूसरी applications के माध्यम से access करना चाहते हैं, जैसे photos, videos, audio और documents। Modern Android versions Scoped Storage लागू करते हैं, जो shared files तक application के access को सीमित करता है।</p>
+<p>Applications को supported shared media files के लिए MediaStore और documents तथा user द्वारा चुनी गई अन्य files के लिए Storage Access Framework (SAF) का उपयोग करना चाहिए। Storage Access Framework, user को system picker के माध्यम से file या directory चुनने की सुविधा देता है।</p>
+<h3>Shared Preferences</h3>
+<p>SharedPreferences एक storage mechanism है जिसका उपयोग कम मात्रा में simple key-value data save करने के लिए किया जाता है। यह application settings, user preferences, theme selection और छोटी configuration values store करने के लिए उपयुक्त है।</p>
+<p>SharedPreferences, String, Int, Long, Float, Boolean और String sets जैसे data types को support करता है। इसे बड़ी files या complex relational data store करने के लिए design नहीं किया गया है।</p>
+<h3>SharedPreferences का उपयोग करके Data Save करना</h3>
+<p>नीचे दिया गया example, SharedPreferences में user का name और login preference store करता है।</p>
+<div class="code"><pre><code>val preferences = getSharedPreferences(
+    "AppSettings",
+    MODE_PRIVATE
+)
+
+preferences.edit()
+    .putString("username", "Rahul")
+    .putBoolean("remember_login", true)
+    .apply()</code></pre></div>
+<p>getSharedPreferences() opens a preferences file. The edit() method creates an editor, and apply() saves the changes asynchronously.</p>
+<h3>SharedPreferences से Data Retrieve करना</h3>
+<p>Data को appropriate getter method और value save करते समय उपयोग की गई key के माध्यम से retrieve किया जा सकता है।</p>
+<div class="code"><pre><code>val preferences = getSharedPreferences(
+    "AppSettings",
+    MODE_PRIVATE
+)
+
+val username = preferences.getString("username", "Guest")
+val rememberLogin = preferences.getBoolean(
+    "remember_login",
+    false
+)
+
+Log.d("Preferences", "$username, $rememberLogin")</code></pre></div>
+<p>हर getter का दूसरा argument वह default value होता है जो key मौजूद न होने पर return किया जाता है।</p>
+<h3>Network Storage</h3>
+<p>Network Storage का अर्थ network के माध्यम से application data को store या retrieve करना है। सामान्यतः इसके लिए remote server या cloud service से communication किया जाता है। इसके examples में web server, REST API और cloud storage platform शामिल हैं।</p>
+<p>Network Storage तब उपयोगी होता है जब data को कई devices के बीच share करना हो, online account के साथ synchronize करना हो या centrally maintain करना हो। इसके लिए network connection और उचित security measures आवश्यक होते हैं।</p>
+<h3>Network Storage की विशेषताएँ</h3>
+<ul>
+<li>User authorized होने पर data को कई devices से access किया जा सकता है।</li>
+<li>यह online synchronization और backup को support करता है।</li>
+<li>Remote servers पर बड़ी मात्रा में data store किया जा सकता है।</li>
+<li>इसके लिए network communication आवश्यक है। Local caching उपलब्ध न होने पर data offline access नहीं किया जा सकता।</li>
+<li>Authentication, encryption और secure data handling महत्वपूर्ण हैं।</li>
+</ul>
+<h3>Network Data Access करना</h3>
+<p>Android application सामान्यतः HTTP या HTTPS requests के माध्यम से web service से communicate करती है। Network operations को main UI thread पर perform नहीं करना चाहिए। Applications इसके लिए suitable asynchronous networking libraries और background-work APIs का उपयोग कर सकती हैं।</p>
+<p>The following example shows the INTERNET permission declaration. The application must also use an appropriate networking library to perform requests.</p>
+<div class="code"><pre><code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code></pre></div>
+<h3>Comparison of Android Storage Options</h3>
+<table>
+<tr><th>Storage Type</th><th>Purpose</th><th>Typical Use</th></tr>
+<tr><td>Internal Storage</td><td>Private files stored for one application.</td><td>Private documents and application files.</td></tr>
+<tr><td>External Storage</td><td>App-specific or shared files in external/shared storage.</td><td>Images, videos, downloads, and documents.</td></tr>
+<tr><td>SharedPreferences</td><td>Small key-value data.</td><td>Settings and user preferences.</td></tr>
+<tr><td>Network Storage</td><td>Data stored on a remote server or cloud platform.</td><td>Synchronization, online accounts, and shared data.</td></tr>
+</table>
+<h2>SQLite Introduction</h2>
+<h3>What is SQLite?</h3>
+<p>SQLite एक lightweight, open-source relational database engine है, जो data को local database file में store करता है। यह application process में embedded होता है और इसके लिए अलग database server की आवश्यकता नहीं होती।</p>
+<p>Android उन applications के लिए SQLite support प्रदान करता है जिन्हें structured data locally store करना होता है। SQLite data को rows और columns वाली tables में व्यवस्थित करता है तथा database operations के लिए SQL (Structured Query Language) को support करता है।</p>
+<h3>SQLite की विशेषताएँ</h3>
+<ul>
+<li>यह lightweight है और इसके लिए अलग database server की आवश्यकता नहीं होती।</li>
+<li>यह database को device पर एक file में store करता है।</li>
+<li>यह data create और manage करने के लिए SQL commands को support करता है।</li>
+<li>यह tables, rows, columns, indexes और transactions को support करता है।</li>
+<li>यह structured local data के लिए उपयुक्त है।</li>
+<li>यह CRUD operations यानी Create, Read, Update और Delete को support करता है।</li>
+</ul>
+<h3>Android में SQLite Database</h3>
+<p>Android provides the SQLiteOpenHelper class to help create, open, and manage an SQLite database. An application usually creates a subclass of SQLiteOpenHelper and overrides onCreate() and onUpgrade() .</p>
+<h3>SQLite Database Helper बनाना</h3>
+<p>The following example creates a database named College.db and a table named Student .</p>
+<div class="code"><pre><code>class DatabaseHelper(context: Context) :
+    SQLiteOpenHelper(context, "College.db", null, 1) {
+
+    override fun onCreate(db: SQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE Student (" +
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "name TEXT, " +
+            "course TEXT)"
+        )
+    }
+
+    override fun onUpgrade(
+        db: SQLiteDatabase,
+        oldVersion: Int,
+        newVersion: Int
+    ) {
+        // Add database migration logic here.
+    }
+}</code></pre></div>
+<p>SQLiteOpenHelper manages database creation and version handling. The onCreate() method is called when the database is first created. The onUpgrade() method is used when the database version is increased.</p>
+<h3>Database Open करना</h3>
+<p>The writableDatabase property opens the database for reading and writing. The readableDatabase property opens it for reading and may provide a read-only database if writing is not possible.</p>
+<div class="code"><pre><code>val dbHelper = DatabaseHelper(this)
+val db = dbHelper.writableDatabase</code></pre></div>
+<h2>CRUD Operations in SQLite Database</h2>
+<h3>CRUD Operations का परिचय</h3>
+<p>CRUD database में data पर किए जाने वाले चार basic operations को दर्शाता है: Create, Read, Update और Delete। SQLite में ये operations सामान्यतः SQL statements या Android database methods का उपयोग करके किए जाते हैं।</p>
+<ul>
+<li>Create: Insert a new record into a table.</li>
+<li>Read: Retrieve records from a table.</li>
+<li>Update: Modify existing records.</li>
+<li>Delete: Remove records from a table.</li>
+</ul>
+<h3>ContentValues</h3>
+<p>ContentValues is an Android class used to store a set of column names and their values. It is commonly used with SQLite database methods such as insert() and update() .</p>
+<p>हर value को key-value pair के रूप में store किया जाता है। इसमें key column का name होता है और value वह data होता है जिसे उस column में store करना है।</p>
+<div class="code"><pre><code>val values = ContentValues().apply {
+    put("name", "Rahul")
+    put("course", "PGDCA")
+}</code></pre></div>
+<h3>Cursor</h3>
+<p>A Cursor is an interface that provides access to the rows returned by a database query. It allows an application to move through the result set and read column values from the current row.</p>
+<p>Cursor के सामान्य methods निम्नलिखित हैं:</p>
+<ul>
+<li>moveToFirst() : Moves the cursor to the first row.</li>
+<li>moveToNext() : Moves the cursor to the next row.</li>
+<li>getColumnIndexOrThrow() : Finds a column index by its name or throws an exception if the column does not exist.</li>
+<li>getString() : Reads a String value from a column.</li>
+<li>getInt() : Reads an integer value from a column.</li>
+<li>close() : Closes the Cursor and releases its resources.</li>
+</ul>
+<h3>Create Operation – Data Insert करना</h3>
+<p>The Create operation inserts a new record into the Student table. The insert() method accepts the table name, a null-column hack argument, and a ContentValues object.</p>
+<div class="code"><pre><code>val dbHelper = DatabaseHelper(this)
+val db = dbHelper.writableDatabase
+
+val values = ContentValues().apply {
+    put("name", "Rahul")
+    put("course", "PGDCA")
+}
+
+val newRowId = db.insert("Student", null, values)</code></pre></div>
+<p>The insert() method returns the row ID of the newly inserted record, or -1 if an error occurs. The database helper should be managed according to the application's lifecycle.</p>
+<h3>Read Operation – Data Retrieve करना</h3>
+<p>The Read operation retrieves records from the Student table. The query() method returns a Cursor containing the result.</p>
+<div class="code"><pre><code>val db = dbHelper.readableDatabase
+
+val cursor = db.query(
+    "Student",
+    arrayOf("id", "name", "course"),
+    null,
+    null,
+    null,
+    null,
+    "name ASC"
+)
+
+cursor.use {
+    while (it.moveToNext()) {
+        val id = it.getInt(it.getColumnIndexOrThrow("id"))
+        val name = it.getString(it.getColumnIndexOrThrow("name"))
+        val course = it.getString(it.getColumnIndexOrThrow("course"))
+
+        Log.d("Student", "$id, $name, $course")
+    }
+}</code></pre></div>
+<p>The Cursor moves through the returned rows. The use block closes the Cursor automatically after reading is complete.</p>
+<h3>Update Operation – Data Modify करना</h3>
+<p>The Update operation changes the values of an existing record. The update() method uses ContentValues to specify the new values and a selection condition to identify the records to update.</p>
+<div class="code"><pre><code>val values = ContentValues().apply {
+    put("course", "Advanced PGDCA")
+}
+
+val rowsUpdated = db.update(
+    "Student",
+    values,
+    "id = ?",
+    arrayOf("1")
+)</code></pre></div>
+<p>The selection argument uses a placeholder ( ? ) and a separate value array. This helps avoid unsafe SQL string concatenation.</p>
+<h3>Delete Operation – Data Remove करना</h3>
+<p>The Delete operation removes records from a table. The delete() method accepts the table name, a selection condition, and selection arguments.</p>
+<div class="code"><pre><code>val rowsDeleted = db.delete(
+    "Student",
+    "id = ?",
+    arrayOf("1")
+)</code></pre></div>
+<p>method delete की गई rows की संख्या return करता है। Selection condition का उपयोग सावधानी से करना चाहिए; null selection pass करने पर table की सभी rows delete हो सकती हैं।</p>
+<h3>Important SQLite Database Methods</h3>
+<table>
+<tr><th>Method</th><th>Purpose</th></tr>
+<tr><td>insert()</td><td>Inserts a new record into a table.</td></tr>
+<tr><td>query()</td><td>Retrieves records and returns a Cursor.</td></tr>
+<tr><td>rawQuery()</td><td>Executes a SQL SELECT query and returns a Cursor.</td></tr>
+<tr><td>update()</td><td>Updates existing records.</td></tr>
+<tr><td>delete()</td><td>Deletes records from a table.</td></tr>
+<tr><td>execSQL()</td><td>Executes a SQL statement that does not return a result set.</td></tr>
+</table>
+<h3>SQLite Database के लिए Best Practices</h3>
+<ul>
+<li>Untrusted input को SQL strings में जोड़ने के बजाय parameterized selection arguments का उपयोग करें।</li>
+<li>Close Cursors after use, or use Kotlin's use block.</li>
+<li>Database operations में समय लग सकता हो तो उन्हें main UI thread के बजाय background में perform करें।</li>
+<li>जब कई operations को एक साथ सफल या असफल होना हो, तब database transactions का उपयोग करें।</li>
+<li>Database version upgrades और migrations की योजना सावधानी से बनाएँ।</li>
+<li>नई applications के लिए Room पर विचार करें। यह SQLite के ऊपर abstraction layer और compile-time query checks प्रदान करता है।</li>
+</ul>
+<h2>Basics of Content Provider</h2>
+<h3>What is a Content Provider?</h3>
+<p>Content Provider एक Android application component है जो structured application data तक access को manage करता है। यह एक standard interface प्रदान करता है जिसके माध्यम से वही application या अन्य authorized applications data को query, insert, update और delete कर सकती हैं।</p>
+<p>Content Providers का उपयोग सामान्यतः तब किया जाता है जब data को applications के बीच controlled manner में share करना हो। इसके examples में contacts, media files और Android या अन्य applications द्वारा उपलब्ध कराया गया calendar data शामिल हैं।</p>
+<h3>Content Provider का उद्देश्य</h3>
+<ul>
+<li>Application data access करने के लिए standard interface प्रदान करना।</li>
+<li>चुने हुए data को applications के बीच securely share करना।</li>
+<li>Data access को centralize करना और permissions लागू करना।</li>
+<li>Client application से internal storage implementation को छिपाना।</li>
+<li>Query, insert, update और delete जैसे सामान्य data operations को support करना।</li>
+</ul>
+<h3>Content Provider के महत्वपूर्ण Components</h3>
+<ul>
+<li>Content Provider: The component that manages and exposes application data.</li>
+<li>Content URI: A URI that identifies the provider and the data being accessed.</li>
+<li>Content Resolver: The client-side interface used by applications to communicate with Content Providers.</li>
+<li>Cursor: The object commonly returned by a query to provide access to result rows.</li>
+<li>ContentValues: A key-value collection used to provide values for insert and update operations.</li>
+</ul>
+<h3>Content URI</h3>
+<p>Content URI, Content Provider द्वारा manage किए गए data की uniquely पहचान करता है। एक सामान्य Content URI की structure इस प्रकार होती है:</p>
+<div class="code"><pre><code>content://authority/path/id</code></pre></div>
+<ul>
+<li>content:// is the URI scheme used for Content Providers.</li>
+<li>authority identifies the Content Provider.</li>
+<li>path identifies a data collection or table.</li>
+<li>id optionally identifies a particular record.</li>
+</ul>
+<h3>Content Resolver</h3>
+<p>A Content Resolver is used by a client application to communicate with a Content Provider. It provides methods such as query() , insert() , update() , and delete() .</p>
+<p>Content Resolver request को उस provider तक forward करता है जिसकी पहचान Content URI द्वारा की गई है। इसके बाद provider अपनी implementation और access permissions के अनुसार requested operation perform करता है।</p>
+<h3>Common Content Provider Methods</h3>
+<ul>
+<li>onCreate() : Initializes the Content Provider.</li>
+<li>query() : Retrieves data and generally returns a Cursor.</li>
+<li>insert() : Adds a new record.</li>
+<li>update() : Modifies existing records.</li>
+<li>delete() : Removes records.</li>
+<li>getType() : Returns the MIME type of the data identified by a Content URI.</li>
+</ul>
+<h3>Content Provider Access करना</h3>
+<p>Required permissions होने पर application, Content Provider को access करने के लिए Content Resolver का उपयोग कर सकती है। नीचे दिया गया example Content URI का उपयोग करके provider को query करना दिखाता है। URI और column names, access किए जा रहे provider से match होने चाहिए।</p>
+<div class="code"><pre><code>val contentUri = Uri.parse(
+    "content://com.example.provider/students"
+)
+
+val cursor = contentResolver.query(
+    contentUri,
+    arrayOf("_id", "name"),
+    null,
+    null,
+    "name ASC"
+)
+
+cursor?.use {
+    while (it.moveToNext()) {
+        val name = it.getString(
+            it.getColumnIndexOrThrow("name")
+        )
+        Log.d("ContentProvider", name)
+    }
+}</code></pre></div>
+<p>The contentResolver.query() method sends a query request to the provider. The returned Cursor is used to read the result rows and is closed through the use block.</p>
+<h3>Content Provider and SQLite</h3>
+<p>Content Provider अपने underlying data storage के रूप में SQLite का उपयोग कर सकता है, लेकिन ऐसा करना अनिवार्य नहीं है। Provider, SQLite, files या किसी अन्य storage system के माध्यम से data manage कर सकता है। Content Provider standard interface define करता है, जबकि storage mechanism उसकी implementation का हिस्सा होता है।</p>
+<h3>Content Provider के लाभ</h3>
+<ul>
+<li>यह applications के बीच data share करने का standard तरीका प्रदान करता है।</li>
+<li>यह permissions के माध्यम से controlled access को support करता है।</li>
+<li>यह data access को internal storage implementation से अलग रखता है।</li>
+<li>यह सामान्य CRUD operations को support करता है।</li>
+<li>यह applications को Content URIs और Content Resolver के माध्यम से data के साथ कार्य करने की सुविधा देता है।</li>
+</ul>
+</body>
+</html>

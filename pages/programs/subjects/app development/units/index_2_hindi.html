@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Environment Setup and Basic Project Structure</title>
+</head>
+<body>
+<h1>Environment Setup and Basic Project Structure</h1>
+<h2>Android Development Environment की स्थापना</h2>
+<p>Android Application Development के लिए एक उपयुक्त Development Environment की आवश्यकता होती है। Development Environment में वे Software Tools, SDK Components, Emulator और अन्य Resources शामिल होते हैं, जिनकी सहायता से Android Applications बनाई, Build, Test और Debug की जाती हैं।</p>
+<p>Android Studio, Android Development के लिए आधिकारिक Integrated Development Environment (IDE) है। इसमें Code Editor, Project Management Tools, Gradle Build System Integration, Emulator Support, Debugging Tools और Performance Analysis जैसी सुविधाएँ उपलब्ध होती हैं।</p>
+<h3>Android Development के लिए आवश्यकताएँ</h3>
+<ul>
+<li>Windows, macOS या Linux जैसे Supported Operating System वाला Computer।</li>
+<li>Computer में Android Studio Installed होना चाहिए।</li>
+<li>Android SDK (Software Development Kit) और आवश्यक SDK Platform Tools।</li>
+<li>Gradle Build System और Android Gradle Plugin, जिन्हें सामान्यतः Project Configuration के माध्यम से Manage किया जाता है।</li>
+<li>Testing के लिए Android Virtual Device (AVD) या Physical Android Device।</li>
+<li>IDE और Emulator चलाने के लिए पर्याप्त RAM, Storage Space और Processor क्षमता।</li>
+</ul>
+<h3>Development Environment Setup करने के चरण</h3>
+<ol>
+<li>Official Android Developers Website से Android Studio Download करें।</li>
+<li>Installer को Run करें और Installation Instructions का पालन करें।</li>
+<li>Android Studio Start करें और Setup Wizard पूरा करें।</li>
+<li>Recommended Android SDK Platform और SDK Tools Install करें।</li>
+<li>एक Android Project बनाएँ या पहले से मौजूद Project Open करें।</li>
+<li>Testing के लिए Emulator Configure करें या Physical Android Device Connect करें।</li>
+<li>Environment की जाँच करने के लिए एक Sample Application Build और Run करें।</li>
+</ol>
+<h3>Android SDK</h3>
+<p>Android SDK, Development Tools, Libraries, Platform Files और Utilities का एक Collection है, जिसका उपयोग Android Applications बनाने के लिए किया जाता है। यह अलग-अलग Android Versions के लिए Applications को Compile, Build, Test और Debug करने हेतु आवश्यक APIs और Tools प्रदान करता है।</p>
+<p>SDK के मुख्य Components में Android SDK Platform, SDK Build-Tools, Android SDK Platform-Tools, Android Emulator और Command-line Tools शामिल हैं।</p>
+<h2>Manifest.xml</h2>
+<p>The Android manifest file is an essential configuration file of every Android application. Its standard filename is <code>AndroidManifest.xml</code>. It provides important information about the application to the Android operating system and Android build tools.</p>
+<p>The manifest file is located in the app module's <code>src/main</code> directory. It declares application components, permissions, hardware and software requirements, and other application-level information.</p>
+<h3>AndroidManifest.xml के महत्वपूर्ण Elements</h3>
+<ul>
+<li><code>&lt;manifest&gt;</code>: The root element of the manifest file. It contains the package-related and other top-level declarations.</li>
+<li><code>&lt;application&gt;</code>: Contains application-level settings such as the application label, icon, theme, and component declarations.</li>
+<li><code>&lt;activity&gt;</code>: Declares an Activity used by the application.</li>
+<li><code>&lt;service&gt;</code>: Declares a Service component.</li>
+<li><code>&lt;receiver&gt;</code>: Declares a Broadcast Receiver.</li>
+<li><code>&lt;provider&gt;</code>: Declares a Content Provider.</li>
+<li><code>&lt;uses-permission&gt;</code>: Requests permission to access a protected feature or resource.</li>
+<li><code>&lt;uses-sdk&gt;</code>: Historically used to declare SDK version requirements. In modern projects, minimum and target SDK values are normally configured in the Gradle module file.</li>
+<li><code>&lt;uses-feature&gt;</code>: Declares a hardware or software feature used by the application.</li>
+<li><code>&lt;intent-filter&gt;</code>: Describes the types of intents a component can respond to.</li>
+</ul>
+<h3>AndroidManifest.xml का उदाहरण</h3>
+<div class="code">
+<pre><code>&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+
+    &lt;application
+        android:allowBackup="true"
+        android:label="My First App"
+        android:theme="@style/Theme.MyFirstApp"&gt;
+
+        &lt;activity
+            android:name=".MainActivity"
+            android:exported="true"&gt;
+
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN" /&gt;
+                &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+            &lt;/intent-filter&gt;
+
+        &lt;/activity&gt;
+    &lt;/application&gt;
+
+&lt;/manifest&gt;</code></pre>
+</div>
+<p>In this example, <code>MainActivity</code> is declared as the launcher Activity. The MAIN action and LAUNCHER category allow the Android system to display the application in the device's app launcher.</p>
+<h2>Gradle</h2>
+<p>Gradle एक Build Automation System है, जिसका उपयोग Android Projects में किया जाता है। यह Source Code Compile करने, Resources Process करने, Dependencies Manage करने, Tests Run करने और Application को APK या Android App Bundle में Package करने जैसे कार्यों को Automate करता है।</p>
+<p>Android Projects में Android Gradle Plugin (AGP) का उपयोग किया जाता है, जो Gradle में Android-specific Build सुविधाएँ जोड़ता है। Android Studio, Project Configuration को Build और Synchronize करने के लिए Gradle का उपयोग करता है।</p>
+<h3>महत्वपूर्ण Gradle Files</h3>
+<ul>
+<li><code>settings.gradle</code> or <code>settings.gradle.kts</code>: Defines the project name and the modules included in the project.</li>
+<li>Project-level <code>build.gradle</code> or <code>build.gradle.kts</code>: Contains configuration that applies to the overall project, such as plugin declarations.</li>
+<li>Module-level <code>build.gradle</code> or <code>build.gradle.kts</code>: Contains settings for an application module, including SDK configuration, application ID, and dependencies.</li>
+<li><code>gradle.properties</code>: Contains Gradle properties used during the build.</li>
+<li><code>gradle-wrapper.properties</code>: Specifies the Gradle distribution used by the Gradle Wrapper.</li>
+</ul>
+<h3>Module-level Gradle Configuration का उदाहरण</h3>
+<div class="code">
+<pre><code>plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.myfirstapp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.myfirstapp'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
+
+dependencies {
+    // Add required libraries here
+}</code></pre>
+</div>
+<p>This is an illustrative Groovy DSL example. Actual plugin versions and SDK values should match the Android Studio project and the requirements of the application. A project may use Kotlin DSL with a <code>.kts</code> file instead.</p>
+<h3>महत्वपूर्ण Gradle Terms</h3>
+<ul>
+<li><strong>compileSdk:</strong> यह Application को Compile करने के लिए उपयोग किए जाने वाले Android API Level को Specify करता है।</li>
+<li><strong>minSdk:</strong> यह सबसे कम Android API Level बताता है, जिस पर Application को Install और Run करने के लिए बनाया गया है।</li>
+<li><strong>targetSdk:</strong> यह Android API Level बताता है, जिसके लिए Application को Design और Test किया गया है। यह Platform Compatibility Behaviour और Requirements को प्रभावित करता है।</li>
+<li><strong>applicationId:</strong> यह Device और App Distribution Services में Application की Unique पहचान करता है।</li>
+<li><strong>versionCode:</strong> यह एक Integer Value है, जिसका उपयोग Updates के लिए Application Version की पहचान करने में होता है।</li>
+<li><strong>versionName:</strong> यह User को दिखाई देने वाला Version Label है।</li>
+<li><strong>dependencies:</strong> यह Application के लिए आवश्यक External Libraries और Modules की List देता है।</li>
+</ul>
+<h2>Uses-permission और uses-sdk</h2>
+<h3>Uses-permission</h3>
+<p>The <code>&lt;uses-permission&gt;</code> element in <code>AndroidManifest.xml</code> requests access to protected Android features or user data. Examples include Internet access, camera access, location, and notifications.</p>
+<p>Permission Declare करने का अर्थ यह नहीं है कि Access तुरंत मिल जाएगा। Dangerous Permissions के लिए Supported Android Versions में सामान्यतः Application को Runtime पर User से Approval लेना पड़ता है।</p>
+<h3>Uses-permission का उदाहरण</h3>
+<div class="code">
+<pre><code>&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+
+    &lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+
+    &lt;application
+        android:label="My First App"&gt;
+    &lt;/application&gt;
+
+&lt;/manifest&gt;</code></pre>
+</div>
+<p>इस उदाहरण में INTERNET Permission Declare की गई है, जो Application को Network Connections Open करने की अनुमति देती है। सामान्यतः इस Permission के लिए Runtime Permission Dialog की आवश्यकता नहीं होती।</p>
+<h3>Uses-sdk</h3>
+<p>The <code>&lt;uses-sdk&gt;</code> element historically specifies the minimum and target SDK versions for an application through attributes such as <code>android:minSdkVersion</code> and <code>android:targetSdkVersion</code>.</p>
+<p>In current Android Gradle projects, developers should normally configure <code>minSdk</code> and <code>targetSdk</code> in the module-level Gradle file. The build tools use these values when generating the application manifest.</p>
+<div class="code">
+<pre><code>defaultConfig {
+    minSdk 23
+    targetSdk 35
+}</code></pre>
+</div>
+<h2>Resources और R.java</h2>
+<p>Android Resources वे Non-code Files और Values होती हैं, जिनका उपयोग Application में किया जाता है। इनमें Layouts, Images, Strings, Colours, Dimensions, Menus और Styles शामिल होते हैं। Resources को Source Code से अलग रखने पर Application को Maintain करना और अलग-अलग Devices तथा Languages के अनुसार Adapt करना आसान होता है।</p>
+<p>Most application resources are stored in the <code>res</code> directory inside the app module.</p>
+<h3>Resource Directory</h3>
+<ul>
+<li><code>res/layout</code>: Contains XML layout files that define user interface screens.</li>
+<li><code>res/drawable</code>: Contains drawable resources such as images, shapes, and XML drawable definitions.</li>
+<li><code>res/mipmap</code>: Commonly contains launcher icons in different densities.</li>
+<li><code>res/values</code>: Contains XML value resources such as strings, colours, dimensions, and styles.</li>
+<li><code>res/menu</code>: Contains XML files that define application menus.</li>
+<li><code>res/xml</code>: Contains other XML configuration files.</li>
+<li><code>res/raw</code>: Contains raw files that can be accessed through resource identifiers.</li>
+</ul>
+<h3>R.java और R Class</h3>
+<p>Android build tools generate resource identifiers for application resources. These identifiers are accessed through the <code>R</code> class. Older Android development material often refers to the generated source file as <code>R.java</code>.</p>
+<p>In modern Android projects, the generated <code>R</code> class is managed by the build system and may not appear as a normal editable <code>R.java</code> file in the source directory. Developers should reference resources through <code>R</code> and should not edit generated resource code manually.</p>
+<div class="code">
+<pre><code>setContentView(R.layout.activity_main);
+
+TextView heading = findViewById(R.id.heading);
+heading.setText(R.string.app_name);</code></pre>
+</div>
+<p>Here, <code>R.layout.activity_main</code> refers to a layout resource, <code>R.id.heading</code> refers to a View ID, and <code>R.string.app_name</code> refers to a string resource.</p>
+<h2>Assets</h2>
+<p>The <code>assets</code> directory stores files that an application needs in their original form. These files are not automatically assigned resource IDs in the same way as files stored in <code>res</code>.</p>
+<p>Assets may include HTML files, fonts, text files, JSON data, or other files that the application needs to read directly. The directory is usually created at <code>app/src/main/assets</code>.</p>
+<h3>Asset File को Access करना</h3>
+<div class="code">
+<pre><code>AssetManager assetManager = getAssets();
+InputStream inputStream = assetManager.open("sample.txt");</code></pre>
+</div>
+<p>The <code>AssetManager</code> class provides access to files stored in the assets directory. The opened stream should be read and closed appropriately by the application.</p>
+<h2>Layouts और Drawable Resources</h2>
+<h3>Layouts</h3>
+<p>A layout defines the structure and arrangement of Views in an Android application's user interface. Layouts are commonly created using XML files stored in the <code>res/layout</code> directory.</p>
+<p>सामान्य Layout Containers निम्नलिखित हैं:</p>
+<ul>
+<li><strong>LinearLayout:</strong> Child Views को एक ही Horizontal या Vertical Direction में Arrange करता है।</li>
+<li><strong>ConstraintLayout:</strong> अन्य Views या Parent Container के सापेक्ष Constraints का उपयोग करके Views की Position निर्धारित करता है।</li>
+<li><strong>FrameLayout:</strong> एक Simple Container प्रदान करता है, जिसमें Views को रखा जा सकता है। ये Views एक-दूसरे के ऊपर भी हो सकते हैं।</li>
+<li><strong>ScrollView:</strong> एक Direct Child के लिए Vertical Scrolling Container प्रदान करता है।</li>
+<li><strong>TableLayout:</strong> Views को Rows और Columns में व्यवस्थित करता है।</li>
+</ul>
+<h3>Layout Resource का उदाहरण</h3>
+<div class="code">
+<pre><code>&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"&gt;
+
+    &lt;TextView
+        android:id="@+id/heading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello Android" /&gt;
+
+    &lt;Button
+        android:id="@+id/submitButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Submit" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+</div>
+<h3>Drawable Resources</h3>
+<p>Drawable resources are visual resources that can be displayed in an application's user interface. They are stored mainly in the <code>res/drawable</code> directory.</p>
+<p>सामान्य Drawable Resources में PNG और WebP जैसी Bitmap Images, Vector Drawables, Shape Drawables और State-list Drawables शामिल हैं। Drawable Resources का उपयोग Backgrounds, Icons और Views के Visual Elements के रूप में किया जा सकता है।</p>
+<div class="code">
+<pre><code>&lt;ImageView
+    android:layout_width="100dp"
+    android:layout_height="100dp"
+    android:src="@drawable/sample_image"
+    android:contentDescription="Sample image" /&gt;</code></pre>
+</div>
+<p>The reference <code>@drawable/sample_image</code> points to a drawable resource named <code>sample_image</code>.</p>
+<h2>पहला Sample Application</h2>
+<p>पहला Sample Application एक छोटा Android Program होता है, जिसे Basic Project Structure तथा Application को Build और Run करने की प्रक्रिया समझने के लिए बनाया जाता है। एक Simple Sample Screen पर Message Display कर सकता है।</p>
+<p>जब नया Project बनाया जाता है, तो Android Studio Selected Project Template के आधार पर आवश्यक Project Files और एक Starter Activity Generate करता है।</p>
+<h3>अपना पहला Project बनाना</h3>
+<ol>
+<li>Android Studio Open करें।</li>
+<li>Select <strong>New Project</strong>.</li>
+<li>आवश्यक UI Toolkit के अनुसार Empty Views Activity या Empty Activity जैसे उपयुक्त Template को चुनें।</li>
+<li>Project Name, Package या Namespace, Save Location और Programming Language दर्ज करें।</li>
+<li>Application द्वारा Supported Minimum SDK चुनें।</li>
+<li>Click <strong>Finish</strong> and wait for Gradle synchronization to complete.</li>
+<li>Generated Project Structure देखें और Main Activity Open करें।</li>
+</ol>
+<h3>Basic Project Structure</h3>
+<p>एक सामान्य Android Application Module में निम्नलिखित Files और Directories होती हैं। Android Studio Version और Selected Project Template के अनुसार वास्तविक Structure अलग हो सकता है।</p>
+<ul>
+<li><code>app/</code>: The application module.</li>
+<li><code>src/main/</code>: Contains the main application source and resources.</li>
+<li><code>java/</code> or <code>kotlin/</code>: Contains application source code.</li>
+<li><code>res/</code>: Contains layouts, drawable files, and other resources.</li>
+<li><code>assets/</code>: Contains files accessed through the AssetManager, if created.</li>
+<li><code>AndroidManifest.xml</code>: Contains application and component declarations.</li>
+<li><code>build.gradle</code> or <code>build.gradle.kts</code>: Contains module build configuration.</li>
+<li><code>build/</code>: Contains generated build outputs and intermediate files.</li>
+</ul>
+<h3>Manifest File</h3>
+<p>Manifest File, Application Components और आवश्यक Configuration को Declare करके Application को Android Platform से जोड़ती है। Final Application तैयार करते समय Build System, Main Source Set, Build Variants और Included Libraries की Manifest Information को Merge करता है।</p>
+<h3>Layout Resource</h3>
+<p>A layout resource defines the user interface of an Activity or another screen. In a traditional XML-based Views project, the main layout is commonly stored in <code>res/layout</code>. An Activity can load a layout using the <code>setContentView()</code> method.</p>
+<div class="code">
+<pre><code>setContentView(R.layout.activity_main);</code></pre>
+</div>
+<p>Jetpack Compose का उपयोग करने वाले Projects में XML Layout Files के स्थान पर Kotlin Code में User Interface Define किया जा सकता है।</p>
+<h2>Hello World App</h2>
+<p>Hello World Application एक Basic Program है, जो Screen पर “Hello World” Message Display करता है। इसका उपयोग सामान्यतः यह जाँचने के लिए किया जाता है कि Development Environment सही तरीके से Configure है और Android Application बनाने तथा Run करने की Basic Process समझने के लिए किया जाता है।</p>
+<h3>XML Layout और Java Activity का उपयोग करके उदाहरण</h3>
+<p>First, create a layout file named <code>activity_main.xml</code> in <code>res/layout</code>.</p>
+<div class="code">
+<pre><code>&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        android:textSize="24sp" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+</div>
+<p>इसके बाद Activity से Layout Load करें।</p>
+<div class="code">
+<pre><code>package com.example.myfirstapp;
+
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+    }
+}</code></pre>
+</div>
+<p>Activity, Layout में Define किए गए TextView को Display करती है। Project Template और Dependencies के अनुसार Imports तथा Base Activity Class अलग हो सकती है।</p>
+<h2>Emulator Launch करना</h2>
+<p>Android Emulator एक Software Tool है, जो Computer पर Virtual Android Device चलाता है। इसकी सहायता से Developers Physical Android Device का उपयोग किए बिना Applications को Install, Launch, Test और Debug कर सकते हैं।</p>
+<p>Android Virtual Device (AVD) एक Configuration है, जो Virtual Device की विशेषताएँ Define करता है, जैसे Device Type, Android System Image, Screen Size और Hardware Properties।</p>
+<h3>Emulator Create और Launch करने के चरण</h3>
+<ol>
+<li>Android Studio में Project Open करें।</li>
+<li>Open <strong>Device Manager</strong> from the Android Studio interface.</li>
+<li>Select <strong>Create Virtual Device</strong>.</li>
+<li>Phone या Tablet जैसी Device Definition चुनें।</li>
+<li>उपयुक्त Android System Image चुनें और आवश्यकता होने पर उसे Download करें।</li>
+<li>AVD Configuration की जाँच करें और Setup पूरा करें।</li>
+<li>बनाए गए Virtual Device के सामने दिए गए Launch Button पर Click करें।</li>
+<li>Virtual Device के Boot होने की प्रतीक्षा करें।</li>
+<li>Select the running emulator as the deployment target and click <strong>Run</strong> to install and launch the application.</li>
+</ol>
+<h2>Emulator Settings Edit करना</h2>
+<p>Application की Testing Requirements के अनुसार Emulator Settings बदली जा सकती हैं। Device Manager Open करें, आवश्यक Virtual Device खोजें और AVD Configuration बदलने के लिए उसके Edit Option का उपयोग करें। Emulator के Running रहने पर कुछ Settings को Extended Controls Panel से भी बदला जा सकता है।</p>
+<h3>सामान्य Emulator Settings</h3>
+<ul>
+<li><strong>Device Profile:</strong> Virtual Device Model और Screen की विशेषताएँ Define करता है।</li>
+<li><strong>System Image:</strong> Emulator द्वारा उपयोग किए जाने वाले Android Version और System Image को Define करता है।</li>
+<li><strong>RAM:</strong> Virtual Device को Allocate की गई Memory को Control करता है।</li>
+<li><strong>Internal Storage:</strong> Virtual Device की Storage Capacity Define करता है।</li>
+<li><strong>Graphics:</strong> Graphics Rendering Options को Control करता है।</li>
+<li><strong>Orientation:</strong> Portrait और Landscape Modes में Testing की सुविधा देता है।</li>
+<li><strong>Camera:</strong> जहाँ Supported हो, Virtual Camera Behaviour Configure करता है।</li>
+<li><strong>Network:</strong> Network-related Behaviour Test करने के लिए Controls देता है।</li>
+<li><strong>Location:</strong> Emulator को Simulated Location देने की सुविधा देता है।</li>
+</ul>
+<h2>Emulator Shortcuts और Controls</h2>
+<p>Emulator में Virtual Device Operate करने के लिए Toolbar Controls तथा Keyboard या Mouse Interactions उपलब्ध होते हैं। उपलब्ध Controls, Emulator Version, Operating System और Selected Device Profile के अनुसार अलग हो सकते हैं।</p>
+<ul>
+<li><strong>Power:</strong> Virtual Device की Screen को On या Off करता है और Power Menu की सुविधा देता है।</li>
+<li><strong>Volume:</strong> Virtual Device का Volume बढ़ाता या घटाता है।</li>
+<li><strong>Rotate:</strong> जहाँ Supported हो, Device Orientation को Portrait और Landscape के बीच बदलता है।</li>
+<li><strong>Screenshot:</strong> वर्तमान Emulator Screen का Screenshot लेता है।</li>
+<li><strong>Zoom:</strong> Emulator Window के Display Scale को बदलता है।</li>
+<li><strong>Back:</strong> Android Back Navigation Action को Perform करता है।</li>
+<li><strong>Home:</strong> Android Home Screen पर वापस जाता है।</li>
+<li><strong>Overview:</strong> Recent Apps Screen Open करता है।</li>
+<li><strong>Extended Controls:</strong> Location, Cellular Network, Battery और Sensors जैसी अतिरिक्त Emulator Features Open करता है।</li>
+</ul>
+<p>Keyboard Shortcuts अलग-अलग Platforms और Emulator Releases में भिन्न हो सकते हैं। Developers, Emulator Settings या Android Studio Keymap Settings के माध्यम से उपलब्ध Shortcuts देख या Configure कर सकते हैं।</p>
+<h2>Logcat का उपयोग</h2>
+<p>Logcat एक Android Logging Tool है, जो System Messages, Application Logs, Warnings, Errors और Diagnostic Information Display करता है। Developers, Development और Testing के दौरान Application Behaviour Monitor करने तथा Problems की पहचान करने के लिए Logcat का उपयोग करते हैं।</p>
+<h3>Logcat Open करना</h3>
+<ol>
+<li>Open the Android project in Android Studio.</li>
+<li>Application को Emulator या Connected Device पर Run करें।</li>
+<li>Open the <strong>Logcat</strong> tool window in Android Studio.</li>
+<li>आवश्यक Device और Application Process Select करें।</li>
+<li>संबंधित Log Messages खोजने के लिए Search और Filters का उपयोग करें।</li>
+</ol>
+<h3>सामान्य Log Levels</h3>
+<ul>
+<li><strong>Verbose (V):</strong> Detailed Diagnostic Messages Display करता है।</li>
+<li><strong>Debug (D):</strong> Development के दौरान उपयोगी Debugging Information Display करता है।</li>
+<li><strong>Info (I):</strong> Application Execution की सामान्य Information Display करता है।</li>
+<li><strong>Warn (W):</strong> संभावित Problems के बारे में Warning Messages Display करता है।</li>
+<li><strong>Error (E):</strong> ऐसे Error Messages Display करता है, जो बताते हैं कि कोई Operation Fail हुआ है या उसमें Problem आई है।</li>
+<li><strong>Assert (A):</strong> Assertion Failures से संबंधित Messages Display करता है।</li>
+</ul>
+<h3>Log Messages लिखना</h3>
+<p>In Java, the <code>Log</code> class can be used to write messages to Logcat.</p>
+<div class="code">
+<pre><code>import android.util.Log;
+
+Log.d("MainActivity", "Application started");
+Log.e("MainActivity", "An error occurred");</code></pre>
+</div>
+<p>पहला Argument एक Tag होता है, जिसका उपयोग Message के Source की पहचान करने के लिए किया जाता है। दूसरा Argument Message Text रखता है। किसी विशेष Tag या Application Process के Messages दिखाने के लिए Logcat Filters का उपयोग किया जा सकता है।</p>
+<h2>DDMS का परिचय</h2>
+<p>DDMS का पूरा नाम Dalvik Debug Monitor Server है। यह Android का एक पुराना Development Tool था, जिसका उपयोग Emulator या Device पर चल रही Applications को Monitor और Debug करने के लिए किया जाता था। इसमें Process Monitoring, Thread और Heap Information, File Exploration, Screen Capture तथा Simulated Incoming Calls या SMS Messages जैसी सुविधाएँ थीं।</p>
+<p>DDMS पुराने Android Development Workflows का हिस्सा था। Modern Android Studio Versions में इसके Functions को Logcat, Profiler, Device Explorer और Emulator के Extended Controls जैसे Tools में Replace या Distribute कर दिया गया है। इसलिए DDMS पुराने Android Development Material और Tools को समझने के लिए मुख्य रूप से महत्वपूर्ण है।</p>
+<h2>Emulator पर अपना App Run करना</h2>
+<p>Application बनाने और Emulator Start करने के बाद, Android Studio से Application को Build करके Virtual Device पर Install किया जा सकता है।</p>
+<h3>Application Run करने के चरण</h3>
+<ol>
+<li>Open the Android project in Android Studio.</li>
+<li>Gradle Synchronization पूरा होने तक प्रतीक्षा करें।</li>
+<li>आवश्यक Android Emulator Start करें।</li>
+<li>Device Selection Menu से Emulator Select करें।</li>
+<li>Application Run Configuration Select करें।</li>
+<li>Click the <strong>Run</strong> button.</li>
+<li>Android Studio Application को Build करता है और Selected Emulator पर Install करता है।</li>
+<li>Installation के बाद Application अपनी Launcher Configuration के अनुसार Start होती है।</li>
+<li>Application को देखें और Verify करें कि उसकी Screen तथा Functions सही तरीके से काम कर रहे हैं।</li>
+</ol>
+<h2>Android App की Debugging</h2>
+<p>Debugging वह Process है, जिसमें Application की Errors की पहचान, Analysis और Correction किया जाता है। Android Studio एक Debugger प्रदान करता है, जिसकी सहायता से Developers Program Execution को Pause कर सकते हैं, Variables Inspect कर सकते हैं, Call Stack देख सकते हैं और Code को Step-by-step Execute कर सकते हैं।</p>
+<h3>सामान्य Debugging Techniques</h3>
+<ul>
+<li><strong>Breakpoints:</strong> Code की Selected Line पर Program Execution को Pause करता है।</li>
+<li><strong>Step Over:</strong> Called Method के अंदर जाए बिना Current Line Execute करके Next Line पर जाता है।</li>
+<li><strong>Step Into:</strong> Current Line द्वारा Call किए गए Method के अंदर जाता है।</li>
+<li><strong>Step Out:</strong> Current Method को पूरा करके उसके Caller पर वापस जाता है।</li>
+<li><strong>Variable Inspection:</strong> Execution Pause होने पर Variables की Current Values देखना।</li>
+<li><strong>Call Stack:</strong> यह उन Method Calls का Sequence दिखाता है, जिनके माध्यम से Program वर्तमान Point तक पहुँचा है।</li>
+<li><strong>Logcat:</strong> Application और System Messages Display करता है, जो Errors की पहचान करने में सहायता करते हैं।</li>
+</ul>
+<h3>Android Application Debug करने के चरण</h3>
+<ol>
+<li>जिस Code की जाँच करनी है, उसकी Source File Open करें।</li>
+<li>Breakpoint Set करने के लिए आवश्यक Line Number के पास Click करें।</li>
+<li>Emulator Start करें या Physical Android Device Connect करें।</li>
+<li>Click <strong>Debug</strong> instead of Run in Android Studio.</li>
+<li>वह Action Perform करें, जिससे Selected Code Execute होता है।</li>
+<li>Execution Pause होने पर Variables और Call Stack Inspect करें।</li>
+<li>Program Execution की जाँच करने के लिए Step Over, Step Into या Step Out का उपयोग करें।</li>
+<li>पहचानी गई Problem को Correct करें, Application को दोबारा Run करें और Result Verify करें।</li>
+<li>जब Breakpoints की आवश्यकता न हो, तो उन्हें Remove या Disable कर दें।</li>
+</ol>
+<h3>सामान्य Android Application Errors</h3>
+<ul>
+<li><strong>Build Errors:</strong> Source Code, Gradle Configuration, Dependencies या Resource Files में ऐसी Errors, जो Application को Build होने से रोकती हैं।</li>
+<li><strong>Manifest Errors:</strong> Manifest में गलत Component Declarations, Permissions या Configuration।</li>
+<li><strong>Runtime Errors:</strong> Application Run होते समय होने वाली Errors, जैसे Invalid Operation या Unhandled Exception।</li>
+<li><strong>NullPointerException:</strong> यह तब होती है जब Code किसी ऐसे Object Reference का उपयोग करने का प्रयास करता है जिसकी Value null होती है।</li>
+<li><strong>Resource Errors:</strong> ये तब होती हैं जब आवश्यक Layout, Drawable, String या अन्य Resource नहीं मिलता या उसका Reference सही तरीके से नहीं दिया जाता।</li>
+<li><strong>Emulator Errors:</strong> ये System Image, Hardware Acceleration, Memory या Virtual Device Configuration की Problems के कारण हो सकती हैं।</li>
+</ul>
+</body>
+</html>

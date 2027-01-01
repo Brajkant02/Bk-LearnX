@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Fundamentals and User Interface Design</title>
+</head>
+<body>
+    <h1>Android Fundamentals and User Interface Design</h1>
+
+    <h2>Activities in Android</h2>
+    <p>An Activity is an essential component of an Android application. It represents a single screen through which users interact with the application. For example, a login screen, registration screen, or settings screen can be implemented as an Activity.</p>
+    <p>An Activity provides a window in which the application draws its user interface. It receives user interactions and manages the screen's state during its lifecycle. An application may contain multiple Activities, and each Activity should be declared in the AndroidManifest.xml file.</p>
+
+    <h3>Important Characteristics of an Activity</h3>
+    <ul>
+        <li>It represents a screen or a focused task in an application.</li>
+        <li>It displays the user interface using Views or another UI toolkit such as Jetpack Compose.</li>
+        <li>It receives user input, such as clicks and text entry.</li>
+        <li>It can start another Activity using an Intent.</li>
+        <li>Its lifecycle is managed by the Android operating system.</li>
+    </ul>
+
+    <h3>Declaring an Activity</h3>
+    <p>An Activity is normally declared inside the <code>&lt;application&gt;</code> element of the AndroidManifest.xml file. The following example declares an Activity:</p>
+    <div class="code">
+        <pre><code>&lt;application
+    ... &gt;
+
+    &lt;activity
+        android:name=".MainActivity"
+        android:exported="true"&gt;
+        &lt;intent-filter&gt;
+            &lt;action android:name="android.intent.action.MAIN" /&gt;
+            &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+        &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+
+&lt;/application&gt;</code></pre>
+    </div>
+    <p>The MAIN action and LAUNCHER category identify the Activity that can be launched from the device's app launcher. The <code>android:exported</code> attribute specifies whether other applications can launch the component.</p>
+
+    <h2>Activity Lifecycle</h2>
+    <p>The Activity Lifecycle is the sequence of states an Activity passes through from its creation until it is destroyed. Android calls lifecycle callback methods to inform an Activity about changes in its state. Developers use these methods to initialize the screen, pause ongoing work, save required state, and release resources.</p>
+
+    <h3>Lifecycle Callback Methods</h3>
+    <ul>
+        <li><strong>onCreate():</strong> Called when the Activity is first created. It is commonly used to initialize components and set the user interface.</li>
+        <li><strong>onStart():</strong> Called when the Activity becomes visible to the user.</li>
+        <li><strong>onResume():</strong> Called when the Activity enters the foreground and the user can interact with it.</li>
+        <li><strong>onPause():</strong> Called when the Activity is losing focus. It is suitable for pausing operations that should not continue while the Activity is not active.</li>
+        <li><strong>onStop():</strong> Called when the Activity is no longer visible to the user.</li>
+        <li><strong>onRestart():</strong> Called when a stopped Activity is about to start again.</li>
+        <li><strong>onDestroy():</strong> Called before the Activity is destroyed. It may occur when the Activity is finishing or being recreated for a configuration change.</li>
+    </ul>
+
+    <h3>Activity Lifecycle Flow</h3>
+    <p>A common lifecycle sequence is shown below. Actual callback sequences depend on user actions and system conditions.</p>
+    <div class="code">
+        <pre><code>onCreate()
+    |
+onStart()
+    |
+onResume()
+    |
+(Activity is running)
+    |
+onPause()
+    |
+onStop()
+    |
+onDestroy()</code></pre>
+    </div>
+    <p>If a stopped Activity becomes active again, Android calls <code>onRestart()</code>, followed by <code>onStart()</code> and <code>onResume()</code>. If an Activity is only temporarily covered by another screen, it may receive <code>onPause()</code> and later <code>onResume()</code>.</p>
+
+    <h3>Importance of the Activity Lifecycle</h3>
+    <ul>
+        <li>It helps manage application resources efficiently.</li>
+        <li>It allows the application to respond to interruptions, such as incoming calls or switching to another application.</li>
+        <li>It helps preserve important user-interface state when an Activity is recreated.</li>
+        <li>It supports proper management of camera, location, animation, and other operations that should not run unnecessarily in the background.</li>
+    </ul>
+
+    <h2>Permission System in Android</h2>
+    <p>The Android Permission System controls an application's access to protected resources and sensitive user data. Examples include the camera, microphone, contacts, location, and notifications. Permissions help protect user privacy and device security by requiring applications to request access when necessary.</p>
+
+    <h3>Types of Permissions</h3>
+    <ul>
+        <li><strong>Normal permissions:</strong> Permissions for features that present relatively low risk to user privacy. The system generally grants these when the application is installed.</li>
+        <li><strong>Dangerous permissions:</strong> Permissions that provide access to sensitive data or features. On supported Android versions, the application must request user approval at runtime.</li>
+        <li><strong>Special permissions:</strong> Certain powerful capabilities require the user to grant access through a dedicated system settings screen.</li>
+        <li><strong>Signature permissions:</strong> Permissions generally granted only to applications signed with the same certificate as the application that defines the permission.</li>
+    </ul>
+
+    <h3>Declaring a Permission in the Manifest</h3>
+    <p>Permissions required by an application are declared using the <code>&lt;uses-permission&gt;</code> element outside the <code>&lt;application&gt;</code> element.</p>
+    <div class="code">
+        <pre><code>&lt;manifest ...&gt;
+
+    &lt;uses-permission
+        android:name="android.permission.CAMERA" /&gt;
+
+    &lt;application ...&gt;
+        ...
+    &lt;/application&gt;
+
+&lt;/manifest&gt;</code></pre>
+    </div>
+
+    <h3>Requesting a Runtime Permission</h3>
+    <p>For a dangerous permission, declaring it in the manifest is not enough. The application must check whether the permission has been granted and request it from the user when required. The exact API depends on the Android version and development language. AndroidX Activity Result APIs are commonly used in modern projects.</p>
+    <div class="code">
+        <pre><code>// Kotlin example using the Activity Result API
+private val requestCameraPermission =
+    registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            // Camera permission was granted.
+        } else {
+            // Permission was denied.
+        }
+    }
+
+// Request permission when needed
+requestCameraPermission.launch(
+    Manifest.permission.CAMERA
+)</code></pre>
+    </div>
+    <p>An application should request permissions only when the related feature is needed, explain the reason clearly, and handle denial gracefully. Some permissions and behaviours vary by Android version.</p>
+
+    <h2>Basic UI Components</h2>
+    <p>Android user interfaces are built using UI components. In the traditional Views system, these components are called Views. They display information, accept user input, and help users interact with an application. Common components include TextView, Button, RadioButton, EditText, ImageView, CheckBox, and ProgressBar.</p>
+
+    <h3>TextView</h3>
+    <p>TextView is used to display text on the screen. It is commonly used for headings, labels, instructions, and messages. A TextView can be configured with text, text size, text colour, and other appearance properties.</p>
+    <div class="code">
+        <pre><code>&lt;TextView
+    android:id="@+id/txtMessage"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Welcome to Android"
+    android:textSize="20sp" /&gt;</code></pre>
+    </div>
+
+    <h3>Button</h3>
+    <p>A Button is a clickable UI component used to perform an action. For example, a button can submit a form, open another screen, or start a calculation.</p>
+    <div class="code">
+        <pre><code>&lt;Button
+    android:id="@+id/btnSubmit"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Submit" /&gt;</code></pre>
+    </div>
+
+    <h3>RadioButton</h3>
+    <p>A RadioButton allows the user to select an option. RadioButtons are commonly placed inside a RadioGroup when only one option should be selected from a set. Selecting one option in the group automatically clears the selection of another option.</p>
+    <div class="code">
+        <pre><code>&lt;RadioGroup
+    android:id="@+id/radioGroup"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"&gt;
+
+    &lt;RadioButton
+        android:id="@+id/radioMale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Option A" /&gt;
+
+    &lt;RadioButton
+        android:id="@+id/radioFemale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Option B" /&gt;
+
+&lt;/RadioGroup&gt;</code></pre>
+    </div>
+
+    <h3>EditText</h3>
+    <p>EditText is used to accept text input from the user. It can be used for names, email addresses, passwords, phone numbers, and other information. The input type should be selected according to the data expected.</p>
+    <div class="code">
+        <pre><code>&lt;EditText
+    android:id="@+id/edtName"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Enter your name"
+    android:inputType="textPersonName" /&gt;</code></pre>
+    </div>
+
+    <h3>ImageView</h3>
+    <p>ImageView is used to display images in an Android application. Images may be stored in drawable resources or loaded from other supported sources. The <code>scaleType</code> attribute controls how an image is fitted inside the ImageView.</p>
+    <div class="code">
+        <pre><code>&lt;ImageView
+    android:id="@+id/imgLogo"
+    android:layout_width="120dp"
+    android:layout_height="120dp"
+    android:src="@drawable/app_logo"
+    android:contentDescription="Application logo"
+    android:scaleType="fitCenter" /&gt;</code></pre>
+    </div>
+
+    <h3>CheckBox</h3>
+    <p>A CheckBox allows the user to select or clear an independent option. Unlike a RadioButton group, multiple CheckBoxes can be selected at the same time. It is commonly used for settings, preferences, and agreement options.</p>
+    <div class="code">
+        <pre><code>&lt;CheckBox
+    android:id="@+id/chkRemember"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Remember me" /&gt;</code></pre>
+    </div>
+
+    <h3>ProgressBar</h3>
+    <p>ProgressBar indicates the progress of an operation, such as downloading a file or loading data. It can be determinate, when the amount of progress is known, or indeterminate, when the duration or amount of work is not known.</p>
+    <div class="code">
+        <pre><code>&lt;ProgressBar
+    android:id="@+id/progressBar"
+    style="?android:attr/progressBarStyleHorizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:max="100"
+    android:progress="40" /&gt;</code></pre>
+    </div>
+
+    <h3>Comparison of Basic UI Components</h3>
+    <table border="1">
+        <tr>
+            <th>Component</th>
+            <th>Main Purpose</th>
+        </tr>
+        <tr><td>TextView</td><td>Displays text.</td></tr>
+        <tr><td>Button</td><td>Performs an action when clicked.</td></tr>
+        <tr><td>RadioButton</td><td>Selects one option from a group.</td></tr>
+        <tr><td>EditText</td><td>Accepts text input.</td></tr>
+        <tr><td>ImageView</td><td>Displays an image.</td></tr>
+        <tr><td>CheckBox</td><td>Selects or clears an independent option.</td></tr>
+        <tr><td>ProgressBar</td><td>Shows the progress of an operation.</td></tr>
+    </table>
+
+    <h2>Event Handling in Android</h2>
+    <p>Event Handling is the process of responding to actions performed by the user or generated by the system. Examples include clicking a button, selecting a CheckBox, touching the screen, or entering text. Android provides listener interfaces and callback methods to handle these events.</p>
+
+    <h3>Common Event Listeners</h3>
+    <ul>
+        <li><strong>OnClickListener:</strong> Handles click events on a View.</li>
+        <li><strong>OnLongClickListener:</strong> Handles long-press events.</li>
+        <li><strong>OnTouchListener:</strong> Handles touch events.</li>
+        <li><strong>OnCheckedChangeListener:</strong> Handles changes in the checked state of components such as CheckBox and RadioButton.</li>
+        <li><strong>TextWatcher:</strong> Observes changes in text entered into an EditText.</li>
+    </ul>
+
+    <h3>Handling a Button Click in Java</h3>
+    <p>The following example displays a message when the user clicks a Button. The IDs must match the components in the Activity's layout.</p>
+    <div class="code">
+        <pre><code>Button submitButton = findViewById(R.id.btnSubmit);
+
+submitButton.setOnClickListener(view -> {
+    Toast.makeText(
+        this,
+        "Button clicked",
+        Toast.LENGTH_SHORT
+    ).show();
+});</code></pre>
+    </div>
+
+    <h3>Handling a CheckBox Event in Java</h3>
+    <div class="code">
+        <pre><code>CheckBox checkBox = findViewById(R.id.chkRemember);
+
+checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+    if (isChecked) {
+        // The CheckBox is selected.
+    } else {
+        // The CheckBox is cleared.
+    }
+});</code></pre>
+    </div>
+    <p>Event handlers should perform the required task without blocking the main UI thread. Long-running operations should be handled using suitable background-work APIs.</p>
+
+    <h2>Layouts in Android</h2>
+    <p>A Layout is a ViewGroup that controls the position and arrangement of UI components on the screen. Layouts help create an organized interface that can adapt to different screen sizes and orientations. In traditional Android Views projects, layouts are commonly defined in XML files inside the <code>res/layout</code> directory.</p>
+
+    <h3>LinearLayout</h3>
+    <p>LinearLayout arranges its child Views in a single direction: horizontally or vertically. The <code>orientation</code> attribute specifies the direction. The <code>layout_weight</code> attribute can be used to distribute available space among child Views.</p>
+    <div class="code">
+        <pre><code>&lt;LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Name" /&gt;
+
+    &lt;EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter name" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+    </div>
+
+    <h3>RelativeLayout</h3>
+    <p>RelativeLayout positions child Views in relation to the parent container or other Views. Rules such as aligning a View below another View or centring it in the parent can be specified through layout attributes. For many new projects, ConstraintLayout is commonly preferred for complex responsive screens.</p>
+    <div class="code">
+        <pre><code>&lt;RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;Button
+        android:id="@+id/btnNext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Next"
+        android:layout_centerInParent="true" /&gt;
+
+&lt;/RelativeLayout&gt;</code></pre>
+    </div>
+
+    <h3>FrameLayout</h3>
+    <p>FrameLayout is a simple container that generally displays its child Views in a stack. Later child Views may appear above earlier ones. It is useful for fragment containers, overlays, and displaying a single main View.</p>
+    <div class="code">
+        <pre><code>&lt;FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="200dp"&gt;
+
+    &lt;ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background"
+        android:scaleType="centerCrop" /&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome" /&gt;
+
+&lt;/FrameLayout&gt;</code></pre>
+    </div>
+
+    <h3>CoordinatorLayout</h3>
+    <p>The term “Coordinate Layout” in some course outlines may refer to CoordinatorLayout. CoordinatorLayout is an advanced ViewGroup from the AndroidX library. It coordinates interactions between child Views and supports behaviours such as scrolling responses, app bars, and floating action button movement. It is commonly used with Material Design components.</p>
+    <div class="code">
+        <pre><code>&lt;androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Coordinator Layout" /&gt;
+
+&lt;/androidx.coordinatorlayout.widget.CoordinatorLayout&gt;</code></pre>
+    </div>
+    <p>CoordinatorLayout is not the same as ConstraintLayout. ConstraintLayout positions Views using constraints, while CoordinatorLayout coordinates interactions and behaviours between its children.</p>
+
+    <h3>Comparison of Android Layouts</h3>
+    <table border="1">
+        <tr>
+            <th>Layout</th>
+            <th>Arrangement / Purpose</th>
+        </tr>
+        <tr><td>LinearLayout</td><td>Arranges child Views in a horizontal or vertical line.</td></tr>
+        <tr><td>RelativeLayout</td><td>Positions Views relative to the parent or other Views.</td></tr>
+        <tr><td>FrameLayout</td><td>Places Views in a stack, often for overlays or containers.</td></tr>
+        <tr><td>CoordinatorLayout</td><td>Coordinates interactions and scrolling behaviours between child Views.</td></tr>
+    </table>
+
+    <h2>Android Measurement Units: dip, dp, sip, sp and px</h2>
+    <p>Android devices have different screen sizes and pixel densities. Android provides measurement units that help developers create interfaces that remain readable and appropriately sized across devices.</p>
+
+    <h3>Pixel (px)</h3>
+    <p>Pixel is an actual screen pixel. Its physical size depends on the screen density. Using px directly for most UI dimensions can cause an interface to appear too large or too small on devices with different densities.</p>
+
+    <h3>Density-independent Pixel (dp or dip)</h3>
+    <p>dp stands for density-independent pixel. dip is an alternative name for the same unit. It is used for layout dimensions, margins, padding, and View sizes. Android converts dp into physical pixels according to the device's screen density.</p>
+    <p>Approximate conversion: <code>px = dp × (screen density dpi / 160)</code>.</p>
+
+    <h3>Scale-independent Pixel (sp)</h3>
+    <p>sp stands for scale-independent pixel. It is mainly used for text size. Unlike dp, sp also takes the user's font-size preference into account, helping text remain accessible when the user changes the system font size.</p>
+
+    <h3>About sip</h3>
+    <p>“sip” is not a standard Android dimension unit in current Android development. It may be a typing or printing error for “sp”. The standard units normally taught for Android UI dimensions are px, dp (also called dip), and sp.</p>
+
+    <h3>Difference Between dp, sp and px</h3>
+    <table border="1">
+        <tr>
+            <th>Unit</th>
+            <th>Meaning</th>
+            <th>Common Use</th>
+        </tr>
+        <tr><td>px</td><td>Physical screen pixel</td><td>Pixel-level drawing or APIs that specifically require pixels.</td></tr>
+        <tr><td>dp</td><td>Density-independent pixel</td><td>View width, height, margins, and padding.</td></tr>
+        <tr><td>dip</td><td>Alternative name for dp</td><td>Same uses as dp.</td></tr>
+        <tr><td>sp</td><td>Scale-independent pixel</td><td>Text size.</td></tr>
+        <tr><td>sip</td><td>Not a standard Android unit</td><td>Usually an error for sp.</td></tr>
+    </table>
+
+    <h2>Intents in Android</h2>
+    <p>An Intent is a messaging object used by Android components to request an action from another component. Intents are commonly used to start an Activity, start a Service, or deliver a broadcast. They provide a way for components within the same application or across different applications to communicate.</p>
+
+    <h3>Importance of Intents</h3>
+    <ul>
+        <li>They allow one Activity to open another Activity.</li>
+        <li>They support communication between application components.</li>
+        <li>They allow an application to request actions from other applications, such as opening a web page or sharing content.</li>
+        <li>They can carry data from one component to another through extras.</li>
+        <li>They help Android identify a component that can perform a requested action.</li>
+    </ul>
+
+    <h3>Important Parts of an Intent</h3>
+    <ul>
+        <li><strong>Component name:</strong> Identifies the specific component to receive the Intent.</li>
+        <li><strong>Action:</strong> Describes the general operation to be performed, such as viewing or sending content.</li>
+        <li><strong>Data:</strong> Specifies the data to act on, often represented by a URI.</li>
+        <li><strong>Category:</strong> Provides additional information about the kind of component that should handle the Intent.</li>
+        <li><strong>Extras:</strong> Carry additional key-value data to the receiving component.</li>
+        <li><strong>Flags:</strong> Provide instructions about how the Intent should be handled, especially when starting Activities.</li>
+    </ul>
+
+    <h3>Types of Intents</h3>
+    <p>Intents are mainly classified into two types: Explicit Intents and Implicit Intents.</p>
+
+    <h3>Explicit Intent</h3>
+    <p>An Explicit Intent specifies the exact component that should receive the request. It is commonly used to navigate from one Activity to another Activity within the same application.</p>
+    <div class="code">
+        <pre><code>// Java example
+Intent intent = new Intent(
+    MainActivity.this,
+    SecondActivity.class
+);
+startActivity(intent);</code></pre>
+    </div>
+    <p>In this example, the Intent explicitly identifies SecondActivity as the destination.</p>
+
+    <h3>Implicit Intent</h3>
+    <p>An Implicit Intent does not name a specific component. Instead, it describes an action and, when needed, the data to be used. Android looks for an application component whose Intent Filter matches the request. If more than one application can handle it, Android may display a chooser.</p>
+    <div class="code">
+        <pre><code>// Java example: open a web page
+Intent intent = new Intent(
+    Intent.ACTION_VIEW,
+    Uri.parse("https://www.example.com")
+);
+startActivity(intent);</code></pre>
+    </div>
+    <p>This example asks Android to display a web page. A suitable browser or other application may handle the request.</p>
+
+    <h3>Difference Between Explicit and Implicit Intents</h3>
+    <table border="1">
+        <tr>
+            <th>Explicit Intent</th>
+            <th>Implicit Intent</th>
+        </tr>
+        <tr>
+            <td>Specifies the target component directly.</td>
+            <td>Describes an action without specifying the exact target component.</td>
+        </tr>
+        <tr>
+            <td>Commonly used for navigation within an application.</td>
+            <td>Commonly used to request an action that another suitable application can perform.</td>
+        </tr>
+        <tr>
+            <td>The target is known by the calling code.</td>
+            <td>Android resolves a suitable component using matching Intent Filters.</td>
+        </tr>
+        <tr>
+            <td>Example: opening SecondActivity.</td>
+            <td>Example: opening a web page or sharing text.</td>
+        </tr>
+    </table>
+
+    <h3>Intent Filters</h3>
+    <p>An Intent Filter declares the types of implicit Intents that an application component is prepared to handle. It may specify actions, categories, and data types. Intent Filters are commonly declared in the AndroidManifest.xml file. A component can also be started explicitly without matching an Intent Filter, subject to Android's component and security rules.</p>
+</body>
+</html>

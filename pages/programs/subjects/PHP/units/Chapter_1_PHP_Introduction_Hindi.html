@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHP Introduction</title>
+</head>
+
+<body>
+    <h1>PHP Introduction</h1>
+
+    <h2>Introduction to PHP</h2>
+    <p>
+        PHP का पूरा नाम PHP: Hypertext Preprocessor है। यह एक open-source,
+        server-side scripting language है, जिसका मुख्य उपयोग web development में
+        किया जाता है। PHP code web server पर execute होता है और इसका generated
+        output सामान्यतः HTML के रूप में user's browser को भेजा जाता है। PHP को
+        HTML के अंदर embed किया जा सकता है। इसका उपयोग dynamic web pages बनाने,
+        forms का data process करने, databases के साथ काम करने तथा user sessions और
+        cookies manage करने के लिए किया जाता है। PHP files का extension सामान्यतः
+        <code>.php</code> होता है।
+    </p>
+
+    <h2>How PHP Works</h2>
+    <p>
+        PHP server-side execution model पर काम करता है। जब browser किसी PHP page
+        की request करता है, तो web server उस PHP file को PHP interpreter के पास
+        भेजता है। PHP interpreter code को execute करके output तैयार करता है। इसके
+        बाद web server उस output को browser तक भेजता है और browser प्राप्त page को
+        display करता है।
+    </p>
+    <ol>
+        <li>User browser के माध्यम से PHP page की request करता है।</li>
+        <li>Browser, web server को HTTP request भेजता है।</li>
+        <li>Web server PHP file को PHP interpreter के पास भेजता है।</li>
+        <li>PHP interpreter file में दिए गए instructions को execute करता है।</li>
+        <li>Generated output web server के माध्यम से वापस भेजा जाता है।</li>
+        <li>Browser प्राप्त content को display करता है।</li>
+    </ol>
+    <p>
+        सामान्यतः browser को PHP का original source code नहीं मिलता, बल्कि PHP
+        द्वारा generate किया गया output प्राप्त होता है।
+    </p>
+
+    <h2>The php.ini File</h2>
+    <p>
+        <code>php.ini</code> file, PHP की मुख्य configuration file होती है। यह
+        नियंत्रित करती है कि PHP interpreter किस प्रकार कार्य करेगा। इसमें error
+        reporting, file uploads, memory limits, execution time, date और time तथा
+        extensions से संबंधित settings होती हैं।
+    </p>
+    <ul>
+        <li>
+            <code>display_errors</code>: यह नियंत्रित करता है कि errors output में
+            display होंगी या नहीं।
+        </li>
+        <li>
+            <code>error_reporting</code>: यह निर्धारित करता है कि PHP किस प्रकार की
+            errors report करेगा।
+        </li>
+        <li>
+            <code>memory_limit</code>: किसी script द्वारा उपयोग की जा सकने वाली
+            maximum memory निर्धारित करता है।
+        </li>
+        <li>
+            <code>max_execution_time</code>: किसी script के execute होने का maximum
+            time निर्धारित करता है।
+        </li>
+        <li>
+            <code>upload_max_filesize</code>: upload की जा सकने वाली file का maximum
+            size निर्धारित करता है।
+        </li>
+        <li>
+            <code>date.timezone</code>: PHP में उपयोग होने वाला default time zone
+            निर्धारित करता है।
+        </li>
+    </ul>
+    <p>
+        <code>php.ini</code> file का location PHP installation और operating system
+        पर निर्भर करता है। Configuration में बदलाव करने के बाद changes लागू करने
+        के लिए web server या PHP service को restart करना पड़ सकता है। Development
+        के समय errors display करना उपयोगी होता है, लेकिन production website पर
+        technical information छिपाने के लिए सामान्यतः इसे disable रखा जाता है।
+    </p>
+
+    <h2>Basic PHP Syntax</h2>
+    <p>
+        PHP code को opening tag <code>&lt;?php</code> और closing tag
+        <code>?&gt;</code> के बीच लिखा जाता है। अधिकांश PHP statements के अंत में
+        semicolon (<code>;</code>) लगाया जाता है। PHP variable का नाम dollar sign
+        (<code>$</code>) से शुरू होता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+echo "Hello, World!";
+?&gt;</code></pre>
+    </div>
+    <p>
+        <code>echo</code> statement का उपयोग output display करने के लिए किया जाता
+        है। PHP में comments लिखने के लिए <code>//</code> या <code>#</code> का
+        उपयोग single-line comment के लिए और <code>/* */</code> का उपयोग multi-line
+        comment के लिए किया जाता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+// Single-line comment
+# Another single-line comment
+/*
+Multi-line
+comment
+*/
+echo "Welcome to PHP";
+?&gt;</code></pre>
+    </div>
+
+    <h2>PHP Variables</h2>
+    <p>
+        Variable एक named storage location होता है, जिसका उपयोग program execution
+        के दौरान data store करने के लिए किया जाता है। PHP में प्रत्येक variable की
+        शुरुआत dollar sign (<code>$</code>) से होती है। PHP variable names
+        case-sensitive होते हैं, इसलिए <code>$name</code> और <code>$Name</code> दो
+        अलग-अलग variables हैं।
+    </p>
+    <p>PHP variable के नामकरण से संबंधित मुख्य नियम निम्नलिखित हैं:</p>
+    <ul>
+        <li>Variable की शुरुआत <code>$</code> से होनी चाहिए।</li>
+        <li>
+            <code>$</code> के बाद पहला character letter या underscore होना चाहिए।
+        </li>
+        <li>Variable का नाम number से शुरू नहीं हो सकता।</li>
+        <li>Variable name में letters, numbers और underscores हो सकते हैं।</li>
+        <li>Variable names case-sensitive होते हैं।</li>
+    </ul>
+    <p>
+        PHP एक dynamically typed language है। इसमें variable का data type पहले से
+        declare करना आवश्यक नहीं होता। Variable का type उसमें assign की गई value
+        के आधार पर निर्धारित होता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$name = "Amit";
+$age = 20;
+$percentage = 78.5;
+$isStudent = true;
+echo $name;
+?&gt;</code></pre>
+    </div>
+    <p>
+        इस example में variables में क्रमशः string, integer, floating-point number
+        और Boolean value store की गई हैं।
+    </p>
+
+    <h2>PHP Statements</h2>
+    <p>
+        Statement एक instruction होता है, जो PHP को कोई कार्य करने के लिए निर्देश
+        देता है। PHP program एक या एक से अधिक statements से मिलकर बनता है। अधिकांश
+        PHP statements के अंत में semicolon लगाया जाता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$message = "Learning PHP";
+echo $message;
+$number = 10;
+$number = $number + 5;
+echo $number;
+?&gt;</code></pre>
+    </div>
+    <p>
+        Variable assignment, output instructions, function calls और control
+        structures, PHP statements के उदाहरण हैं।
+    </p>
+
+    <h2>PHP Operators</h2>
+    <p>
+        Operators वे symbols या keywords होते हैं, जिनका उपयोग values और variables
+        पर operations perform करने के लिए किया जाता है। जिन values पर operators
+        कार्य करते हैं, उन्हें operands कहा जाता है। PHP में कई प्रकार के
+        operators उपलब्ध हैं।
+    </p>
+
+    <h3>Arithmetic Operators</h3>
+    <p>
+        Arithmetic operators का उपयोग mathematical calculations करने के लिए किया
+        जाता है। इनके प्रमुख प्रकार हैं:
+    </p>
+    <ul>
+        <li><code>+</code> Addition – दो values को जोड़ना।</li>
+        <li><code>-</code> Subtraction – एक value में से दूसरी value घटाना।</li>
+        <li><code>*</code> Multiplication – दो values का गुणा करना।</li>
+        <li><code>/</code> Division – एक value को दूसरी value से divide करना।</li>
+        <li><code>%</code> Modulus – division के बाद remainder प्राप्त करना।</li>
+        <li><code>**</code> Exponentiation – power की गणना करना।</li>
+    </ul>
+    <div class="code">
+        <pre><code>&lt;?php
+$a = 10;
+$b = 3;
+echo $a + $b;
+echo $a % $b;
+?&gt;</code></pre>
+    </div>
+
+    <h3>Assignment Operators</h3>
+    <p>
+        Assignment operators का उपयोग variables को values assign करने के लिए किया
+        जाता है। Basic assignment operator <code>=</code> है। Compound assignment
+        operators में <code>+=</code>, <code>-=</code>, <code>*=</code> और
+        <code>/=</code> शामिल हैं। ये arithmetic operation और assignment को एक साथ
+        perform करते हैं।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$x = 10;
+$x += 5; // Equivalent to $x = $x + 5
+echo $x;
+?&gt;</code></pre>
+    </div>
+
+    <h3>Comparison Operators</h3>
+    <p>
+        Comparison operators दो values की तुलना करते हैं और result के रूप में
+        <code>true</code> या <code>false</code> return करते हैं। इनके सामान्य
+        operators हैं: <code>==</code>, <code>===</code>, <code>!=</code>,
+        <code>!==</code>, <code>&gt;</code>, <code>&lt;</code>,
+        <code>&gt;=</code> और <code>&lt;=</code>। <code>==</code> operator
+        आवश्यकता पड़ने पर type conversion के बाद values की तुलना करता है, जबकि
+        <code>===</code> value और data type दोनों की तुलना करता है।
+    </p>
+
+    <h3>Logical Operators</h3>
+    <p>
+        Logical operators का उपयोग multiple conditions को combine करने या किसी
+        condition के result को reverse करने के लिए किया जाता है। इनके मुख्य
+        operators हैं <code>&amp;&amp;</code> (AND), <code>||</code> (OR) और
+        <code>!</code> (NOT)।
+    </p>
+
+    <h3>Increment and Decrement Operators</h3>
+    <p>
+        Increment operator (<code>++</code>) किसी variable की value को एक से
+        बढ़ाता है। Decrement operator (<code>--</code>) variable की value को एक से
+        कम करता है। इनका उपयोग prefix और postfix दोनों forms में किया जा सकता है।
+    </p>
+
+    <h3>String Operators</h3>
+    <p>
+        Dot operator (<code>.</code>) का उपयोग दो strings को जोड़ने के लिए किया
+        जाता है। <code>.=</code> operator किसी existing string variable के अंत में
+        नई string जोड़ता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$first = "Hello";
+$second = " PHP";
+echo $first . $second;
+?&gt;</code></pre>
+    </div>
+
+    <h2>Decision Making</h2>
+    <p>
+        Decision-making statements program को किसी condition के आधार पर code का
+        सही block चुनकर execute करने की सुविधा देते हैं। PHP में <code>if</code>,
+        <code>if...else</code>, <code>if...elseif...else</code> और
+        <code>switch</code> statements का उपयोग किया जाता है।
+    </p>
+
+    <h3>if Statement</h3>
+    <p>
+        <code>if</code> statement दिए गए code block को तभी execute करता है, जब
+        condition true होती है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$age = 20;
+if ($age &gt;= 18) {
+    echo "Eligible to vote";
+}
+?&gt;</code></pre>
+    </div>
+
+    <h3>if...else Statement</h3>
+    <p>
+        <code>if...else</code> statement दो code blocks में से एक को execute करता
+        है। यदि condition true होती है, तो <code>if</code> block execute होता है;
+        अन्यथा <code>else</code> block execute होता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$number = 7;
+if ($number % 2 == 0) {
+    echo "Even";
+} else {
+    echo "Odd";
+}
+?&gt;</code></pre>
+    </div>
+
+    <h3>if...elseif...else Statement</h3>
+    <p>
+        इस statement का उपयोग multiple conditions को क्रम से check करने के लिए
+        किया जाता है। जो condition सबसे पहले true होती है, उससे संबंधित block
+        execute होता है। यदि कोई भी condition true नहीं होती, तो optional
+        <code>else</code> block execute होता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$marks = 72;
+if ($marks &gt;= 80) {
+    echo "Grade A";
+} elseif ($marks &gt;= 60) {
+    echo "Grade B";
+} else {
+    echo "Grade C";
+}
+?&gt;</code></pre>
+    </div>
+
+    <h3>switch Statement</h3>
+    <p>
+        <code>switch</code> statement किसी expression की तुलना अलग-अलग
+        <code>case</code> values से करता है और matching case का code execute करता
+        है। <code>break</code> statement का उपयोग सामान्यतः अगले case में
+        execution जारी रहने से रोकने के लिए किया जाता है। यदि कोई case match नहीं
+        होता, तो <code>default</code> block execute होता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$day = 2;
+switch ($day) {
+    case 1:
+        echo "Monday";
+        break;
+    case 2:
+        echo "Tuesday";
+        break;
+    default:
+        echo "Other day";
+}
+?&gt;</code></pre>
+    </div>
+
+    <h2>Loops</h2>
+    <p>
+        Loops का उपयोग किसी code block को बार-बार execute करने के लिए किया जाता
+        है। Loop तब तक चलता है, जब तक उसकी condition true रहती है या निर्धारित
+        iterations पूरी नहीं हो जातीं। PHP में <code>while</code>,
+        <code>do...while</code>, <code>for</code> और <code>foreach</code> loops
+        उपलब्ध हैं।
+    </p>
+
+    <h3>while Loop</h3>
+    <p>
+        <code>while</code> loop प्रत्येक iteration से पहले condition check करता
+        है। Condition true रहने तक loop का body execute होता रहता है। Condition
+        false होने पर loop समाप्त हो जाता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$i = 1;
+while ($i &lt;= 5) {
+    echo $i;
+    $i++;
+}
+?&gt;</code></pre>
+    </div>
+
+    <h3>do...while Loop</h3>
+    <p>
+        <code>do...while</code> loop में पहले code block execute होता है और उसके
+        बाद condition check की जाती है। इसलिए इस loop का body कम-से-कम एक बार
+        अवश्य execute होता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$i = 1;
+do {
+    echo $i;
+    $i++;
+} while ($i &lt;= 5);
+?&gt;</code></pre>
+    </div>
+
+    <h3>for Loop</h3>
+    <p>
+        <code>for</code> loop का उपयोग तब किया जाता है, जब iterations की संख्या
+        पहले से ज्ञात हो। इसमें initialization expression, condition और update
+        expression होते हैं।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+for ($i = 1; $i &lt;= 5; $i++) {
+    echo $i;
+}
+?&gt;</code></pre>
+    </div>
+
+    <h3>foreach Loop</h3>
+    <p>
+        <code>foreach</code> loop विशेष रूप से arrays के elements पर iteration
+        करने के लिए बनाया गया है। इसके माध्यम से array की प्रत्येक value और
+        आवश्यकता होने पर उसकी key प्राप्त की जा सकती है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$subjects = ["PHP", "HTML", "DBMS"];
+foreach ($subjects as $subject) {
+    echo $subject;
+}
+?&gt;</code></pre>
+    </div>
+
+    <h3>break and continue</h3>
+    <p>
+        <code>break</code> statement current loop को तुरंत terminate कर देता है।
+        <code>continue</code> statement current iteration के बचे हुए statements को
+        skip करके अगली iteration पर चला जाता है।
+    </p>
+
+    <h2>Arrays</h2>
+    <p>
+        Array एक ऐसा variable है, जिसमें एक ही नाम के अंतर्गत multiple values
+        store की जा सकती हैं। Array के प्रत्येक element को index या key की सहायता
+        से access किया जाता है। PHP में Indexed Arrays, Associative Arrays और
+        Multidimensional Arrays उपलब्ध हैं।
+    </p>
+
+    <h3>Indexed Arrays</h3>
+    <p>
+        Indexed Array में elements को identify करने के लिए numeric indexes का
+        उपयोग किया जाता है। सामान्यतः इसका पहला index zero होता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$colors = ["Red", "Green", "Blue"];
+echo $colors[0];
+?&gt;</code></pre>
+    </div>
+
+    <h3>Associative Arrays</h3>
+    <p>
+        Associative Array में values को identify करने के लिए numeric indexes के
+        स्थान पर named keys का उपयोग किया जाता है। प्रत्येक key किसी एक value से
+        जुड़ी होती है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$student = [
+    "name" =&gt; "Amit",
+    "age" =&gt; 20,
+    "course" =&gt; "PHP"
+];
+echo $student["name"];
+?&gt;</code></pre>
+    </div>
+
+    <h3>Multidimensional Arrays</h3>
+    <p>
+        Multidimensional Array ऐसा array होता है, जिसके elements के रूप में अन्य
+        arrays store होते हैं। इसका उपयोग rows और columns के रूप में व्यवस्थित
+        data को represent करने के लिए किया जा सकता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$students = [
+    ["Amit", 20],
+    ["Neha", 21]
+];
+echo $students[1][0];
+?&gt;</code></pre>
+    </div>
+
+    <h3>Common Array Operations</h3>
+    <p>
+        Array में elements को add, update, remove और access किया जा सकता है। PHP
+        में array operations के लिए कई built-in functions उपलब्ध हैं।
+        <code>count()</code> elements की संख्या बताता है,
+        <code>sort()</code> values को sort करता है,
+        <code>array_push()</code> array के अंत में element जोड़ता है और
+        <code>array_pop()</code> अंतिम element को remove करता है।
+    </p>
+
+    <h2>Strings</h2>
+    <p>
+        String characters का एक sequence होता है। PHP में strings को single quotes
+        या double quotes के अंदर लिखा जा सकता है। Double-quoted strings में
+        variable names और कुछ escape sequences interpret होते हैं, जबकि
+        single-quoted strings में content सामान्यतः literal रहता है और केवल कुछ
+        सीमित escape sequences process होते हैं।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+$name = "Amit";
+echo "Hello, $name";
+?&gt;</code></pre>
+    </div>
+    <p>
+        PHP में strings पर कार्य करने के लिए कई built-in functions उपलब्ध हैं:
+    </p>
+    <ul>
+        <li><code>strlen()</code>: String की length bytes में return करता है।</li>
+        <li>
+            <code>str_word_count()</code>: String में words की संख्या count करता है।
+        </li>
+        <li><code>strrev()</code>: String को reverse करता है।</li>
+        <li>
+            <code>strpos()</code>: किसी substring की पहली occurrence की position
+            खोजता है।
+        </li>
+        <li>
+            <code>str_replace()</code>: String में दिए गए text को replace करता है।
+        </li>
+        <li>
+            <code>strtolower()</code>: Alphabetic characters को lowercase में बदलता
+            है।
+        </li>
+        <li>
+            <code>strtoupper()</code>: Alphabetic characters को uppercase में बदलता
+            है।
+        </li>
+        <li>
+            <code>trim()</code>: String के beginning और end से whitespace हटाता है।
+        </li>
+    </ul>
+    <div class="code">
+        <pre><code>&lt;?php
+$text = "Hello PHP";
+echo strlen($text);
+echo strtoupper($text);
+echo str_replace("PHP", "World", $text);
+?&gt;</code></pre>
+    </div>
+
+    <h2>PHP OOPs Concept</h2>
+    <p>
+        Object-Oriented Programming (OOP) एक programming approach है, जिसमें
+        programs को objects के आधार पर organize किया जाता है। Object में data और
+        उस data पर कार्य करने वाले methods एक साथ होते हैं। PHP में classes,
+        objects, properties, methods, constructors, inheritance, encapsulation और
+        polymorphism जैसे OOP features उपलब्ध हैं।
+    </p>
+
+    <h3>Class and Object</h3>
+    <p>
+        Class एक blueprint या structure होता है, जो objects की properties और
+        methods define करता है। Object किसी class का instance होता है। PHP में
+        object create करने के लिए <code>new</code> keyword का उपयोग किया जाता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+class Student {
+    public $name;
+    public function displayName() {
+        echo $this-&gt;name;
+    }
+}
+$student1 = new Student();
+$student1-&gt;name = "Amit";
+$student1-&gt;displayName();
+?&gt;</code></pre>
+    </div>
+
+    <h3>Properties and Methods</h3>
+    <p>
+        Properties वे variables होते हैं, जिन्हें class के अंदर declare किया जाता
+        है और जो object का data represent करते हैं। Methods वे functions होते हैं,
+        जिन्हें class के अंदर define किया जाता है और जो object के behavior या
+        actions निर्धारित करते हैं। <code>$this</code> keyword current object को
+        refer करता है।
+    </p>
+
+    <h3>Constructor</h3>
+    <p>
+        Constructor एक special method होता है, जिसका नाम
+        <code>__construct()</code> है। Object create होने पर यह automatically call
+        होता है। इसका उपयोग सामान्यतः object की properties को initial values देने
+        के लिए किया जाता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+class Student {
+    public $name;
+    public function __construct($name) {
+        $this-&gt;name = $name;
+    }
+}
+$student = new Student("Amit");
+echo $student-&gt;name;
+?&gt;</code></pre>
+    </div>
+
+    <h3>Encapsulation</h3>
+    <p>
+        Encapsulation का अर्थ data और उससे संबंधित methods को एक class के अंदर
+        combine करना तथा उन तक access को control करना है। PHP में visibility के
+        लिए <code>public</code>, <code>protected</code> और
+        <code>private</code> keywords का उपयोग किया जाता है। Public members को
+        class के बाहर से access किया जा सकता है। Protected members को class और
+        उसकी child classes के अंदर access किया जा सकता है। Private members को केवल
+        उसी class के अंदर access किया जा सकता है, जिसमें वे declare किए गए हैं।
+    </p>
+
+    <h3>Inheritance</h3>
+    <p>
+        Inheritance वह process है, जिसमें एक child class किसी parent class की
+        accessible properties और methods को प्राप्त करती है। PHP में inheritance
+        define करने के लिए <code>extends</code> keyword का उपयोग किया जाता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+class Animal {
+    public function eat() {
+        echo "Eating";
+    }
+}
+class Dog extends Animal {
+    public function bark() {
+        echo "Barking";
+    }
+}
+$dog = new Dog();
+$dog-&gt;eat();
+$dog-&gt;bark();
+?&gt;</code></pre>
+    </div>
+
+    <h3>Polymorphism</h3>
+    <p>
+        Polymorphism का अर्थ है कि एक common method या interface के अलग-अलग
+        implementations हो सकते हैं। PHP में method overriding के माध्यम से child
+        class, inherited method का अपना implementation provide कर सकती है।
+    </p>
+
+    <h2>PHP Forms (Form Handling and Validation)</h2>
+    <p>
+        HTML forms का उपयोग users से information collect करने के लिए किया जाता है।
+        PHP server पर submitted form data को receive और process करता है। Forms में
+        text fields, email fields, password fields, radio buttons, checkboxes और
+        submit buttons जैसे controls हो सकते हैं।
+    </p>
+
+    <h3>Form Handling</h3>
+    <p>
+        Form Handling वह process है, जिसमें HTML form के माध्यम से submit किए गए
+        data को receive और process किया जाता है। Form का
+        <code>action</code> attribute उस file को specify करता है, जहाँ data भेजा
+        जाएगा। <code>method</code> attribute यह निर्धारित करता है कि data किस HTTP
+        method से भेजा जाएगा।
+    </p>
+    <div class="code">
+        <pre><code>&lt;form action="process.php" method="post"&gt;
+    &lt;label for="name"&gt;Name:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name"&gt;
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+    <p>
+        Submitted data को PHP की superglobal arrays जैसे <code>$_POST</code> और
+        <code>$_GET</code> के माध्यम से access किया जा सकता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = $_POST["name"] ?? "";
+    echo htmlspecialchars($name, ENT_QUOTES, "UTF-8");
+}
+?&gt;</code></pre>
+    </div>
+
+    <h3>Form Validation</h3>
+    <p>
+        Form Validation में submit किए गए data की जाँच की जाती है कि वह मौजूद है,
+        सही format में है और निर्धारित requirements के अनुसार स्वीकार्य है या
+        नहीं। Data process करने से पहले validation करना आवश्यक है। Client-side
+        validation के साथ-साथ server-side validation भी अनिवार्य है, क्योंकि
+        client-side checks को bypass किया जा सकता है।
+    </p>
+    <p>सामान्य validation checks निम्नलिखित हैं:</p>
+    <ul>
+        <li>यह जाँचना कि required fields खाली तो नहीं हैं।</li>
+        <li>Email address के format को validate करना।</li>
+        <li>Password या अन्य text value की length check करना।</li>
+        <li>यह जाँचना कि value निर्धारित range के अंदर है या नहीं।</li>
+        <li>यह verify करना कि submitted choice permitted values में से एक है।</li>
+    </ul>
+    <div class="code">
+        <pre><code>&lt;?php
+$email = trim($_POST["email"] ?? "");
+if ($email === "") {
+    echo "Email is required";
+} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo "Enter a valid email address";
+} else {
+    echo "Valid email address";
+}
+?&gt;</code></pre>
+    </div>
+    <p>
+        Validation input की correctness check करता है। जब user द्वारा दिया गया
+        text HTML में display किया जाता है, तो HTML injection और cross-site
+        scripting के risk को कम करने के लिए <code>htmlspecialchars()</code> जैसे
+        output escaping function का उपयोग करना चाहिए।
+    </p>
+
+    <h2>GET and POST Methods</h2>
+    <p>
+        GET और POST, HTTP request methods हैं, जिनका उपयोग browser से server तक
+        data भेजने के लिए किया जाता है। PHP में submitted values को
+        <code>$_GET</code> और <code>$_POST</code> superglobal arrays के माध्यम से
+        access किया जाता है।
+    </p>
+
+    <h3>GET Method</h3>
+    <p>
+        GET method data को URL की query string के रूप में भेजता है। इसलिए
+        submitted values browser के address bar में दिखाई दे सकती हैं और browser
+        history या bookmarks में store हो सकती हैं। GET का उपयोग सामान्यतः
+        information retrieve करने या records filter करने के लिए किया जाता है।
+        Sensitive information भेजने के लिए GET का उपयोग नहीं करना चाहिए।
+    </p>
+    <div class="code">
+        <pre><code>&lt;form action="search.php" method="get"&gt;
+    &lt;input type="text" name="keyword"&gt;
+    &lt;button type="submit"&gt;Search&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+    <div class="code">
+        <pre><code>&lt;?php
+$keyword = $_GET["keyword"] ?? "";
+echo htmlspecialchars($keyword, ENT_QUOTES, "UTF-8");
+?&gt;</code></pre>
+    </div>
+
+    <h3>POST Method</h3>
+    <p>
+        POST method data को URL query string में रखने के बजाय HTTP request के body
+        में भेजता है। इसका उपयोग सामान्यतः ऐसी information submit करने के लिए किया
+        जाता है, जिससे server पर data create या update होता है। POST method अपने
+        आप data को encrypt नहीं करता। Data transmission को सुरक्षित रखने के लिए
+        HTTPS आवश्यक है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;form action="register.php" method="post"&gt;
+    &lt;input type="text" name="username"&gt;
+    &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+    <div class="code">
+        <pre><code>&lt;?php
+$username = $_POST["username"] ?? "";
+echo htmlspecialchars($username, ENT_QUOTES, "UTF-8");
+?&gt;</code></pre>
+    </div>
+
+    <h3>Difference Between GET and POST</h3>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Basis</th>
+                <th>GET</th>
+                <th>POST</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Data location</td>
+                <td>Data सामान्यतः URL query string में शामिल होता है।</td>
+                <td>Data request body में भेजा जाता है।</td>
+            </tr>
+            <tr>
+                <td>Visibility</td>
+                <td>Values address bar में दिखाई दे सकती हैं।</td>
+                <td>Values सामान्यतः address bar में display नहीं होतीं।</td>
+            </tr>
+            <tr>
+                <td>Typical use</td>
+                <td>Information retrieve या filter करना।</td>
+                <td>Processing या storage के लिए information submit करना।</td>
+            </tr>
+            <tr>
+                <td>Bookmarking</td>
+                <td>Query parameters वाले URL को bookmark किया जा सकता है।</td>
+                <td>
+                    Request body का data सामान्य URL bookmark का हिस्सा नहीं होता।
+                </td>
+            </tr>
+            <tr>
+                <td>PHP superglobal</td>
+                <td><code>$_GET</code></td>
+                <td><code>$_POST</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Functions</h2>
+    <p>
+        Function reusable code का एक block होता है, जिसे किसी विशेष task को
+        perform करने के लिए बनाया जाता है। Functions code repetition को कम करते
+        हैं और program को व्यवस्थित तथा maintain करना आसान बनाते हैं। PHP में
+        built-in functions उपलब्ध हैं और programmer अपने user-defined functions भी
+        बना सकता है।
+    </p>
+
+    <h3>Defining and Calling a Function</h3>
+    <p>
+        User-defined function को declare करने के लिए <code>function</code> keyword
+        का उपयोग किया जाता है। Function को उसके नाम से call करने पर उसका code
+        execute होता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+function greet() {
+    echo "Welcome to PHP";
+}
+greet();
+?&gt;</code></pre>
+    </div>
+
+    <h3>Function Parameters and Arguments</h3>
+    <p>
+        Parameters वे variables होते हैं, जिन्हें function definition में लिखा
+        जाता है। Arguments वे actual values होती हैं, जिन्हें function call करते
+        समय pass किया जाता है। Parameters की सहायता से एक function अलग-अलग input
+        values के साथ कार्य कर सकता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+function greetUser($name) {
+    echo "Hello, " . $name;
+}
+greetUser("Amit");
+?&gt;</code></pre>
+    </div>
+
+    <h3>Return Value</h3>
+    <p>
+        <code>return</code> statement function से value वापस calling code तक भेजता
+        है। Returned value को किसी variable में store किया जा सकता है या
+        expression में उपयोग किया जा सकता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+function add($a, $b) {
+    return $a + $b;
+}
+$result = add(10, 20);
+echo $result;
+?&gt;</code></pre>
+    </div>
+
+    <h3>Default and Type-Declared Parameters</h3>
+    <p>
+        किसी parameter को default value दी जा सकती है। यदि function call करते समय
+        उस parameter के लिए argument नहीं दिया जाता, तो default value का उपयोग
+        होता है। PHP में parameter और return value के लिए type declarations भी
+        लिखे जा सकते हैं।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+function greet($name = "Guest"): string {
+    return "Hello, " . $name;
+}
+echo greet();
+echo greet("Amit");
+?&gt;</code></pre>
+    </div>
+
+    <h2>Introduction to Cookies</h2>
+    <p>
+        Cookie data का एक छोटा हिस्सा होता है, जिसे website user's browser में
+        store करने के लिए भेजती है। Cookies का उपयोग अलग-अलग HTTP requests के बीच
+        information बनाए रखने के लिए किया जाता है, जैसे user preferences या
+        session identifiers। PHP में cookies create करने के लिए
+        <code>setcookie()</code> function और cookies read करने के लिए
+        <code>$_COOKIE</code> superglobal array का उपयोग किया जाता है।
+    </p>
+
+    <h2>Storage of Cookies at Client Side</h2>
+    <p>
+        Cookies client side पर, सामान्यतः user's web browser में store होती हैं।
+        जब server HTTP response में cookie भेजता है, तो browser उसकी expiration,
+        domain, path और security attributes के अनुसार उसे store कर सकता है। बाद की
+        matching requests के साथ browser cookie को server तक वापस भेजता है।
+    </p>
+    <p>
+        <code>setcookie()</code> function को browser को output भेजने से पहले call
+        करना आवश्यक है। नई set की गई cookie सामान्यतः उसी request में तुरंत
+        <code>$_COOKIE</code> में उपलब्ध नहीं होती; यह अगली request में उपलब्ध
+        होती है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+setcookie("username", "Amit", [
+    "expires" =&gt; time() + 3600,
+    "path" =&gt; "/",
+    "secure" =&gt; true,
+    "httponly" =&gt; true,
+    "samesite" =&gt; "Lax"
+]);
+?&gt;</code></pre>
+    </div>
+    <p>
+        इस example में browser को cookie एक घंटे तक store करने के लिए कहा गया है।
+        <code>secure</code> option cookie को केवल HTTPS connections पर भेजने की
+        अनुमति देता है, जबकि <code>httponly</code> option सामान्य JavaScript
+        access को रोकता है। इन settings का चयन website के deployment environment
+        के अनुसार करना चाहिए।
+    </p>
+
+    <h2>Using Information of Cookies</h2>
+    <p>
+        PHP browser द्वारा भेजी गई cookies को <code>$_COOKIE</code> superglobal
+        array के माध्यम से read करता है। Cookie का उपयोग करने से पहले यह check
+        करना चाहिए कि वह मौजूद है या नहीं। Cookie values client से आती हैं, इसलिए
+        उन्हें trusted data नहीं मानना चाहिए।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+if (isset($_COOKIE["username"])) {
+    $username = $_COOKIE["username"];
+    echo "Welcome, " .
+         htmlspecialchars($username, ENT_QUOTES, "UTF-8");
+} else {
+    echo "Cookie is not available";
+}
+?&gt;</code></pre>
+    </div>
+    <p>
+        Cookie को remove करने के लिए उसी name और path के साथ एक दूसरी cookie भेजी
+        जाती है, जिसकी expiration time past में set होती है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+setcookie("username", "", [
+    "expires" =&gt; time() - 3600,
+    "path" =&gt; "/",
+    "secure" =&gt; true,
+    "httponly" =&gt; true,
+    "samesite" =&gt; "Lax"
+]);
+?&gt;</code></pre>
+    </div>
+    <p>
+        Cookies में plain-text passwords जैसी sensitive information store नहीं
+        करनी चाहिए। उचित security settings का उपयोग करना चाहिए और sensitive
+        operations की जाँच server पर करनी चाहिए।
+    </p>
+
+    <h2>Creating Single or Multiple Server-side Sessions</h2>
+    <p>
+        Session एक ऐसी technique है, जिसके माध्यम से multiple requests के बीच
+        user-related information को बनाए रखा जाता है। Session data सामान्यतः
+        server पर store होता है। Browser में आमतौर पर session identifier रखा जाता
+        है, जो प्रायः cookie के रूप में होता है। PHP इस identifier की सहायता से
+        request को सही session data से associate करता है।
+    </p>
+    <p>
+        Session data access करने से पहले <code>session_start()</code> function
+        call किया जाता है। यह नया session start करता है या पहले से मौजूद session
+        को resume करता है। इसे script द्वारा output भेजने से पहले call करना आवश्यक
+        है।
+    </p>
+
+    <h3>Creating a Single Session</h3>
+    <p>
+        एक session के अंदर multiple values को <code>$_SESSION</code> superglobal
+        array में store किया जा सकता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+session_start();
+$_SESSION["username"] = "Amit";
+$_SESSION["role"] = "Student";
+echo "Session created";
+?&gt;</code></pre>
+    </div>
+    <p>
+        किसी दूसरी PHP page पर भी <code>session_start()</code> call करने के बाद इन
+        values को access किया जा सकता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+session_start();
+if (isset($_SESSION["username"])) {
+    echo "Welcome, " .
+         htmlspecialchars($_SESSION["username"], ENT_QUOTES, "UTF-8");
+}
+?&gt;</code></pre>
+    </div>
+
+    <h3>Creating Multiple Server-side Sessions</h3>
+    <p>
+        एक PHP application अलग-अलग users या browsers के लिए अलग-अलग sessions
+        maintain कर सकता है। प्रत्येक browser session अपने session identifier से
+        जुड़ा होता है, जिससे PHP अलग-अलग users का session data अलग रखता है। एक ही
+        user के session में भी अलग-अलग entries के रूप में multiple values store की
+        जा सकती हैं।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+session_start();
+$_SESSION["username"] = "Amit";
+$_SESSION["role"] = "Student";
+$_SESSION["logged_in"] = true;
+?&gt;</code></pre>
+    </div>
+    <p>
+        Session समाप्त करने के लिए application session variables को remove करके
+        session destroy कर सकता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+session_start();
+$_SESSION = [];
+session_destroy();
+?&gt;</code></pre>
+    </div>
+
+    <h2>Timeout in Sessions</h2>
+    <p>
+        Session timeout वह निश्चित inactivity period होता है, जिसके बाद website
+        किसी session को expired मानती है। इसका उद्देश्य उस स्थिति में unauthorized
+        access का risk कम करना है, जब user किसी authenticated page को खुला छोड़
+        देता है। PHP application user की last activity का time record करके
+        inactivity timeout लागू कर सकता है।
+    </p>
+    <p>
+        नीचे दिए गए example में यदि last recorded activity के बाद 15 मिनट से अधिक
+        समय बीत जाता है, तो session समाप्त कर दिया जाता है।
+    </p>
+    <div class="code">
+        <pre><code>&lt;?php
+session_start();
+$timeout = 900; // 15 minutes
+
+if (isset($_SESSION["last_activity"]) &&
+    (time() - $_SESSION["last_activity"] &gt; $timeout)) {
+    $_SESSION = [];
+    session_destroy();
+    echo "Session expired. Please log in again.";
+    exit;
+}
+
+$_SESSION["last_activity"] = time();
+?&gt;</code></pre>
+    </div>
+    <p>
+        Timeout को seconds में मापा जाता है। 900 seconds का अर्थ 15 minutes होता
+        है। Application को प्रत्येक protected request पर timeout check करना चाहिए
+        और session expire होने के बाद user से दोबारा authenticate करने के लिए कहना
+        चाहिए। Session timeout logic के साथ उचित PHP session configuration और
+        secure session handling का उपयोग भी आवश्यक है।
+    </p>
+</body>
+
+</html>

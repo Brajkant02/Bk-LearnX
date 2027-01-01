@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6 - Threads in Android</title>
+</head>
+<body>
+    <h1>Threads in Android</h1>
+
+    <h2>Introduction to Threads in Android</h2>
+    <p>A thread is a small unit of execution within a process. An Android application uses threads to perform tasks. When an application starts, Android creates a main thread, also known as the UI thread, to handle user interface operations and user interactions.</p>
+    <p>Some operations, such as downloading data from the Internet, reading large files, or performing complex calculations, may take time. If these operations are performed on the UI thread, the screen may become unresponsive. Android applications therefore use worker threads to perform time-consuming tasks in the background.</p>
+
+    <h3>Why Threads Are Required</h3>
+    <ul>
+        <li>To keep the user interface responsive.</li>
+        <li>To perform time-consuming operations in the background.</li>
+        <li>To download and process data from web services.</li>
+        <li>To avoid blocking user interaction while a task is running.</li>
+        <li>To manage multiple tasks efficiently.</li>
+    </ul>
+
+    <h3>Main Thread and Background Thread</h3>
+    <p>The main thread is responsible for drawing the user interface, processing user input, and updating UI components. A background thread, also called a worker thread, performs operations that should not block the main thread.</p>
+    <p>Android UI components are not generally thread-safe. Therefore, an application must update its views on the main thread. A worker thread should send its result to the main thread before changing a TextView, Button, or other UI component.</p>
+
+    <h2>Threads Running on UI Thread (Run on UI Thread)</h2>
+    <p>The UI thread, also called the main thread, is the thread on which Android creates and manages the application's user interface. It handles touch events, button clicks, drawing, and other UI-related operations.</p>
+
+    <h3>Working of the UI Thread</h3>
+    <p>When an Android application launches, the system creates its main thread. The main thread runs an event loop that receives and processes messages and user interface events. It must remain available to respond to user actions and redraw the screen.</p>
+
+    <h3>Performing a Short Task on the UI Thread</h3>
+    <p>Short operations that complete quickly can be performed directly in a UI event handler. The following Kotlin example updates a TextView when a Button is clicked.</p>
+    <div class="code">
+        <pre><code>button.setOnClickListener {
+    textView.text = "Button clicked"
+}</code></pre>
+    </div>
+
+    <h3>Using runOnUiThread()</h3>
+    <p>The runOnUiThread() method allows code running on a background thread to execute a specified action on the UI thread. It is useful when a worker thread completes a task and needs to display the result.</p>
+    <div class="code">
+        <pre><code>Thread {
+    val result = "Task completed"
+
+    runOnUiThread {
+        textView.text = result
+    }
+}.start()</code></pre>
+    </div>
+    <p>In this example, the Thread performs its work in the background. The runOnUiThread() method schedules the TextView update on the main thread.</p>
+
+    <h3>Problems Caused by Blocking the UI Thread</h3>
+    <p>If the UI thread is blocked for a long time, the application cannot process input or draw the screen smoothly. This may cause an Application Not Responding (ANR) error. Network requests and other long-running operations should not be performed directly on the UI thread.</p>
+
+    <h2>Worker Thread</h2>
+    <p>A worker thread is a separate thread used to execute tasks in the background. It helps the main thread remain free to handle user interface operations. Worker threads are commonly used for network communication, file operations, database work, and data processing.</p>
+
+    <h3>Creating a Worker Thread</h3>
+    <p>In Kotlin, a Thread can be created by passing a block of code and starting it with the start() method.</p>
+    <div class="code">
+        <pre><code>val workerThread = Thread {
+    // Perform a background task
+    val result = "Background task completed"
+
+    runOnUiThread {
+        textView.text = result
+    }
+}
+
+workerThread.start()</code></pre>
+    </div>
+
+    <h3>Thread Lifecycle</h3>
+    <p>A thread passes through different states during its lifecycle. A thread is created in the New state. After start() is called, it becomes Runnable and may be scheduled to run. While executing, it is commonly described as Running. It may enter a waiting, timed-waiting, or blocked state while waiting for a resource or another operation. After its task finishes, it enters the Terminated state.</p>
+
+    <h3>Advantages and Limitations of Worker Threads</h3>
+    <ul>
+        <li>They prevent long-running tasks from blocking the UI thread.</li>
+        <li>They improve the responsiveness of an application.</li>
+        <li>They can perform independent operations in the background.</li>
+        <li>They cannot directly update Android UI components safely.</li>
+        <li>Thread management, communication, and cancellation must be handled carefully.</li>
+    </ul>
+
+    <h2>Handlers and Runnable</h2>
+    <p>Handler and Runnable are commonly used to schedule work on a particular thread. A Handler is associated with a thread's MessageQueue and Looper. It can post a Runnable or send a Message to be processed by that thread.</p>
+
+    <h3>Runnable</h3>
+    <p>Runnable is an interface that represents a task that can be executed. Its run() method contains the code to be performed. A Runnable can be passed to a Thread or posted through a Handler.</p>
+    <div class="code">
+        <pre><code>val task = Runnable {
+    println("Runnable task is running")
+}
+
+Thread(task).start()</code></pre>
+    </div>
+
+    <h3>Handler</h3>
+    <p>A Handler sends or schedules tasks to the MessageQueue of the thread with which it is associated. A Handler associated with the main Looper can be used to post UI updates from a worker thread.</p>
+    <div class="code">
+        <pre><code>val mainHandler = Handler(Looper.getMainLooper())
+
+Thread {
+    val result = "Data received"
+
+    mainHandler.post {
+        textView.text = result
+    }
+}.start()</code></pre>
+    </div>
+    <p>The worker thread prepares the result. The Handler then posts the UI update to the main thread's queue, where it is executed safely.</p>
+
+    <h3>postDelayed() Method</h3>
+    <p>The postDelayed() method schedules a Runnable to execute after a specified delay. The delay is measured in milliseconds.</p>
+    <div class="code">
+        <pre><code>val handler = Handler(Looper.getMainLooper())
+
+handler.postDelayed({
+    textView.text = "Message displayed after 2 seconds"
+}, 2000)</code></pre>
+    </div>
+
+    <h3>Removing a Scheduled Runnable</h3>
+    <p>The removeCallbacks() method removes a Runnable that has been posted to a Handler but has not yet executed. This can be useful when an Activity or screen is no longer active.</p>
+    <div class="code">
+        <pre><code>val handler = Handler(Looper.getMainLooper())
+
+val task = Runnable {
+    textView.text = "Task executed"
+}
+
+handler.postDelayed(task, 5000)
+
+// Remove the pending task when it is no longer required
+handler.removeCallbacks(task)</code></pre>
+    </div>
+
+    <h2>AsyncTask</h2>
+    <p>AsyncTask was an Android class designed to perform background operations and publish their results on the UI thread without requiring developers to manage threads and handlers directly. It provided callback methods for different stages of a task.</p>
+    <p><strong>Important:</strong> AsyncTask was deprecated in Android 11 (API level 30). It should not be used in new applications. This section explains it because it appears in older Android syllabi and projects. Modern applications should generally use Kotlin Coroutines, Java ExecutorService, or other lifecycle-aware solutions.</p>
+
+    <h3>Methods of AsyncTask</h3>
+    <ul>
+        <li><strong>onPreExecute():</strong> Runs on the UI thread before the background task starts. It is commonly used to show a progress indicator.</li>
+        <li><strong>doInBackground():</strong> Runs on a background thread and performs the time-consuming operation.</li>
+        <li><strong>onProgressUpdate():</strong> Runs on the UI thread when publishProgress() is called from doInBackground().</li>
+        <li><strong>onPostExecute():</strong> Runs on the UI thread after the background task completes and receives its result.</li>
+        <li><strong>onCancelled():</strong> Is called when the task is cancelled, subject to the cancellation flow.</li>
+    </ul>
+
+    <h3>Basic AsyncTask Example (Legacy)</h3>
+    <p>The following Java example illustrates the older AsyncTask pattern. It is provided for understanding legacy code and is not recommended for new applications.</p>
+    <div class="code">
+        <pre><code>private class DownloadTask extends AsyncTask&lt;Void, Integer, String&gt; {
+
+    @Override
+    protected void onPreExecute() {
+        super.onPreExecute();
+        progressBar.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    protected String doInBackground(Void... params) {
+        // Perform a background operation
+        return "Download completed";
+    }
+
+    @Override
+    protected void onProgressUpdate(Integer... values) {
+        super.onProgressUpdate(values);
+        // Update progress on the UI thread
+    }
+
+    @Override
+    protected void onPostExecute(String result) {
+        super.onPostExecute(result);
+        progressBar.setVisibility(View.GONE);
+        textView.setText(result);
+    }
+}
+
+new DownloadTask().execute();</code></pre>
+    </div>
+
+    <h3>Limitations of AsyncTask</h3>
+    <ul>
+        <li>It is deprecated and should not be selected for new development.</li>
+        <li>It can cause memory leaks when it holds references to an Activity that is destroyed.</li>
+        <li>It does not automatically handle configuration changes or lifecycle cancellation.</li>
+        <li>Its behaviour and execution policy can be difficult to manage in complex applications.</li>
+    </ul>
+
+    <h3>Modern Alternatives to AsyncTask</h3>
+    <p>Kotlin Coroutines are commonly used for asynchronous work in Kotlin applications. They support structured concurrency and can be connected to Android lifecycle components. In Java applications, ExecutorService can be used to manage background tasks. The selected approach should also handle cancellation, errors, and lifecycle changes.</p>
+
+    <h2>Calling Web Services and Consuming JSON Data from Web Services</h2>
+    <p>A web service allows an Android application to communicate with a remote server over a network. An application can send a request to a web service and receive a response containing information such as user details, product records, weather information, or news.</p>
+    <p>Many web services use HTTP and return data in JSON (JavaScript Object Notation) format. JSON represents data using objects, arrays, strings, numbers, Boolean values, and null.</p>
+
+    <h3>Steps for Calling a Web Service</h3>
+    <ul>
+        <li>Add the required Internet permission to the AndroidManifest.xml file.</li>
+        <li>Identify the web service URL and the HTTP method, such as GET or POST.</li>
+        <li>Send the HTTP request from a background thread.</li>
+        <li>Read the server response and check the HTTP status code.</li>
+        <li>Parse the JSON response into usable application data.</li>
+        <li>Send the result to the UI thread and display it.</li>
+        <li>Handle network errors, invalid responses, and empty data.</li>
+    </ul>
+
+    <h3>Adding Internet Permission</h3>
+    <p>To access the Internet, declare the INTERNET permission in AndroidManifest.xml. It is a normal permission and does not require a runtime permission dialog.</p>
+    <div class="code">
+        <pre><code>&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+
+    &lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+
+    &lt;application
+        android:allowBackup="true"
+        android:label="WebServiceApp"&gt;
+        ...
+    &lt;/application&gt;
+
+&lt;/manifest&gt;</code></pre>
+    </div>
+
+    <h3>HTTP GET Request</h3>
+    <p>The GET method is used to request data from a server. The following Kotlin example uses HttpURLConnection to make a request. Network operations must run on a background thread; Android blocks network access on the main thread in normal application configurations.</p>
+    <div class="code">
+        <pre><code>val worker = Thread {
+    try {
+        val url = URL("https://jsonplaceholder.typicode.com/users/1")
+        val connection = url.openConnection() as HttpURLConnection
+        connection.requestMethod = "GET"
+        connection.connectTimeout = 10000
+        connection.readTimeout = 10000
+
+        val responseCode = connection.responseCode
+        val stream = if (responseCode in 200..299) {
+            connection.inputStream
+        } else {
+            connection.errorStream
+        }
+
+        val response = stream.bufferedReader().use { it.readText() }
+        connection.disconnect()
+
+        runOnUiThread {
+            textView.text = response
+        }
+    } catch (e: Exception) {
+        runOnUiThread {
+            textView.text = "Error: ${e.message}"
+        }
+    }
+}
+
+worker.start()</code></pre>
+    </div>
+    <p>This example opens an HTTP connection, sends a GET request, reads the response, and displays it on the UI thread. A production application should also validate the response, close resources reliably, and avoid displaying sensitive server details to users.</p>
+
+    <h3>Understanding JSON Data</h3>
+    <p>JSON data is written as key-value pairs inside an object or as a collection of values inside an array. The following is an example of a JSON object returned by a web service.</p>
+    <div class="code">
+        <pre><code>{
+    "id": 1,
+    "name": "Leanne Graham",
+    "username": "Bret",
+    "email": "leanne@example.com"
+}</code></pre>
+    </div>
+
+    <h3>Parsing JSON Using JSONObject</h3>
+    <p>Android provides the JSONObject and JSONArray classes for reading JSON data. JSONObject is used for a JSON object, while JSONArray is used for a JSON array.</p>
+    <div class="code">
+        <pre><code>val jsonObject = JSONObject(response)
+
+val id = jsonObject.getInt("id")
+val name = jsonObject.getString("name")
+val username = jsonObject.getString("username")
+val email = jsonObject.getString("email")
+
+runOnUiThread {
+    textView.text = "Name: $name\nEmail: $email"
+}</code></pre>
+    </div>
+    <p>In this example, the response string is converted into a JSONObject. Values are then read using their corresponding keys. The variable response represents the JSON response received from the web service.</p>
+
+    <h3>Reading a JSON Array</h3>
+    <p>A JSON array contains an ordered collection of values or objects. The JSONArray class provides methods to access its elements by index.</p>
+    <div class="code">
+        <pre><code>val jsonArray = JSONArray(response)
+
+for (i in 0 until jsonArray.length()) {
+    val user = jsonArray.getJSONObject(i)
+    val name = user.getString("name")
+    println(name)
+}</code></pre>
+    </div>
+
+    <h3>Displaying Web Service Data in the User Interface</h3>
+    <p>After parsing the response on a background thread, the application should pass the required values to the UI thread. The UI thread can then update TextView, RecyclerView, or another view. Do not update UI components directly from a worker thread.</p>
+
+    <h3>Handling Errors and Network Conditions</h3>
+    <p>A web service request may fail because of an unavailable network, timeout, invalid URL, server error, or unexpected JSON structure. An application should handle exceptions, check HTTP response codes, validate required JSON keys, and provide a suitable message or retry option. It should also show a loading indicator while the request is running and hide it when the operation finishes.</p>
+
+    <h3>Best Practices for Web Service Communication</h3>
+    <ul>
+        <li>Always perform network operations away from the UI thread.</li>
+        <li>Use HTTPS to protect data during transmission.</li>
+        <li>Set suitable connection and read timeouts.</li>
+        <li>Check HTTP status codes before processing the response.</li>
+        <li>Handle missing keys, null values, and malformed JSON.</li>
+        <li>Do not store passwords, API keys, or other secrets directly in source code.</li>
+        <li>Use lifecycle-aware solutions and cancel work when it is no longer needed.</li>
+        <li>For larger applications, consider a networking library such as Retrofit with an appropriate asynchronous execution approach.</li>
+    </ul>
+</body>
+</html>

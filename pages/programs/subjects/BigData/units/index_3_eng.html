@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MapReduce</title>
+</head>
+<body>
+<h1>MapReduce</h1>
+
+<h2>Traditional Way vs MapReduce Way</h2>
+<p>Traditional data processing usually works on a single computer or relies on manually designed distributed programs. When the volume of data becomes very large, a single machine may not have enough storage, memory, processing power, or time to complete the work efficiently. Moving all data to one central machine can also create network congestion and a processing bottleneck.</p>
+<p>MapReduce is a distributed programming model used to process large datasets across a cluster of computers. It divides a job into smaller tasks, processes data in parallel, and combines the intermediate results to produce the final output. In Hadoop 2.x, MapReduce normally runs on YARN, while HDFS provides distributed storage.</p>
+
+<h3>Traditional Data Processing</h3>
+<p>In the traditional approach, data is commonly processed by one system or by an application whose distribution, task coordination, and failure handling must be managed by the developer. If the dataset is larger than the available machine resources, the application may need more powerful hardware or a redesigned processing method.</p>
+<ul>
+<li>Processing may be limited by the CPU, memory, and storage of one machine.</li>
+<li>Large data transfers to a central system can become a bottleneck.</li>
+<li>Parallel execution and recovery from machine failures may require additional programming.</li>
+<li>Scaling often involves upgrading a machine or manually redesigning the application.</li>
+</ul>
+
+<h3>MapReduce Approach</h3>
+<p>MapReduce divides a large processing task into smaller map tasks and reduce tasks. Input data is split into portions, and map tasks process those portions in parallel. The framework groups intermediate data by key and sends it to reducers. Reducers process each key and its associated values to generate the final result.</p>
+<ul>
+<li>Data is processed in parallel across multiple machines.</li>
+<li>Tasks can often run close to the HDFS blocks containing their input data.</li>
+<li>The framework manages task scheduling, monitoring, and retrying failed tasks.</li>
+<li>Capacity can be increased by adding worker nodes to the cluster.</li>
+</ul>
+
+<h3>Comparison Between Traditional Processing and MapReduce</h3>
+<table>
+<tr><th>Basis</th><th>Traditional Processing</th><th>MapReduce Processing</th></tr>
+<tr><td>Processing model</td><td>Often centralized or manually distributed.</td><td>Distributed processing using Map and Reduce tasks.</td></tr>
+<tr><td>Execution</td><td>May process a large task sequentially or with application-managed parallelism.</td><td>Processes input partitions in parallel.</td></tr>
+<tr><td>Scalability</td><td>May require a more powerful machine or significant application changes.</td><td>Can scale horizontally by adding worker nodes.</td></tr>
+<tr><td>Fault handling</td><td>Often depends on application-specific recovery logic.</td><td>Framework can detect and retry failed tasks.</td></tr>
+<tr><td>Data locality</td><td>Data may need to be transferred to the processing machine.</td><td>Scheduling attempts to run tasks near their input data.</td></tr>
+<tr><td>Coordination</td><td>Usually handled by the application or external systems.</td><td>Managed through the MapReduce framework and YARN.</td></tr>
+<tr><td>Best suited for</td><td>Small workloads or applications designed for a particular system.</td><td>Large-scale batch processing of datasets.</td></tr>
+</table>
+
+<h2>Why MapReduce</h2>
+<p>MapReduce was designed to make large-scale data processing easier by providing a programming model and execution framework that can distribute work across a cluster. Instead of writing low-level code for communication, task scheduling, and recovery, a developer generally implements the map and reduce logic while Hadoop manages much of the distributed execution.</p>
+
+<h3>Parallel Processing</h3>
+<p>A large input dataset is divided into smaller input splits. Multiple map tasks can process these splits at the same time on different cluster nodes, reducing the time required compared with processing the entire dataset sequentially on one machine.</p>
+
+<h3>Scalability</h3>
+<p>MapReduce supports horizontal scaling. When data volume or processing demand increases, additional worker nodes can be added to provide more storage and compute resources, subject to cluster configuration and workload requirements.</p>
+
+<h3>Fault Tolerance</h3>
+<p>Hadoop monitors task execution. If a task fails, the framework can schedule another attempt, often on a different node. HDFS replication also helps keep input data available when a DataNode becomes unavailable. Task retries do not remove the need for well-designed programs, especially when external side effects are involved.</p>
+
+<h3>Data Locality</h3>
+<p>Whenever possible, Hadoop schedules map tasks on or near the nodes that store the required HDFS blocks. Processing data near its storage location can reduce network traffic and improve performance.</p>
+
+<h3>Simple Programming Model</h3>
+<p>The developer mainly defines how input records are transformed into intermediate key-value pairs and how values belonging to the same key are combined. Hadoop handles many distributed-system details such as task scheduling, data transfer, monitoring, and retries.</p>
+
+<h3>Suitable Workloads and Limitations</h3>
+<p>MapReduce is suitable for large batch jobs such as log analysis, counting, sorting, aggregation, and processing historical datasets. It is not generally the best choice for interactive queries, low-latency processing, or workloads that require frequent iterative operations. Other frameworks may be more suitable for those requirements.</p>
+
+<h2>YARN (Yet Another Resource Negotiator) Components</h2>
+<p>YARN is the resource-management and job-scheduling layer introduced in Hadoop 2.x. It separates cluster resource management from the processing framework. MapReduce is one application framework that can run on YARN. YARN allocates resources to applications, while the application framework controls its own task execution.</p>
+
+<h3>ResourceManager</h3>
+<p>The ResourceManager is the central authority for allocating cluster resources among applications. It includes a Scheduler and an ApplicationsManager.</p>
+<ul>
+<li><strong>Scheduler:</strong> Allocates resources to running applications according to queues, capacities, and scheduling policies. It schedules resources but does not monitor or restart individual application tasks.</li>
+<li><strong>ApplicationsManager:</strong> Accepts application submissions, negotiates the first container for an ApplicationMaster, and can manage the ApplicationMaster lifecycle and application attempts.</li>
+</ul>
+
+<h3>NodeManager</h3>
+<p>A NodeManager runs on each worker node. It manages containers on that node, monitors local resource usage, and reports node health and resource information to the ResourceManager. It launches and monitors the containers assigned to the node.</p>
+
+<h3>ApplicationMaster</h3>
+<p>An ApplicationMaster is created for each application attempt. It negotiates resources with the ResourceManager and coordinates the application's tasks with NodeManagers. For a MapReduce job, the MapReduce ApplicationMaster coordinates map and reduce task execution.</p>
+
+<h3>Container</h3>
+<p>A container is a collection of resources allocated by YARN on a node for an application component or task. Its allocation can include memory and virtual CPU resources. A container is not a virtual machine; it is a resource allocation and execution environment managed by YARN.</p>
+
+<h3>Client</h3>
+<p>The client submits an application to YARN, provides the required application information and configuration, and can query the application's status and results.</p>
+
+<h3>YARN Components and Their Responsibilities</h3>
+<table>
+<tr><th>Component</th><th>Main Responsibility</th></tr>
+<tr><td>ResourceManager</td><td>Manages cluster resources and accepts application submissions.</td></tr>
+<tr><td>Scheduler</td><td>Allocates resources to applications according to scheduling policies.</td></tr>
+<tr><td>ApplicationsManager</td><td>Manages application submission and ApplicationMaster startup.</td></tr>
+<tr><td>NodeManager</td><td>Manages containers and monitors resources on a worker node.</td></tr>
+<tr><td>ApplicationMaster</td><td>Coordinates the execution of one application and requests resources.</td></tr>
+<tr><td>Container</td><td>Provides allocated resources for an application task or component.</td></tr>
+<tr><td>Client</td><td>Submits applications and checks their status.</td></tr>
+</table>
+
+<h2>YARN Architecture</h2>
+<p>YARN follows a master-worker architecture. The ResourceManager acts as the cluster-wide resource manager. NodeManagers run on worker nodes and manage their local resources. Each submitted application has its own ApplicationMaster, which negotiates containers and coordinates the application's work.</p>
+
+<h3>ResourceManager Architecture</h3>
+<p>The ResourceManager has two major internal components:</p>
+<ul>
+<li><strong>Scheduler:</strong> Determines how available resources are allocated among applications. Common scheduling approaches include FIFO, Capacity Scheduler, and Fair Scheduler, depending on the Hadoop distribution and configuration.</li>
+<li><strong>ApplicationsManager:</strong> Handles application submission, obtains the container in which the ApplicationMaster starts, and manages application attempts.</li>
+</ul>
+
+<h3>NodeManager Architecture</h3>
+<p>Each worker node runs a NodeManager. It launches containers, monitors their resource usage, manages local resources required by applications, and sends status information to the ResourceManager. NodeManagers are responsible for node-level execution rather than cluster-wide scheduling.</p>
+
+<h3>ApplicationMaster Architecture</h3>
+<p>The ApplicationMaster is specific to an application. It negotiates containers from the ResourceManager and works with NodeManagers to launch and monitor tasks. Different application frameworks can use different ApplicationMaster implementations.</p>
+
+<h3>Basic YARN Architecture Flow</h3>
+<ol>
+<li>The client submits an application to the ResourceManager.</li>
+<li>The ResourceManager allocates a container for the ApplicationMaster.</li>
+<li>A NodeManager launches the ApplicationMaster in that container.</li>
+<li>The ApplicationMaster registers with the ResourceManager and requests containers for application tasks.</li>
+<li>The Scheduler allocates containers according to available resources and scheduling policies.</li>
+<li>The ApplicationMaster asks the relevant NodeManagers to launch tasks in the allocated containers.</li>
+<li>The ApplicationMaster monitors task progress and reports application status.</li>
+<li>When the application finishes, the ApplicationMaster unregisters and its resources are released.</li>
+</ol>
+
+<h3>Benefits of YARN Architecture</h3>
+<ul>
+<li>Separates resource management from data-processing logic.</li>
+<li>Allows different processing frameworks to share the same cluster.</li>
+<li>Improves resource utilization through centralized allocation.</li>
+<li>Supports application-level coordination through ApplicationMaster instances.</li>
+<li>Provides a foundation for scalable and manageable cluster operations.</li>
+</ul>
+
+<h2>YARN MapReduce Application Execution Flow</h2>
+<p>When a MapReduce job is submitted in Hadoop 2.x, YARN manages the resources required to execute it. The MapReduce ApplicationMaster coordinates the map and reduce tasks, while HDFS supplies the input data and stores the output.</p>
+
+<h3>Job Submission</h3>
+<p>The client prepares the job configuration, input and output paths, required job resources, and the MapReduce program. It submits the job to YARN using the Hadoop job client. The job client stages required resources, such as the job JAR and configuration information, in a location accessible to the cluster.</p>
+
+<h3>ApplicationMaster Launch</h3>
+<p>The ResourceManager accepts the application and allocates a container for its ApplicationMaster. A NodeManager launches the MapReduce ApplicationMaster in that container. The ApplicationMaster initializes the job and obtains information about input splits.</p>
+
+<h3>Resource Request and Task Scheduling</h3>
+<p>The ApplicationMaster requests containers for map and reduce tasks. YARN allocates containers based on available resources and scheduling policies. Map tasks are preferably scheduled near the input data to make use of data locality.</p>
+
+<h3>Map Task Execution</h3>
+<p>NodeManagers launch map tasks in allocated containers. Each map task reads records from its input split using an InputFormat and RecordReader. The Mapper processes each input key-value pair and produces intermediate key-value pairs.</p>
+
+<h3>Shuffle and Sort</h3>
+<p>After map tasks produce intermediate output, the framework partitions the intermediate keys, transfers the relevant partitions to reducers, and sorts and groups values by key. This data transfer and grouping phase is known as shuffle and sort. A combiner may perform local aggregation before the shuffle when the operation permits it.</p>
+
+<h3>Reduce Task Execution</h3>
+<p>Each reducer receives a key and its grouped values. The Reducer applies the required aggregation or processing logic and writes final key-value pairs through the configured OutputFormat to HDFS or another supported output destination.</p>
+
+<h3>Job Completion</h3>
+<p>The ApplicationMaster monitors task completion and reports the final job status. After the job finishes, it unregisters from the ResourceManager and the allocated containers are released. The client can check the final status and access the output.</p>
+
+<h3>Execution Flow Summary</h3>
+<table>
+<tr><th>Step</th><th>Action</th><th>Responsible Component</th></tr>
+<tr><td>1</td><td>Submit the MapReduce application.</td><td>Client</td></tr>
+<tr><td>2</td><td>Allocate and launch the ApplicationMaster.</td><td>ResourceManager and NodeManager</td></tr>
+<tr><td>3</td><td>Request task containers.</td><td>ApplicationMaster</td></tr>
+<tr><td>4</td><td>Launch map tasks and read input splits.</td><td>NodeManagers and Map tasks</td></tr>
+<tr><td>5</td><td>Partition, shuffle, sort, and group intermediate data.</td><td>MapReduce framework</td></tr>
+<tr><td>6</td><td>Run reducers and write final output.</td><td>Reduce tasks</td></tr>
+<tr><td>7</td><td>Report completion and release resources.</td><td>ApplicationMaster and YARN</td></tr>
+</table>
+
+<h2>YARN Workflow</h2>
+<p>YARN workflow describes how an application moves through submission, resource allocation, execution, monitoring, and completion. The workflow is similar for many YARN applications, although the internal task execution differs between frameworks.</p>
+
+<h3>Application Submission</h3>
+<p>The client submits an application with its application context. This includes information such as the ApplicationMaster launch command, required resources, environment settings, and application-specific files.</p>
+
+<h3>ApplicationMaster Initialization</h3>
+<p>The ResourceManager selects resources for the ApplicationMaster. A NodeManager launches it, after which the ApplicationMaster registers with the ResourceManager and prepares to coordinate the application.</p>
+
+<h3>Resource Negotiation</h3>
+<p>The ApplicationMaster requests containers based on the application's needs. Requests may specify resource requirements and placement preferences. The ResourceManager Scheduler allocates available resources according to cluster policies and constraints.</p>
+
+<h3>Container Launch and Monitoring</h3>
+<p>The ApplicationMaster contacts NodeManagers to launch application components in allocated containers. NodeManagers monitor the containers and report their status. The ApplicationMaster tracks progress and can request replacement resources when tasks fail, subject to framework behavior and retry limits.</p>
+
+<h3>Completion and Cleanup</h3>
+<p>After all required work is completed, the ApplicationMaster reports the final status and unregisters from the ResourceManager. YARN releases the application's containers and related resources.</p>
+
+<h3>Difference Between YARN Workflow and MapReduce Execution Flow</h3>
+<table>
+<tr><th>YARN Workflow</th><th>MapReduce Execution Flow</th></tr>
+<tr><td>Describes the general lifecycle of a YARN application.</td><td>Describes the processing stages of a MapReduce job.</td></tr>
+<tr><td>Includes submission, ApplicationMaster launch, resource negotiation, and cleanup.</td><td>Includes input reading, mapping, shuffle and sort, reducing, and output writing.</td></tr>
+<tr><td>Can be used by different application frameworks.</td><td>Specific to the MapReduce programming model.</td></tr>
+</table>
+
+<h2>Anatomy of MapReduce Program</h2>
+<p>A MapReduce program is generally composed of input and output definitions, a Mapper, an optional Combiner, a Partitioner, a Reducer, and a Driver class. The Driver configures the job and submits it to Hadoop. The framework connects these components and executes the job across the cluster.</p>
+
+<h3>InputFormat</h3>
+<p>InputFormat defines how input files are divided into input splits and how records are read. It creates the InputSplits and provides a RecordReader for converting input data into key-value records for the Mapper. TextInputFormat is a commonly used default input format.</p>
+
+<h3>RecordReader</h3>
+<p>RecordReader reads the data represented by an input split and converts it into input key-value pairs. For example, TextInputFormat commonly uses the byte offset of a line as the key and the line text as the value.</p>
+
+<h3>Mapper</h3>
+<p>The Mapper processes each input key-value pair and generates zero or more intermediate key-value pairs. The map function contains the logic that transforms the input into data suitable for grouping and reduction.</p>
+
+<h3>Combiner</h3>
+<p>A Combiner is an optional local aggregation step that may run after the Mapper and before the shuffle. It reduces the amount of intermediate data transferred across the network. A combiner is not guaranteed to run, so the correctness of a MapReduce program must not depend on its execution.</p>
+
+<h3>Partitioner</h3>
+<p>The Partitioner determines which reducer receives each intermediate key. All values for the same key must go to the same reducer. The default HashPartitioner generally uses the hash of the key and the number of reducers to select a reducer partition.</p>
+
+<h3>Shuffle and Sort</h3>
+<p>The framework transfers mapper output partitions to reducers, sorts the keys, and groups values belonging to the same key. The reducer receives each key with its associated iterable collection of values.</p>
+
+<h3>Reducer</h3>
+<p>The Reducer processes each intermediate key and its group of values to produce final output key-value pairs. A reducer may perform aggregation, filtering, summarization, or another operation required by the application.</p>
+
+<h3>OutputFormat and RecordWriter</h3>
+<p>OutputFormat defines how final output is written. RecordWriter writes the reducer's output records to the configured destination. TextOutputFormat is commonly used to write key-value output as text files in HDFS.</p>
+
+<h3>Driver Class</h3>
+<p>The Driver configures the job, sets the Mapper, Reducer, optional Combiner and Partitioner, specifies input and output paths, defines key and value data types, sets the number of reducers, and submits the job to Hadoop.</p>
+
+<h3>Word Count Example</h3>
+<p>The Word Count program counts how many times each word appears in the input. The Mapper emits each word with the value 1. The framework groups values by word, and the Reducer adds the values to calculate the total count.</p>
+<div class="code"><pre><code>public class WordCountMapper
+    extends Mapper&lt;LongWritable, Text, Text, IntWritable&gt; {
+
+    private final static IntWritable one = new IntWritable(1);
+    private Text word = new Text();
+
+    public void map(LongWritable key, Text value, Context context)
+            throws IOException, InterruptedException {
+        String[] words = value.toString().split("\\s+");
+
+        for (String w : words) {
+            if (!w.isEmpty()) {
+                word.set(w);
+                context.write(word, one);
+            }
+        }
+    }
+}</code></pre></div>
+
+<div class="code"><pre><code>public class WordCountReducer
+    extends Reducer&lt;Text, IntWritable, Text, IntWritable&gt; {
+
+    public void reduce(Text key, Iterable&lt;IntWritable&gt; values,
+                       Context context)
+            throws IOException, InterruptedException {
+        int sum = 0;
+
+        for (IntWritable value : values) {
+            sum += value.get();
+        }
+
+        context.write(key, new IntWritable(sum));
+    }
+}</code></pre></div>
+
+<div class="code"><pre><code>public class WordCountDriver {
+    public static void main(String[] args) throws Exception {
+        Configuration conf = new Configuration();
+        Job job = Job.getInstance(conf, "word count");
+
+        job.setJarByClass(WordCountDriver.class);
+        job.setMapperClass(WordCountMapper.class);
+        job.setReducerClass(WordCountReducer.class);
+
+        job.setOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+
+        FileInputFormat.addInputPath(job, new Path(args[0]));
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+
+        System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+}</code></pre></div>
+
+<p>The example shows the main Mapper, Reducer, and Driver roles. A complete Java source file also needs the appropriate Hadoop imports and, depending on the job configuration, may define a Combiner and Partitioner. The output directory must not already exist when using the standard FileOutputFormat behavior.</p>
+
+<h3>Overall Data Flow in a MapReduce Program</h3>
+<ol>
+<li>InputFormat divides input data into InputSplits.</li>
+<li>RecordReader converts each split into input key-value records.</li>
+<li>Mapper processes records and emits intermediate key-value pairs.</li>
+<li>Combiner may perform local aggregation.</li>
+<li>Partitioner assigns each key to a reducer partition.</li>
+<li>Shuffle and Sort transfers and groups intermediate data by key.</li>
+<li>Reducer processes each key and its values.</li>
+<li>OutputFormat and RecordWriter write the final output.</li>
+</ol>
+
+<h2>Input Splits, Relation Between Input Splits and HDFS Blocks</h2>
+<p>An InputSplit is a logical representation of a portion of input data that is assigned to a Mapper. It describes the data range to be processed and may include location information that helps Hadoop schedule the map task near the data. An InputSplit is not itself the physical data block and does not normally contain the data.</p>
+
+<h3>Input Split</h3>
+<p>InputFormat calculates input splits according to the input data and its configuration. Each split is generally processed by one map task. The RecordReader reads records from the split and supplies them to the Mapper.</p>
+
+<h3>HDFS Block</h3>
+<p>An HDFS block is a physical storage unit used by HDFS to store a file across DataNodes. Large files are divided into blocks, and each block can have multiple replicas according to the replication policy. The block size is configured for the HDFS cluster and can vary by installation.</p>
+
+<h3>Relation Between Input Splits and HDFS Blocks</h3>
+<p>InputSplits and HDFS blocks are related but are not the same. HDFS blocks describe how file data is physically stored, while InputSplits describe how input data is logically divided for processing. In many common file-based MapReduce jobs, a split is designed to correspond closely to one HDFS block, but this is not a universal rule. The actual split calculation depends on the InputFormat, file type, compression, and configuration.</p>
+
+<h3>Example of Blocks and Splits</h3>
+<p>Assume a file has a size of 300 MB and the HDFS block size is 128 MB. HDFS may store the file in three blocks: 128 MB, 128 MB, and 44 MB. For a splittable input format, Hadoop may create approximately three input splits corresponding to these block ranges. The number and boundaries of splits can differ when the input format or compression method requires it.</p>
+
+<h3>Important Differences Between InputSplit and HDFS Block</h3>
+<table>
+<tr><th>Basis</th><th>InputSplit</th><th>HDFS Block</th></tr>
+<tr><td>Meaning</td><td>Logical unit of input processing.</td><td>Physical storage unit in HDFS.</td></tr>
+<tr><td>Purpose</td><td>Determines the portion of input assigned to a Mapper.</td><td>Determines how file data is stored across DataNodes.</td></tr>
+<tr><td>Created or managed by</td><td>Calculated by the InputFormat.</td><td>Managed by HDFS.</td></tr>
+<tr><td>Contains data</td><td>Normally contains metadata describing the input range, not the actual data.</td><td>Stores the actual file data.</td></tr>
+<tr><td>Relationship</td><td>May align with one or more block ranges depending on the input format.</td><td>Can be read by tasks processing the corresponding data range.</td></tr>
+</table>
+
+<h3>Factors Affecting Input Split Size</h3>
+<ul>
+<li>InputFormat implementation and its split calculation rules.</li>
+<li>File size and file boundaries.</li>
+<li>Minimum and maximum split-size settings.</li>
+<li>HDFS block locations and data locality information.</li>
+<li>Whether the input file is compressed and whether its compression format is splittable.</li>
+</ul>
+
+<h3>Splittable and Non-Splittable Files</h3>
+<p>Some file formats and compression codecs allow a file to be divided into independently readable portions. These are called splittable inputs. Other compressed files, such as a typical gzip stream, are not splittable in the usual Hadoop input-processing model. A non-splittable file may be processed by a single map task, even when the file spans multiple HDFS blocks. Suitable splittable formats can improve parallelism for large inputs.</p>
+
+<h2>MapReduce: Combiner &amp; Partitioner</h2>
+<p>Combiner and Partitioner are components used between the Map and Reduce stages. A Combiner can reduce intermediate data locally, while a Partitioner decides which reducer receives each intermediate key. They have different purposes and are not interchangeable.</p>
+
+<h3>Combiner</h3>
+<p>A Combiner is an optional mini-reducer that performs local aggregation on the output of a Mapper. It is generally executed on the mapper side before intermediate data is transferred to reducers. By reducing repeated intermediate records, it can lower network traffic and improve job efficiency.</p>
+
+<h3>Working of Combiner</h3>
+<p>Consider a Word Count job. A Mapper may emit the following intermediate pairs:</p>
+<div class="code"><pre><code>(apple, 1)
+(apple, 1)
+(orange, 1)
+(apple, 1)
+(orange, 1)</code></pre></div>
+<p>A Combiner may locally add values for each word and produce:</p>
+<div class="code"><pre><code>(apple, 3)
+(orange, 2)</code></pre></div>
+<p>The reducer then receives fewer records for that mapper's partition. The framework may run the Combiner zero, one, or multiple times, so the final answer must remain correct regardless of whether it runs.</p>
+
+<h3>Combiner Implementation</h3>
+<p>In Hadoop Java MapReduce, a Combiner is commonly configured by using a Reducer class whose operation is suitable for local aggregation.</p>
+<div class="code"><pre><code>job.setCombinerClass(WordCountReducer.class);</code></pre></div>
+
+<h3>Conditions for Using a Combiner</h3>
+<ul>
+<li>The operation must remain correct if the Combiner is not executed.</li>
+<li>The operation should be safe when applied to subsets of values and potentially more than once.</li>
+<li>Associative and commutative aggregation operations, such as integer addition, are common candidates.</li>
+<li>Do not assume that a Combiner will execute exactly once for every map task.</li>
+<li>Average calculation requires care; a simple average of partial averages can be incorrect. A sum and count pair can be combined safely and used to calculate the final average.</li>
+</ul>
+
+<h3>Advantages of Combiner</h3>
+<ul>
+<li>Reduces the amount of intermediate data transferred during shuffle.</li>
+<li>Can reduce network traffic and improve performance.</li>
+<li>Can reduce the number of records processed by reducers.</li>
+<li>Performs local aggregation before data reaches the reducer.</li>
+</ul>
+
+<h3>Partitioner</h3>
+<p>A Partitioner decides the destination reducer for each intermediate key-value pair. It divides mapper output into partitions, with one partition for each reducer. All values associated with the same key must be sent to the same reducer so that the reducer can process the complete group for that key.</p>
+
+<h3>Default HashPartitioner</h3>
+<p>Hadoop's default HashPartitioner uses the key's hash code and the number of reducers to calculate the partition. The result is an integer identifying the reducer partition. The default partitioning method generally distributes keys across reducers, but it does not guarantee equal data volume or equal processing time.</p>
+<div class="code"><pre><code>public int getPartition(Text key, IntWritable value,
+                        int numReduceTasks) {
+    return (key.hashCode() &amp; Integer.MAX_VALUE) % numReduceTasks;
+}</code></pre></div>
+
+<h3>Custom Partitioner</h3>
+<p>A custom Partitioner can be created when the default hash-based distribution does not meet an application's requirements. For example, an application may need to route records by region or category. The custom partitioner must ensure that records belonging to the same logical key group reach the same reducer whenever the reduce logic requires them to be processed together.</p>
+
+<h3>Configuring a Partitioner</h3>
+<p>A custom Partitioner class can be assigned to a job through the job configuration.</p>
+<div class="code"><pre><code>job.setPartitionerClass(MyCustomPartitioner.class);
+job.setNumReduceTasks(4);</code></pre></div>
+
+<h3>Combiner vs Partitioner</h3>
+<table>
+<tr><th>Basis</th><th>Combiner</th><th>Partitioner</th></tr>
+<tr><td>Main purpose</td><td>Performs optional local aggregation.</td><td>Assigns intermediate keys to reducer partitions.</td></tr>
+<tr><td>Primary effect</td><td>Can reduce intermediate data volume.</td><td>Controls how intermediate data is distributed among reducers.</td></tr>
+<tr><td>Execution point</td><td>Usually on the mapper side before shuffle transfer.</td><td>During map-output partitioning, before shuffle.</td></tr>
+<tr><td>Optional</td><td>Yes.</td><td>A partitioning step is required when reducers are used; a custom Partitioner is optional.</td></tr>
+<tr><td>Guarantee</td><td>May run zero, one, or multiple times.</td><td>Each intermediate record is assigned to a partition.</td></tr>
+<tr><td>Example</td><td>Locally adds word counts.</td><td>Routes each word key to a reducer.</td></tr>
+</table>
+
+<h3>Important Points</h3>
+<ul>
+<li>A Combiner reduces local intermediate data; a Partitioner decides the reducer destination.</li>
+<li>All values for the same key must reach the same reducer.</li>
+<li>The correctness of a job must not depend on the Combiner running.</li>
+<li>Changing the number of reducers can change the partition assignment.</li>
+<li>Good partitioning helps avoid reducer imbalance and data skew.</li>
+</ul>
+
+</body>
+</html>

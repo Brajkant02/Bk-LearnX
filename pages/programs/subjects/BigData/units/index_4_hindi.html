@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MapReduce की विशेषताएँ</title>
+</head>
+<body>
+<h1>MapReduce की विशेषताएँ</h1>
+<h2>Counters</h2>
+<h3>परिचय</h3>
+<p> Counters named variables होते हैं, जिनका उपयोग Hadoop MapReduce job execution से संबंधित statistics collect करने के लिए करता है। इनकी मदद से developers और administrators यह समझ सकते हैं कि job के दौरान कितने records, bytes, errors या events process हुए। Tasks के run होने के दौरान Counters update होते हैं और उनकी values पूरे job में aggregate की जाती हैं।</p>
+<h3>Counters के प्रकार</h3>
+<p>Hadoop built-in framework counters provide करता है और user-defined counters को भी support करता है। Framework counters system-level information report करते हैं, जैसे input records, output records, read किए गए bytes, written bytes, spilled records और task-related statistics। User-defined counters application द्वारा business-specific events को track करने के लिए बनाए जाते हैं।</p>
+<h3>Built-in और User-defined Counters</h3>
+<p>Framework counters को Hadoop maintain करता है और इन्हें MapReduce task counters, FileSystem counters तथा job counters जैसी categories में group किया जाता है। User-defined counter को enum या group-and-counter name के माध्यम से declare किया जा सकता है। Counter values सामान्यतः long integers होती हैं।</p>
+<h3>Java में Counter का उपयोग</h3>
+<p>Mapper या Reducer, task context के माध्यम से Counter को access कर सकता है और किसी particular condition के पूरा होने पर उसकी value increment कर सकता है। नीचे दिया गया example उन input records को count करता है जिनमें empty field मौजूद है।</p>
+<h3>उदाहरण: User-defined Counter</h3>
+<div class="code"><pre><code>public class RecordMapper extends Mapper&lt;LongWritable, Text, Text, IntWritable&gt; {
+    enum RecordStats {
+        EMPTY_RECORDS
+    }
+
+    @Override
+    protected void map(LongWritable key, Text value, Context context)
+            throws IOException, InterruptedException {
+        if (value.toString().trim().isEmpty()) {
+            context.getCounter(RecordStats.EMPTY_RECORDS).increment(1);
+            return;
+        }
+
+        context.write(new Text(value.toString()), new IntWritable(1));
+    }
+}</code></pre></div>
+<h3>लाभ और सीमाएँ</h3>
+<p>Counters अलग output file बनाए बिना उपयोगी monitoring information provide करते हैं। ये debugging, data-quality checks और job monitoring के लिए उपयोगी हैं। Counters का उद्देश्य aggregate statistics collect करना है, न कि large collections of values या individual records store करना। इनके updates से processing overhead बढ़ सकता है, इसलिए इनका उपयोग सोच-समझकर करना चाहिए।</p>
+<h2>Distributed Cache</h2>
+<h3>परिचय</h3>
+<p>Distributed Cache एक ऐसा mechanism है जिसका उपयोग Hadoop MapReduce में historically read-only files, archives और libraries को cluster nodes पर task containers के लिए available कराने हेतु किया जाता था। यह तब उपयोगी होता है जब map या reduce tasks को small reference data, configuration files, lookup tables या supporting libraries की आवश्यकता होती है।</p>
+<h3>Distributed Cache कैसे काम करता है</h3>
+<p>Job उन files या archives को specify करता है जिनकी उसके tasks को आवश्यकता होती है। Hadoop इन resources को उन nodes पर available कराता है जहाँ tasks execute होते हैं। सामान्यतः इन्हें task के working environment में copy या localize किया जाता है। इसके बाद tasks same reference data को बार-बार download करने के बजाय local filesystem से localized resources read कर सकते हैं।</p>
+<h3>Cache में File जोड़ना</h3>
+<p>पुराने MapReduce APIs में applications, DistributedCache helper methods का उपयोग करती थीं। नए Hadoop 2.x code में addCacheFile() और addCacheArchive() जैसी job configuration methods सामान्यतः उपयोग की जाती हैं। यदि symlink creation enabled हो और configuration इसे support करती हो, तो localized file को उसके local path या symbolic link के माध्यम से access किया जा सकता है।</p>
+<h3>उदाहरण: Cache File जोड़ना</h3>
+<div class="code"><pre><code>Configuration conf = new Configuration();
+Job job = Job.getInstance(conf, "Lookup Job");
+
+job.addCacheFile(new URI("hdfs:///user/hadoop/reference/countries.txt#countries.txt"));
+job.setMapperClass(LookupMapper.class);
+
+// In the Mapper, read the localized file from the task working directory.
+Path localFile = new Path("countries.txt");</code></pre></div>
+<h3>उपयोग और सावधानियाँ</h3>
+<p>Distributed Cache उन relatively small और read-only reference resources के लिए suitable है जिन्हें tasks के बीच share किया जा सकता है। इसे बहुत बड़े datasets distribute करने या job run होने के दौरान shared files update करने के लिए design नहीं किया गया है। Cache files में secrets रखने से बचें, क्योंकि cluster permissions के अनुसार localized resources task processes और users द्वारा access किए जा सकते हैं। सुनिश्चित करें कि source path accessible हो और resource task environment के साथ compatible हो।</p>
+<h2>MRUnit</h2>
+<h3>परिचय</h3>
+<p>MRUnit एक Java testing library है, जिसे Hadoop MapReduce programs की testing के लिए बनाया गया था। यह developers को complete Hadoop cluster launch किए बिना Mapper, Reducer और MapReduce job logic को locally test करने की सुविधा देता है। इसका उपयोग पुराने Hadoop projects में व्यापक रूप से किया गया, हालाँकि modern Hadoop और Java versions के साथ इसकी maintenance तथा compatibility सीमित हो सकती है।</p>
+<h3>Mapper की Testing</h3>
+<p>Mapper test में एक input key-value pair दिया जाता है और expected output key-value pair को check किया जाता है। Test driver Mapper logic run करता है और actual output की expected output से तुलना करता है।</p>
+<h3>उदाहरण: Mapper Test</h3>
+<div class="code"><pre><code>MapDriver&lt;LongWritable, Text, Text, IntWritable&gt; driver =
+        MapDriver.newMapDriver(new WordCountMapper());
+
+driver.withInput(new LongWritable(0), new Text("hadoop mapreduce hadoop"));
+driver.withOutput(new Text("hadoop"), new IntWritable(1));
+driver.withOutput(new Text("mapreduce"), new IntWritable(1));
+driver.withOutput(new Text("hadoop"), new IntWritable(1));
+
+driver.runTest();</code></pre></div>
+<h3>Reducer की Testing</h3>
+<p>Reducer test में एक key और उसकी values की list दी जाती है। इसके बाद Reducer द्वारा generate किए गए output को verify किया जाता है। Reducer को independently test करने के लिए ReduceDriver का उपयोग किया जाता है।</p>
+<h3>Complete MapReduce Job की Testing</h3>
+<p>MapReduceDriver, Mapper और Reducer को एक साथ test कर सकता है। यह input records accept करता है और final output check करता है। इसलिए दोनों stages के बीच data flow test करने के लिए यह उपयोगी है।</p>
+<h3>लाभ और सीमाएँ</h3>
+<p>MRUnit logic errors को जल्दी detect करने, repeatable unit tests support करने और basic tests के दौरान cluster की आवश्यकता कम करने में मदद करता है। यह real distributed environment को पूरी तरह reproduce नहीं करता, इसलिए compatible Hadoop cluster पर integration testing करना अभी भी महत्वपूर्ण है। Modern projects में developers standard JUnit tests और Hadoop की supported testing utilities का भी उपयोग कर सकते हैं।</p>
+<h2>Reduce Join</h2>
+<h3>परिचय</h3>
+<p>Reduce-side Join एक technique है, जिसका उपयोग MapReduce job के reduce phase के दौरान common key के आधार पर दो या अधिक datasets के records combine करने के लिए किया जाता है। यह तब उपयोगी है जब related records अलग-अलग files में stored हों और उन्हें relational database join की तरह combine करना हो।</p>
+<h3>कार्य करने का सिद्धांत</h3>
+<p>Mapper प्रत्येक input dataset से records read करता है और join key के साथ एक tagged value emit करता है, जो source dataset की पहचान करती है। Hadoop same key वाली सभी values को shuffle और group करता है। Reducer source tag के आधार पर values को अलग करता है और matching records combine करता है।</p>
+<h3>उदाहरण: Employee और Department Data</h3>
+<p>मान लीजिए एक file में employee ID, name और department ID के साथ employee records हैं। दूसरी file में department ID और department name के साथ department records हैं। यहाँ department ID common join key है। Mapper, department ID को key के रूप में emit करता है और प्रत्येक value को EMPLOYEE या DEPARTMENT tag देता है।</p>
+<h3>Reduce-side Join की प्रक्रिया</h3>
+<p>सबसे पहले multiple input paths configure किए जाते हैं। Mapper प्रत्येक record parse करता है और source tag के साथ common join key emit करता है। Shuffle and sort के दौरान same join key वाले records एक ही Reducer को भेजे जाते हैं। Reducer source के आधार पर values group करता है और matching keys के लिए joined output produce करता है।</p>
+<h3>लाभ और हानियाँ</h3>
+<p>Reduce-side Join बड़े datasets को join कर सकता है, क्योंकि cluster में records को key के आधार पर एक साथ लाया जाता है। इसके लिए दोनों datasets को पहले से sort करना आवश्यक नहीं है। हालाँकि, shuffle phase में काफी network traffic हो सकता है। यदि एक dataset छोटा है और उसे सभी mappers तक efficiently distribute किया जा सकता है, तो Reduce-side Join, map-side join की तुलना में slow हो सकता है।</p>
+<h2>Custom Input Format</h2>
+<h3>परिचय</h3>
+<p>InputFormat define करता है कि input data को InputSplits में कैसे divide किया जाएगा और Map tasks द्वारा records कैसे read किए जाएँगे। जब default input formats application के data structure या reading requirements के अनुकूल नहीं होते, तब Custom InputFormat बनाया जाता है।</p>
+<h3>मुख्य जिम्मेदारियाँ</h3>
+<p>Custom InputFormat यह निर्धारित करता है कि input files को कैसे split किया जाएगा, appropriate RecordReader create या select करता है और raw input को Mapper के लिए key-value records में convert करने में मदद करता है। पुराने MapReduce API में InputFormat और RecordReader classes, org.apache.hadoop.mapred package का उपयोग करती हैं। नए API में ये org.apache.hadoop.mapreduce package का उपयोग करती हैं।</p>
+<h3>Custom InputFormat बनाना</h3>
+<p>Custom InputFormat बनाने के लिए appropriate InputFormat class को extend करें और required methods implement करें। इसकी implementation सामान्यतः ऐसा RecordReader define करती है जो input data format को समझता है, InputSplit से initialize होता है, records read करता है और split complete होने तक key-value pairs return करता है।</p>
+<h3>इसका उपयोग कब करें</h3>
+<p>Custom InputFormat fixed-width records, special text layouts, एक साथ stored multiple logical records, custom binary formats या ऐसे data के लिए उपयोगी है जिसे special boundary handling की आवश्यकता होती है। इसे सावधानी से design करना चाहिए ताकि splits records को बीच में न तोड़ें और parallel processing सही बनी रहे।</p>
+<h2>Sequence Input Format</h2>
+<h3>परिचय</h3>
+<p>SequenceFileInputFormat एक InputFormat है जिसका उपयोग Hadoop SequenceFiles read करने के लिए किया जाता है। SequenceFile एक binary file format है जो key-value pairs की sequence store करता है। यह बड़े datasets, intermediate MapReduce output और compact binary representation में data store करने के लिए उपयोगी हो सकता है।</p>
+<h3>विशेषताएँ</h3>
+<p>SequenceFiles records को key-value pairs के रूप में store करती हैं, compression options support करती हैं और Hadoop में efficient reading तथा writing के लिए design की गई हैं। इनमें वे data types store किए जा सकते हैं जो Hadoop के Writable interface को implement करते हैं। SequenceFileInputFormat file read करके Mapper को key-value records provide करता है।</p>
+<h3>SequenceFileInputFormat का उपयोग</h3>
+<p>जब input data SequenceFile format में stored हो, तब job अपने input format के रूप में SequenceFileInputFormat का उपयोग कर सकती है। Mapper की input key और value classes, SequenceFile में stored types से match होनी चाहिए।</p>
+<h3>उदाहरण: Input Format Configure करना</h3>
+<div class="code"><pre><code>Job job = Job.getInstance(new Configuration(), "Read Sequence File");
+
+job.setInputFormatClass(SequenceFileInputFormat.class);
+job.setMapperClass(SequenceMapper.class);
+job.setMapOutputKeyClass(Text.class);
+job.setMapOutputValueClass(IntWritable.class);
+
+FileInputFormat.addInputPath(job, new Path("/data/sequence-input"));</code></pre></div>
+<h3>SequenceFile के प्रकार</h3>
+<p>Hadoop अलग-अलग record layouts के लिए SequenceFile reader और writer support provide करता है। इनमें uncompressed, record-compressed और block-compressed files शामिल हैं। Compression storage requirements और I/O कम कर सकता है, लेकिन सबसे अच्छा option data और workload पर depend करता है।</p>
+<h2>MapReduce का उपयोग करके XML File की Parsing</h2>
+<h3>परिचय</h3>
+<p>XML (Extensible Markup Language), elements, attributes और nested tags का उपयोग करके structured data store करता है। MapReduce के माध्यम से XML parse करने के लिए ऐसे InputFormat और RecordReader की आवश्यकता होती है जो complete XML records identify कर सकें। Default TextInputFormat line-based records read करता है और किसी XML element को अलग-अलग lines या input splits में divide कर सकता है। इसलिए यह complete XML documents process करने के लिए हमेशा suitable नहीं होता।</p>
+<h3>XML Input की चुनौतियाँ</h3>
+<p>XML document में nested elements, attributes, namespaces और multiple lines में फैले records हो सकते हैं। सही input reader को record boundaries identify करनी चाहिए और यह सुनिश्चित करना चाहिए कि Mapper को complete logical XML record मिले। XML को बिना सावधानी के split करने से incomplete या invalid fragments बन सकते हैं।</p>
+<h3>StreamXmlRecordReader का उपयोग</h3>
+<p>कुछ Hadoop distributions और legacy examples में StreamXmlRecordReader जैसे XML-oriented record readers उपलब्ध होते हैं, जिन्हें start और end tags के साथ configure किया जा सकता है। इसकी availability Hadoop version और distribution पर depend करती है। दूसरा तरीका custom RecordReader implement करना या carefully designed input reader के भीतर suitable XML parsing library का उपयोग करना है।</p>
+<h3>XML Parsing की प्रक्रिया</h3>
+<p>Input reader प्रत्येक logical record के start और end tags identify करता है और complete XML fragment को value के रूप में emit करता है। Mapper XML parser का उपयोग करके fragment parse करता है, required fields extract करता है और key-value pairs emit करता है। इसके बाद Reducers extracted information को aggregate या combine कर सकते हैं।</p>
+<h3>उदाहरण: Mapper में XML Fragment Parsing</h3>
+<div class="code"><pre><code>DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+
+DocumentBuilder builder = factory.newDocumentBuilder();
+Document document = builder.parse(
+        new InputSource(new StringReader(value.toString())));
+
+NodeList names = document.getElementsByTagName("name");
+for (int i = 0; i &lt; names.getLength(); i++) {
+    String name = names.item(i).getTextContent().trim();
+    context.write(new Text(name), new IntWritable(1));
+}</code></pre></div>
+<h3>Security और उपयोग की सर्वोत्तम विधियाँ</h3>
+<p>XML External Entity (XXE) risks कम करने के लिए secure XML parser configuration का उपयोग करें और external entity processing disable करें। Expected XML structure validate करें, malformed records handle करें और बहुत बड़े XML document को पूरा memory में load करने से बचें। बड़ी files के लिए record boundaries इस प्रकार design करें कि records independently और parallel रूप से process हो सकें। Mapper को दिया गया XML fragment चुने गए parsing method के अनुसार well-formed होना चाहिए।</p>
+</body>
+</html>

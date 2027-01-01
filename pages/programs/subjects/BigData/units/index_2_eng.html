@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hadoop Architecture &amp; Commands</title>
+</head>
+<body>
+<h1>Hadoop Architecture &amp; Commands</h1>
+
+<h2>Hadoop 2.x Cluster Architecture</h2>
+<p>Hadoop 2.x Cluster Architecture describes how multiple computers (nodes) work together to store and process large amounts of data. A Hadoop cluster uses distributed storage through HDFS and distributed resource management through YARN. Processing frameworks such as MapReduce run on the resources managed by YARN.</p>
+<p>A Hadoop cluster generally contains a master node and multiple worker nodes. The master services coordinate the cluster, while worker nodes store data and execute tasks. In a small learning cluster, several services may run on one machine; in a production cluster, services are usually distributed across dedicated machines.</p>
+
+<h3>Main Components of a Hadoop 2.x Cluster</h3>
+<ul>
+<li><strong>NameNode:</strong> Maintains HDFS metadata, including the file-system namespace, permissions, file-to-block mapping, and block locations. It does not normally store the actual file contents.</li>
+<li><strong>DataNode:</strong> Stores HDFS data blocks and serves client read and write requests. DataNodes send heartbeats and block reports to the NameNode.</li>
+<li><strong>ResourceManager:</strong> The YARN master service. It manages cluster resources and schedules applications.</li>
+<li><strong>NodeManager:</strong> Runs on each worker node and manages containers, local resources, and node-level monitoring.</li>
+<li><strong>ApplicationMaster:</strong> Created for an application and responsible for coordinating that application's execution and requesting resources from the ResourceManager.</li>
+<li><strong>Container:</strong> A collection of resources such as memory and CPU allocated by YARN for an application task.</li>
+<li><strong>JournalNodes:</strong> In an HDFS High Availability configuration, they store shared edit-log information used by the active and standby NameNodes.</li>
+<li><strong>ZooKeeper:</strong> Commonly used with automatic HDFS failover to coordinate and manage the active NameNode election.</li>
+</ul>
+
+<h3>Master Nodes and Worker Nodes</h3>
+<table>
+<tr><th>Node Type</th><th>Typical Services</th><th>Main Responsibility</th></tr>
+<tr><td>Master node</td><td>NameNode, ResourceManager, and supporting services</td><td>Manage HDFS metadata, cluster resources, and application scheduling.</td></tr>
+<tr><td>Worker node</td><td>DataNode and NodeManager</td><td>Store data blocks and execute application tasks.</td></tr>
+<tr><td>Edge or gateway node</td><td>Hadoop client tools and access utilities</td><td>Provide a controlled location from which users and applications submit jobs and access the cluster.</td></tr>
+</table>
+
+<h3>Working of Hadoop 2.x Cluster</h3>
+<ol>
+<li>A client submits a file to HDFS or requests data from HDFS.</li>
+<li>The NameNode provides metadata and block-location information to the client.</li>
+<li>The client transfers file data directly to or from the appropriate DataNodes.</li>
+<li>When an application is submitted, the ResourceManager starts or assigns an ApplicationMaster.</li>
+<li>The ApplicationMaster requests containers from the ResourceManager.</li>
+<li>NodeManagers launch tasks in the allocated containers.</li>
+<li>The application processes data, often close to where the data blocks are stored, and returns its result.</li>
+</ol>
+
+<h3>Advantages of Hadoop Cluster Architecture</h3>
+<ul>
+<li>Scalable storage and processing by adding worker nodes.</li>
+<li>Parallel processing of large datasets.</li>
+<li>Fault tolerance through data replication and task recovery.</li>
+<li>Resource sharing among multiple applications through YARN.</li>
+<li>Cost-effective deployment on clusters of standard servers.</li>
+</ul>
+
+<h2>Federation and High Availability Architecture</h2>
+<p>HDFS Federation and HDFS High Availability (HA) solve different problems. Federation improves namespace scalability by allowing multiple independent NameNodes to manage separate namespaces. High Availability reduces the risk of HDFS service interruption by providing standby NameNode capability and failover.</p>
+
+<h3>HDFS Federation</h3>
+<p>In HDFS Federation, a cluster can contain multiple independent NameNodes. Each NameNode manages its own namespace and block pool. DataNodes can register with multiple NameNodes and store blocks belonging to different block pools.</p>
+<ul>
+<li><strong>Namespace:</strong> A logical file-system tree managed by a NameNode.</li>
+<li><strong>Block Pool:</strong> A set of blocks belonging to one namespace.</li>
+<li><strong>Independent NameNodes:</strong> Each NameNode manages its own namespace and does not share namespace metadata with the other NameNodes.</li>
+<li><strong>Shared DataNodes:</strong> DataNodes can serve multiple NameNodes and maintain blocks from multiple block pools.</li>
+</ul>
+
+<h3>Benefits of HDFS Federation</h3>
+<ul>
+<li>Provides namespace scalability by distributing metadata management across multiple NameNodes.</li>
+<li>Separates workloads and namespaces for different applications or departments.</li>
+<li>Reduces the metadata-management load on an individual NameNode.</li>
+<li>Allows independent namespace administration.</li>
+</ul>
+
+<h3>HDFS High Availability (HA)</h3>
+<p>HDFS High Availability provides two NameNodes for the same namespace: one Active NameNode and one Standby NameNode. The Active NameNode serves client requests and manages namespace operations. The Standby NameNode keeps its state synchronized and can take over if the Active NameNode fails.</p>
+<p>In a typical HA setup, JournalNodes provide a shared edit-log mechanism. The Active NameNode writes namespace changes to the JournalNodes, and the Standby NameNode reads those edits so that it can remain up to date. ZooKeeper and the ZKFailoverController (ZKFC) are commonly used to coordinate automatic failover.</p>
+
+<h3>Active and Standby NameNode</h3>
+<table>
+<tr><th>Active NameNode</th><th>Standby NameNode</th></tr>
+<tr><td>Handles client namespace operations.</td><td>Maintains a synchronized copy of namespace state.</td></tr>
+<tr><td>Writes edit-log changes to the shared JournalNodes.</td><td>Reads and applies shared edit-log changes.</td></tr>
+<tr><td>Serves as the current active HDFS metadata service.</td><td>Can become active after a successful failover.</td></tr>
+</table>
+
+<h3>Federation and High Availability: Difference</h3>
+<table>
+<tr><th>Basis</th><th>Federation</th><th>High Availability</th></tr>
+<tr><td>Main purpose</td><td>Namespace scalability and workload separation.</td><td>Service continuity and reduced downtime.</td></tr>
+<tr><td>NameNodes</td><td>Multiple independent active NameNodes can manage different namespaces.</td><td>Active and Standby NameNodes manage the same namespace.</td></tr>
+<tr><td>Metadata</td><td>Each NameNode manages its own namespace metadata.</td><td>Standby maintains synchronized metadata for failover.</td></tr>
+<tr><td>Typical supporting component</td><td>Multiple namespaces and block pools.</td><td>JournalNodes; ZooKeeper and ZKFC for automatic failover.</td></tr>
+</table>
+
+<h2>Typical Production Hadoop Cluster</h2>
+<p>A production Hadoop cluster is designed to provide reliability, security, performance, scalability, and manageable operations. Its layout depends on workload, data size, service-level requirements, and the Hadoop distribution being used.</p>
+
+<h3>Common Node Categories</h3>
+<ul>
+<li><strong>Active master nodes:</strong> Run critical services such as the active NameNode and ResourceManager.</li>
+<li><strong>Standby master nodes:</strong> Run standby services to support failover, where configured.</li>
+<li><strong>Worker nodes:</strong> Run DataNode and NodeManager services and provide storage and compute capacity.</li>
+<li><strong>Edge nodes:</strong> Provide client access, command-line tools, libraries, and job-submission facilities.</li>
+<li><strong>Management nodes:</strong> May host monitoring, administration, configuration, and management services.</li>
+<li><strong>Gateway nodes:</strong> Provide controlled access for applications and users.</li>
+</ul>
+
+<h3>Typical Production Cluster Layout</h3>
+<table>
+<tr><th>Layer</th><th>Example Services or Nodes</th><th>Purpose</th></tr>
+<tr><td>Access layer</td><td>Edge nodes, gateway nodes</td><td>User access, client commands, and job submission.</td></tr>
+<tr><td>Master layer</td><td>NameNode, ResourceManager, JournalNodes, ZooKeeper</td><td>Metadata, resource management, and availability coordination.</td></tr>
+<tr><td>Worker layer</td><td>DataNode, NodeManager</td><td>Distributed storage and application execution.</td></tr>
+<tr><td>Management layer</td><td>Monitoring and administration tools</td><td>Health checks, logs, configuration, and operational management.</td></tr>
+</table>
+
+<h3>Important Production Considerations</h3>
+<ul>
+<li><strong>Capacity planning:</strong> Estimate storage, memory, CPU, network, and future growth requirements.</li>
+<li><strong>High availability:</strong> Configure redundant critical services and test failover procedures.</li>
+<li><strong>Data protection:</strong> Set suitable replication, backup, and disaster-recovery policies.</li>
+<li><strong>Security:</strong> Apply authentication, authorization, encryption, network controls, and audit logging as required.</li>
+<li><strong>Monitoring:</strong> Monitor service health, disk capacity, memory, CPU, network traffic, and job performance.</li>
+<li><strong>Rack awareness:</strong> Configure rack information so HDFS can place replicas across racks where appropriate.</li>
+<li><strong>Maintenance:</strong> Plan rolling maintenance, upgrades, configuration changes, and recovery procedures.</li>
+</ul>
+
+<h2>Hadoop Cluster Modes</h2>
+<p>Hadoop supports different operating modes for learning, development, testing, and distributed deployment. The mode determines how Hadoop services run and whether data is processed on one machine or across a cluster.</p>
+
+<h3>Standalone (Local) Mode</h3>
+<p>In standalone mode, Hadoop runs as a single Java process and uses the local file system instead of HDFS. It is the default mode in many basic Hadoop installations and is useful for learning and debugging simple MapReduce programs.</p>
+<ul>
+<li>No HDFS or YARN daemons are required.</li>
+<li>Uses the local file system.</li>
+<li>Suitable for basic development and testing.</li>
+<li>Does not represent a distributed cluster environment.</li>
+</ul>
+
+<h3>Pseudo-Distributed Mode</h3>
+<p>In pseudo-distributed mode, Hadoop services run as separate processes on a single machine. HDFS and YARN are used, but all daemons are hosted on the same computer. This mode is useful for learning cluster configuration and testing distributed Hadoop features on a single system.</p>
+<ul>
+<li>Uses HDFS and YARN.</li>
+<li>Runs Hadoop daemons on one machine.</li>
+<li>Requires configuration of Hadoop XML files.</li>
+<li>Useful for development and practice, but not a substitute for a multi-machine production cluster.</li>
+</ul>
+
+<h3>Fully Distributed Mode</h3>
+<p>In fully distributed mode, Hadoop services run across multiple networked machines. Master nodes coordinate the cluster, and worker nodes provide storage and processing resources. This mode is used for real distributed workloads and production deployments.</p>
+<ul>
+<li>Uses multiple machines connected through a network.</li>
+<li>Provides distributed storage and parallel processing.</li>
+<li>Requires cluster networking, host configuration, security, and administration.</li>
+<li>Can be configured for fault tolerance and high availability.</li>
+</ul>
+
+<h3>Comparison of Hadoop Cluster Modes</h3>
+<table>
+<tr><th>Feature</th><th>Standalone</th><th>Pseudo-Distributed</th><th>Fully Distributed</th></tr>
+<tr><td>Machines</td><td>One</td><td>One</td><td>Multiple</td></tr>
+<tr><td>HDFS</td><td>Not used by default</td><td>Used</td><td>Used</td></tr>
+<tr><td>YARN</td><td>Not required</td><td>Used</td><td>Used</td></tr>
+<tr><td>Daemons</td><td>Usually not started</td><td>Separate processes on one machine</td><td>Distributed across machines</td></tr>
+<tr><td>Purpose</td><td>Basic learning and debugging</td><td>Development and configuration practice</td><td>Distributed testing and production</td></tr>
+</table>
+
+<h2>Common Hadoop Shell Commands</h2>
+<p>Hadoop provides command-line tools to manage HDFS files and directories, inspect cluster services, and run administrative operations. Commands may vary slightly by Hadoop release and distribution. The examples below use the common Hadoop 2.x command style.</p>
+
+<h3>Hadoop Command Syntax</h3>
+<p>The general syntax for the HDFS file-system shell is:</p>
+<div class="code"><pre><code>hdfs dfs [options] [command] [arguments]</code></pre></div>
+<p>The older <code>hadoop fs</code> form is also available in many Hadoop 2.x installations. For HDFS operations, <code>hdfs dfs</code> is commonly used.</p>
+
+<h3>Commands for Listing and Navigating Directories</h3>
+<table>
+<tr><th>Command</th><th>Description</th></tr>
+<tr><td><code>hdfs dfs -ls /</code></td><td>Lists files and directories in the HDFS root directory.</td></tr>
+<tr><td><code>hdfs dfs -ls -R /user</code></td><td>Lists the contents of a directory recursively.</td></tr>
+<tr><td><code>hdfs dfs -mkdir /user/student</code></td><td>Creates a directory in HDFS.</td></tr>
+<tr><td><code>hdfs dfs -mkdir -p /data/input/files</code></td><td>Creates the required parent directories if they do not exist.</td></tr>
+<tr><td><code>hdfs dfs -pwd</code></td><td>Prints the working directory in shells that support this command; HDFS paths are often supplied explicitly.</td></tr>
+</table>
+
+<h3>Commands for Uploading and Downloading Files</h3>
+<table>
+<tr><th>Command</th><th>Description</th></tr>
+<tr><td><code>hdfs dfs -put local.txt /user/student/</code></td><td>Copies a local file to HDFS.</td></tr>
+<tr><td><code>hdfs dfs -copyFromLocal local.txt /user/student/</code></td><td>Copies a local file to HDFS.</td></tr>
+<tr><td><code>hdfs dfs -get /user/student/local.txt ./</code></td><td>Copies a file from HDFS to the local file system.</td></tr>
+<tr><td><code>hdfs dfs -copyToLocal /user/student/local.txt ./</code></td><td>Copies a file from HDFS to the local file system.</td></tr>
+<tr><td><code>hdfs dfs -cat /user/student/local.txt</code></td><td>Displays the contents of a text file stored in HDFS.</td></tr>
+</table>
+
+<h3>Commands for Managing Files and Directories</h3>
+<table>
+<tr><th>Command</th><th>Description</th></tr>
+<tr><td><code>hdfs dfs -cp /source/file /destination/</code></td><td>Copies a file or directory within HDFS.</td></tr>
+<tr><td><code>hdfs dfs -mv /source/file /destination/</code></td><td>Moves or renames a file or directory within HDFS.</td></tr>
+<tr><td><code>hdfs dfs -rm /user/student/file.txt</code></td><td>Deletes a file from HDFS.</td></tr>
+<tr><td><code>hdfs dfs -rm -r /user/student/folder</code></td><td>Deletes a directory and its contents recursively.</td></tr>
+<tr><td><code>hdfs dfs -rmdir /user/student/emptydir</code></td><td>Removes an empty directory.</td></tr>
+<tr><td><code>hdfs dfs -touchz /user/student/empty.txt</code></td><td>Creates a zero-length file.</td></tr>
+</table>
+
+<h3>Commands for File Permissions and Space</h3>
+<table>
+<tr><th>Command</th><th>Description</th></tr>
+<tr><td><code>hdfs dfs -chmod 755 /user/student/file.txt</code></td><td>Changes file or directory permissions.</td></tr>
+<tr><td><code>hdfs dfs -chown user:group /user/student/file.txt</code></td><td>Changes the owner and group.</td></tr>
+<tr><td><code>hdfs dfs -du -h /user/student</code></td><td>Displays file and directory space usage in a readable format.</td></tr>
+<tr><td><code>hdfs dfs -df -h /</code></td><td>Displays available and used file-system capacity.</td></tr>
+<tr><td><code>hdfs dfs -count /user/student</code></td><td>Counts directories, files, and content size.</td></tr>
+<tr><td><code>hdfs dfs -stat '%n %b' /user/student/file.txt</code></td><td>Displays selected file statistics.</td></tr>
+</table>
+
+<h3>Commands for Hadoop Services</h3>
+<table>
+<tr><th>Command</th><th>Description</th></tr>
+<tr><td><code>start-dfs.sh</code></td><td>Starts HDFS daemons in a configured cluster.</td></tr>
+<tr><td><code>stop-dfs.sh</code></td><td>Stops HDFS daemons.</td></tr>
+<tr><td><code>start-yarn.sh</code></td><td>Starts YARN daemons.</td></tr>
+<tr><td><code>stop-yarn.sh</code></td><td>Stops YARN daemons.</td></tr>
+<tr><td><code>jps</code></td><td>Displays Java processes and can help check which Hadoop daemons are running locally.</td></tr>
+<tr><td><code>hdfs dfsadmin -report</code></td><td>Displays HDFS cluster and DataNode information.</td></tr>
+<tr><td><code>yarn node -list</code></td><td>Lists NodeManagers known to YARN.</td></tr>
+<tr><td><code>yarn application -list</code></td><td>Lists applications known to YARN.</td></tr>
+</table>
+
+<h3>Commands for Safe Mode and Administration</h3>
+<table>
+<tr><th>Command</th><th>Description</th></tr>
+<tr><td><code>hdfs dfsadmin -safemode get</code></td><td>Checks whether the NameNode is in safe mode.</td></tr>
+<tr><td><code>hdfs dfsadmin -safemode enter</code></td><td>Manually places the NameNode into safe mode.</td></tr>
+<tr><td><code>hdfs dfsadmin -safemode leave</code></td><td>Requests the NameNode to leave safe mode.</td></tr>
+<tr><td><code>hdfs fsck /</code></td><td>Checks the HDFS file system for block and replica information.</td></tr>
+<tr><td><code>hdfs balancer</code></td><td>Runs the HDFS balancer to help distribute block storage across DataNodes.</td></tr>
+</table>
+<p><strong>Important:</strong> Commands such as <code>-rm</code>, <code>-rm -r</code>, safe-mode changes, and balancing can affect cluster data or availability. Run administrative commands only when authorized and after understanding their impact. Exact options and permissions depend on the Hadoop configuration.</p>
+
+<h2>Hadoop 2.x Configuration Files</h2>
+<p>Hadoop configuration is mainly managed through XML files stored in the Hadoop configuration directory, commonly named <code>etc/hadoop</code>. These files define file-system settings, YARN resource management, MapReduce execution, and general Hadoop properties.</p>
+
+<h3>core-site.xml</h3>
+<p>The <code>core-site.xml</code> file contains common Hadoop configuration properties. One important property is <code>fs.defaultFS</code>, which defines the default file-system URI used by Hadoop clients.</p>
+<div class="code"><pre><code>&lt;configuration&gt;
+    &lt;property&gt;
+        &lt;name&gt;fs.defaultFS&lt;/name&gt;
+        &lt;value&gt;hdfs://namenode-host:9000&lt;/value&gt;
+    &lt;/property&gt;
+&lt;/configuration&gt;</code></pre></div>
+
+<h3>hdfs-site.xml</h3>
+<p>The <code>hdfs-site.xml</code> file contains HDFS-specific properties such as replication, NameNode and DataNode storage directories, and HDFS behavior.</p>
+<div class="code"><pre><code>&lt;configuration&gt;
+    &lt;property&gt;
+        &lt;name&gt;dfs.replication&lt;/name&gt;
+        &lt;value&gt;3&lt;/value&gt;
+    &lt;/property&gt;
+    &lt;property&gt;
+        &lt;name&gt;dfs.namenode.name.dir&lt;/name&gt;
+        &lt;value&gt;file:///data/hadoop/nn&lt;/value&gt;
+    &lt;/property&gt;
+    &lt;property&gt;
+        &lt;name&gt;dfs.datanode.data.dir&lt;/name&gt;
+        &lt;value&gt;file:///data/hadoop/dn&lt;/value&gt;
+    &lt;/property&gt;
+&lt;/configuration&gt;</code></pre></div>
+<p>The directory paths must exist or be created with suitable ownership and permissions. The replication value should be selected according to cluster size and reliability requirements.</p>
+
+<h3>yarn-site.xml</h3>
+<p>The <code>yarn-site.xml</code> file configures YARN services and resource management. It includes settings for the ResourceManager, NodeManagers, and auxiliary services.</p>
+<div class="code"><pre><code>&lt;configuration&gt;
+    &lt;property&gt;
+        &lt;name&gt;yarn.nodemanager.aux-services&lt;/name&gt;
+        &lt;value&gt;mapreduce_shuffle&lt;/value&gt;
+    &lt;/property&gt;
+    &lt;property&gt;
+        &lt;name&gt;yarn.resourcemanager.hostname&lt;/name&gt;
+        &lt;value&gt;resourcemanager-host&lt;/value&gt;
+    &lt;/property&gt;
+&lt;/configuration&gt;</code></pre></div>
+
+<h3>mapred-site.xml</h3>
+<p>The <code>mapred-site.xml</code> file configures MapReduce. In Hadoop 2.x, MapReduce commonly runs using YARN as its execution framework.</p>
+<div class="code"><pre><code>&lt;configuration&gt;
+    &lt;property&gt;
+        &lt;name&gt;mapreduce.framework.name&lt;/name&gt;
+        &lt;value&gt;yarn&lt;/value&gt;
+    &lt;/property&gt;
+&lt;/configuration&gt;</code></pre></div>
+
+<h3>hadoop-env.sh</h3>
+<p>The <code>hadoop-env.sh</code> file is a shell configuration file used to define environment settings for Hadoop scripts. A common setting is the Java installation path through <code>JAVA_HOME</code>.</p>
+<div class="code"><pre><code>export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64</code></pre></div>
+
+<h3>workers</h3>
+<p>The <code>workers</code> file contains the hostnames of worker machines, usually one hostname per line. Hadoop startup scripts use this list when starting worker daemons over SSH in a traditional script-based cluster setup.</p>
+<div class="code"><pre><code>worker1
+worker2
+worker3</code></pre></div>
+
+<h3>Purpose of Important Configuration Files</h3>
+<table>
+<tr><th>File</th><th>Main Purpose</th></tr>
+<tr><td><code>core-site.xml</code></td><td>Common Hadoop settings and default file-system URI.</td></tr>
+<tr><td><code>hdfs-site.xml</code></td><td>HDFS settings such as replication and storage directories.</td></tr>
+<tr><td><code>yarn-site.xml</code></td><td>YARN ResourceManager and NodeManager configuration.</td></tr>
+<tr><td><code>mapred-site.xml</code></td><td>MapReduce framework and job configuration.</td></tr>
+<tr><td><code>hadoop-env.sh</code></td><td>Environment variables used by Hadoop scripts.</td></tr>
+<tr><td><code>workers</code></td><td>Worker hostnames used by helper scripts.</td></tr>
+</table>
+
+<h3>Viewing and Validating Configuration</h3>
+<ul>
+<li>Check that the configuration files are present in the Hadoop configuration directory.</li>
+<li>Verify hostnames, ports, directory paths, and Java settings.</li>
+<li>Ensure the Hadoop service account has suitable permissions for configured storage directories.</li>
+<li>Distribute consistent configuration files to the relevant nodes.</li>
+<li>Restart or refresh affected services according to the configuration change and Hadoop version.</li>
+</ul>
+
+<h2>Single Node Cluster and Multi-Node Cluster Setup</h2>
+<p>A single-node Hadoop setup runs the required Hadoop services on one computer. It is useful for learning, development, and testing. A multi-node setup distributes Hadoop services across several networked computers and is used to understand cluster operation and support larger workloads.</p>
+
+<h3>Prerequisites for Hadoop Setup</h3>
+<ul>
+<li>A supported operating system and a compatible Java version for the selected Hadoop 2.x release.</li>
+<li>Hadoop 2.x distribution package.</li>
+<li>Configured <code>JAVA_HOME</code>, <code>HADOOP_HOME</code>, and <code>PATH</code> environment variables.</li>
+<li>Network connectivity and correct hostname resolution for multi-node clusters.</li>
+<li>A dedicated Hadoop user account and suitable file-system permissions.</li>
+<li>SSH access between nodes for traditional Hadoop startup scripts.</li>
+</ul>
+
+<h3>Single-Node Setup: Standalone Mode</h3>
+<ol>
+<li>Install a compatible Java Development Kit (JDK).</li>
+<li>Download and extract the Hadoop 2.x package.</li>
+<li>Set the required environment variables.</li>
+<li>Verify the installation using the Hadoop version command.</li>
+<li>Run a basic example or MapReduce job using local files.</li>
+</ol>
+<div class="code"><pre><code>java -version
+hadoop version
+hadoop jar share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar pi 2 5</code></pre></div>
+
+<h3>Single-Node Setup: Pseudo-Distributed Mode</h3>
+<ol>
+<li>Install Java and Hadoop and configure environment variables.</li>
+<li>Configure passwordless SSH to localhost if using Hadoop helper scripts that require SSH.</li>
+<li>Set <code>fs.defaultFS</code> in <code>core-site.xml</code>.</li>
+<li>Configure NameNode and DataNode storage directories in <code>hdfs-site.xml</code>.</li>
+<li>Set <code>mapreduce.framework.name</code> to <code>yarn</code> in <code>mapred-site.xml</code>.</li>
+<li>Configure YARN in <code>yarn-site.xml</code>.</li>
+<li>Format the NameNode once before the first HDFS startup.</li>
+<li>Start HDFS and YARN services and verify the running daemons.</li>
+</ol>
+<div class="code"><pre><code>hdfs namenode -format
+start-dfs.sh
+start-yarn.sh
+jps</code></pre></div>
+<p><strong>Warning:</strong> NameNode formatting initializes HDFS metadata and must not be repeated on an existing cluster containing data. Reformatting can make existing HDFS data inaccessible.</p>
+
+<h3>Multi-Node Cluster Setup</h3>
+<ol>
+<li>Prepare the master and worker machines with compatible operating systems, Java, and Hadoop packages.</li>
+<li>Assign stable hostnames and configure name resolution between all cluster nodes.</li>
+<li>Create a dedicated Hadoop user and configure secure SSH access for the required administration account.</li>
+<li>Configure the same Hadoop settings on all relevant nodes, using the correct master and worker hostnames.</li>
+<li>Configure the <code>workers</code> file with the worker hostnames.</li>
+<li>Set up HDFS storage directories on the NameNode and DataNodes with correct permissions.</li>
+<li>Format the NameNode only when initializing a new HDFS namespace.</li>
+<li>Start HDFS and YARN services using the configured administration process.</li>
+<li>Verify DataNodes, NodeManagers, cluster capacity, and application submission.</li>
+</ol>
+<div class="code"><pre><code># On the configured master node
+start-dfs.sh
+start-yarn.sh
+
+# Check local Java daemons
+jps
+
+# Check HDFS cluster status
+hdfs dfsadmin -report
+
+# Check YARN nodes
+yarn node -list</code></pre></div>
+
+<h3>Single-Node and Multi-Node Cluster: Difference</h3>
+<table>
+<tr><th>Basis</th><th>Single-Node Cluster</th><th>Multi-Node Cluster</th></tr>
+<tr><td>Machines</td><td>One computer.</td><td>Two or more networked computers.</td></tr>
+<tr><td>Services</td><td>Services run on the same machine.</td><td>Services are distributed across master and worker machines.</td></tr>
+<tr><td>Purpose</td><td>Learning, development, and basic testing.</td><td>Distributed processing, cluster testing, and production workloads.</td></tr>
+<tr><td>Scalability</td><td>Limited by the resources of one computer.</td><td>Can be expanded by adding worker nodes.</td></tr>
+<tr><td>Fault tolerance</td><td>Limited; one machine failure can stop the setup.</td><td>Can provide greater resilience when correctly configured.</td></tr>
+<tr><td>Administration</td><td>Relatively simple.</td><td>Requires network, security, service, and node management.</td></tr>
+</table>
+
+<h2>Basic Hadoop Administration</h2>
+<p>Hadoop administration includes installing and configuring services, monitoring cluster health, managing HDFS storage, checking YARN resources, maintaining security, and responding to failures. Administrators should follow documented operational procedures and perform potentially disruptive tasks only with proper authorization.</p>
+
+<h3>Starting and Stopping Hadoop Services</h3>
+<p>In a traditional script-based Hadoop 2.x setup, helper scripts can start and stop HDFS and YARN daemons. The scripts use the cluster configuration and may rely on SSH to access worker machines.</p>
+<div class="code"><pre><code>start-dfs.sh
+start-yarn.sh
+stop-yarn.sh
+stop-dfs.sh</code></pre></div>
+
+<h3>Monitoring HDFS Health</h3>
+<ul>
+<li>Use <code>hdfs dfsadmin -report</code> to inspect DataNodes and storage capacity.</li>
+<li>Use <code>hdfs fsck /</code> to inspect file-system block and replica status.</li>
+<li>Use <code>hdfs dfs -df -h /</code> to check available HDFS space.</li>
+<li>Review NameNode and DataNode logs when errors or missing blocks are reported.</li>
+<li>Monitor disk usage on each DataNode to avoid storage exhaustion.</li>
+</ul>
+
+<h3>Monitoring YARN</h3>
+<ul>
+<li>Use <code>yarn node -list</code> to view NodeManagers known to the ResourceManager.</li>
+<li>Use <code>yarn application -list</code> to view running and submitted applications.</li>
+<li>Use <code>yarn application -status application_id</code> to inspect an application's status.</li>
+<li>Review ResourceManager and NodeManager logs when applications fail or remain pending.</li>
+<li>Monitor memory, CPU, containers, and queue usage.</li>
+</ul>
+
+<h3>HDFS Safe Mode</h3>
+<p>Safe mode is a NameNode state in which HDFS does not allow normal namespace modifications. During startup, the NameNode may enter safe mode while it waits for block reports and checks the required block-replication conditions. Administrators should investigate why safe mode remains active before attempting to leave it manually.</p>
+
+<h3>DataNode Management</h3>
+<p>Administrators should monitor DataNode availability, disk health, capacity, and block reports. A DataNode may become unavailable because of hardware failure, network problems, service errors, or storage issues. The administrator should inspect logs and system health before restarting or replacing a node.</p>
+
+<h3>HDFS Balancing</h3>
+<p>The HDFS balancer moves block replicas between DataNodes to reduce significant differences in disk utilization. It should be run with awareness of cluster workload, available network bandwidth, and operational policies.</p>
+<div class="code"><pre><code>hdfs balancer</code></pre></div>
+
+<h3>Backup and Recovery</h3>
+<ul>
+<li>Maintain backups of important data and critical configuration files.</li>
+<li>Protect NameNode metadata and follow the configured HA and checkpointing procedures.</li>
+<li>Document recovery steps for NameNode, DataNode, and ResourceManager failures.</li>
+<li>Test backup restoration and disaster-recovery procedures periodically.</li>
+<li>Do not assume HDFS replication is a replacement for backup; replication can also replicate accidental deletion or corruption.</li>
+</ul>
+
+<h3>Security and User Management</h3>
+<ul>
+<li>Use appropriate authentication and authorization mechanisms for the environment.</li>
+<li>Apply HDFS file and directory permissions using commands such as <code>-chmod</code> and <code>-chown</code>.</li>
+<li>Restrict administrative access and protect service credentials.</li>
+<li>Use encryption and audit logging where required by organizational policy.</li>
+<li>In secure clusters, configure Kerberos and service principals according to the Hadoop distribution documentation.</li>
+</ul>
+
+<h3>Logs and Troubleshooting</h3>
+<p>Hadoop logs help administrators identify startup failures, network problems, permission errors, missing blocks, resource shortages, and application failures. Check the logs of the affected service, verify configuration values, confirm network connectivity, and inspect disk and memory usage before applying a fix.</p>
+
+<h3>Routine Administration Checklist</h3>
+<ul>
+<li>Check the health of NameNodes, DataNodes, ResourceManager, and NodeManagers.</li>
+<li>Review HDFS capacity, disk utilization, and under-replicated or missing blocks.</li>
+<li>Review YARN applications, queues, and resource utilization.</li>
+<li>Check service logs and system alerts.</li>
+<li>Verify backups and recovery readiness.</li>
+<li>Review access permissions and security events.</li>
+<li>Record configuration changes, maintenance, and incidents.</li>
+</ul>
+
+</body>
+</html>

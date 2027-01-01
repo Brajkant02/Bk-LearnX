@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chapter 4 - Menus and Preferences</title>
+</head>
+<body>
+<h1>Menus and Preferences</h1>
+<h2>Introduction to Menus</h2>
+<p>Android में Menu एक user interface component है, जो current screen या चुने गए item से संबंधित actions अथवा options की सूची प्रदान करता है। Menus की सहायता से उपयोगकर्ता screen पर प्रत्येक action को अलग से रखे बिना application के features तक पहुँच सकते हैं। इससे application का उपयोग आसान होता है और उसका interface व्यवस्थित रहता है।</p>
+<p>उदाहरण के लिए, किसी application में Settings, Search, Share, Save, Edit और Delete जैसे menu options दिए जा सकते हैं। Menu में दिखाई देने वाले options application के उद्देश्य और current screen पर निर्भर करते हैं।</p>
+<h3>Purpose of Menus</h3>
+<ul>
+<li>Menus अतिरिक्त application actions और features तक पहुँच प्रदान करते हैं।</li>
+<li>इनसे screen पर बहुत अधिक buttons दिखाने की आवश्यकता कम हो जाती है।</li>
+<li>ये संबंधित actions को एक सुविधाजनक स्थान पर व्यवस्थित करते हैं।</li>
+<li>ये उपयोगकर्ताओं को application या चुने गए item से संबंधित actions करने में सहायता करते हैं।</li>
+</ul>
+<h3>Menu Resources in Android</h3>
+<p>In Android, menus are commonly defined using XML files inside the <code>res/menu</code> directory. Each menu item is represented by the <code>&lt;item&gt;</code> element. The <code>android:id</code> attribute identifies an item, while the <code>android:title</code> attribute specifies the text displayed to the user.</p>
+<p>If the <code>menu</code> directory does not exist, it can be created inside the <code>res</code> directory in Android Studio.</p>
+<h3>Basic Menu XML Structure</h3>
+<div class="code">
+<pre><code>&lt;menu xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;item
+        android:id="@+id/action_settings"
+        android:title="Settings" /&gt;
+    &lt;item
+        android:id="@+id/action_about"
+        android:title="About" /&gt;
+&lt;/menu&gt;</code></pre>
+</div>
+<p>यह XML file दो menu items—Settings और About—को define करती है। उपयोगकर्ता इनमें से किसी item को select करता है, तो application उसके अनुसार response दे सकता है।</p>
+<h2>Types of Menus</h2>
+<p>Android में actions प्रस्तुत करने के लिए अलग-अलग प्रकार के menus उपलब्ध हैं। इनमें दो प्रमुख प्रकार Options Menu और Context Menu हैं।</p>
+<h2>Options Menu</h2>
+<p>Options Menu का उपयोग ऐसे actions दिखाने के लिए किया जाता है, जो current Activity या पूरे application को प्रभावित करते हैं। यह सामान्यतः app bar से जुड़ा होता है। Device और application design के अनुसार कुछ menu items सीधे app bar पर दिखाई दे सकते हैं, जबकि अन्य overflow menu में दिखाई देते हैं।</p>
+<p>Options Menu में सामान्यतः Settings, Search, Help और About जैसे items शामिल होते हैं।</p>
+<h3>Creating an Options Menu</h3>
+<p>To create an Options Menu, first define its items in an XML file inside the <code>res/menu</code> directory. The Activity can then inflate this menu in the <code>onCreateOptionsMenu()</code> method.</p>
+<div class="code">
+<pre><code>override fun onCreateOptionsMenu(menu: Menu): Boolean {
+    menuInflater.inflate(R.menu.main_menu, menu)
+    return true
+}</code></pre>
+</div>
+<p>In this example, <code>R.menu.main_menu</code> refers to the menu resource file named <code>main_menu.xml</code>. The <code>menuInflater.inflate()</code> method loads the XML menu into the supplied Menu object.</p>
+<h3>Handling Options Menu Item Selection</h3>
+<p>The <code>onOptionsItemSelected()</code> method is used to handle the selection of an Options Menu item. The selected item's ID can be checked to identify the action requested by the user.</p>
+<div class="code">
+<pre><code>override fun onOptionsItemSelected(item: MenuItem): Boolean {
+    return when (item.itemId) {
+        R.id.action_settings -&gt; {
+            // Open the Settings screen
+            true
+        }
+        R.id.action_about -&gt; {
+            // Display information about the application
+            true
+        }
+        else -&gt; super.onOptionsItemSelected(item)
+    }
+}</code></pre>
+</div>
+<p>When an item is handled, the method returns <code>true</code>. If the Activity does not handle the item, it passes the event to the superclass implementation.</p>
+<h3>Important Attributes of Menu Items</h3>
+<ul>
+<li><code>android:id</code>: Provides a unique resource ID to identify the menu item.</li>
+<li><code>android:title</code>: Defines the text displayed for the menu item.</li>
+<li><code>android:icon</code>: Specifies an icon for the menu item.</li>
+<li><code>android:showAsAction</code>: Suggests whether and how an item should appear directly on the app bar. Actual display depends on the app bar and available space.</li>
+<li><code>android:visible</code>: Controls whether the menu item is visible.</li>
+<li><code>android:enabled</code>: Controls whether the menu item can be selected.</li>
+</ul>
+<h3>Example of Options Menu XML</h3>
+<div class="code">
+<pre><code>&lt;menu xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;item
+        android:id="@+id/action_search"
+        android:title="Search"
+        android:icon="@drawable/ic_search"
+        android:showAsAction="ifRoom" /&gt;
+    &lt;item
+        android:id="@+id/action_settings"
+        android:title="Settings" /&gt;
+&lt;/menu&gt;</code></pre>
+</div>
+<p>यदि पर्याप्त space उपलब्ध हो, तो Search item app bar पर दिखाई दे सकता है। Settings item सामान्यतः overflow menu के माध्यम से उपलब्ध होता है।</p>
+<h2>Context Menu</h2>
+<p>Context Menu किसी विशेष View या चुने गए item से संबंधित actions दिखाता है। यह तब दिखाई देता है जब उपयोगकर्ता context action करता है; पारंपरिक रूप से किसी View को touch करके कुछ समय तक दबाए रखने (long-press) पर यह खुलता है। उदाहरण के लिए, file manager में किसी file पर long-press करने पर Open, Rename और Delete options दिखाई दे सकते हैं।</p>
+<p>Options Menu सामान्यतः current screen या application के actions दिखाता है, जबकि Context Menu उसी विशेष View या item के actions प्रदान करता है जिस पर उपयोगकर्ता context action करता है।</p>
+<h3>Creating a Context Menu</h3>
+<p>To create a Context Menu, register the View that should display the menu by using <code>registerForContextMenu()</code>. The menu items are then created in the <code>onCreateContextMenu()</code> callback method.</p>
+<div class="code">
+<pre><code>val textView = findViewById&lt;TextView&gt;(R.id.textView)
+registerForContextMenu(textView)
+
+override fun onCreateContextMenu(
+    menu: ContextMenu,
+    v: View,
+    menuInfo: ContextMenu.ContextMenuInfo?
+) {
+    super.onCreateContextMenu(menu, v, menuInfo)
+    menu.add(0, 1, 0, "Edit")
+    menu.add(0, 2, 1, "Delete")
+}</code></pre>
+</div>
+<p>यहाँ TextView को Context Menu के लिए register किया गया है। जब उपयोगकर्ता इस पर long-press करता है, तो menu में Edit और Delete options दिखाई दे सकते हैं।</p>
+<h3>Handling Context Menu Item Selection</h3>
+<p>The <code>onContextItemSelected()</code> method handles the selection of a Context Menu item. The item ID is checked to perform the required operation.</p>
+<div class="code">
+<pre><code>override fun onContextItemSelected(item: MenuItem): Boolean {
+    return when (item.itemId) {
+        1 -&gt; {
+            // Perform the Edit operation
+            true
+        }
+        2 -&gt; {
+            // Perform the Delete operation
+            true
+        }
+        else -&gt; super.onContextItemSelected(item)
+    }
+}</code></pre>
+</div>
+<p>इस उदाहरण में Edit और Delete actions के लिए क्रमशः 1 और 2 IDs का उपयोग किया गया है। Complete application में इन actions को संबंधित application logic से जोड़ना चाहिए।</p>
+<h3>Options Menu and Context Menu - Difference</h3>
+<table>
+<thead>
+<tr>
+<th>Options Menu</th>
+<th>Context Menu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current Activity या application से संबंधित actions प्रदान करता है।</td>
+<td>किसी विशेष View या चुने गए item से संबंधित actions प्रदान करता है।</td>
+</tr>
+<tr>
+<td>सामान्यतः app bar में दिखाई देता है या वहीं से access किया जाता है।</td>
+<td>पारंपरिक रूप से registered View पर long-press करने के बाद दिखाई देता है।</td>
+</tr>
+<tr>
+<td>इसमें Settings, Search और Help जैसे सामान्य actions हो सकते हैं।</td>
+<td>इसमें Edit, Rename और Delete जैसे item-specific actions हो सकते हैं।</td>
+</tr>
+<tr>
+<td>इसे सामान्यतः इस method द्वारा बनाया जाता है<code>onCreateOptionsMenu()</code>.</td>
+<td>इसे सामान्यतः इस method द्वारा बनाया जाता है<code>onCreateContextMenu()</code>.</td>
+</tr>
+<tr>
+<td>Selection को यह method handle करता है<code>onOptionsItemSelected()</code>.</td>
+<td>Selection को यह method handle करता है<code>onContextItemSelected()</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2>Uses of Shared Preferences</h2>
+<p>Shared Preferences Android applications में simple data की छोटी मात्रा को key-value pairs के रूप में save करने का एक storage mechanism है। यह lightweight settings और user preferences store करने के लिए उपयोगी है, जिन्हें application बंद करके दोबारा खोलने पर भी उपलब्ध रहना चाहिए।</p>
+<p>उदाहरण के लिए, application Shared Preferences का उपयोग यह याद रखने के लिए कर सकता है कि उपयोगकर्ता ने notifications enable किए हैं या नहीं, कोई display setting चुनी है या introductory screen पूरी की है।</p>
+<h3>Features of Shared Preferences</h3>
+<ul>
+<li>यह data को key-value pairs के रूप में store करता है।</li>
+<li>यह primitive data और strings की छोटी मात्रा store करने के लिए उपयुक्त है।</li>
+<li>Store की गई values application को दोबारा launch करने पर भी उपलब्ध रहती हैं।</li>
+<li>यह preference values को add, update, read और remove करने के methods प्रदान करता है।</li>
+<li>Application settings और preferences के लिए इसका उपयोग सरल है।</li>
+</ul>
+<h3>Common Data Types Supported</h3>
+<p>Traditional SharedPreferences में String, Int, Long, Float और Boolean जैसी values तथा strings के sets store किए जा सकते हैं। इसे बड़ी files, complex relational data या records के बड़े collections store करने के लिए नहीं बनाया गया है।</p>
+<h3>Creating and Accessing Shared Preferences</h3>
+<p>An application can obtain a SharedPreferences object by calling <code>getSharedPreferences()</code>. The following Kotlin example creates or opens a preference file named <code>AppSettings</code>.</p>
+<div class="code">
+<pre><code>val sharedPreferences = getSharedPreferences(
+    "AppSettings",
+    MODE_PRIVATE
+)</code></pre>
+</div>
+<p><code>MODE_PRIVATE</code> means that the preference file is private to the application. The same preference file can be accessed later by using the same name.</p>
+<h3>Saving Data in Shared Preferences</h3>
+<p>To save data, call <code>edit()</code> to obtain a SharedPreferences.Editor object. Use the appropriate <code>put</code> method to add a value, and then call <code>apply()</code> or <code>commit()</code> to save the changes.</p>
+<div class="code">
+<pre><code>val sharedPreferences = getSharedPreferences(
+    "AppSettings",
+    MODE_PRIVATE
+)
+
+val editor = sharedPreferences.edit()
+editor.putString("username", "Rahul")
+editor.putBoolean("notifications", true)
+editor.putInt("fontSize", 18)
+editor.apply()</code></pre>
+</div>
+<p>यह example username, notification setting और font size store करता है। प्रत्येक stored value की पहचान उसकी key से होती है।</p>
+<h3>Reading Data from Shared Preferences</h3>
+<p>किसी value को read करने के लिए उपयुक्त getter method का उपयोग करें और key के साथ एक default value दें। यदि दी गई key मौजूद नहीं है, तो default value return होती है।</p>
+<div class="code">
+<pre><code>val sharedPreferences = getSharedPreferences(
+    "AppSettings",
+    MODE_PRIVATE
+)
+
+val username = sharedPreferences.getString("username", "Guest")
+val notifications = sharedPreferences.getBoolean("notifications", false)
+val fontSize = sharedPreferences.getInt("fontSize", 16)</code></pre>
+</div>
+<p>इस example में Guest, false और 16 default values हैं। यदि संबंधित keys save नहीं की गई हैं, तो यही default values return होंगी।</p>
+<h3>Updating Data in Shared Preferences</h3>
+<p>किसी preference को update करने के लिए उसी key का उपयोग करके नई value save करें। नई value उस key से जुड़ी पहले की stored value को replace कर देती है।</p>
+<div class="code">
+<pre><code>val editor = sharedPreferences.edit()
+editor.putString("username", "Amit")
+editor.apply()</code></pre>
+</div>
+<p>यह code username key से जुड़ी value को Amit में update करता है।</p>
+<h3>Removing Data from Shared Preferences</h3>
+<p>Use the <code>remove()</code> method to delete a particular key-value pair. Use <code>clear()</code> to remove all values from the selected preference file.</p>
+<div class="code">
+<pre><code>val editor = sharedPreferences.edit()
+
+// Remove one preference
+editor.remove("username")
+
+// Remove all preferences in this file
+// editor.clear()
+
+editor.apply()</code></pre>
+</div>
+<h3>apply() and commit() Methods</h3>
+<table>
+<thead>
+<tr>
+<th>apply()</th>
+<th>commit()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>यह memory में preferences को तुरंत update करता है और changes को storage में asynchronously write करता है।</td>
+<td>यह changes को storage में synchronously write करता है।</td>
+</tr>
+<tr>
+<td>यह success value return नहीं करता है।</td>
+<td>यह Boolean value return करता है, जो बताती है कि write सफल हुआ या नहीं।</td>
+</tr>
+<tr>
+<td>सामान्य preference updates के लिए इसे सामान्यतः प्राथमिकता दी जाती है।</td>
+<td>यह calling thread को block कर सकता है, इसलिए इसका उपयोग सावधानी से करना चाहिए।</td>
+</tr>
+</tbody>
+</table>
+<h3>Uses and Applications of Shared Preferences</h3>
+<ul>
+<li><strong>Login और user settings:</strong>चुने गए username या display option जैसी सामान्य application preferences को याद रखना। Sensitive authentication credentials को plain text के रूप में store नहीं करना चाहिए।</li>
+<li><strong>Theme settings:</strong>उपयोगकर्ता ने light mode चुना है या dark mode, इसे save करना।</li>
+<li><strong>Notification settings:</strong>उपयोगकर्ता की notification preferences को याद रखना।</li>
+<li><strong>Application state:</strong>छोटे flags store करना, जैसे introduction screen पहले दिखाई जा चुकी है या नहीं।</li>
+<li><strong>Display preferences:</strong>Text size या language selection जैसे सामान्य options save करना।</li>
+</ul>
+<h3>Limitations and Security Considerations</h3>
+<ul>
+<li>Shared Preferences को छोटे key-value data के लिए बनाया गया है, बड़े datasets के लिए नहीं।</li>
+<li>यह tables और complex queries जैसी relational database सुविधाएँ प्रदान नहीं करता है।</li>
+<li>Sensitive information को बिना encryption वाले plain text के रूप में store करने के लिए इसका उपयोग नहीं करना चाहिए।</li>
+<li>नए Android development में application preferences store करने के लिए आधुनिक विकल्प के रूप में सामान्यतः DataStore की सलाह दी जाती है। मौजूदा applications में आवश्यकता के अनुसार SharedPreferences का उपयोग जारी रखा जा सकता है।</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Android की मूल अवधारणाएँ और User Interface Design</title>
+</head>
+<body>
+<h1>Android की मूल अवधारणाएँ और User Interface Design</h1>
+<h2>Android में Activities</h2>
+<p>Activity, Android application का एक महत्वपूर्ण component है। यह एक single screen को दर्शाती है, जिसके माध्यम से users application के साथ interact करते हैं। उदाहरण के लिए, login screen, registration screen या settings screen को Activity के रूप में बनाया जा सकता है।</p>
+<p>Activity एक window प्रदान करती है, जिसमें application अपना user interface दिखाती है। यह user interactions प्राप्त करती है और अपने lifecycle के दौरान screen की state को manage करती है। एक application में कई Activities हो सकती हैं और प्रत्येक Activity को AndroidManifest.xml file में declare करना चाहिए।</p>
+<h3>Activity की महत्वपूर्ण विशेषताएँ</h3>
+<ul>
+<li>यह application में किसी screen या specific task को दर्शाती है।</li>
+<li>यह Views या Jetpack Compose जैसे अन्य UI toolkit का उपयोग करके user interface दिखाती है।</li>
+<li>यह clicks और text entry जैसे user input प्राप्त करती है।</li>
+<li>यह Intent का उपयोग करके दूसरी Activity start कर सकती है।</li>
+<li>इसका lifecycle Android operating system द्वारा manage किया जाता है।</li>
+</ul>
+<h3>Activity को Declare करना</h3>
+<p>Activity को सामान्यतः AndroidManifest.xml file के <code>&lt;application&gt;</code> element के अंदर declare किया जाता है। निम्न example में एक Activity declare की गई है:</p>
+<div class="code">
+<pre><code>&lt;application
+    ... &gt;
+
+    &lt;activity
+        android:name=".MainActivity"
+        android:exported="true"&gt;
+        &lt;intent-filter&gt;
+            &lt;action android:name="android.intent.action.MAIN" /&gt;
+            &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+        &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+
+&lt;/application&gt;</code></pre>
+</div>
+<p>MAIN action और LAUNCHER category उस Activity की पहचान करते हैं, जिसे device के app launcher से launch किया जा सकता है। <code>android:exported</code> attribute यह बताता है कि अन्य applications इस component को launch कर सकती हैं या नहीं।</p>
+<h2>Activity Lifecycle</h2>
+<p>Activity Lifecycle उन states का क्रम है, जिनसे कोई Activity create होने से लेकर destroy होने तक गुजरती है। Activity की state में बदलाव की जानकारी देने के लिए Android lifecycle callback methods call करता है। Developers इन methods का उपयोग screen initialize करने, चल रहे कार्य को pause करने, आवश्यक state save करने और resources release करने के लिए करते हैं।</p>
+<h3>Lifecycle Callback Methods</h3>
+<ul>
+<li><strong>onCreate():</strong> जब Activity पहली बार create होती है, तब यह call होता है। इसका उपयोग components initialize करने और user interface set करने के लिए किया जाता है।</li>
+<li><strong>onStart():</strong> जब Activity user को दिखाई देने लगती है, तब यह call होता है।</li>
+<li><strong>onResume():</strong> जब Activity foreground में आती है और user उसके साथ interact कर सकता है, तब यह call होता है।</li>
+<li><strong>onPause():</strong> जब Activity अपना focus खो रही होती है, तब यह call होता है। ऐसे operations को pause करने के लिए इसका उपयोग किया जाता है, जिन्हें Activity active न होने पर जारी नहीं रहना चाहिए।</li>
+<li><strong>onStop():</strong> जब Activity user को दिखाई नहीं देती, तब यह call होता है।</li>
+<li><strong>onRestart():</strong> जब stopped Activity दोबारा start होने वाली होती है, तब यह call होता है।</li>
+<li><strong>onDestroy():</strong> Activity destroy होने से पहले यह call होता है। ऐसा तब हो सकता है जब Activity finish हो रही हो या configuration change के कारण दोबारा create की जा रही हो।</li>
+</ul>
+<h3>Activity Lifecycle का Flow</h3>
+<p>नीचे lifecycle का एक सामान्य sequence दिखाया गया है। वास्तविक callback sequence user actions और system conditions पर निर्भर करता है।</p>
+<div class="code">
+<pre><code>onCreate()
+    |
+onStart()
+    |
+onResume()
+    |
+(Activity is running)
+    |
+onPause()
+    |
+onStop()
+    |
+onDestroy()</code></pre>
+</div>
+<p>यदि कोई stopped Activity दोबारा active होती है, तो Android <code>onRestart()</code>, इसके बाद <code>onStart()</code> और <code>onResume()</code> call करता है। यदि कोई Activity केवल अस्थायी रूप से दूसरी screen से ढक जाती है, तो उसे <code>onPause()</code> और बाद में <code>onResume()</code> मिल सकता है।</p>
+<h3>Activity Lifecycle का महत्व</h3>
+<ul>
+<li>यह application resources को कुशलतापूर्वक manage करने में सहायता करता है।</li>
+<li>यह application को incoming calls या किसी दूसरी application पर switch करने जैसी interruptions का response देने में सहायता करता है।</li>
+<li>Activity दोबारा create होने पर यह महत्वपूर्ण user-interface state को सुरक्षित रखने में सहायता करता है।</li>
+<li>यह camera, location, animation और अन्य operations को सही तरीके से manage करने में सहायता करता है, जिन्हें अनावश्यक रूप से background में नहीं चलना चाहिए।</li>
+</ul>
+<h2>Android में Permission System</h2>
+<p>Android Permission System यह नियंत्रित करता है कि application को protected resources और sensitive user data का access मिले या नहीं। इसके उदाहरण camera, microphone, contacts, location और notifications हैं। Permissions यह सुनिश्चित करके user privacy और device security की रक्षा करती हैं कि आवश्यकता होने पर applications access request करें।</p>
+<h3>Permissions के प्रकार</h3>
+<ul>
+<li><strong>Normal permissions:</strong> ऐसे features की permissions जिनसे user privacy को अपेक्षाकृत कम जोखिम होता है। System सामान्यतः application install होने पर इन्हें grant कर देता है।</li>
+<li><strong>Dangerous permissions:</strong> ऐसी permissions जो sensitive data या features का access देती हैं। Supported Android versions में application को runtime पर user से approval लेना आवश्यक होता है।</li>
+<li><strong>Special permissions:</strong> कुछ शक्तिशाली capabilities के लिए user को dedicated system settings screen के माध्यम से access देना पड़ता है।</li>
+<li><strong>Signature permissions:</strong> ये permissions सामान्यतः केवल उन applications को grant होती हैं, जो permission define करने वाली application के समान certificate से signed होती हैं।</li>
+</ul>
+<h3>Manifest में Permission Declare करना</h3>
+<p>Application के लिए आवश्यक permissions को <code>&lt;uses-permission&gt;</code> element का उपयोग करके <code>&lt;application&gt;</code> element के बाहर declare किया जाता है।</p>
+<div class="code">
+<pre><code>&lt;manifest ...&gt;
+
+    &lt;uses-permission
+        android:name="android.permission.CAMERA" /&gt;
+
+    &lt;application ...&gt;
+        ...
+    &lt;/application&gt;
+
+&lt;/manifest&gt;</code></pre>
+</div>
+<h3>Runtime Permission Request करना</h3>
+<p>Dangerous permission के लिए केवल manifest में उसे declare करना पर्याप्त नहीं है। Application को check करना चाहिए कि permission grant हुई है या नहीं और आवश्यकता पड़ने पर user से उसे request करना चाहिए। इस्तेमाल होने वाली API Android version और development language पर निर्भर करती है। Modern projects में AndroidX Activity Result APIs का सामान्यतः उपयोग किया जाता है।</p>
+<div class="code">
+<pre><code>// Kotlin example using the Activity Result API
+private val requestCameraPermission =
+    registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted -&gt;
+        if (isGranted) {
+            // Camera permission was granted.
+        } else {
+            // Permission was denied.
+        }
+    }
+
+// Request permission when needed
+requestCameraPermission.launch(
+    Manifest.permission.CAMERA
+)</code></pre>
+</div>
+<p>Application को permission तभी request करनी चाहिए जब संबंधित feature की आवश्यकता हो। उसे permission request करने का कारण स्पष्ट रूप से बताना चाहिए और permission deny होने की स्थिति को सही तरीके से handle करना चाहिए। कुछ permissions और behaviours Android version के अनुसार अलग हो सकते हैं।</p>
+<h2>Basic UI Components</h2>
+<p>Android user interfaces को UI components की सहायता से बनाया जाता है। Traditional Views system में इन components को Views कहा जाता है। ये information display करते हैं, user input लेते हैं और users को application के साथ interact करने में सहायता करते हैं। सामान्य components में TextView, Button, RadioButton, EditText, ImageView, CheckBox और ProgressBar शामिल हैं।</p>
+<h3>TextView</h3>
+<p>TextView का उपयोग screen पर text display करने के लिए किया जाता है। इसका उपयोग सामान्यतः headings, labels, instructions और messages दिखाने के लिए होता है। TextView में text, text size, text colour और अन्य appearance properties configure की जा सकती हैं।</p>
+<div class="code">
+<pre><code>&lt;TextView
+    android:id="@+id/txtMessage"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Welcome to Android"
+    android:textSize="20sp" /&gt;</code></pre>
+</div>
+<h3>Button</h3>
+<p>Button एक clickable UI component है, जिसका उपयोग कोई action perform करने के लिए किया जाता है। उदाहरण के लिए, button किसी form को submit कर सकता है, दूसरी screen खोल सकता है या calculation शुरू कर सकता है।</p>
+<div class="code">
+<pre><code>&lt;Button
+    android:id="@+id/btnSubmit"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Submit" /&gt;</code></pre>
+</div>
+<h3>RadioButton</h3>
+<p>RadioButton user को कोई option select करने की सुविधा देता है। जब किसी set में से केवल एक option select करना हो, तो RadioButtons को सामान्यतः RadioGroup के अंदर रखा जाता है। Group में एक option select करने पर दूसरे option का selection अपने आप clear हो जाता है।</p>
+<div class="code">
+<pre><code>&lt;RadioGroup
+    android:id="@+id/radioGroup"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"&gt;
+
+    &lt;RadioButton
+        android:id="@+id/radioMale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Option A" /&gt;
+
+    &lt;RadioButton
+        android:id="@+id/radioFemale"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Option B" /&gt;
+
+&lt;/RadioGroup&gt;</code></pre>
+</div>
+<h3>EditText</h3>
+<p>EditText का उपयोग user से text input लेने के लिए किया जाता है। इसका उपयोग name, email address, password, phone number और अन्य information लेने के लिए किया जा सकता है। Input type को अपेक्षित data के अनुसार select करना चाहिए।</p>
+<div class="code">
+<pre><code>&lt;EditText
+    android:id="@+id/edtName"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Enter your name"
+    android:inputType="textPersonName" /&gt;</code></pre>
+</div>
+<h3>ImageView</h3>
+<p>ImageView का उपयोग Android application में images display करने के लिए किया जाता है। Images को drawable resources में store किया जा सकता है या अन्य supported sources से load किया जा सकता है। <code>scaleType</code> attribute यह नियंत्रित करता है कि ImageView के अंदर image किस प्रकार fit होगी।</p>
+<div class="code">
+<pre><code>&lt;ImageView
+    android:id="@+id/imgLogo"
+    android:layout_width="120dp"
+    android:layout_height="120dp"
+    android:src="@drawable/app_logo"
+    android:contentDescription="Application logo"
+    android:scaleType="fitCenter" /&gt;</code></pre>
+</div>
+<h3>CheckBox</h3>
+<p>CheckBox user को किसी independent option को select या clear करने की सुविधा देता है। RadioButton group के विपरीत, एक ही समय में कई CheckBoxes select किए जा सकते हैं। इसका उपयोग सामान्यतः settings, preferences और agreement options के लिए किया जाता है।</p>
+<div class="code">
+<pre><code>&lt;CheckBox
+    android:id="@+id/chkRemember"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Remember me" /&gt;</code></pre>
+</div>
+<h3>ProgressBar</h3>
+<p>ProgressBar किसी operation की progress दिखाता है, जैसे file download करना या data load करना। यह determinate हो सकता है, जब progress की मात्रा ज्ञात हो; या indeterminate, जब कार्य की अवधि या मात्रा ज्ञात न हो।</p>
+<div class="code">
+<pre><code>&lt;ProgressBar
+    android:id="@+id/progressBar"
+    style="?android:attr/progressBarStyleHorizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:max="100"
+    android:progress="40" /&gt;</code></pre>
+</div>
+<h3>Basic UI Components की तुलना</h3>
+<table border="1">
+<tr>
+<th>Component</th>
+<th>मुख्य उद्देश्य</th>
+</tr>
+<tr><td>TextView</td><td>Text display करता है।</td></tr>
+<tr><td>Button</td><td>Click करने पर action perform करता है।</td></tr>
+<tr><td>RadioButton</td><td>Group में से एक option select करता है।</td></tr>
+<tr><td>EditText</td><td>Text input लेता है।</td></tr>
+<tr><td>ImageView</td><td>Image display करता है।</td></tr>
+<tr><td>CheckBox</td><td>Independent option को select या clear करता है।</td></tr>
+<tr><td>ProgressBar</td><td>किसी operation की progress दिखाता है।</td></tr>
+</table>
+<h2>Android में Event Handling</h2>
+<p>Event Handling वह process है जिसमें user द्वारा किए गए या system द्वारा generate किए गए actions का response दिया जाता है। इसके उदाहरण button click करना, CheckBox select करना, screen touch करना या text enter करना हैं। Android इन events को handle करने के लिए listener interfaces और callback methods प्रदान करता है।</p>
+<h3>सामान्य Event Listeners</h3>
+<ul>
+<li><strong>OnClickListener:</strong> View पर click events handle करता है।</li>
+<li><strong>OnLongClickListener:</strong> Long-press events handle करता है।</li>
+<li><strong>OnTouchListener:</strong> Touch events handle करता है।</li>
+<li><strong>OnCheckedChangeListener:</strong> CheckBox और RadioButton जैसे components की checked state में होने वाले बदलाव handle करता है।</li>
+<li><strong>TextWatcher:</strong> EditText में enter किए गए text में होने वाले बदलाव observe करता है।</li>
+</ul>
+<h3>Java में Button Click Handle करना</h3>
+<p>निम्न example में user द्वारा Button click करने पर एक message display होता है। IDs, Activity के layout में मौजूद components से match होने चाहिए।</p>
+<div class="code">
+<pre><code>Button submitButton = findViewById(R.id.btnSubmit);
+
+submitButton.setOnClickListener(view -&gt; {
+    Toast.makeText(
+        this,
+        "Button clicked",
+        Toast.LENGTH_SHORT
+    ).show();
+});</code></pre>
+</div>
+<h3>Java में CheckBox Event Handle करना</h3>
+<div class="code">
+<pre><code>CheckBox checkBox = findViewById(R.id.chkRemember);
+
+checkBox.setOnCheckedChangeListener((buttonView, isChecked) -&gt; {
+    if (isChecked) {
+        // The CheckBox is selected.
+    } else {
+        // The CheckBox is cleared.
+    }
+});</code></pre>
+</div>
+<p>Event handlers को main UI thread block किए बिना आवश्यक task perform करना चाहिए। लंबे समय तक चलने वाले operations को उपयुक्त background-work APIs का उपयोग करके handle करना चाहिए।</p>
+<h2>Android में Layouts</h2>
+<p>Layout एक ViewGroup है, जो screen पर UI components की position और arrangement को control करता है। Layouts एक व्यवस्थित interface बनाने में सहायता करते हैं, जो अलग-अलग screen sizes और orientations के अनुसार adapt हो सकता है। Traditional Android Views projects में layouts सामान्यतः <code>res/layout</code> directory के अंदर XML files में define किए जाते हैं।</p>
+<h3>LinearLayout</h3>
+<p>LinearLayout अपने child Views को एक ही direction में arrange करता है: horizontally या vertically। <code>orientation</code> attribute direction specify करता है। <code>layout_weight</code> attribute का उपयोग child Views के बीच उपलब्ध space distribute करने के लिए किया जा सकता है।</p>
+<div class="code">
+<pre><code>&lt;LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Name" /&gt;
+
+    &lt;EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter name" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+</div>
+<h3>RelativeLayout</h3>
+<p>RelativeLayout child Views को parent container या अन्य Views के सापेक्ष position करता है। किसी View को दूसरे View के नीचे align करना या parent के center में रखना जैसे rules layout attributes द्वारा specify किए जा सकते हैं। कई नए projects में complex responsive screens के लिए ConstraintLayout को प्राथमिकता दी जाती है।</p>
+<div class="code">
+<pre><code>&lt;RelativeLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;Button
+        android:id="@+id/btnNext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Next"
+        android:layout_centerInParent="true" /&gt;
+
+&lt;/RelativeLayout&gt;</code></pre>
+</div>
+<h3>FrameLayout</h3>
+<p>FrameLayout एक simple container है, जो सामान्यतः अपने child Views को stack के रूप में display करता है। बाद में आने वाले child Views पहले वाले Views के ऊपर दिखाई दे सकते हैं। यह fragment containers, overlays और एक main View display करने के लिए उपयोगी है।</p>
+<div class="code">
+<pre><code>&lt;FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="200dp"&gt;
+
+    &lt;ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background"
+        android:scaleType="centerCrop" /&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome" /&gt;
+
+&lt;/FrameLayout&gt;</code></pre>
+</div>
+<h3>CoordinatorLayout</h3>
+<p>कुछ course outlines में “Coordinate Layout” शब्द से आशय CoordinatorLayout हो सकता है। CoordinatorLayout, AndroidX library का एक advanced ViewGroup है। यह child Views के बीच interactions coordinate करता है और scrolling responses, app bars तथा floating action button की movement जैसे behaviours support करता है। इसका उपयोग सामान्यतः Material Design components के साथ किया जाता है।</p>
+<div class="code">
+<pre><code>&lt;androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Coordinator Layout" /&gt;
+
+&lt;/androidx.coordinatorlayout.widget.CoordinatorLayout&gt;</code></pre>
+</div>
+<p>CoordinatorLayout और ConstraintLayout एक जैसे नहीं हैं। ConstraintLayout constraints का उपयोग करके Views की position तय करता है, जबकि CoordinatorLayout अपने child Views के बीच interactions और behaviours को coordinate करता है।</p>
+<h3>Android Layouts की तुलना</h3>
+<table border="1">
+<tr>
+<th>Layout</th>
+<th>Arrangement / उद्देश्य</th>
+</tr>
+<tr><td>LinearLayout</td><td>Child Views को horizontal या vertical line में arrange करता है।</td></tr>
+<tr><td>RelativeLayout</td><td>Views को parent या अन्य Views के सापेक्ष position करता है।</td></tr>
+<tr><td>FrameLayout</td><td>Views को stack में रखता है; सामान्यतः overlays या containers के लिए।</td></tr>
+<tr><td>CoordinatorLayout</td><td>Child Views के बीच interactions और scrolling behaviours coordinate करता है।</td></tr>
+</table>
+<h2>Android Measurement Units: dip, dp, sip, sp और px</h2>
+<p>Android devices की screen sizes और pixel densities अलग-अलग होती हैं। Android ऐसे measurement units प्रदान करता है, जिनकी सहायता से developers अलग-अलग devices पर readable और उचित size वाले interfaces बना सकते हैं।</p>
+<h3>Pixel (px)</h3>
+<p>Pixel screen का वास्तविक pixel होता है। इसका physical size screen density पर निर्भर करता है। अधिकांश UI dimensions के लिए सीधे px का उपयोग करने से अलग-अलग densities वाले devices पर interface बहुत बड़ा या बहुत छोटा दिखाई दे सकता है।</p>
+<h3>Density-independent Pixel (dp या dip)</h3>
+<p>dp का पूरा नाम density-independent pixel है। dip इसी unit का एक दूसरा नाम है। इसका उपयोग layout dimensions, margins, padding और View sizes के लिए किया जाता है। Android device की screen density के अनुसार dp को physical pixels में convert करता है।</p>
+<p>अनुमानित conversion: <code>px = dp × (screen density dpi / 160)</code>.</p>
+<h3>Scale-independent Pixel (sp)</h3>
+<p>sp का पूरा नाम scale-independent pixel है। इसका मुख्य उपयोग text size के लिए किया जाता है। dp के विपरीत, sp user की font-size preference को भी ध्यान में रखता है। इससे system font size बदलने पर भी text को पढ़ना आसान रहता है।</p>
+<h3>sip के बारे में</h3>
+<p>वर्तमान Android development में “sip” कोई standard Android dimension unit नहीं है। यह संभवतः “sp” की typing या printing error हो सकती है। Android UI dimensions के लिए सामान्यतः px, dp (जिसे dip भी कहते हैं) और sp standard units पढ़ाई जाती हैं।</p>
+<h3>dp, sp और px के बीच अंतर</h3>
+<table border="1">
+<tr>
+<th>Unit</th>
+<th>अर्थ</th>
+<th>सामान्य उपयोग</th>
+</tr>
+<tr><td>px</td><td>Screen का वास्तविक pixel</td><td>Pixel-level drawing या ऐसी APIs जिन्हें विशेष रूप से pixels की आवश्यकता होती है।</td></tr>
+<tr><td>dp</td><td>Density-independent pixel</td><td>View की width, height, margins और padding।</td></tr>
+<tr><td>dip</td><td>dp का वैकल्पिक नाम</td><td>dp के समान उपयोग।</td></tr>
+<tr><td>sp</td><td>Scale-independent pixel</td><td>Text size।</td></tr>
+<tr><td>sip</td><td>Standard Android unit नहीं है</td><td>आमतौर पर sp की त्रुटि।</td></tr>
+</table>
+<h2>Android में Intents</h2>
+<p>Intent एक messaging object है, जिसका उपयोग Android components द्वारा किसी दूसरे component से action request करने के लिए किया जाता है। Intents का उपयोग सामान्यतः Activity start करने, Service start करने या broadcast deliver करने के लिए किया जाता है। ये एक ही application या अलग-अलग applications के components के बीच communication का तरीका प्रदान करते हैं।</p>
+<h3>Intents का महत्व</h3>
+<ul>
+<li>ये एक Activity को दूसरी Activity open करने की सुविधा देते हैं।</li>
+<li>ये application components के बीच communication को support करते हैं।</li>
+<li>ये application को दूसरी applications से actions request करने की सुविधा देते हैं, जैसे web page open करना या content share करना।</li>
+<li>ये extras के माध्यम से data को एक component से दूसरे component तक पहुँचा सकते हैं।</li>
+<li>ये Android को ऐसे component की पहचान करने में सहायता करते हैं, जो requested action perform कर सकता है।</li>
+</ul>
+<h3>Intent के महत्वपूर्ण भाग</h3>
+<ul>
+<li><strong>Component name:</strong> उस specific component की पहचान करता है, जिसे Intent प्राप्त होना है।</li>
+<li><strong>Action:</strong> Perform किए जाने वाले सामान्य operation का वर्णन करता है, जैसे content देखना या भेजना।</li>
+<li><strong>Data:</strong> उस data को specify करता है जिस पर action करना है; इसे अक्सर URI द्वारा दर्शाया जाता है।</li>
+<li><strong>Category:</strong> उस component के प्रकार के बारे में अतिरिक्त जानकारी देता है, जिसे Intent handle करना चाहिए।</li>
+<li><strong>Extras:</strong> Receiving component तक अतिरिक्त key-value data पहुँचाते हैं।</li>
+<li><strong>Flags:</strong> यह निर्देश देते हैं कि Intent को कैसे handle करना है, विशेषकर Activities start करते समय।</li>
+</ul>
+<h3>Intents के प्रकार</h3>
+<p>Intents को मुख्य रूप से दो प्रकारों में बाँटा जाता है: Explicit Intents और Implicit Intents।</p>
+<h3>Explicit Intent</h3>
+<p>Explicit Intent उस exact component को specify करता है, जिसे request प्राप्त होनी चाहिए। इसका उपयोग सामान्यतः एक ही application के अंदर एक Activity से दूसरी Activity पर जाने के लिए किया जाता है।</p>
+<div class="code">
+<pre><code>// Java example
+Intent intent = new Intent(
+    MainActivity.this,
+    SecondActivity.class
+);
+startActivity(intent);</code></pre>
+</div>
+<p>इस example में Intent, SecondActivity को destination के रूप में स्पष्ट रूप से identify करता है।</p>
+<h3>Implicit Intent</h3>
+<p>Implicit Intent किसी specific component का नाम नहीं बताता। इसके बजाय, यह एक action और आवश्यकता होने पर उपयोग किए जाने वाले data का वर्णन करता है। Android ऐसे application component को खोजता है जिसका Intent Filter request से match करता हो। यदि एक से अधिक applications इसे handle कर सकती हैं, तो Android chooser दिखा सकता है।</p>
+<div class="code">
+<pre><code>// Java example: open a web page
+Intent intent = new Intent(
+    Intent.ACTION_VIEW,
+    Uri.parse("https://www.example.com")
+);
+startActivity(intent);</code></pre>
+</div>
+<p>यह example Android से एक web page display करने का अनुरोध करता है। कोई उपयुक्त browser या अन्य application इस request को handle कर सकती है।</p>
+<h3>Explicit और Implicit Intents के बीच अंतर</h3>
+<table border="1">
+<tr>
+<th>Explicit Intent</th>
+<th>Implicit Intent</th>
+</tr>
+<tr>
+<td>Target component को सीधे specify करता है।</td>
+<td>Exact target component specify किए बिना action का वर्णन करता है।</td>
+</tr>
+<tr>
+<td>Application के अंदर navigation के लिए सामान्यतः उपयोग किया जाता है।</td>
+<td>ऐसा action request करने के लिए सामान्यतः उपयोग किया जाता है, जिसे कोई दूसरी उपयुक्त application perform कर सके।</td>
+</tr>
+<tr>
+<td>Target की जानकारी calling code को होती है।</td>
+<td>Android matching Intent Filters का उपयोग करके उपयुक्त component का पता लगाता है।</td>
+</tr>
+<tr>
+<td>उदाहरण: SecondActivity open करना।</td>
+<td>उदाहरण: web page open करना या text share करना।</td>
+</tr>
+</table>
+<h3>Intent Filters</h3>
+<p>Intent Filter उन प्रकार के implicit Intents को declare करता है, जिन्हें कोई application component handle करने के लिए तैयार होता है। इसमें actions, categories और data types specify किए जा सकते हैं। Intent Filters सामान्यतः AndroidManifest.xml file में declare किए जाते हैं। Android के component और security rules के अधीन, किसी component को Intent Filter match किए बिना भी explicitly start किया जा सकता है।</p>
+</body>
+</html>

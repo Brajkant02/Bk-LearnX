@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MapReduce</title>
+</head>
+<body>
+<h1>MapReduce</h1>
+<h2>Traditional Way vs MapReduce Way</h2>
+<p>Traditional data processing आमतौर पर एक single computer पर काम करता है या manually designed distributed programs पर निर्भर करता है। जब data की मात्रा बहुत अधिक हो जाती है, तब एक machine में पर्याप्त storage, memory, processing power या समय उपलब्ध नहीं हो सकता। सभी data को एक central machine पर भेजने से network congestion और processing bottleneck भी उत्पन्न हो सकता है।</p>
+<p>MapReduce एक distributed programming model है, जिसका उपयोग computers के cluster में बड़े datasets को process करने के लिए किया जाता है। यह job को छोटे tasks में divide करता है, data को parallel रूप से process करता है और intermediate results को combine करके final output तैयार करता है। Hadoop 2.x में MapReduce सामान्यतः YARN पर run होता है, जबकि HDFS distributed storage प्रदान करता है।</p>
+<h3>Traditional Data Processing</h3>
+<p>Traditional approach में data को सामान्यतः एक system या ऐसे application द्वारा process किया जाता है जिसमें distribution, task coordination और failure handling को developer को manage करना पड़ता है। यदि dataset उपलब्ध machine resources से बड़ा हो, तो अधिक powerful hardware या redesigned processing method की आवश्यकता हो सकती है।</p>
+<ul>
+<li>Processing एक machine के CPU, memory और storage तक सीमित हो सकती है।</li>
+<li>Central system में बड़े data transfers bottleneck बन सकते हैं।</li>
+<li>Parallel execution और machine failure से recovery के लिए additional programming की आवश्यकता हो सकती है।</li>
+<li>Scaling के लिए अक्सर machine upgrade करनी पड़ती है या application को manually redesign करना पड़ता है।</li>
+</ul>
+<h3>MapReduce Approach</h3>
+<p>MapReduce एक बड़े processing task को छोटे map tasks और reduce tasks में divide करता है। Input data को portions में split किया जाता है और map tasks इन portions को parallel रूप से process करते हैं। Framework intermediate data को key के आधार पर group करके reducers तक भेजता है। Reducers प्रत्येक key और उससे संबंधित values को process करके final result तैयार करते हैं।</p>
+<ul>
+<li>Data को multiple machines पर parallel रूप से process किया जाता है।</li>
+<li>Tasks को अक्सर उन HDFS blocks के पास run किया जा सकता है जिनमें उनका input data मौजूद होता है।</li>
+<li>Framework task scheduling, monitoring और failed tasks को retry करने का काम manage करता है।</li>
+<li>Cluster में worker nodes जोड़कर capacity बढ़ाई जा सकती है।</li>
+</ul>
+<h3>Comparison Between Traditional Processing and MapReduce</h3>
+<table>
+<tr><th>Basis</th><th>Traditional Processing</th><th>MapReduce Processing</th></tr>
+<tr><td>Processing model</td><td>Often centralized or manually distributed.</td><td>Distributed processing using Map and Reduce tasks.</td></tr>
+<tr><td>Execution</td><td>May process a large task sequentially or with application-managed parallelism.</td><td>Processes input partitions in parallel.</td></tr>
+<tr><td>Scalability</td><td>May require a more powerful machine or significant application changes.</td><td>Can scale horizontally by adding worker nodes.</td></tr>
+<tr><td>Fault handling</td><td>Often depends on application-specific recovery logic.</td><td>Framework can detect and retry failed tasks.</td></tr>
+<tr><td>Data locality</td><td>Data may need to be transferred to the processing machine.</td><td>Scheduling attempts to run tasks near their input data.</td></tr>
+<tr><td>Coordination</td><td>Usually handled by the application or external systems.</td><td>Managed through the MapReduce framework and YARN.</td></tr>
+<tr><td>Best suited for</td><td>Small workloads or applications designed for a particular system.</td><td>Large-scale batch processing of datasets.</td></tr>
+</table>
+<h2>Why MapReduce</h2>
+<p>MapReduce को large-scale data processing आसान बनाने के लिए design किया गया है। यह ऐसा programming model और execution framework प्रदान करता है जो cluster में work distribute कर सकता है। Communication, task scheduling और recovery के लिए low-level code लिखने के बजाय developer मुख्य रूप से map और reduce logic implement करता है, जबकि Hadoop distributed execution के अधिकांश कार्य manage करता है।</p>
+<h3>Parallel Processing</h3>
+<p>एक बड़े input dataset को छोटे input splits में divide किया जाता है। अलग-अलग cluster nodes पर multiple map tasks इन splits को एक ही समय में process कर सकते हैं। इससे पूरे dataset को एक machine पर sequentially process करने की तुलना में कम समय लग सकता है।</p>
+<h3>Scalability</h3>
+<p>MapReduce horizontal scaling को support करता है। जब data volume या processing demand बढ़ती है, तब cluster configuration और workload requirements के अनुसार अधिक storage और compute resources देने के लिए additional worker nodes जोड़े जा सकते हैं।</p>
+<h3>Fault Tolerance</h3>
+<p>Hadoop task execution को monitor करता है। यदि कोई task fail हो जाता है, तो framework उसे दोबारा execute करने के लिए schedule कर सकता है, अक्सर किसी दूसरे node पर। HDFS replication भी DataNode unavailable होने पर input data को available रखने में मदद करता है। Task retries के बावजूद well-designed programs आवश्यक हैं, विशेषकर जब external side effects शामिल हों।</p>
+<h3>Data Locality</h3>
+<p>जहाँ संभव हो, Hadoop map tasks को उन nodes पर या उनके पास schedule करता है जहाँ required HDFS blocks store होते हैं। Data को उसकी storage location के पास process करने से network traffic कम हो सकता है और performance बेहतर हो सकती है।</p>
+<h3>Simple Programming Model</h3>
+<p>Developer मुख्य रूप से यह define करता है कि input records को intermediate key-value pairs में कैसे transform किया जाएगा और same key से संबंधित values को कैसे combine किया जाएगा। Hadoop task scheduling, data transfer, monitoring और retries जैसे कई distributed-system details manage करता है।</p>
+<h3>Suitable Workloads and Limitations</h3>
+<p>MapReduce बड़े batch jobs जैसे log analysis, counting, sorting, aggregation और historical datasets की processing के लिए suitable है। Interactive queries, low-latency processing या frequent iterative operations वाले workloads के लिए यह सामान्यतः सबसे अच्छा विकल्प नहीं है। ऐसी requirements के लिए दूसरे frameworks अधिक suitable हो सकते हैं।</p>
+<h2>YARN (Yet Another Resource Negotiator) Components</h2>
+<p>YARN, Hadoop 2.x में introduce की गई resource-management और job-scheduling layer है। यह cluster resource management को processing framework से अलग करती है। MapReduce एक application framework है जो YARN पर run कर सकता है। YARN applications को resources allocate करता है, जबकि application framework अपने task execution को control करता है।</p>
+<h3>ResourceManager</h3>
+<p>ResourceManager applications के बीच cluster resources allocate करने वाली central authority है। इसमें Scheduler और ApplicationsManager शामिल होते हैं।</p>
+<ul>
+<li><strong>Scheduler:</strong> Allocates resources to running applications according to queues, capacities, and scheduling policies. It schedules resources but does not monitor or restart individual application tasks.</li>
+<li><strong>ApplicationsManager:</strong> Accepts application submissions, negotiates the first container for an ApplicationMaster, and can manage the ApplicationMaster lifecycle and application attempts.</li>
+</ul>
+<h3>NodeManager</h3>
+<p>प्रत्येक worker node पर एक NodeManager run होता है। यह उस node के containers manage करता है, local resource usage monitor करता है और node health तथा resource information ResourceManager को report करता है। यह node को assigned containers launch और monitor करता है।</p>
+<h3>ApplicationMaster</h3>
+<p>प्रत्येक application attempt के लिए एक ApplicationMaster create होता है। यह ResourceManager के साथ resources negotiate करता है और NodeManagers के साथ application tasks coordinate करता है। MapReduce job के लिए MapReduce ApplicationMaster, map और reduce tasks के execution को coordinate करता है।</p>
+<h3>Container</h3>
+<p>Container, YARN द्वारा किसी node पर application component या task के लिए allocate किए गए resources का समूह होता है। इसके allocation में memory और virtual CPU resources शामिल हो सकते हैं। Container कोई virtual machine नहीं है; यह YARN द्वारा manage किया जाने वाला resource allocation और execution environment है।</p>
+<h3>Client</h3>
+<p>Client, YARN को application submit करता है, आवश्यक application information और configuration provide करता है तथा application का status और results check कर सकता है।</p>
+<h3>YARN Components and Their Responsibilities</h3>
+<table>
+<tr><th>Component</th><th>Main Responsibility</th></tr>
+<tr><td>ResourceManager</td><td>Cluster resources manage करता है और application submissions accept करता है।</td></tr>
+<tr><td>Scheduler</td><td>Scheduling policies के अनुसार applications को resources allocate करता है।</td></tr>
+<tr><td>ApplicationsManager</td><td>Application submission और ApplicationMaster startup manage करता है।</td></tr>
+<tr><td>NodeManager</td><td>Worker node पर containers manage करता है और resources monitor करता है।</td></tr>
+<tr><td>ApplicationMaster</td><td>एक application के execution को coordinate करता है और resources request करता है।</td></tr>
+<tr><td>Container</td><td>Application task या component के लिए allocated resources provide करता है।</td></tr>
+<tr><td>Client</td><td>Applications submit करता है और उनका status check करता है।</td></tr>
+</table>
+<h2>YARN Architecture</h2>
+<p>YARN master-worker architecture follow करता है। ResourceManager पूरे cluster के resource manager के रूप में कार्य करता है। NodeManagers worker nodes पर run होते हैं और अपने local resources manage करते हैं। प्रत्येक submitted application का अपना ApplicationMaster होता है, जो containers negotiate करता है और application के work को coordinate करता है।</p>
+<h3>ResourceManager Architecture</h3>
+<p>ResourceManager के दो मुख्य internal components होते हैं:</p>
+<ul>
+<li><strong>Scheduler:</strong> Determines how available resources are allocated among applications. Common scheduling approaches include FIFO, Capacity Scheduler, and Fair Scheduler, depending on the Hadoop distribution and configuration.</li>
+<li><strong>ApplicationsManager:</strong> Handles application submission, obtains the container in which the ApplicationMaster starts, and manages application attempts.</li>
+</ul>
+<h3>NodeManager Architecture</h3>
+<p>प्रत्येक worker node पर NodeManager run होता है। यह containers launch करता है, उनका resource usage monitor करता है, applications के लिए आवश्यक local resources manage करता है और status information ResourceManager को भेजता है। NodeManagers cluster-wide scheduling के बजाय node-level execution के लिए responsible होते हैं।</p>
+<h3>ApplicationMaster Architecture</h3>
+<p>ApplicationMaster किसी specific application से संबंधित होता है। यह ResourceManager से containers negotiate करता है और tasks launch तथा monitor करने के लिए NodeManagers के साथ काम करता है। अलग-अलग application frameworks अलग ApplicationMaster implementations उपयोग कर सकते हैं।</p>
+<h3>Basic YARN Architecture Flow</h3>
+<ol>
+<li>Client, ResourceManager को application submit करता है।</li>
+<li>ResourceManager, ApplicationMaster के लिए एक container allocate करता है।</li>
+<li>NodeManager उस container में ApplicationMaster launch करता है।</li>
+<li>ApplicationMaster, ResourceManager के साथ register होता है और application tasks के लिए containers request करता है।</li>
+<li>Scheduler available resources और scheduling policies के अनुसार containers allocate करता है।</li>
+<li>ApplicationMaster संबंधित NodeManagers को allocated containers में tasks launch करने के लिए कहता है।</li>
+<li>ApplicationMaster task progress monitor करता है और application status report करता है।</li>
+<li>Application complete होने पर ApplicationMaster unregister हो जाता है और उसके resources release कर दिए जाते हैं।</li>
+</ol>
+<h3>Benefits of YARN Architecture</h3>
+<ul>
+<li>Resource management को data-processing logic से अलग करता है।</li>
+<li>अलग-अलग processing frameworks को same cluster share करने की सुविधा देता है।</li>
+<li>Centralized allocation के माध्यम से resource utilization बेहतर करता है।</li>
+<li>ApplicationMaster instances के माध्यम से application-level coordination support करता है।</li>
+<li>Scalable और manageable cluster operations के लिए आधार प्रदान करता है।</li>
+</ul>
+<h2>YARN MapReduce Application Execution Flow</h2>
+<p>जब Hadoop 2.x में MapReduce job submit की जाती है, तब YARN उसके execution के लिए आवश्यक resources manage करता है। MapReduce ApplicationMaster map और reduce tasks coordinate करता है, जबकि HDFS input data provide करता है और output store करता है।</p>
+<h3>Job Submission</h3>
+<p>Client job configuration, input और output paths, आवश्यक job resources तथा MapReduce program तैयार करता है। Hadoop job client का उपयोग करके job को YARN में submit किया जाता है। Job client आवश्यक resources, जैसे job JAR और configuration information, को ऐसी location पर stage करता है जहाँ cluster उन्हें access कर सके।</p>
+<h3>ApplicationMaster Launch</h3>
+<p>ResourceManager application accept करता है और उसके ApplicationMaster के लिए container allocate करता है। NodeManager उस container में MapReduce ApplicationMaster launch करता है। ApplicationMaster job initialize करता है और input splits की information प्राप्त करता है।</p>
+<h3>Resource Request and Task Scheduling</h3>
+<p>ApplicationMaster, map और reduce tasks के लिए containers request करता है। YARN available resources और scheduling policies के आधार पर containers allocate करता है। Data locality का लाभ लेने के लिए map tasks को preferably input data के पास schedule किया जाता है।</p>
+<h3>Map Task Execution</h3>
+<p>NodeManagers allocated containers में map tasks launch करते हैं। प्रत्येक map task, InputFormat और RecordReader का उपयोग करके अपने input split से records read करता है। Mapper प्रत्येक input key-value pair को process करके intermediate key-value pairs produce करता है।</p>
+<h3>Shuffle and Sort</h3>
+<p>Map tasks द्वारा intermediate output produce करने के बाद framework intermediate keys को partitions में divide करता है, संबंधित partitions reducers तक transfer करता है और values को key के आधार पर sort तथा group करता है। Data transfer और grouping के इस phase को shuffle and sort कहते हैं। यदि operation इसकी अनुमति देता है, तो Combiner shuffle से पहले local aggregation कर सकता है।</p>
+<h3>Reduce Task Execution</h3>
+<p>प्रत्येक reducer को एक key और उससे group की गई values प्राप्त होती हैं। Reducer आवश्यक aggregation या processing logic apply करता है और configured OutputFormat के माध्यम से final key-value pairs को HDFS या किसी अन्य supported output destination पर write करता है।</p>
+<h3>Job Completion</h3>
+<p>ApplicationMaster task completion monitor करता है और final job status report करता है। Job complete होने के बाद यह ResourceManager से unregister हो जाता है और allocated containers release कर दिए जाते हैं। Client final status check कर सकता है और output access कर सकता है।</p>
+<h3>Execution Flow Summary</h3>
+<table>
+<tr><th>Step</th><th>Action</th><th>Responsible Component</th></tr>
+<tr><td>1</td><td>MapReduce application submit करना।</td><td>Client</td></tr>
+<tr><td>2</td><td>ApplicationMaster allocate और launch करना।</td><td>ResourceManager and NodeManager</td></tr>
+<tr><td>3</td><td>Task containers request करना।</td><td>ApplicationMaster</td></tr>
+<tr><td>4</td><td>Map tasks launch करना और input splits read करना।</td><td>NodeManagers and Map tasks</td></tr>
+<tr><td>5</td><td>Intermediate data को partition, shuffle, sort और group करना।</td><td>MapReduce framework</td></tr>
+<tr><td>6</td><td>Reducers run करना और final output write करना।</td><td>Reduce tasks</td></tr>
+<tr><td>7</td><td>Completion report करना और resources release करना।</td><td>ApplicationMaster and YARN</td></tr>
+</table>
+<h2>YARN Workflow</h2>
+<p>YARN workflow बताता है कि application submission, resource allocation, execution, monitoring और completion के stages से कैसे गुजरता है। कई YARN applications में workflow समान होता है, हालाँकि अलग frameworks में internal task execution अलग हो सकता है।</p>
+<h3>Application Submission</h3>
+<p>Client application context के साथ application submit करता है। इसमें ApplicationMaster launch command, required resources, environment settings और application-specific files जैसी information शामिल होती है।</p>
+<h3>ApplicationMaster Initialization</h3>
+<p>ResourceManager, ApplicationMaster के लिए resources select करता है। NodeManager इसे launch करता है, जिसके बाद ApplicationMaster ResourceManager के साथ register होकर application coordinate करने की तैयारी करता है।</p>
+<h3>Resource Negotiation</h3>
+<p>ApplicationMaster application की needs के अनुसार containers request करता है। Requests में resource requirements और placement preferences दी जा सकती हैं। ResourceManager Scheduler cluster policies और constraints के अनुसार available resources allocate करता है।</p>
+<h3>Container Launch and Monitoring</h3>
+<p>ApplicationMaster allocated containers में application components launch करने के लिए NodeManagers से संपर्क करता है। NodeManagers containers monitor करते हैं और उनका status report करते हैं। ApplicationMaster progress track करता है और framework behavior तथा retry limits के अनुसार task fail होने पर replacement resources request कर सकता है।</p>
+<h3>Completion and Cleanup</h3>
+<p>सभी आवश्यक work complete होने के बाद ApplicationMaster final status report करता है और ResourceManager से unregister हो जाता है। YARN application के containers और संबंधित resources release कर देता है।</p>
+<h3>Difference Between YARN Workflow and MapReduce Execution Flow</h3>
+<table>
+<tr><th>YARN Workflow</th><th>MapReduce Execution Flow</th></tr>
+<tr><td>YARN application के general lifecycle को describe करता है।</td><td>MapReduce job के processing stages को describe करता है।</td></tr>
+<tr><td>इसमें submission, ApplicationMaster launch, resource negotiation और cleanup शामिल हैं।</td><td>इसमें input reading, mapping, shuffle and sort, reducing और output writing शामिल हैं।</td></tr>
+<tr><td>अलग-अलग application frameworks द्वारा उपयोग किया जा सकता है।</td><td>MapReduce programming model के लिए specific है।</td></tr>
+</table>
+<h2>Anatomy of MapReduce Program</h2>
+<p>MapReduce program सामान्यतः input और output definitions, Mapper, optional Combiner, Partitioner, Reducer तथा Driver class से मिलकर बना होता है। Driver job configure करता है और उसे Hadoop में submit करता है। Framework इन components को connect करके cluster में job execute करता है।</p>
+<h3>InputFormat</h3>
+<p>InputFormat define करता है कि input files को input splits में कैसे divide किया जाएगा और records कैसे read होंगे। यह InputSplits create करता है तथा input data को Mapper के लिए key-value records में convert करने हेतु RecordReader provide करता है। TextInputFormat सामान्यतः उपयोग किया जाने वाला default input format है।</p>
+<h3>RecordReader</h3>
+<p>RecordReader input split द्वारा represent किए गए data को read करता है और उसे input key-value pairs में convert करता है। उदाहरण के लिए, TextInputFormat सामान्यतः line के byte offset को key और line के text को value के रूप में उपयोग करता है।</p>
+<h3>Mapper</h3>
+<p>Mapper प्रत्येक input key-value pair को process करता है और zero या अधिक intermediate key-value pairs generate करता है। Map function में वह logic होता है जो input को grouping और reduction के लिए suitable data में transform करता है।</p>
+<h3>Combiner</h3>
+<p>Combiner एक optional local aggregation step है, जो Mapper के बाद और shuffle से पहले run हो सकता है। यह network पर transfer होने वाले intermediate data की मात्रा कम करता है। Combiner का run होना guaranteed नहीं है, इसलिए MapReduce program की correctness उसके execution पर depend नहीं होनी चाहिए।</p>
+<h3>Partitioner</h3>
+<p>Partitioner तय करता है कि प्रत्येक intermediate key किस reducer को प्राप्त होगी। Same key की सभी values एक ही reducer तक जानी चाहिए। Default HashPartitioner सामान्यतः key के hash और reducers की संख्या का उपयोग करके reducer partition select करता है।</p>
+<h3>Shuffle and Sort</h3>
+<p>Framework mapper output partitions को reducers तक transfer करता है, keys को sort करता है और same key से संबंधित values को group करता है। Reducer को प्रत्येक key के साथ उससे संबंधित iterable values collection प्राप्त होता है।</p>
+<h3>Reducer</h3>
+<p>Reducer प्रत्येक intermediate key और उसकी values के group को process करके final output key-value pairs produce करता है। Reducer application की आवश्यकता के अनुसार aggregation, filtering, summarization या कोई अन्य operation कर सकता है।</p>
+<h3>OutputFormat and RecordWriter</h3>
+<p>OutputFormat define करता है कि final output कैसे write होगा। RecordWriter reducer के output records को configured destination पर write करता है। TextOutputFormat का उपयोग सामान्यतः key-value output को HDFS में text files के रूप में write करने के लिए किया जाता है।</p>
+<h3>Driver Class</h3>
+<p>Driver job configure करता है, Mapper, Reducer, optional Combiner और Partitioner set करता है, input तथा output paths specify करता है, key और value data types define करता है, reducers की संख्या set करता है और job को Hadoop में submit करता है।</p>
+<h3>Word Count Example</h3>
+<p>Word Count program input में प्रत्येक word के आने की संख्या count करता है। Mapper प्रत्येक word के साथ value 1 emit करता है। Framework word के आधार पर values group करता है और Reducer total count calculate करने के लिए values को जोड़ता है।</p>
+<div class="code"><pre><code>public class WordCountMapper
+    extends Mapper&lt;LongWritable, Text, Text, IntWritable&gt; {
+
+    private final static IntWritable one = new IntWritable(1);
+    private Text word = new Text();
+
+    public void map(LongWritable key, Text value, Context context)
+            throws IOException, InterruptedException {
+        String[] words = value.toString().split("\\s+");
+
+        for (String w : words) {
+            if (!w.isEmpty()) {
+                word.set(w);
+                context.write(word, one);
+            }
+        }
+    }
+}</code></pre></div>
+<div class="code"><pre><code>public class WordCountReducer
+    extends Reducer&lt;Text, IntWritable, Text, IntWritable&gt; {
+
+    public void reduce(Text key, Iterable&lt;IntWritable&gt; values,
+                       Context context)
+            throws IOException, InterruptedException {
+        int sum = 0;
+
+        for (IntWritable value : values) {
+            sum += value.get();
+        }
+
+        context.write(key, new IntWritable(sum));
+    }
+}</code></pre></div>
+<div class="code"><pre><code>public class WordCountDriver {
+    public static void main(String[] args) throws Exception {
+        Configuration conf = new Configuration();
+        Job job = Job.getInstance(conf, "word count");
+
+        job.setJarByClass(WordCountDriver.class);
+        job.setMapperClass(WordCountMapper.class);
+        job.setReducerClass(WordCountReducer.class);
+
+        job.setOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+
+        FileInputFormat.addInputPath(job, new Path(args[0]));
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+
+        System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+}</code></pre></div>
+<p>यह example Mapper, Reducer और Driver की मुख्य roles दिखाता है। Complete Java source file में appropriate Hadoop imports भी आवश्यक हैं और job configuration के अनुसार Combiner तथा Partitioner define किए जा सकते हैं। Standard FileOutputFormat behavior में output directory पहले से exist नहीं करनी चाहिए।</p>
+<h3>Overall Data Flow in a MapReduce Program</h3>
+<ol>
+<li>InputFormat input data को InputSplits में divide करता है।</li>
+<li>RecordReader प्रत्येक split को input key-value records में convert करता है।</li>
+<li>Mapper records process करता है और intermediate key-value pairs emit करता है।</li>
+<li>Combiner local aggregation कर सकता है।</li>
+<li>Partitioner प्रत्येक key को reducer partition assign करता है।</li>
+<li>Shuffle and Sort intermediate data को transfer करता है और key के आधार पर group करता है।</li>
+<li>Reducer प्रत्येक key और उसकी values को process करता है।</li>
+<li>OutputFormat और RecordWriter final output write करते हैं।</li>
+</ol>
+<h2>Input Splits, Relation Between Input Splits and HDFS Blocks</h2>
+<p>InputSplit input data के उस portion का logical representation है जो Mapper को assign किया जाता है। यह process किए जाने वाले data range को describe करता है और इसमें location information हो सकती है, जिससे Hadoop map task को data के पास schedule कर सके। InputSplit स्वयं physical data block नहीं होता और सामान्यतः इसमें actual data मौजूद नहीं होता।</p>
+<h3>Input Split</h3>
+<p>InputFormat input data और उसकी configuration के अनुसार input splits calculate करता है। सामान्यतः प्रत्येक split को एक map task process करता है। RecordReader split से records read करके Mapper को provide करता है।</p>
+<h3>HDFS Block</h3>
+<p>HDFS block एक physical storage unit है, जिसका उपयोग HDFS file को DataNodes पर store करने के लिए करता है। बड़ी files को blocks में divide किया जाता है और replication policy के अनुसार प्रत्येक block की multiple replicas हो सकती हैं। Block size HDFS cluster के लिए configure की जाती है और installation के अनुसार अलग हो सकती है।</p>
+<h3>Relation Between Input Splits and HDFS Blocks</h3>
+<p>InputSplits और HDFS blocks आपस में related हैं, लेकिन समान नहीं हैं। HDFS blocks बताते हैं कि file data physically कैसे store होता है, जबकि InputSplits बताते हैं कि input data को processing के लिए logically कैसे divide किया जाता है। कई सामान्य file-based MapReduce jobs में एक split लगभग एक HDFS block के अनुरूप बनाया जाता है, लेकिन यह universal rule नहीं है। Actual split calculation, InputFormat, file type, compression और configuration पर depend करती है।</p>
+<h3>Example of Blocks and Splits</h3>
+<p>मान लीजिए किसी file का size 300 MB है और HDFS block size 128 MB है। HDFS इस file को तीन blocks में store कर सकता है: 128 MB, 128 MB और 44 MB। Splittable input format के लिए Hadoop इन block ranges के अनुरूप लगभग तीन input splits create कर सकता है। InputFormat या compression method की आवश्यकता के अनुसार splits की संख्या और boundaries अलग हो सकती हैं।</p>
+<h3>Important Differences Between InputSplit and HDFS Block</h3>
+<table>
+<tr><th>Basis</th><th>InputSplit</th><th>HDFS Block</th></tr>
+<tr><td>Meaning</td><td>Input processing की logical unit।</td><td>HDFS की physical storage unit।</td></tr>
+<tr><td>Purpose</td><td>Mapper को assign किए जाने वाले input portion को determine करता है।</td><td>यह determine करता है कि file data DataNodes पर कैसे store होगा।</td></tr>
+<tr><td>Created or managed by</td><td>InputFormat द्वारा calculate किया जाता है।</td><td>HDFS द्वारा manage किया जाता है।</td></tr>
+<tr><td>Contains data</td><td>इसमें सामान्यतः input range को describe करने वाला metadata होता है, actual data नहीं।</td><td>Actual file data store करता है।</td></tr>
+<tr><td>Relationship</td><td>InputFormat के अनुसार एक या अधिक block ranges के साथ align हो सकता है।</td><td>Corresponding data range process करने वाले tasks द्वारा read किया जा सकता है।</td></tr>
+</table>
+<h3>Factors Affecting Input Split Size</h3>
+<ul>
+<li>InputFormat implementation और उसके split calculation rules।</li>
+<li>File size और file boundaries।</li>
+<li>Minimum और maximum split-size settings।</li>
+<li>HDFS block locations और data locality information।</li>
+<li>Input file compressed है या नहीं और उसका compression format splittable है या नहीं।</li>
+</ul>
+<h3>Splittable and Non-Splittable Files</h3>
+<p>कुछ file formats और compression codecs किसी file को independently readable portions में divide करने की अनुमति देते हैं। इन्हें splittable inputs कहते हैं। अन्य compressed files, जैसे सामान्य gzip stream, usual Hadoop input-processing model में splittable नहीं होतीं। Non-splittable file को एक ही map task process कर सकता है, भले ही file multiple HDFS blocks में फैली हो। Suitable splittable formats बड़े inputs के लिए parallelism बेहतर कर सकते हैं।</p>
+<h2>MapReduce: Combiner &amp; Partitioner</h2>
+<p>Combiner और Partitioner, Map तथा Reduce stages के बीच उपयोग किए जाने वाले components हैं। Combiner intermediate data को locally reduce कर सकता है, जबकि Partitioner तय करता है कि प्रत्येक intermediate key किस reducer को मिलेगी। दोनों के purposes अलग हैं और इन्हें एक-दूसरे के स्थान पर उपयोग नहीं किया जा सकता।</p>
+<h3>Combiner</h3>
+<p>Combiner एक optional mini-reducer है, जो Mapper के output पर local aggregation करता है। इसे सामान्यतः intermediate data reducers को transfer होने से पहले mapper side पर execute किया जाता है। Repeated intermediate records को reduce करके यह network traffic कम और job efficiency बेहतर कर सकता है।</p>
+<h3>Working of Combiner</h3>
+<p>एक Word Count job पर विचार करें। Mapper निम्न intermediate pairs emit कर सकता है:</p>
+<div class="code"><pre><code>(apple, 1)
+(apple, 1)
+(orange, 1)
+(apple, 1)
+(orange, 1)</code></pre></div>
+<p>Combiner प्रत्येक word की values को locally जोड़कर निम्न output produce कर सकता है:</p>
+<div class="code"><pre><code>(apple, 3)
+(orange, 2)</code></pre></div>
+<p>इसके बाद reducer को उस mapper के partition के लिए कम records प्राप्त होते हैं। Framework Combiner को zero, one या multiple times run कर सकता है, इसलिए Combiner run हो या न हो, final answer correct रहना चाहिए।</p>
+<h3>Combiner Implementation</h3>
+<p>Hadoop Java MapReduce में Combiner को सामान्यतः ऐसी Reducer class का उपयोग करके configure किया जाता है जिसका operation local aggregation के लिए suitable हो।</p>
+<div class="code"><pre><code>job.setCombinerClass(WordCountReducer.class);</code></pre></div>
+<h3>Conditions for Using a Combiner</h3>
+<ul>
+<li>यदि Combiner execute न हो, तब भी operation का result correct रहना चाहिए।</li>
+<li>Values के subsets पर और संभवतः एक से अधिक बार apply करने पर भी operation safe होना चाहिए।</li>
+<li>Associative और commutative aggregation operations, जैसे integer addition, इसके common candidates हैं।</li>
+<li>यह assume न करें कि प्रत्येक map task के लिए Combiner exactly once execute होगा।</li>
+<li>Average calculate करते समय सावधानी आवश्यक है; partial averages का simple average incorrect हो सकता है। Sum और count की pair को safely combine करके final average calculate किया जा सकता है।</li>
+</ul>
+<h3>Advantages of Combiner</h3>
+<ul>
+<li>Shuffle के दौरान transfer होने वाले intermediate data की मात्रा कम करता है।</li>
+<li>Network traffic कम कर सकता है और performance बेहतर कर सकता है।</li>
+<li>Reducers द्वारा process किए जाने वाले records की संख्या कम कर सकता है।</li>
+<li>Data reducer तक पहुँचने से पहले local aggregation करता है।</li>
+</ul>
+<h3>Partitioner</h3>
+<p>Partitioner प्रत्येक intermediate key-value pair के लिए destination reducer तय करता है। यह mapper output को partitions में divide करता है और प्रत्येक reducer के लिए एक partition होता है। Same key से जुड़ी सभी values एक ही reducer को भेजी जानी चाहिए, ताकि reducer उस key के complete group को process कर सके।</p>
+<h3>Default HashPartitioner</h3>
+<p>Hadoop का default HashPartitioner partition calculate करने के लिए key के hash code और reducers की संख्या का उपयोग करता है। Result एक integer होता है जो reducer partition identify करता है। Default partitioning method सामान्यतः keys को reducers में distribute करता है, लेकिन equal data volume या equal processing time की guarantee नहीं देता।</p>
+<div class="code"><pre><code>public int getPartition(Text key, IntWritable value,
+                        int numReduceTasks) {
+    return (key.hashCode() &amp; Integer.MAX_VALUE) % numReduceTasks;
+}</code></pre></div>
+<h3>Custom Partitioner</h3>
+<p>जब default hash-based distribution application की requirements पूरी नहीं करता, तब custom Partitioner create किया जा सकता है। उदाहरण के लिए, application को records को region या category के आधार पर route करना पड़ सकता है। जब reduce logic के अनुसार records को साथ process करना आवश्यक हो, तब custom partitioner को same logical key group के records एक ही reducer तक पहुँचाने चाहिए।</p>
+<h3>Configuring a Partitioner</h3>
+<p>Job configuration के माध्यम से custom Partitioner class को job में assign किया जा सकता है।</p>
+<div class="code"><pre><code>job.setPartitionerClass(MyCustomPartitioner.class);
+job.setNumReduceTasks(4);</code></pre></div>
+<h3>Combiner vs Partitioner</h3>
+<table>
+<tr><th>Basis</th><th>Combiner</th><th>Partitioner</th></tr>
+<tr><td>Main purpose</td><td>Optional local aggregation करता है।</td><td>Intermediate keys को reducer partitions assign करता है।</td></tr>
+<tr><td>Primary effect</td><td>Intermediate data volume कम कर सकता है।</td><td>Intermediate data को reducers के बीच कैसे distribute किया जाएगा, इसे control करता है।</td></tr>
+<tr><td>Execution point</td><td>आमतौर पर shuffle transfer से पहले mapper side पर।</td><td>Map-output partitioning के दौरान, shuffle से पहले।</td></tr>
+<tr><td>Optional</td><td>हाँ।</td><td>Reducers उपयोग होने पर partitioning step आवश्यक है; custom Partitioner optional है।</td></tr>
+<tr><td>Guarantee</td><td>Zero, one या multiple times run हो सकता है।</td><td>प्रत्येक intermediate record को एक partition assign किया जाता है।</td></tr>
+<tr><td>Example</td><td>Word counts को locally जोड़ता है।</td><td>प्रत्येक word key को एक reducer तक route करता है।</td></tr>
+</table>
+<h3>Important Points</h3>
+<ul>
+<li>Combiner local intermediate data reduce करता है; Partitioner reducer destination तय करता है।</li>
+<li>Same key की सभी values एक ही reducer तक पहुँचनी चाहिए।</li>
+<li>Job की correctness Combiner के run होने पर depend नहीं करनी चाहिए।</li>
+<li>Reducers की संख्या बदलने से partition assignment बदल सकता है।</li>
+<li>अच्छी partitioning reducer imbalance और data skew से बचने में मदद करती है।</li>
+</ul>
+</body>
+</html>

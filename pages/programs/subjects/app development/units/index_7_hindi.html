@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chapter 7 - Notifications and Services</title>
+</head>
+<body>
+<h1>Notifications and Services</h1>
+<h2>Broadcast Receivers</h2>
+<h3>Introduction to Broadcast Receivers</h3>
+<p>Broadcast Receiver Android application का एक component है, जो Android operating system या अन्य applications द्वारा भेजे गए broadcast messages पर प्रतिक्रिया देता है। Broadcast message किसी event को दर्शाता है, जैसे device की स्थिति में बदलाव या application द्वारा उत्पन्न कोई event।</p>
+<p>Broadcast Receiver सामान्यतः अपना user interface प्रदान नहीं करता। Matching broadcast प्राप्त होने पर Android इसके <code>onReceive()</code> method को call करता है। यह method जल्दी पूरा होना चाहिए। लंबे समय तक चलने वाले काम को उपयुक्त background-work mechanism के माध्यम से schedule करना चाहिए।</p>
+<h3>How a Broadcast Receiver Works</h3>
+<ul>
+<li>Broadcast Intent: ऐसा Intent जो किसी event या message को दर्शाता है।</li>
+<li>Intent Filter: उन broadcast actions की declaration जिनमें receiver की रुचि होती है।</li>
+<li>Broadcast Receiver: वह component जो broadcast को receive और handle करता है।</li>
+<li>onReceive(): Matching broadcast प्राप्त होने पर call किया जाने वाला callback method।</li>
+</ul>
+<h3>Creating a Broadcast Receiver</h3>
+<p>Broadcast Receiver बनाने के लिए <code>BroadcastReceiver</code> class को extend किया जाता है और इसके <code>onReceive()</code> method को override किया जाता है।</p>
+<div class="code"><pre><code>class MyReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == Intent.ACTION_AIRPLANE_MODE_CHANGED) {
+            Log.d("MyReceiver", "Airplane mode state changed")
+        }
+    }
+}</code></pre></div>
+<h3>Different Ways to Register a Broadcast Receiver</h3>
+<p>Android में Broadcast Receiver register करने के दो मुख्य तरीके हैं: AndroidManifest.xml के माध्यम से static registration और application code के माध्यम से dynamic registration।</p>
+<h3>Static Registration Using AndroidManifest.xml</h3>
+<p>Static registration में receiver और उसका Intent Filter application की manifest file में declare किए जाते हैं।</p>
+<div class="code"><pre><code>&lt;receiver
+    android:name=".MyReceiver"
+    android:exported="false"&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name="com.example.MY_CUSTOM_ACTION" /&gt;
+    &lt;/intent-filter&gt;
+&lt;/receiver&gt;</code></pre></div>
+<p><code>android:name</code> attribute receiver class की पहचान करता है। <code>android:exported</code> attribute नियंत्रित करता है कि दूसरी applications इसे broadcast भेज सकती हैं या नहीं। Android manifest में declare किए गए कई implicit system broadcasts पर restrictions लगाता है, इसलिए static registration हर स्थिति में सभी system events receive नहीं कर सकता।</p>
+<h3>Dynamic Registration in Application Code</h3>
+<p>Dynamic registration में Activity या अन्य component के active रहने के दौरान receiver को programmatically register किया जाता है। आवश्यकता समाप्त होने पर इसे unregister करना चाहिए।</p>
+<div class="code"><pre><code>private val receiver = object : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        Log.d("MainActivity", "Broadcast received")
+    }
+}
+
+override fun onStart() {
+    super.onStart()
+    val filter = IntentFilter(Intent.ACTION_AIRPLANE_MODE_CHANGED)
+    ContextCompat.registerReceiver(
+        this, receiver, filter,
+        ContextCompat.RECEIVER_NOT_EXPORTED
+    )
+}
+
+override fun onStop() {
+    unregisterReceiver(receiver)
+    super.onStop()
+}</code></pre></div>
+<p>Android 13 (API level 33) या उसके बाद के versions को target करने वाली applications में dynamic receiver registration के लिए सामान्यतः स्पष्ट exported या not-exported flag देना आवश्यक होता है, कुछ system-only मामलों को छोड़कर। ऐसा flag चुनें जो निर्धारित करे कि receiver किन senders से broadcasts स्वीकार करेगा।</p>
+<h3>Static and Dynamic Registration: Difference</h3>
+<table>
+<tr><th>आधार</th><th>Static Registration</th><th>Dynamic Registration</th></tr>
+<tr><td>तरीका</td><td>AndroidManifest.xml में declare किया जाता है।</td><td>Application code के माध्यम से register किया जाता है।</td></tr>
+<tr><td>Active रहने की अवधि</td><td>Broadcast restrictions के अधीन Android द्वारा manage किया जाता है।</td><td>Running process में registration के बाद active रहता है।</td></tr>
+<tr><td>Unregistration</td><td>सामान्यतः manually unregister करने की आवश्यकता नहीं होती।</td><td>आवश्यकता समाप्त होने पर unregister करना चाहिए।</td></tr>
+<tr><td>सामान्य उपयोग</td><td>ऐसे supported broadcasts जो Activity के visible lifetime के बाहर भी आवश्यक हो सकते हैं।</td><td>ऐसे events जिनकी आवश्यकता किसी component के active रहने के दौरान होती है।</td></tr>
+</table>
+<h2>Introduction to Notifications</h2>
+<h3>What is a Notification?</h3>
+<p>Notification Android application द्वारा उसके सामान्य user interface के बाहर दिखाई जाने वाली एक message होती है। यह users को events, updates, reminders, messages, downloads और अन्य activities की जानकारी देती है।</p>
+<p>Importance और device settings के अनुसार notifications notification drawer, status bar, heads-up notification या lock-screen notification के रूप में दिखाई दे सकती हैं।</p>
+<h3>Purpose of Notifications</h3>
+<ul>
+<li>Users को नए messages और updates की जानकारी देना।</li>
+<li>Reminders और alerts प्रदान करना।</li>
+<li>किसी task की progress या completion दिखाना।</li>
+<li>Notification पर user के interaction करने पर संबंधित screen खोलना।</li>
+<li>जब user application का उपयोग नहीं कर रहा हो, तब भी उसे जानकारी देते रहना।</li>
+</ul>
+<h3>Notification Components</h3>
+<ul>
+<li>Small Icon: Application या notification को दर्शाने वाला icon।</li>
+<li>Title: Notification का संक्षिप्त heading।</li>
+<li>Content Text: मुख्य message।</li>
+<li>Notification Channel: Android 8.0 (API level 26) और उसके बाद के versions में notification behaviour manage करने के लिए उपयोग की जाने वाली category।</li>
+<li>PendingIntent: ऐसा action जो user द्वारा notification के साथ interaction करने पर Activity खोल सकता है या कोई अन्य permitted operation कर सकता है।</li>
+<li>Action Button: सीधे कोई action करने के लिए optional button।</li>
+</ul>
+<h3>Notification Channels</h3>
+<p>Notification Channel notifications की एक category है, जिसे Android 8.0 (API level 26) में introduce किया गया था। API level 26 या उसके बाद को target करने वाली applications को notifications post करने से पहले channel बनाना आवश्यक है। Users system settings के माध्यम से प्रत्येक channel को manage कर सकते हैं।</p>
+<div class="code"><pre><code>if (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.O) {
+    val channel = NotificationChannel(
+        "general_channel",
+        "General Notifications",
+        NotificationManager.IMPORTANCE_DEFAULT
+    )
+    val manager = getSystemService(NotificationManager::class.java)
+    manager.createNotificationChannel(channel)
+}</code></pre></div>
+<h3>Creating and Displaying a Notification</h3>
+<p>नीचे दिया गया example मानता है कि Android 8.0 और उसके बाद के versions में notification channel पहले से create किया जा चुका है और जहाँ आवश्यक हो, notification permission भी grant की जा चुकी है।</p>
+<div class="code"><pre><code>val notification = NotificationCompat.Builder(this, "general_channel")
+    .setSmallIcon(R.drawable.ic_notification)
+    .setContentTitle("New Message")
+    .setContentText("You have received a new message.")
+    .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+    .setAutoCancel(true)
+    .build()
+
+NotificationManagerCompat.from(this).notify(1001, notification)</code></pre></div>
+<p><code>NotificationCompat.Builder</code> notification को configure करता है। <code>notify()</code> method notification ID का उपयोग करके notification post करता है। Small icon resource project में मौजूद होना चाहिए।</p>
+<h3>Notification Permission</h3>
+<p>Android 13 (API level 33) में non-exempt notifications के लिए runtime permission <code>POST_NOTIFICATIONS</code> introduce की गई। Android 13 या उसके बाद को target करने वाली applications को runtime पर यह permission request करनी चाहिए। Manifest में permission declare करने मात्र से यह automatically grant नहीं होती।</p>
+<div class="code"><pre><code>&lt;uses-permission
+    android:name="android.permission.POST_NOTIFICATIONS" /&gt;</code></pre></div>
+<h2>Overview and Types of Services</h2>
+<h3>Introduction to Services</h3>
+<p>Service Android application का एक component है, जिसका उपयोग user interface प्रदान किए बिना काम करने के लिए किया जाता है। Android की background execution limits के अधीन, यह music playback या navigation जैसे tasks को support कर सकता है, जब user अन्य applications के साथ काम कर रहा हो।</p>
+<p>Service default रूप से application के main thread पर run होती है। यह अपने आप worker thread create नहीं करती। अधिक समय लेने वाले operations को उपयुक्त background thread या task mechanism पर move करना आवश्यक है।</p>
+<h3>Features of Services</h3>
+<ul>
+<li>Service अपना user interface प्रदान नहीं करती।</li>
+<li>जब user किसी Activity के साथ interact नहीं कर रहा हो, तब भी यह काम कर सकती है।</li>
+<li>यह application component है और इसे manifest में declare करना आवश्यक है।</li>
+<li>इसे अन्य components द्वारा start या bind किया जा सकता है।</li>
+<li>जब तक काम किसी दूसरे thread पर move न किया जाए, यह main thread पर run करती है।</li>
+<li>इसका execution Android lifecycle और background restrictions के अधीन होता है।</li>
+</ul>
+<h3>Types of Services</h3>
+<p>Services को सामान्यतः Foreground Services, Background Services और Bound Services के रूप में समझाया जाता है। Foreground और background execution की visibility को दर्शाते हैं, जबकि bound यह बताता है कि दूसरा component Service से किस प्रकार connect करता है।</p>
+<h3>Foreground Service</h3>
+<p>Foreground Service ऐसा काम करती है जो user के लिए noticeable होता है और run होते समय इसे ongoing notification दिखानी आवश्यक होती है। उदाहरणों में music playback, navigation और active workout tracking session शामिल हैं। Foreground Services को Android version के अनुसार लागू service-type, permission और start restrictions का पालन करना होता है।</p>
+<h3>Background Service</h3>
+<p>Background Service ऐसा काम करती है जिसमें ongoing user-visible notification नहीं दिखाई जाती। Modern Android versions battery life और performance की सुरक्षा के लिए background services पर restrictions लगाते हैं। Periodic synchronization या uploads जैसे बाद में किए जा सकने वाले tasks के लिए WorkManager सामान्यतः उपयुक्त modern solution है।</p>
+<h3>Bound Service</h3>
+<p>Bound Service किसी अन्य component, जैसे Activity, को IBinder नामक interface के माध्यम से connect और communicate करने की सुविधा देती है। सामान्यतः यह तब तक active रहती है जब तक एक या अधिक components इससे bound रहते हैं, जब तक कि इसका started state भी इसे running न रखे।</p>
+<h3>Difference Between Started and Bound Services</h3>
+<table>
+<tr><th>आधार</th><th>Started Service</th><th>Bound Service</th></tr>
+<tr><td>कैसे start होती है</td><td>अनुमति होने पर startService() या startForegroundService() के माध्यम से request की जाती है।</td><td>bindService() के माध्यम से connect किया जाता है।</td></tr>
+<tr><td>मुख्य उद्देश्य</td><td>इसे start करने वाले component से स्वतंत्र रूप से operation perform करती है।</td><td>Components को इसके साथ interact करने के लिए interface प्रदान करती है।</td></tr>
+<tr><td>Lifecycle</td><td>सामान्यतः तब तक चलती है जब तक यह स्वयं stop न हो जाए या कोई अन्य component इसे stop न कर दे।</td><td>सामान्यतः clients के bound रहने तक चलती है, जब तक कि इसे start भी न किया गया हो।</td></tr>
+<tr><td>Communication</td><td>Binding interface की आवश्यकता नहीं होती।</td><td>IBinder या किसी अन्य defined interface का उपयोग करती है।</td></tr>
+</table>
+<h2>Implementing a Service</h2>
+<h3>Creating a Service Class</h3>
+<p>ऐसी class बनाएं जो Android की <code>Service</code> class को extend करे और इसके lifecycle methods implement करे। यह simple example एक started Service को दर्शाता है। Production applications में वास्तविक task के लिए उपयुक्त background execution approach चुननी चाहिए।</p>
+<div class="code"><pre><code>class MyService : Service() {
+
+    override fun onBind(intent: Intent): IBinder? {
+        return null
+    }
+
+    override fun onStartCommand(
+        intent: Intent?,
+        flags: Int,
+        startId: Int
+    ): Int {
+        Log.d("MyService", "Service started")
+        stopSelf(startId)
+        return START_NOT_STICKY
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        Log.d("MyService", "Service destroyed")
+    }
+}</code></pre></div>
+<p><code>onBind()</code> bound Service के लिए IBinder return करता है। इस started-Service example में यह <code>null</code> return करता है। <code>onStartCommand()</code> start request को handle करता है और <code>stopSelf()</code> Service को स्वयं stop करने का request करता है।</p>
+<h3>Declaring a Service in AndroidManifest.xml</h3>
+<p>Service को manifest file के <code>&lt;application&gt;</code> element के अंदर declare करना आवश्यक है।</p>
+<div class="code"><pre><code>&lt;application ... &gt;
+    &lt;service
+        android:name=".MyService"
+        android:exported="false" /&gt;
+&lt;/application&gt;</code></pre></div>
+<p><code>android:name</code> attribute Service class की पहचान करता है। <code>android:exported</code> को <code>false</code> set करने से अन्य applications सीधे इस Service को start या bind नहीं कर सकतीं।</p>
+<h3>Starting a Service</h3>
+<p>जब Android operation की अनुमति देता है, तब <code>startService()</code> के माध्यम से started Service की request की जा सकती है। Background start restrictions लागू हो सकती हैं।</p>
+<div class="code"><pre><code>val serviceIntent = Intent(this, MyService::class.java)
+startService(serviceIntent)</code></pre></div>
+<p>Foreground Service के लिए, जहाँ अनुमति हो, application <code>startForegroundService()</code> का उपयोग करती है। Service को शीघ्र ही notification के साथ <code>startForeground()</code> call करना चाहिए और लागू foreground-service type तथा permission requirements पूरी करनी चाहिए।</p>
+<h3>Stopping a Service</h3>
+<p>Started Service को किसी दूसरे component से <code>stopService()</code> call करके या Service के अंदर से <code>stopSelf()</code> call करके stop किया जा सकता है।</p>
+<div class="code"><pre><code>val serviceIntent = Intent(this, MyService::class.java)
+stopService(serviceIntent)</code></pre></div>
+<p>जब Service stop हो जाती है और उसकी आवश्यकता नहीं रहती, तब Android उसका destruction callback call करता है ताकि वह resources release कर सके।</p>
+<h3>Binding to a Service</h3>
+<p>कोई component <code>bindService()</code> का उपयोग करके Service से bind होता है। Service, <code>onBind()</code> से IBinder return करती है। Connection की आवश्यकता समाप्त होने पर client को unbind कर देना चाहिए।</p>
+<div class="code"><pre><code>private var serviceBound = false
+
+private val connection = object : ServiceConnection {
+    override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
+        serviceBound = true
+    }
+
+    override fun onServiceDisconnected(name: ComponentName?) {
+        serviceBound = false
+    }
+}
+
+override fun onStart() {
+    super.onStart()
+    val intent = Intent(this, MyBoundService::class.java)
+    bindService(intent, connection, Context.BIND_AUTO_CREATE)
+}
+
+override fun onStop() {
+    if (serviceBound) {
+        unbindService(connection)
+        serviceBound = false
+    }
+    super.onStop()
+}</code></pre></div>
+<p>यह example client-side connection को दर्शाता है। एक complete bound Service को अपना binder implement करना और उसे <code>onBind()</code> से return करना आवश्यक है।</p>
+<h2>Service Lifecycle</h2>
+<h3>Introduction to Service Lifecycle</h3>
+<p>Service Lifecycle उन callback methods का क्रम है जो Service create होने से लेकर destroy होने तक call किए जाते हैं। ये callbacks इस बात पर निर्भर करते हैं कि Service started है, bound है या दोनों है।</p>
+<h3>Important Service Lifecycle Methods</h3>
+<ul>
+<li>onCreate(): Service पहली बार create होने पर call होता है। यह आवश्यक resources initialize करता है।</li>
+<li>onStartCommand(): Started Service को start request मिलने पर call होता है। यह request handle करता है और restart policy return करता है।</li>
+<li>onBind(): किसी component के Service से bind होने पर call होता है। यह communication के लिए IBinder return करता है।</li>
+<li>onUnbind(): जब सभी clients disconnect हो जाते हैं, तब call होता है।</li>
+<li>onRebind(): जब onUnbind() ने true return किया हो और उसके बाद नए clients bind होते हैं, तब call होता है।</li>
+<li>onDestroy(): Service destroy होते समय call होता है ताकि वह resources release कर सके।</li>
+</ul>
+<h3>Lifecycle of a Started Service</h3>
+<p>जब Service पहली बार start होती है, Android पहले <code>onCreate()</code> और उसके बाद <code>onStartCommand()</code> call करता है। आगे आने वाली start requests पर <code>onStartCommand()</code> दोबारा call होता है। Service stop होने पर Android <code>onDestroy()</code> call करता है।</p>
+<div class="code"><pre><code>onCreate()
+    |
+    v
+onStartCommand()
+    |
+    v
+Service performs its work
+    |
+    v
+stopSelf() or stopService()
+    |
+    v
+onDestroy()</code></pre></div>
+<h3>Lifecycle of a Bound Service</h3>
+<p>जब कोई component bind होता है, तो आवश्यकता पड़ने पर Android <code>onCreate()</code> और उसके बाद <code>onBind()</code> call करता है। सभी clients के unbind होने पर Android <code>onUnbind()</code> call करता है। यदि Service started भी नहीं है, तो इसके बाद इसे destroy किया जा सकता है।</p>
+<div class="code"><pre><code>onCreate()
+    |
+    v
+onBind()
+    |
+    v
+Client communicates with Service
+    |
+    v
+onUnbind()
+    |
+    v
+onDestroy()</code></pre></div>
+<h3>Service Lifecycle: Important Points</h3>
+<ul>
+<li><code>onCreate()</code> किसी Service instance के लिए केवल एक बार call होता है।</li>
+<li>Started Service के लिए <code>onStartCommand()</code> कई बार call हो सकता है।</li>
+<li><code>onBind()</code> bound clients के लिए communication interface प्रदान करता है।</li>
+<li>एक Service एक ही समय में started और bound दोनों हो सकती है।</li>
+<li><code>onDestroy()</code> सामान्य cleanup callback है, लेकिन process के अचानक kill हो जाने पर इसका call होना guaranteed नहीं है।</li>
+<li>Services अपने आप background thread पर run नहीं करतीं।</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5 - Advanced UI Components</title>
+</head>
+<body>
+    <h1>Advanced UI Components</h1>
+
+    <h2>Time and Date</h2>
+    <p>Android provides user interface components that allow users to select a date or time. These components help applications collect date and time information in a standard and convenient way. The commonly used components are DatePicker and TimePicker.</p>
+
+    <h3>DatePicker</h3>
+    <p>DatePicker is a UI component that allows the user to select a date, including the day, month, and year. It can be displayed directly in a layout or inside a DatePickerDialog.</p>
+    <p>A DatePickerDialog displays a dialog containing a date selection interface. It is useful in applications such as appointment booking, registration forms, and event scheduling.</p>
+    <div class="code">
+        <pre><code>val calendar = Calendar.getInstance()
+val year = calendar.get(Calendar.YEAR)
+val month = calendar.get(Calendar.MONTH)
+val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+val datePickerDialog = DatePickerDialog(
+    this,
+    { _, selectedYear, selectedMonth, selectedDay ->
+        val selectedDate =
+            "$selectedDay/${selectedMonth + 1}/$selectedYear"
+        // Use the selected date
+    },
+    year,
+    month,
+    day
+)
+
+datePickerDialog.show()</code></pre>
+    </div>
+    <p>In this example, the current date is obtained through Calendar and used as the initial date. The selected month is increased by one because Calendar months are numbered from 0 to 11.</p>
+
+    <h3>TimePicker</h3>
+    <p>TimePicker is a UI component that allows the user to select a time in hours and minutes. It can be displayed in a layout or through a TimePickerDialog.</p>
+    <div class="code">
+        <pre><code>val timePickerDialog = TimePickerDialog(
+    this,
+    { _, hourOfDay, minute ->
+        val selectedTime = "$hourOfDay:$minute"
+        // Use the selected time
+    },
+    12,
+    0,
+    true
+)
+
+timePickerDialog.show()</code></pre>
+    </div>
+    <p>The example displays a TimePickerDialog with an initial time of 12:00. The final Boolean value selects the 24-hour time format when it is true.</p>
+
+    <h3>Uses of DatePicker and TimePicker</h3>
+    <ul>
+        <li>Date of birth selection in registration forms.</li>
+        <li>Appointment and meeting scheduling.</li>
+        <li>Setting alarms and reminders.</li>
+        <li>Selecting dates and times for travel or events.</li>
+    </ul>
+
+    <h2>List View</h2>
+    <p>ListView is an Android UI component used to display a collection of items in a vertically scrollable list. Each item is displayed in a separate row. It is useful when an application needs to show a list of names, messages, products, or other records.</p>
+    <p>ListView obtains and displays its data through an Adapter. The Adapter connects the data source with the ListView and provides a View for each item.</p>
+
+    <h3>Important Features of ListView</h3>
+    <ul>
+        <li>Displays items in a vertical, scrollable list.</li>
+        <li>Uses an Adapter to connect data with the user interface.</li>
+        <li>Supports item click handling.</li>
+        <li>Can display text, images, and custom row layouts.</li>
+    </ul>
+
+    <h3>Creating a ListView</h3>
+    <p>The following XML example creates a ListView in a layout file.</p>
+    <div class="code">
+        <pre><code>&lt;ListView
+    android:id="@+id/listView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" /&gt;</code></pre>
+    </div>
+    <p>The ListView uses the available width and height of its parent layout.</p>
+
+    <h3>Displaying Data in ListView</h3>
+    <p>An ArrayAdapter can be used to display a simple array of strings in a ListView.</p>
+    <div class="code">
+        <pre><code>val items = arrayOf("Apple", "Mango", "Orange", "Banana")
+
+val listView = findViewById&lt;ListView&gt;(R.id.listView)
+
+val adapter = ArrayAdapter(
+    this,
+    android.R.layout.simple_list_item_1,
+    items
+)
+
+listView.adapter = adapter</code></pre>
+    </div>
+    <p>Here, ArrayAdapter connects the items array with the ListView. The simple_list_item_1 layout displays each string in a single row.</p>
+
+    <h3>Handling ListView Item Clicks</h3>
+    <p>The setOnItemClickListener() method is used to respond when the user selects an item from the ListView.</p>
+    <div class="code">
+        <pre><code>listView.setOnItemClickListener { _, _, position, _ ->
+    val selectedItem = items[position]
+    // Perform an action using selectedItem
+}</code></pre>
+    </div>
+    <p>The position parameter identifies the selected item's position in the list.</p>
+
+    <h2>Grid View</h2>
+    <p>GridView is an Android UI component that displays items in a two-dimensional, scrollable grid containing rows and columns. It is useful for displaying images, icons, products, and other items where a grid arrangement is more suitable than a vertical list.</p>
+    <p>Like ListView, GridView uses an Adapter to obtain the data and create the views displayed in its cells.</p>
+
+    <h3>Important Features of GridView</h3>
+    <ul>
+        <li>Displays items in rows and columns.</li>
+        <li>Supports vertical scrolling when the content exceeds the available space.</li>
+        <li>Uses an Adapter to provide data and item views.</li>
+        <li>Allows the number of columns and spacing to be configured.</li>
+    </ul>
+
+    <h3>Creating a GridView</h3>
+    <div class="code">
+        <pre><code>&lt;GridView
+    android:id="@+id/gridView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:numColumns="2"
+    android:horizontalSpacing="8dp"
+    android:verticalSpacing="8dp"
+    android:stretchMode="columnWidth" /&gt;</code></pre>
+    </div>
+    <p>The numColumns attribute specifies the number of columns. In this example, the GridView displays two columns.</p>
+
+    <h3>Displaying Data in GridView</h3>
+    <p>An ArrayAdapter can provide simple text items to a GridView.</p>
+    <div class="code">
+        <pre><code>val items = arrayOf("Home", "Profile", "Gallery", "Settings")
+
+val gridView = findViewById&lt;GridView&gt;(R.id.gridView)
+
+val adapter = ArrayAdapter(
+    this,
+    android.R.layout.simple_list_item_1,
+    items
+)
+
+gridView.adapter = adapter</code></pre>
+    </div>
+    <p>The Adapter supplies each item to the GridView, which arranges the items according to its column settings.</p>
+
+    <h3>Handling GridView Item Clicks</h3>
+    <div class="code">
+        <pre><code>gridView.setOnItemClickListener { _, _, position, _ ->
+    val selectedItem = items[position]
+    // Perform an action using selectedItem
+}</code></pre>
+    </div>
+    <p>The selected item's position can be used to identify the item and perform the required operation.</p>
+
+    <h2>Card View</h2>
+    <p>CardView is a UI container used to present related information inside a card-shaped layout. A card can contain text, images, buttons, and other UI components. Cards help organize content into separate visual groups.</p>
+    <p>CardView is commonly used in product lists, profile screens, news applications, and dashboards. In Android projects, the AndroidX CardView library is commonly used for this component.</p>
+
+    <h3>Features of CardView</h3>
+    <ul>
+        <li>Displays content inside a card-shaped container.</li>
+        <li>Supports rounded corners and elevation.</li>
+        <li>Can contain multiple UI components.</li>
+        <li>Helps separate and organize related information.</li>
+    </ul>
+
+    <h3>Adding CardView Dependency</h3>
+    <p>In projects that use the AndroidX CardView library, add the CardView dependency to the app module's Gradle dependencies. Use a compatible version for the project.</p>
+    <div class="code">
+        <pre><code>dependencies {
+    implementation("androidx.cardview:cardview:<version>")
+}</code></pre>
+    </div>
+
+    <h3>Creating a CardView</h3>
+    <div class="code">
+        <pre><code>&lt;androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"&gt;
+
+    &lt;TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="Welcome to Android" /&gt;
+
+&lt;/androidx.cardview.widget.CardView&gt;</code></pre>
+    </div>
+    <p>The CardView acts as a container for the TextView. The corner radius controls the roundness of the card corners, while elevation creates a shadow effect. The app namespace must be declared on the root element when app attributes are used.</p>
+
+    <h2>RecyclerView, Adapters and ViewHolder</h2>
+    <p>RecyclerView is a flexible and efficient Android UI component used to display large or changing collections of data. It displays items in a list, grid, or other supported arrangement. RecyclerView reuses item views that are no longer visible instead of creating a new view for every item, which helps improve performance.</p>
+    <p>RecyclerView is generally preferred over older components such as ListView and GridView for new collection-based interfaces because it provides flexible layout management and a structured Adapter and ViewHolder system.</p>
+
+    <h3>Important Features of RecyclerView</h3>
+    <ul>
+        <li>Efficiently displays large collections of data.</li>
+        <li>Reuses item views to reduce unnecessary view creation.</li>
+        <li>Supports list, grid, and custom layouts through LayoutManager.</li>
+        <li>Uses an Adapter and ViewHolder to display and manage item views.</li>
+        <li>Supports item animations and decoration.</li>
+    </ul>
+
+    <h3>Main Components of RecyclerView</h3>
+    <ul>
+        <li><strong>RecyclerView:</strong> The main UI component that displays the collection.</li>
+        <li><strong>Adapter:</strong> Connects the data source with RecyclerView and creates or binds item views.</li>
+        <li><strong>ViewHolder:</strong> Holds references to the views of an individual item.</li>
+        <li><strong>LayoutManager:</strong> Determines how items are arranged, such as vertically, horizontally, or in a grid.</li>
+    </ul>
+
+    <h3>RecyclerView Adapter</h3>
+    <p>An Adapter is responsible for connecting the data source with RecyclerView. It creates ViewHolder objects, binds data to item views, and reports the number of items in the data collection.</p>
+    <p>The commonly used Adapter methods include:</p>
+    <ul>
+        <li><code>onCreateViewHolder()</code>: Creates a new ViewHolder when RecyclerView needs one.</li>
+        <li><code>onBindViewHolder()</code>: Binds the data of a particular position to the ViewHolder.</li>
+        <li><code>getItemCount()</code>: Returns the number of items in the data collection.</li>
+    </ul>
+
+    <h3>ViewHolder</h3>
+    <p>A ViewHolder stores references to the UI components of an individual RecyclerView item. It avoids repeatedly finding the same views when item data is bound. RecyclerView uses ViewHolder objects to support efficient reuse of item views.</p>
+
+    <h3>Creating a RecyclerView Item Layout</h3>
+    <p>First, create an XML layout file for a single item. The following example uses a TextView to display an item name.</p>
+    <div class="code">
+        <pre><code>&lt;TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/txtItemName"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp"
+    android:textSize="18sp" /&gt;</code></pre>
+    </div>
+
+    <h3>RecyclerView Adapter Example</h3>
+    <p>The following Kotlin example demonstrates a basic Adapter and ViewHolder for a list of strings.</p>
+    <div class="code">
+        <pre><code>class ItemAdapter(
+    private val items: List&lt;String&gt;
+) : RecyclerView.Adapter&lt;ItemAdapter.ItemViewHolder&gt;() {
+
+    class ItemViewHolder(itemView: View) :
+        RecyclerView.ViewHolder(itemView) {
+        val itemName: TextView =
+            itemView.findViewById(R.id.txtItemName)
+    }
+
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ItemViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_row, parent, false)
+        return ItemViewHolder(view)
+    }
+
+    override fun onBindViewHolder(
+        holder: ItemViewHolder,
+        position: Int
+    ) {
+        holder.itemName.text = items[position]
+    }
+
+    override fun getItemCount(): Int = items.size
+}</code></pre>
+    </div>
+    <p>In this example, ItemAdapter receives a list of strings. ItemViewHolder stores a reference to the TextView. The Adapter creates item views, binds the string at the requested position, and returns the total item count.</p>
+
+    <h3>Setting RecyclerView in an Activity</h3>
+    <p>After creating the Adapter, set a LayoutManager and assign the Adapter to the RecyclerView.</p>
+    <div class="code">
+        <pre><code>val recyclerView = findViewById&lt;RecyclerView&gt;(R.id.recyclerView)
+
+recyclerView.layoutManager = LinearLayoutManager(this)
+recyclerView.adapter = ItemAdapter(
+    listOf("Apple", "Mango", "Orange", "Banana")
+)</code></pre>
+    </div>
+    <p>LinearLayoutManager displays items in a linear list. A GridLayoutManager can be used when items need to be displayed in a grid.</p>
+
+    <h3>BaseAdapter</h3>
+    <p>BaseAdapter is an abstract Adapter class traditionally used with AdapterView components such as ListView and GridView. A custom Adapter can extend BaseAdapter and provide the required data and item views.</p>
+    <p>Important methods of BaseAdapter include:</p>
+    <ul>
+        <li><code>getCount()</code>: Returns the total number of items.</li>
+        <li><code>getItem()</code>: Returns the data item at a specified position.</li>
+        <li><code>getItemId()</code>: Returns the ID of an item.</li>
+        <li><code>getView()</code>: Creates or reuses a View for displaying an item.</li>
+    </ul>
+    <p>BaseAdapter is used with ListView and GridView. It is not the Adapter base class used by RecyclerView; RecyclerView uses RecyclerView.Adapter.</p>
+
+    <h3>ArrayAdapter</h3>
+    <p>ArrayAdapter is a ready-made Adapter that connects an array or a List of objects with an AdapterView such as ListView or GridView. It is suitable for displaying simple text items without writing a complete custom Adapter.</p>
+    <div class="code">
+        <pre><code>val names = arrayOf("Aman", "Ravi", "Neha")
+
+val adapter = ArrayAdapter(
+    this,
+    android.R.layout.simple_list_item_1,
+    names
+)
+
+listView.adapter = adapter</code></pre>
+    </div>
+    <p>In this example, ArrayAdapter displays the names in the ListView using a built-in Android row layout.</p>
+
+    <h3>BaseAdapter and ArrayAdapter - Difference</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>BaseAdapter</th>
+                <th>ArrayAdapter</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>It is an abstract base class for creating custom Adapters.</td>
+                <td>It is a ready-made Adapter for arrays and Lists.</td>
+            </tr>
+            <tr>
+                <td>Developers implement methods such as getCount() and getView().</td>
+                <td>Common data display can be performed with less code.</td>
+            </tr>
+            <tr>
+                <td>Provides greater control over custom item layouts and data presentation.</td>
+                <td>Commonly used for simple text-based items.</td>
+            </tr>
+            <tr>
+                <td>Can be used with AdapterView components such as ListView and GridView.</td>
+                <td>Can be used with AdapterView components such as ListView and GridView.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Dialogs</h2>
+    <p>A Dialog is a small window that appears over an Activity to display information or request a decision from the user. Dialogs are commonly used for confirmation messages, alerts, warnings, and input requests.</p>
+
+    <h3>Types and Uses of Dialogs</h3>
+    <ul>
+        <li><strong>AlertDialog:</strong> Displays a message and may provide action buttons such as OK, Cancel, or Yes.</li>
+        <li><strong>DatePickerDialog:</strong> Allows the user to select a date.</li>
+        <li><strong>TimePickerDialog:</strong> Allows the user to select a time.</li>
+        <li><strong>Custom Dialog:</strong> Displays a user-defined layout and controls.</li>
+    </ul>
+
+    <h3>Creating an AlertDialog</h3>
+    <div class="code">
+        <pre><code>AlertDialog.Builder(this)
+    .setTitle("Confirmation")
+    .setMessage("Do you want to continue?")
+    .setPositiveButton("Yes") { dialog, _ ->
+        // Perform the required action
+        dialog.dismiss()
+    }
+    .setNegativeButton("No") { dialog, _ ->
+        dialog.dismiss()
+    }
+    .show()</code></pre>
+    </div>
+    <p>This AlertDialog displays a title, a message, and two buttons. The application can perform different actions according to the button selected by the user.</p>
+
+    <h2>Toast</h2>
+    <p>A Toast is a small message displayed briefly on the screen to provide feedback about an operation. It does not require the user to perform an action and disappears automatically after a short duration.</p>
+    <p>For example, an application may display a Toast message after saving a record or completing an operation.</p>
+
+    <h3>Displaying a Toast Message</h3>
+    <div class="code">
+        <pre><code>Toast.makeText(
+    this,
+    "Data saved successfully",
+    Toast.LENGTH_SHORT
+).show()</code></pre>
+    </div>
+    <p>Toast.LENGTH_SHORT displays the message for a short duration. Toast.LENGTH_LONG can be used for a longer duration. The actual display time is controlled by the Android system.</p>
+
+    <h2>Popup</h2>
+    <p>A Popup is a small floating interface that appears above the current screen to display additional options or information. It allows users to perform related actions without moving to another Activity.</p>
+    <p>Android provides PopupMenu for displaying a menu attached to a particular View. A PopupWindow can be used when a more customized floating window is required.</p>
+
+    <h3>PopupMenu</h3>
+    <p>PopupMenu displays a menu anchored to a View, such as a button or an icon. It is useful for showing actions related to that particular View or item.</p>
+    <div class="code">
+        <pre><code>val button = findViewById&lt;Button&gt;(R.id.btnMore)
+
+button.setOnClickListener { view ->
+    val popupMenu = PopupMenu(this, view)
+
+    popupMenu.menu.add("Edit")
+    popupMenu.menu.add("Share")
+    popupMenu.menu.add("Delete")
+
+    popupMenu.setOnMenuItemClickListener { item ->
+        when (item.title) {
+            "Edit" -> {
+                // Perform Edit action
+                true
+            }
+            "Share" -> {
+                // Perform Share action
+                true
+            }
+            "Delete" -> {
+                // Perform Delete action
+                true
+            }
+            else -> false
+        }
+    }
+
+    popupMenu.show()
+}</code></pre>
+    </div>
+    <p>In this example, PopupMenu is anchored to a Button. It displays Edit, Share, and Delete options when the button is clicked.</p>
+
+    <h3>PopupMenu and PopupWindow</h3>
+    <ul>
+        <li><strong>PopupMenu:</strong> Used to display a list of menu actions attached to a View.</li>
+        <li><strong>PopupWindow:</strong> Used to display a custom floating View with a layout designed by the developer.</li>
+    </ul>
+
+    <h2>Fragments</h2>
+    <p>A Fragment is a reusable and modular part of an Android application's user interface. It represents a portion of an Activity's interface and has its own lifecycle, layout, and behaviour. An Activity can host one or more Fragments.</p>
+    <p>Fragments help developers create flexible interfaces. They are especially useful when an application needs to display different layouts on phones and tablets or when parts of a screen need to be reused.</p>
+
+    <h3>Features of Fragments</h3>
+    <ul>
+        <li>A Fragment represents a reusable part of an Activity's user interface.</li>
+        <li>It has its own lifecycle that is related to the host Activity's lifecycle.</li>
+        <li>It can be added, removed, or replaced while the Activity is running.</li>
+        <li>It can be reused in different Activities.</li>
+        <li>It supports flexible layouts for different screen sizes.</li>
+    </ul>
+
+    <h3>Fragment Lifecycle</h3>
+    <p>A Fragment has lifecycle callback methods that are called as it is created, displayed, paused, and removed. Important callbacks include:</p>
+    <ul>
+        <li><code>onAttach()</code>: Called when the Fragment is attached to its host context.</li>
+        <li><code>onCreate()</code>: Used for initializing non-UI Fragment state.</li>
+        <li><code>onCreateView()</code>: Creates and returns the Fragment's user interface.</li>
+        <li><code>onViewCreated()</code>: Called after the Fragment's View has been created.</li>
+        <li><code>onStart()</code>: Called when the Fragment becomes visible.</li>
+        <li><code>onResume()</code>: Called when the Fragment becomes active and ready for interaction.</li>
+        <li><code>onPause()</code>: Called when the Fragment is no longer in the foreground.</li>
+        <li><code>onStop()</code>: Called when the Fragment is no longer visible.</li>
+        <li><code>onDestroyView()</code>: Called when the Fragment's View is removed.</li>
+        <li><code>onDestroy()</code>: Called when the Fragment is being destroyed.</li>
+        <li><code>onDetach()</code>: Called when the Fragment is detached from its host.</li>
+    </ul>
+
+    <h3>Creating a Fragment</h3>
+    <p>The following Kotlin example creates a simple Fragment using Fragment from AndroidX.</p>
+    <div class="code">
+        <pre><code>class HomeFragment : Fragment(R.layout.fragment_home) {
+    // Fragment code can be added here
+}</code></pre>
+    </div>
+    <p>The Fragment uses the fragment_home layout resource as its user interface.</p>
+
+    <h3>Adding a Fragment to an Activity</h3>
+    <p>A Fragment can be placed in an Activity using a FragmentContainerView. The Activity can then display the Fragment through FragmentManager.</p>
+    <div class="code">
+        <pre><code>&lt;androidx.fragment.app.FragmentContainerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fragmentContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" /&gt;</code></pre>
+    </div>
+    <div class="code">
+        <pre><code>supportFragmentManager.beginTransaction()
+    .replace(R.id.fragmentContainer, HomeFragment())
+    .commit()</code></pre>
+    </div>
+    <p>The replace() method places the HomeFragment in the specified container. The transaction is applied when commit() is called.</p>
+
+    <h2>Material Design</h2>
+    <p>Material Design is a design system introduced by Google to help developers create consistent, attractive, and user-friendly interfaces across digital products. It provides guidelines and components for layout, colour, typography, icons, motion, navigation, and interaction.</p>
+    <p>In Android development, Material Design components are available through the Material Components for Android library. These components help developers build interfaces that follow Material Design guidelines.</p>
+
+    <h3>Principles and Features of Material Design</h3>
+    <ul>
+        <li><strong>Consistency:</strong> Provides common design patterns and components across screens.</li>
+        <li><strong>Visual hierarchy:</strong> Uses size, colour, spacing, and typography to organize information.</li>
+        <li><strong>Meaningful motion:</strong> Uses motion and transitions to communicate changes and relationships.</li>
+        <li><strong>Responsive layout:</strong> Helps interfaces adapt to different screen sizes.</li>
+        <li><strong>Accessibility:</strong> Encourages readable text, clear controls, and usable interaction.</li>
+    </ul>
+
+    <h2>Navigation</h2>
+    <p>Navigation refers to the way users move between different screens, sections, or destinations in an application. Good navigation helps users understand where they are and reach the required content easily.</p>
+
+    <h3>Common Navigation Components</h3>
+    <ul>
+        <li><strong>Navigation Bar:</strong> Provides access to the main destinations of an application, commonly at the bottom of the screen.</li>
+        <li><strong>Navigation Drawer:</strong> Displays a side panel containing navigation destinations and related options.</li>
+        <li><strong>Tabs:</strong> Allow users to switch between related sections within the same screen.</li>
+        <li><strong>Navigation Component:</strong> Android Jetpack library that helps manage navigation between destinations and supports features such as a navigation graph and back stack.</li>
+    </ul>
+
+    <h3>Navigation Bar</h3>
+    <p>A Navigation Bar is useful when an application has a small number of important top-level destinations. It commonly appears at the bottom of the screen and uses icons, labels, or both to identify destinations.</p>
+
+    <h3>Navigation Drawer</h3>
+    <p>A Navigation Drawer is a panel that slides from the side of the screen and displays navigation options. It is useful when an application has several destinations or categories that cannot all fit in a bottom navigation bar.</p>
+
+    <h2>Floating Action Button</h2>
+    <p>A Floating Action Button (FAB) is a circular button that highlights the primary or most important action on a screen. It is commonly displayed above other content, often near the bottom corner of the screen.</p>
+    <p>Examples include creating a new message, adding a record, composing an email, or creating a new note.</p>
+
+    <h3>Features of Floating Action Button</h3>
+    <ul>
+        <li>Highlights the primary action of the current screen.</li>
+        <li>Uses a prominent circular design.</li>
+        <li>Usually contains an icon representing the action.</li>
+        <li>Can respond to click events like other buttons.</li>
+    </ul>
+
+    <h3>Creating a Floating Action Button</h3>
+    <p>The Material Components library provides FloatingActionButton. The following XML example creates a basic FAB.</p>
+    <div class="code">
+        <pre><code>&lt;com.google.android.material.floatingactionbutton.FloatingActionButton
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fabAdd"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:contentDescription="Add item"
+    android:src="@drawable/ic_add" /&gt;</code></pre>
+    </div>
+    <p>The FAB displays the add icon and provides an accessible content description. In a complete layout, it is normally positioned using a suitable parent layout.</p>
+
+    <h2>Toolbar</h2>
+    <p>A Toolbar is a flexible UI component used to display the title of a screen and provide navigation or action controls. It commonly appears at the top of an Activity and can contain a navigation icon, title, menu items, and other custom views.</p>
+    <p>In AndroidX applications, Toolbar is available as androidx.appcompat.widget.Toolbar. MaterialToolbar is available in the Material Components library and provides Material styling.</p>
+
+    <h3>Features of Toolbar</h3>
+    <ul>
+        <li>Displays the title of the current screen.</li>
+        <li>Can display a navigation or back button.</li>
+        <li>Can contain action icons and an overflow menu.</li>
+        <li>Can be customized according to the application's design.</li>
+        <li>Provides a consistent area for important screen actions.</li>
+    </ul>
+
+    <h3>Creating a Toolbar</h3>
+    <div class="code">
+        <pre><code>&lt;androidx.appcompat.widget.Toolbar
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="?attr/colorPrimary"
+    android:title="My Application" /&gt;</code></pre>
+    </div>
+
+    <h3>Setting Toolbar in an Activity</h3>
+    <div class="code">
+        <pre><code>val toolbar = findViewById&lt;Toolbar&gt;(R.id.toolbar)
+setSupportActionBar(toolbar)</code></pre>
+    </div>
+    <p>The setSupportActionBar() method sets the Toolbar as the Activity's support ActionBar. The Activity can then use the standard menu callbacks to manage its menu items.</p>
+
+    <h3>Navigation, Floating Action Button and Toolbar - Comparison</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Main Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Navigation Bar</td>
+                <td>Helps users move between the main destinations of an application.</td>
+            </tr>
+            <tr>
+                <td>Navigation Drawer</td>
+                <td>Displays a side panel containing navigation destinations and options.</td>
+            </tr>
+            <tr>
+                <td>Floating Action Button</td>
+                <td>Highlights the primary action of the current screen.</td>
+            </tr>
+            <tr>
+                <td>Toolbar</td>
+                <td>Displays the screen title, navigation controls, and action items.</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

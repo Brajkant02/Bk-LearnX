@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP and MySQL</title>
+</head>
+<body>
+    <h1>PHP and MySQL</h1>
+
+    <h2>Introduction to MySQL</h2>
+    <p>MySQL is an open-source Relational Database Management System (RDBMS) used to store, organize, manage, and retrieve data. It stores information in tables consisting of rows and columns. MySQL uses Structured Query Language (SQL) to perform operations on databases and their data.</p>
+    <p>PHP can communicate with a MySQL database to create dynamic and database-driven websites. For example, a registration page can store user details in MySQL, and a login page can retrieve those details when a user attempts to log in.</p>
+
+    <h3>Important Features of MySQL</h3>
+    <ul>
+        <li><strong>Relational Database:</strong> Data is organized into tables that can be related to one another.</li>
+        <li><strong>Open Source:</strong> MySQL is available as open-source software and is widely used in web development.</li>
+        <li><strong>SQL Support:</strong> It uses SQL commands to create databases, manage tables, and manipulate records.</li>
+        <li><strong>Security:</strong> It provides user accounts and privileges to control database access.</li>
+        <li><strong>Performance:</strong> It is designed to handle database operations efficiently.</li>
+        <li><strong>Multi-user Support:</strong> Multiple users and applications can access a database according to their permissions.</li>
+    </ul>
+
+    <h3>Basic Terms Used in MySQL</h3>
+    <ul>
+        <li><strong>Database:</strong> An organized collection of related data.</li>
+        <li><strong>Table:</strong> A structure inside a database that stores data in rows and columns.</li>
+        <li><strong>Row or Record:</strong> A single entry in a table.</li>
+        <li><strong>Column or Field:</strong> A property or attribute used to store a particular type of information.</li>
+        <li><strong>Primary Key:</strong> A column, or combination of columns, that uniquely identifies each record in a table.</li>
+        <li><strong>Query:</strong> An SQL statement used to perform an operation on a database.</li>
+    </ul>
+
+    <h2>Connecting PHP to MySQL</h2>
+    <p>PHP provides database connectivity features that allow a PHP program to communicate with a MySQL server. Two commonly used ways to connect PHP with MySQL are the MySQLi extension and the PDO extension. MySQLi is designed specifically for MySQL, whereas PDO supports multiple database systems.</p>
+    <p>To connect PHP with MySQL, the application generally needs the database server name, username, password, and database name. On a local development server, the server name is commonly <code>localhost</code>.</p>
+
+    <h3>Connecting Using MySQLi (Object-Oriented Method)</h3>
+    <p>The MySQLi object-oriented method creates a connection object using the <code>mysqli</code> class. The <code>connect_error</code> property can be checked to identify a connection failure.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+
+$conn = new mysqli($servername, $username, $password);
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+echo "Connected successfully";
+?&gt;</code></pre>
+    </div>
+
+    <h3>Connecting Using MySQLi (Procedural Method)</h3>
+    <p>In the procedural method, the <code>mysqli_connect()</code> function is used to establish a connection. The function returns a connection object on success and <code>false</code> on failure.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+
+$conn = mysqli_connect($servername, $username, $password);
+
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+echo "Connected successfully";
+?&gt;</code></pre>
+    </div>
+
+    <h3>Closing a MySQL Connection</h3>
+    <p>After completing database operations, the connection can be closed. In the object-oriented method, use <code>close()</code>; in the procedural method, use <code>mysqli_close()</code>.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$conn-&gt;close();
+// Procedural alternative: mysqli_close($conn);
+?&gt;</code></pre>
+    </div>
+
+    <h2>Database Creation</h2>
+    <p>A database is created to keep related information together. In MySQL, the <code>CREATE DATABASE</code> SQL statement creates a new database. PHP can execute this statement by using the <code>query()</code> method or the <code>mysqli_query()</code> function.</p>
+
+    <h3>Creating a Database Using SQL</h3>
+    <div class="code">
+        <pre><code>CREATE DATABASE college;</code></pre>
+    </div>
+    <p>This statement creates a database named <code>college</code>.</p>
+
+    <h3>Creating a Database Using PHP</h3>
+    <p>The following example connects to the MySQL server and executes the SQL statement to create a database.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$conn = new mysqli("localhost", "root", "");
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "CREATE DATABASE college";
+
+if ($conn-&gt;query($sql) === TRUE) {
+    echo "Database created successfully";
+} else {
+    echo "Error creating database: " . $conn-&gt;error;
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+    </div>
+
+    <h3>Connecting to a Specific Database</h3>
+    <p>After creating a database, specify its name while establishing the connection. The following example connects PHP to the <code>college</code> database.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$conn = new mysqli("localhost", "root", "", "college");
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+echo "Connected to college database";
+?&gt;</code></pre>
+    </div>
+
+    <h2>Creating a Table in MySQL Using PHP</h2>
+    <p>A table stores records in rows and columns. Before inserting records, a table must be created inside the selected database. The <code>CREATE TABLE</code> statement defines the table name, column names, and data types.</p>
+    <p>For example, a <code>students</code> table can contain an ID, student name, and email address.</p>
+    <div class="code">
+        <pre><code>CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL
+);</code></pre>
+    </div>
+    <p>In this table, <code>id</code> is an automatically increasing primary key. The <code>name</code> and <code>email</code> columns store the student's name and email address.</p>
+
+    <h3>Creating a Table Through PHP</h3>
+    <div class="code">
+        <pre><code>&lt;?php
+$conn = new mysqli("localhost", "root", "", "college");
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL
+)";
+
+if ($conn-&gt;query($sql) === TRUE) {
+    echo "Table created successfully";
+} else {
+    echo "Error creating table: " . $conn-&gt;error;
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+    </div>
+
+    <h2>Insertion of MySQL Data Using PHP</h2>
+    <p>Insertion means adding new records to a table. MySQL uses the <code>INSERT INTO</code> statement to insert data. PHP sends this SQL statement to the database server through the established connection.</p>
+
+    <h3>INSERT Statement</h3>
+    <div class="code">
+        <pre><code>INSERT INTO students (name, email)
+VALUES ('Amit Kumar', 'amit@example.com');</code></pre>
+    </div>
+    <p>This statement inserts a new student record. The <code>id</code> value is generated automatically because the column is defined as <code>AUTO_INCREMENT</code>.</p>
+
+    <h3>Inserting Data Using PHP and MySQLi</h3>
+    <p>A prepared statement is a safer way to insert values received from users. It separates the SQL command from the supplied values and helps protect the application against SQL injection.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$conn = new mysqli("localhost", "root", "", "college");
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$name = "Amit Kumar";
+$email = "amit@example.com";
+
+$stmt = $conn-&gt;prepare(
+    "INSERT INTO students (name, email) VALUES (?, ?)"
+);
+
+$stmt-&gt;bind_param("ss", $name, $email);
+
+if ($stmt-&gt;execute()) {
+    echo "Record inserted successfully";
+} else {
+    echo "Error: " . $stmt-&gt;error;
+}
+
+$stmt-&gt;close();
+$conn-&gt;close();
+?&gt;</code></pre>
+    </div>
+    <p>In <code>bind_param()</code>, the letters <code>ss</code> indicate that both supplied values are strings. Common type characters include <code>i</code> for integer, <code>d</code> for double, and <code>s</code> for string.</p>
+
+    <h2>Retrieval of MySQL Data Using PHP</h2>
+    <p>Retrieval means reading or fetching records stored in a database table. The SQL <code>SELECT</code> statement is used to retrieve data. PHP can execute a SELECT query and process the returned records.</p>
+
+    <h3>SELECT Statement</h3>
+    <div class="code">
+        <pre><code>SELECT * FROM students;</code></pre>
+    </div>
+    <p>This query retrieves all columns and all records from the <code>students</code> table. To retrieve selected columns, their names can be specified instead of using the asterisk (<code>*</code>).</p>
+
+    <h3>Retrieving Data Using PHP and MySQLi</h3>
+    <p>The <code>query()</code> method executes the SELECT statement. The <code>fetch_assoc()</code> method retrieves each record as an associative array, where column names are used as keys.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$conn = new mysqli("localhost", "root", "", "college");
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$sql = "SELECT id, name, email FROM students";
+$result = $conn-&gt;query($sql);
+
+if ($result-&gt;num_rows &gt; 0) {
+    while ($row = $result-&gt;fetch_assoc()) {
+        echo "ID: " . $row["id"] . "&lt;br&gt;";
+        echo "Name: " . $row["name"] . "&lt;br&gt;";
+        echo "Email: " . $row["email"] . "&lt;br&gt;&lt;br&gt;";
+    }
+} else {
+    echo "No records found";
+}
+
+$conn-&gt;close();
+?&gt;</code></pre>
+    </div>
+
+    <h3>Retrieving a Specific Record</h3>
+    <p>The <code>WHERE</code> clause is used to retrieve records that match a particular condition. When a value is supplied by a user, use a prepared statement rather than directly joining the value into the SQL query.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$conn = new mysqli("localhost", "root", "", "college");
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$id = 1;
+
+$stmt = $conn-&gt;prepare(
+    "SELECT id, name, email FROM students WHERE id = ?"
+);
+$stmt-&gt;bind_param("i", $id);
+$stmt-&gt;execute();
+
+$result = $stmt-&gt;get_result();
+
+while ($row = $result-&gt;fetch_assoc()) {
+    echo $row["name"] . " - " . $row["email"];
+}
+
+$stmt-&gt;close();
+$conn-&gt;close();
+?&gt;</code></pre>
+    </div>
+
+    <h2>Deletion of MySQL Data Using PHP</h2>
+    <p>Deletion means removing existing records from a database table. MySQL uses the <code>DELETE FROM</code> statement to delete records. The <code>WHERE</code> clause should be used when only selected records need to be deleted.</p>
+
+    <h3>DELETE Statement</h3>
+    <div class="code">
+        <pre><code>DELETE FROM students WHERE id = 1;</code></pre>
+    </div>
+    <p>This statement deletes the record whose ID is 1. If the <code>WHERE</code> clause is omitted, all records in the table may be deleted.</p>
+
+    <h3>Deleting Data Using PHP and MySQLi</h3>
+    <p>A prepared statement can be used to delete a record safely by its ID.</p>
+    <div class="code">
+        <pre><code>&lt;?php
+$conn = new mysqli("localhost", "root", "", "college");
+
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+
+$id = 1;
+
+$stmt = $conn-&gt;prepare("DELETE FROM students WHERE id = ?");
+$stmt-&gt;bind_param("i", $id);
+
+if ($stmt-&gt;execute()) {
+    if ($stmt-&gt;affected_rows &gt; 0) {
+        echo "Record deleted successfully";
+    } else {
+        echo "No matching record found";
+    }
+} else {
+    echo "Error: " . $stmt-&gt;error;
+}
+
+$stmt-&gt;close();
+$conn-&gt;close();
+?&gt;</code></pre>
+    </div>
+
+    <h2>Common MySQL Operations Used with PHP</h2>
+    <p>The following table summarizes the main SQL statements used for database operations through PHP.</p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Operation</th>
+                <th>SQL Statement</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Create Database</td>
+                <td><code>CREATE DATABASE</code></td>
+                <td>Creates a new database.</td>
+            </tr>
+            <tr>
+                <td>Create Table</td>
+                <td><code>CREATE TABLE</code></td>
+                <td>Creates a table inside a database.</td>
+            </tr>
+            <tr>
+                <td>Insert</td>
+                <td><code>INSERT INTO</code></td>
+                <td>Adds new records to a table.</td>
+            </tr>
+            <tr>
+                <td>Retrieve</td>
+                <td><code>SELECT</code></td>
+                <td>Fetches records from a table.</td>
+            </tr>
+            <tr>
+                <td>Delete</td>
+                <td><code>DELETE FROM</code></td>
+                <td>Removes selected records from a table.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Precautions While Working with PHP and MySQL</h2>
+    <ul>
+        <li>Check whether the database connection is successful before executing queries.</li>
+        <li>Use prepared statements when working with values supplied by users.</li>
+        <li>Use the <code>WHERE</code> clause carefully in UPDATE and DELETE operations to avoid changing or deleting unintended records.</li>
+        <li>Do not display database passwords or other sensitive connection details to website visitors.</li>
+        <li>Close database connections and prepared statements when they are no longer required.</li>
+        <li>Validate user input before storing it in the database.</li>
+    </ul>
+</body>
+</html>

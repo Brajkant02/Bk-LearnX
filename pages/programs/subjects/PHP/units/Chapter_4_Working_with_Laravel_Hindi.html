@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chapter 4 - Working with Laravel</title>
+</head>
+<body>
+<h1>Working with Laravel</h1>
+<h2>Printing Variables</h2>
+<p>Laravel में variables को route, controller या Blade view के माध्यम से browser में दिखाया जा सकता है। PHP का echo statement और Laravel के response methods route या controller से text return करने के लिए उपयोग किए जा सकते हैं। Blade templates में data सामान्यतः double curly braces का उपयोग करके display किया जाता है।</p>
+<h3>Printing a Variable in a Route</h3>
+<p>एक route PHP variable define कर सकता है और उसकी value को response के रूप में return कर सकता है।</p>
+<div class="code">
+<pre><code>use Illuminate\Support\Facades\Route;
+
+Route::get('/message', function () {
+    $message = 'Welcome to Laravel';
+    return $message;
+});</code></pre>
+</div>
+<h3>Printing a Variable in a Blade View</h3>
+<p>Controller या route किसी variable को Blade view में pass कर सकता है। इसके बाद उस variable को Blade echo syntax का उपयोग करके display किया जा सकता है। Blade का double-curly-brace syntax default रूप से output को escape करता है।</p>
+<div class="code">
+<pre><code>Route::get('/welcome', function () {
+    $name = 'Amit';
+    return view('welcome', ['name' =&gt; $name]);
+});</code></pre>
+</div>
+<p>इस file के अंदर:</p>
+<div class="code">
+<pre><code>&lt;h1&gt;Welcome, {{ $name }}&lt;/h1&gt;</code></pre>
+</div>
+<h2>Control Statements</h2>
+<p>Control statements का उपयोग निर्धारित conditions के अनुसार program execution के flow को नियंत्रित करने के लिए किया जाता है। Laravel applications में routes, controllers और अन्य PHP files के अंदर सामान्य PHP control statements उपयोग किए जाते हैं। Blade views के अंदर conditions और loops लिखने के लिए directives भी प्रदान करता है।</p>
+<h3>if and else Statement in Blade</h3>
+<p>@if, @elseif, @else और @endif directives का उपयोग condition के अनुसार view content execute करने के लिए किया जाता है।</p>
+<div class="code">
+<pre><code>@if($marks &gt;= 40)
+    &lt;p&gt;Result: Pass&lt;/p&gt;
+@else
+    &lt;p&gt;Result: Fail&lt;/p&gt;
+@endif</code></pre>
+</div>
+<h3>foreach Loop in Blade</h3>
+<p>@foreach directive किसी array या collection के प्रत्येक item के लिए content के एक block को repeat करता है।</p>
+<div class="code">
+<pre><code>@foreach($students as $student)
+    &lt;p&gt;{{ $student }}&lt;/p&gt;
+@endforeach</code></pre>
+</div>
+<h3>for Loop in Blade</h3>
+<p>@for directive किसी block of content को तब तक repeat करता है, जब तक दी गई loop condition पूरी होती है।</p>
+<div class="code">
+<pre><code>@for($i = 1; $i &lt;= 5; $i++)
+    &lt;p&gt;Number: {{ $i }}&lt;/p&gt;
+@endfor</code></pre>
+</div>
+<h2>Form Handling</h2>
+<p>Form handling वह प्रक्रिया है जिसमें HTML form के माध्यम से user द्वारा submit किए गए data को receive, process और respond किया जाता है। Laravel request handling, validation, CSRF protection और submitted form values को access करने के सुविधाजनक methods प्रदान करता है।</p>
+<h3>Creating an HTML Form</h3>
+<p>नीचे दिया गया form POST method का उपयोग करके student का name और email address Laravel route पर submit करता है। @csrf directive एक CSRF token field जोड़ता है, जिसका उपयोग Laravel form submission को सुरक्षित रखने के लिए करता है।</p>
+<div class="code">
+<pre><code>&lt;form action="/students" method="POST"&gt;
+    @csrf
+
+    &lt;label&gt;Name&lt;/label&gt;
+    &lt;input type="text" name="name"&gt;
+
+    &lt;label&gt;Email&lt;/label&gt;
+    &lt;input type="email" name="email"&gt;
+
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</div>
+<h3>Defining a Route to Handle the Form</h3>
+<p>एक POST route submitted form data को receive कर सकता है। Route request object के माध्यम से values access कर सकता है।</p>
+<div class="code">
+<pre><code>use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::post('/students', function (Request $request) {
+    $name = $request-&gt;input('name');
+    $email = $request-&gt;input('email');
+
+    return 'Name: ' . $name . ', Email: ' . $email;
+});</code></pre>
+</div>
+<h2>Connecting Database</h2>
+<p>Laravel कई database systems को support करता है, जिनमें MySQL, PostgreSQL, SQLite और SQL Server शामिल हैं। यह Laravel version और installed database drivers पर निर्भर करता है। Database connection settings सामान्यतः project की .env file में store होती हैं और config/database.php में दी गई configuration के माध्यम से पढ़ी जाती हैं।</p>
+<h3>Configuring a MySQL Database Connection</h3>
+<p>Laravel application को MySQL से connect करने के लिए .env file में database connection details set करें। नीचे दिए गए values local development environment का उदाहरण हैं।</p>
+<div class="code">
+<pre><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=college
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+</div>
+<p>Database operations चलाने से पहले MySQL में college नाम का database create करें। Configuration values बदलने के बाद cached configuration को clear करना आवश्यक हो सकता है।</p>
+<div class="code">
+<pre><code>php artisan config:clear</code></pre>
+</div>
+<h2>Model</h2>
+<p>Model application द्वारा उपयोग किए जाने वाले data को represent और manage करता है। Laravel में models सामान्यतः Eloquent ORM के माध्यम से database tables के साथ interact करते हैं। Eloquent developers को हर SQL query manually लिखने के बजाय PHP classes और methods का उपयोग करके database records retrieve, insert, update और delete करने की सुविधा देता है।</p>
+<h3>Creating a Model</h3>
+<p>Artisan निम्न command का उपयोग करके model generate कर सकता है।</p>
+<div class="code">
+<pre><code>php artisan make:model Student</code></pre>
+</div>
+<p>Model file सामान्यतः app/Models directory के अंदर create होती है। Student नाम का model convention के अनुसार students नाम की table के साथ काम करता है।</p>
+<h3>Defining a Model</h3>
+<p>$fillable property यह निर्धारित करती है कि mass assignment के माध्यम से किन attributes को assign किया जा सकता है। Allowed fields को सावधानीपूर्वक define करना महत्वपूर्ण है।</p>
+<div class="code">
+<pre><code>namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Student extends Model
+{
+    protected $fillable = ['name', 'email'];
+}</code></pre>
+</div>
+<h2>Insert Records</h2>
+<p>Insertion का अर्थ database table में नया record जोड़ना है। Laravel का Eloquent ORM record insert करने के लिए create() method प्रदान करता है, जब model के mass-assignable attributes configure किए गए हों। Model instance create करके save() method से भी save किया जा सकता है।</p>
+<h3>Inserting a Record Using Eloquent</h3>
+<div class="code">
+<pre><code>use App\Models\Student;
+
+Student::create([
+    'name' =&gt; 'Amit Kumar',
+    'email' =&gt; 'amit@example.com'
+]);</code></pre>
+</div>
+<h3>Inserting a Record Using save()</h3>
+<div class="code">
+<pre><code>$student = new Student;
+$student-&gt;name = 'Amit Kumar';
+$student-&gt;email = 'amit@example.com';
+$student-&gt;save();</code></pre>
+</div>
+<h2>Retrieve Records</h2>
+<p>Retrieval का अर्थ database table से पहले से मौजूद records प्राप्त करना है। Eloquent सभी records, किसी विशेष record या condition से match करने वाले records को retrieve करने के लिए कई methods प्रदान करता है।</p>
+<h3>Retrieving All Records</h3>
+<p>all() method model से संबंधित table के सभी records retrieve करता है।</p>
+<div class="code">
+<pre><code>$students = Student::all();</code></pre>
+</div>
+<h3>Retrieving a Record by ID</h3>
+<p>find() method primary key का उपयोग करके record retrieve करता है। यदि कोई matching record नहीं मिलता है, तो यह null return करता है।</p>
+<div class="code">
+<pre><code>$student = Student::find(1);</code></pre>
+</div>
+<h3>Retrieving Records Using a Condition</h3>
+<p>where() method किसी condition के अनुसार records filter करता है। get() method matching records को collection के रूप में retrieve करता है।</p>
+<div class="code">
+<pre><code>$students = Student::where('name', 'Amit Kumar')-&gt;get();</code></pre>
+</div>
+<h3>Displaying Retrieved Records in a View</h3>
+<p>Controller retrieved records को display करने के लिए Blade view में pass कर सकता है।</p>
+<div class="code">
+<pre><code>public function index()
+{
+    $students = Student::all();
+
+    return view('students.index', [
+        'students' =&gt; $students
+    ]);
+}</code></pre>
+</div>
+<p>Blade view के अंदर:</p>
+<div class="code">
+<pre><code>@foreach($students as $student)
+    &lt;p&gt;{{ $student-&gt;name }} - {{ $student-&gt;email }}&lt;/p&gt;
+@endforeach</code></pre>
+</div>
+<h2>Update Records</h2>
+<p>Updating का अर्थ database record में पहले से मौजूद information को modify करना है। Eloquent किसी record को retrieve करने, उसके attributes बदलने और save() method से changes save करने की सुविधा देता है। यदि mass assignment सही तरीके से configure किया गया हो, तो update() method का भी उपयोग किया जा सकता है।</p>
+<h3>Updating a Record Using save()</h3>
+<div class="code">
+<pre><code>$student = Student::find(1);
+
+if ($student) {
+    $student-&gt;name = 'Rahul Kumar';
+    $student-&gt;email = 'rahul@example.com';
+    $student-&gt;save();
+}</code></pre>
+</div>
+<h3>Updating a Record Using update()</h3>
+<div class="code">
+<pre><code>$student = Student::find(1);
+
+if ($student) {
+    $student-&gt;update([
+        'name' =&gt; 'Rahul Kumar',
+        'email' =&gt; 'rahul@example.com'
+    ]);
+}</code></pre>
+</div>
+<h2>Delete Records</h2>
+<p>Deletion का अर्थ database table से किसी record को remove करना है। Eloquent किसी model instance को delete करने के लिए delete() method प्रदान करता है। गलत data हटने से बचाने के लिए deletion से पहले record की पहचान सावधानीपूर्वक करनी चाहिए।</p>
+<h3>Deleting a Record by ID</h3>
+<div class="code">
+<pre><code>$student = Student::find(1);
+
+if ($student) {
+    $student-&gt;delete();
+}</code></pre>
+</div>
+<h3>Deleting Records Using a Condition</h3>
+<p>एक query किसी specified condition से match करने वाले records को delete कर सकती है। Delete operation execute करने से पहले condition को हमेशा ध्यान से check करें।</p>
+<div class="code">
+<pre><code>Student::where('id', 1)-&gt;delete();</code></pre>
+</div>
+<h2>Localization</h2>
+<p>Localization किसी application को अलग-अलग languages और regional requirements के अनुसार अनुकूल बनाने की प्रक्रिया है। Laravel localization features प्रदान करता है, जिनकी सहायता से developers translated text store कर सकते हैं और selected language या locale के अनुसार messages display कर सकते हैं।</p>
+<h3>Creating Language Files</h3>
+<p>Translation files को application के language resources के अंतर्गत language directories में store किया जा सकता है। निम्न उदाहरण English के लिए PHP translation file दिखाता है।</p>
+<div class="code">
+<pre><code>return [
+    'welcome' =&gt; 'Welcome to our website',
+    'login' =&gt; 'Login'
+];</code></pre>
+</div>
+<p>दूसरी language के लिए समान keys और translated values के साथ corresponding translation file create की जा सकती है।</p>
+<h3>Displaying a Translation</h3>
+<p>__() helper अपनी translation key का उपयोग करके translated string प्राप्त करता है।</p>
+<div class="code">
+<pre><code>echo __('messages.welcome');</code></pre>
+</div>
+<h3>Setting the Application Locale</h3>
+<p>Application का default locale config/app.php में या उपयोग किए जा रहे Laravel version द्वारा supported उचित environment configuration के माध्यम से configure किया जा सकता है। Runtime पर भी locale बदला जा सकता है।</p>
+<div class="code">
+<pre><code>app()-&gt;setLocale('hi');</code></pre>
+</div>
+<h2>jQuery AJAX</h2>
+<p>AJAX का पूरा नाम Asynchronous JavaScript and XML है। यह एक ऐसी technique है, जो web page को पूरी page reload किए बिना server से data send और receive करने देती है। jQuery asynchronous HTTP requests भेजने के लिए $.ajax() method प्रदान करता है। Laravel में AJAX requests को routes और controllers द्वारा handle किया जा सकता है।</p>
+<h3>Creating a Route for an AJAX Request</h3>
+<p>निम्न route JSON response return करता है। वास्तविक application में response में model या database से retrieve किया गया data हो सकता है।</p>
+<div class="code">
+<pre><code>use Illuminate\Support\Facades\Route;
+
+Route::get('/get-message', function () {
+    return response()-&gt;json([
+        'message' =&gt; 'Data received successfully'
+    ]);
+});</code></pre>
+</div>
+<h3>Sending an AJAX Request Using jQuery</h3>
+<p>निम्न उदाहरण Laravel route पर GET request भेजता है और प्राप्त message को page पर display करता है।</p>
+<div class="code">
+<pre><code>&lt;button id="loadData"&gt;Load Data&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+$(document).ready(function () {
+    $('#loadData').click(function () {
+        $.ajax({
+            url: '/get-message',
+            type: 'GET',
+            success: function (response) {
+                $('#result').text(response.message);
+            },
+            error: function () {
+                $('#result').text('Request failed');
+            }
+        });
+    });
+});
+&lt;/script&gt;</code></pre>
+</div>
+<h2>Error Handling</h2>
+<p>Error handling application execution के दौरान होने वाली errors को detect और manage करने की प्रक्रिया है। Laravel exception handling, validation error responses, HTTP error pages और logging facilities प्रदान करता है। उचित error handling application को सही तरीके से respond करने में मदद करती है और problems की जाँच को आसान बनाती है।</p>
+<h3>Handling a Missing Record</h3>
+<p>findOrFail() method primary key के आधार पर record retrieve करता है। यदि record मौजूद नहीं है, तो Laravel model not found exception throw करता है, जिसे सामान्यतः 404 response में बदल दिया जाता है।</p>
+<div class="code">
+<pre><code>$student = Student::findOrFail(1);</code></pre>
+</div>
+<h3>Returning an Error Response</h3>
+<p>जब requested resource access नहीं किया जा सकता, तब route या controller HTTP error response return कर सकता है।</p>
+<div class="code">
+<pre><code>return response('Page not found', 404);</code></pre>
+</div>
+<h3>Logging an Error</h3>
+<p>Log facade का उपयोग troubleshooting के लिए error information record करने में किया जा सकता है।</p>
+<div class="code">
+<pre><code>use Illuminate\Support\Facades\Log;
+
+Log::error('Unable to process the request');</code></pre>
+</div>
+<h2>File Uploading</h2>
+<p>File uploading के माध्यम से users browser से server पर images या documents जैसी files भेज सकते हैं। Laravel uploaded files receive और store करने के लिए request methods और storage features प्रदान करता है। File upload करने वाले form में multipart/form-data encoding type का उपयोग होना चाहिए।</p>
+<h3>Creating a File Upload Form</h3>
+<div class="code">
+<pre><code>&lt;form action="/upload" method="POST" enctype="multipart/form-data"&gt;
+    @csrf
+
+    &lt;input type="file" name="photo"&gt;
+    &lt;button type="submit"&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</div>
+<h3>Handling the Uploaded File</h3>
+<p>Request object uploaded file को access करने के लिए file() method प्रदान करता है। File को Laravel के storage system का उपयोग करके store किया जा सकता है।</p>
+<div class="code">
+<pre><code>use Illuminate\Http\Request;
+
+public function upload(Request $request)
+{
+    $path = $request-&gt;file('photo')-&gt;store('photos', 'public');
+
+    return 'File uploaded: ' . $path;
+}</code></pre>
+</div>
+<p>Public storage disk को सामान्यतः निम्न Artisan command का उपयोग करके public directory से link किया जाता है।</p>
+<div class="code">
+<pre><code>php artisan storage:link</code></pre>
+</div>
+<h2>Validation and Preserving the Data</h2>
+<p>Validation वह प्रक्रिया है जिसमें submitted data को process या store करने से पहले यह check किया जाता है कि वह आवश्यक rules को पूरा करता है या नहीं। Laravel form input check करने के लिए सुविधाजनक validation methods प्रदान करता है। सामान्य web request के दौरान validation fail होने पर Laravel user को वापस redirect करता है और validation errors तथा input data को next request के लिए उपलब्ध कराता है।</p>
+<h3>Validating Form Data</h3>
+<p>validate() method submitted data को दिए गए rules के अनुसार check करता है। Validation fail होने पर Laravel अपने आप validation errors के साथ user को पिछले page पर redirect करता है।</p>
+<div class="code">
+<pre><code>use Illuminate\Http\Request;
+
+public function store(Request $request)
+{
+    $validated = $request-&gt;validate([
+        'name' =&gt; 'required|string|max:100',
+        'email' =&gt; 'required|email'
+    ]);
+
+    // Use the validated data here.
+}</code></pre>
+</div>
+<h3>Displaying Validation Errors</h3>
+<p>Blade किसी विशेष field के लिए validation message display करने हेतु @error directive प्रदान करता है।</p>
+<div class="code">
+<pre><code>&lt;input type="text" name="name" value="{{ old('name') }}"&gt;
+
+@error('name')
+    &lt;p&gt;{{ $message }}&lt;/p&gt;
+@enderror</code></pre>
+</div>
+<h3>Preserving Previously Entered Data</h3>
+<p>old() helper पिछली request से input प्राप्त करता है। Validation fail होने पर form वापस redirect किया जाता है, इसलिए यह उपयोगी है क्योंकि users को अपनी सारी information दोबारा enter नहीं करनी पड़ती।</p>
+<div class="code">
+<pre><code>&lt;input type="email" name="email" value="{{ old('email') }}"&gt;</code></pre>
+</div>
+<h2>Sessions – Accessing, Storing and Deleting</h2>
+<p>Session का उपयोग multiple HTTP requests के दौरान किसी user की information store करने के लिए किया जाता है। HTTP stateless होता है, इसलिए session data application को logged-in user की state, temporary messages या shopping cart details जैसी information याद रखने में मदद करता है। Laravel session data access, store और remove करने के लिए session API प्रदान करता है।</p>
+<h3>Storing Session Data</h3>
+<p>put() method session में value store करता है।</p>
+<div class="code">
+<pre><code>session()-&gt;put('username', 'Amit');</code></pre>
+</div>
+<h3>Accessing Session Data</h3>
+<p>get() method session से value retrieve करता है। यदि key मौजूद नहीं है, तो default value भी दी जा सकती है।</p>
+<div class="code">
+<pre><code>$username = session()-&gt;get('username', 'Guest');</code></pre>
+</div>
+<h3>Deleting a Session Value</h3>
+<p>forget() method session से किसी specific key को remove करता है।</p>
+<div class="code">
+<pre><code>session()-&gt;forget('username');</code></pre>
+</div>
+<h3>Removing All Session Data</h3>
+<p>flush() method current session से सभी data remove करता है।</p>
+<div class="code">
+<pre><code>session()-&gt;flush();</code></pre>
+</div>
+<h2>CRUD Operations (Create, Read, Update, Delete, Search)</h2>
+<p>CRUD का पूरा नाम Create, Read, Update और Delete है। ये database में records पर किए जाने वाले चार basic operations हैं। Database-driven applications में किसी keyword या condition से match करने वाले records खोजने के लिए Search को भी सामान्यतः शामिल किया जाता है। Laravel का Eloquent ORM models का उपयोग करके इन operations को perform करने के methods प्रदान करता है।</p>
+<h3>Create</h3>
+<p>Create का अर्थ database में नया record insert करना है। निम्न उदाहरण Eloquent का उपयोग करके student record create करता है।</p>
+<div class="code">
+<pre><code>Student::create([
+    'name' =&gt; 'Amit Kumar',
+    'email' =&gt; 'amit@example.com'
+]);</code></pre>
+</div>
+<h3>Read</h3>
+<p>Read का अर्थ database से records retrieve करना है। निम्न statement सभी student records retrieve करता है।</p>
+<div class="code">
+<pre><code>$students = Student::all();</code></pre>
+</div>
+<h3>Update</h3>
+<p>Update का अर्थ पहले से मौजूद record को modify करना है। निम्न उदाहरण एक student को find करता है और उसका name बदलता है।</p>
+<div class="code">
+<pre><code>$student = Student::find(1);
+
+if ($student) {
+    $student-&gt;update([
+        'name' =&gt; 'Rahul Kumar'
+    ]);
+}</code></pre>
+</div>
+<h3>Delete</h3>
+<p>Delete का अर्थ database से पहले से मौजूद record को remove करना है।</p>
+<div class="code">
+<pre><code>$student = Student::find(1);
+
+if ($student) {
+    $student-&gt;delete();
+}</code></pre>
+</div>
+<h3>Search</h3>
+<p>Search का अर्थ दिए गए value से match करने वाले records खोजना है। किसी field value के आधार पर records search करने के लिए where() method का उपयोग किया जा सकता है।</p>
+<div class="code">
+<pre><code>$students = Student::where('name', 'like', '%Amit%')-&gt;get();</code></pre>
+</div>
+<h2>Redirecting to Controller Actions and Named Routes</h2>
+<p>Redirecting request process होने के बाद user के browser को किसी दूसरे URL पर भेजता है। Laravel redirects को manage करना आसान बनाने के लिए redirect helpers और named routes प्रदान करता है। Named route का एक unique name होता है, जिसका उपयोग URL सीधे लिखने के बजाय किया जा सकता है।</p>
+<h3>Redirecting to a URL</h3>
+<p>redirect() helper user को दिए गए URL पर redirect कर सकता है।</p>
+<div class="code">
+<pre><code>return redirect('/students');</code></pre>
+</div>
+<h3>Redirecting to a Controller Action</h3>
+<p>Laravel action() method का उपयोग करके किसी controller action पर redirect कर सकता है। Destination के रूप में controller class और method specify किए जाते हैं।</p>
+<div class="code">
+<pre><code>use App\Http\Controllers\StudentController;
+
+return redirect()-&gt;action([StudentController::class, 'index']);</code></pre>
+</div>
+<h3>Defining a Named Route</h3>
+<p>name() method का उपयोग करके किसी route को name दिया जा सकता है। Named routes उपयोगी होते हैं, क्योंकि route name refer करके destination URL generate किया जा सकता है।</p>
+<div class="code">
+<pre><code>Route::get('/students', [StudentController::class, 'index'])
+    -&gt;name('students.index');</code></pre>
+</div>
+<h3>Redirecting to a Named Route</h3>
+<p>User को named route पर redirect करने के लिए redirect helper के साथ route() method का उपयोग किया जा सकता है।</p>
+<div class="code">
+<pre><code>return redirect()-&gt;route('students.index');</code></pre>
+</div>
+<h3>Redirecting with Route Parameters</h3>
+<p>Named route URL generate करते समय route parameters को associative array के रूप में pass किया जा सकता है।</p>
+<div class="code">
+<pre><code>Route::get('/students/{id}', [StudentController::class, 'show'])
+    -&gt;name('students.show');
+
+return redirect()-&gt;route('students.show', ['id' =&gt; 1]);</code></pre>
+</div>
+</body>
+</html>
