@@ -580,6 +580,123 @@ app.get("/api/health", async (req, res) => {
 });
 
 /* =========================================================
+   SUPABASE AUTH - LINK IDENTITY TO EXISTING MYSQL PROFILE
+========================================================= */
+
+app.post(
+  "/api/auth/sync",
+  loginLimiter,
+  ah(async (req, res) => {
+    const authorization = String(req.headers.authorization || "");
+    const accessToken = authorization.startsWith("Bearer ")
+      ? authorization.slice(7).trim()
+      : "";
+
+    if (!accessToken) {
+      return res.status(401).json({ message: "Supabase access token is required." });
+    }
+
+    const supabaseUrl = String(process.env.SUPABASE_URL || "").replace(/\/$/, "");
+    const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+
+    if (!supabaseUrl || !publishableKey) {
+      return res.status(503).json({ message: "Supabase authentication is not configured on the backend." });
+    }
+
+    const authResponse = await fetch(supabaseUrl + "/auth/v1/user", {
+      headers: {
+        apikey: publishableKey,
+        Authorization: "Bearer " + accessToken
+      }
+    });
+
+    if (!authResponse.ok) {
+      return res.status(401).json({ message: "Supabase session is invalid. Please login again." });
+    }
+
+    const authUser = await authResponse.json();
+    const email = String(authUser.email || "").trim().toLowerCase();
+    const emailConfirmed = Boolean(authUser.email_confirmed_at || authUser.confirmed_at);
+
+    if (!authUser.id || !email || !emailConfirmed) {
+      return res.status(403).json({ message: "Please verify your email before continuing." });
+    }
+
+    let [rows] = await db.query(
+      "SELECT * FROM users WHERE email = ? LIMIT 1",
+      [email]
+    );
+
+    if (!rows.length) {
+      const metadata = authUser.user_metadata || {};
+      const name = String(metadata.full_name || metadata.name || "").trim();
+      const branch = String(metadata.branch || "").trim();
+      const semester = String(metadata.semester || "").trim();
+      const phone = String(metadata.phone || "").trim();
+      const college = String(metadata.college || "").trim();
+      const allowedBranches = [
+        "PGDCA", "DSML", "Cyber Security", "Web Designing",
+        "IOT", "CHN", "Drone Technology", "PGDA"
+      ];
+      const selectedSemester = semesterNumber(semester);
+      const maxSemester = branch === "PGDCA" ? 4 : 2;
+
+      if (!name || !allowedBranches.includes(branch) ||
+          selectedSemester < 1 || selectedSemester > maxSemester) {
+        return res.status(409).json({
+          message: "Student profile details are incomplete. Please complete registration again."
+        });
+      }
+
+      const placeholderPassword = await bcrypt.hash(
+        crypto.randomBytes(48).toString("hex"),
+        10
+      );
+
+      await db.query(
+        `INSERT INTO users
+          (name, email, password, phone, college, branch, semester, role, status, provider)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 'student', 'active', 'supabase')`,
+        [name, email, placeholderPassword, phone || null, college || null, branch, semester]
+      );
+
+      [rows] = await db.query(
+        "SELECT * FROM users WHERE email = ? LIMIT 1",
+        [email]
+      );
+    }
+
+    const user = rows[0];
+
+    if (String(user.role || "").toLowerCase() === "admin") {
+      return res.status(403).json({ message: "Admin accounts must use the admin login page." });
+    }
+
+    if (String(user.status || "").toLowerCase() === "blocked") {
+      return res.status(403).json({ message: "Your account has been blocked by admin." });
+    }
+
+    await db.query(
+      "UPDATE users SET lastLoginAt = NOW() WHERE id = ?",
+      [user.id]
+    );
+
+    const sessionToken = token();
+    sessions.set(sessionToken, {
+      userId: user.id,
+      loginAt: Date.now(),
+      lastSeen: Date.now(),
+      currentPage: ""
+    });
+
+    res.json({
+      token: sessionToken,
+      user: safe({ ...user, lastLoginAt: new Date() })
+    });
+  })
+);
+
+/* =========================================================
    REGISTER
 ========================================================= */
 
@@ -1719,17 +1836,34 @@ app.post(
 
 function mailTransport() {
 
-  return nodemailer.createTransport({
+  const smtpHost = process.env.SMTP_HOST;
+  const smtpPort = Number(process.env.SMTP_PORT || 587);
 
-    service: "gmail",
+  if (smtpHost) {
+    const smtpUser = process.env.SMTP_USER || process.env.EMAIL_USER;
+    const smtpPassword = process.env.SMTP_PASSWORD || process.env.EMAIL_APP_PASSWORD;
 
-    auth: {
-
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_APP_PASSWORD
-
+    if (!smtpUser || !smtpPassword) {
+      throw new Error("SMTP_USER and SMTP_PASSWORD are required when SMTP_HOST is configured.");
     }
 
+    return nodemailer.createTransport({
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
+      auth: {
+        user: smtpUser,
+        pass: smtpPassword
+      }
+    });
+  }
+
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_APP_PASSWORD
+    }
   });
 
 }
@@ -1757,8 +1891,10 @@ app.post(
     }
 
     if (
-      !process.env.EMAIL_USER ||
-      !process.env.EMAIL_APP_PASSWORD
+      process.env.SMTP_HOST
+        ? !(process.env.SMTP_USER || process.env.EMAIL_USER) ||
+          !(process.env.SMTP_PASSWORD || process.env.EMAIL_APP_PASSWORD)
+        : !process.env.EMAIL_USER || !process.env.EMAIL_APP_PASSWORD
     ) {
 
       return res.status(500).json({
@@ -1813,7 +1949,7 @@ app.post(
       await mailTransport().sendMail({
 
         from:
-          `BK LearnX <${process.env.EMAIL_USER}>`,
+          (process.env.EMAIL_FROM || `BK LearnX <${process.env.EMAIL_USER || process.env.SMTP_USER}>`),
 
         to: user.email,
 
